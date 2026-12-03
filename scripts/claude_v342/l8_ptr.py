@@ -97,7 +97,9 @@ def pointer_windows(ag, batch, j, source, layer, k, max_ctx, sub_batch=L7.ATTN_S
             if hi <= lo:
                 wins[b] = []
                 continue
-            q_lo = last if source == 'ptr' else hi                           # ptr: the onset position only; ptrq / b0win: everything after the documents
+            # ptr: the onset position only; ptrq / b0win: the positions after the documents, without the boundary token at `hi`,
+            # which may still be a document token and attends only to documents (review finding 2)
+            q_lo = last if source == 'ptr' else min(last, hi + 1)
             row = att[bb, :, q_lo:last + 1, lo:hi].float().mean(0).mean(0).clone()
             row[:min(L7.SINK_SKIP, row.numel())] = 0.0
             n_ = int(hi - lo)

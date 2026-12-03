@@ -328,7 +328,8 @@ def job_probe(C):
                 feats[p].append(H.float().cpu().numpy().astype(np.float16))
                 for li in range(len(layers)):
                     h = H[:, li]
-                    lg = ag.lm_head(norm_f(h) if norm_f is not None else h).float()
+                    # hidden_states[n_layers] has already passed the final norm (review finding 1): do not apply it twice
+                    lg = ag.lm_head(norm_f(h) if (norm_f is not None and layers[li] != ag.n_layers) else h).float()
                     top = lg.argmax(-1)
                     lens[p]['own'][li] += float((top == own_first).sum())
                     lens[p]['gold'][li] += float((top == gold_first).sum())
