@@ -102,10 +102,29 @@ def scene(td, seed, d_val=4, rt_fresh=122, z_fresh=120, tkw=None, rt_reader=None
     return dict(z=[z], rt=[ra, rr], train=dirs, pf=[pf])
 
 
+def setsum(d, **kw):
+    """overwrite fields of the summary of a run"""
+    p = os.path.join(d, 'summary.json')
+    x = json.load(open(p))
+    x.update(kw)
+    json.dump(x, open(p, 'w'))
+
+
+def rt_pair(s):
+    """the (reader, verifier) sha pair the RT evaluation of a scene loaded"""
+    x = json.load(open(os.path.join(s['rt'][0], 'summary.json')))
+    return (x['recv']['sha256'], x['verify']['sha256'])
+
+
+ZARMS = dict(val={'par/a': oks(120), 'par/k2': oks(120, extra=(130,))}, fresh={'par/a': oks(120), 'par/k2': oks(120)})
+PFARMS = dict(val={'par/g': oks(118), 'par/gp': oks(121), 'par/o': oks(124)})
+
+
 def run(scenes, read=None, out=None):
     argv = []
     for k in ('z', 'rt', 'train', 'pf'):
-        argv += [f'--{k}'] + [d for s in scenes for d in s[k]]
+        ds = [d for s in scenes for d in s[k]]
+        argv += ([f'--{k}'] + ds) if ds else []
     if read:
         argv += ['--read'] + read
     if out:
@@ -151,7 +170,26 @@ def test_labels():
         assert b == dict(primary='READER-RETRAIN-ADDS-BELIEF-N4', positive=True, beats_centralized=True, always_send='ALWAYS-SEND-NEUTRAL-PAR-N4', top2='TOP2-GATE-NEUTRAL-PAR-N4')
         assert json.load(open(out))['both'] == b
         # read/all: VAL needs + 1.0, fresh needs >=
-        assert run(sc, [ceil(td, 'RA-1', 1, 61.5, 61.0), ceil(td, 'RA-2', 2, 61.0, 61.0)])[1]['beats_centralized'] is False
+        res_a, b_a = run(sc, [ceil(td, 'RA-1', 1, 61.5, 61.0), ceil(td, 'RA-2', 2, 61.0, 61.0)])
+        assert b_a['beats_centralized'] is False and res_a[1]['read_all'] == dict(val=61.5, fresh=61.0)
+        # read_seed, tsup_seed: a directory that is not that kind of run is refused
+        other = os.path.join(td, 'OTHER-1')
+        os.makedirs(other)
+        json.dump(dict(job='pf', seed=1, val=dict(all=dict(em=61.0)), fresh=dict(all=dict(em=61.0))), open(os.path.join(other, 'summary.json'), 'w'))
+        with pytest.raises(SystemExit):
+            run(sc[:1], [other])
+        argv = []
+        for k in ('z', 'rt', 'train', 'pf'):
+            argv += [f'--{k}'] + sc[0][k]
+        with pytest.raises(SystemExit):
+            PJ.main(argv + ['--tsup', rd[0]])                                     # a ceil_read run given as the tsup run
+        # not_pa_run: the training runs must be recv / gen / ver runs of this pre-registration
+        for kw in (dict(prereg='D8-97'), dict(job='eval')):
+            bad = os.path.join(td, 'NOTPA-' + '-'.join(kw))
+            os.makedirs(bad)
+            json.dump(dict(dict(prereg='D8-98', job='recv', seed=1), **kw), open(os.path.join(bad, 'summary.json'), 'w'))
+            with pytest.raises(SystemExit):
+                PJ.load_train([bad])
         assert run(sc, [ceil(td, 'RB-1', 1, 61.0, 61.0), ceil(td, 'RB-2', 2, 61.0, 61.5)])[1]['beats_centralized'] is False
         assert 'beats_centralized' not in run(sc)[0][1]['labels']
         assert 'beats_centralized' not in run(sc, [ceil(td, 'RC-3', 3, 61.0, 61.0)])[0][1]['labels']     # a read/all run of another seed is not used
@@ -200,6 +238,36 @@ def test_training_gates_the_label():
             assert lab['primary'] == NO and lab['positive'] is None and any(word in x for x in bad), (tkw, bad)
             assert lab['always_send'] == 'ALWAYS-SEND-NEUTRAL-PAR-N4'               # the zero-training labels do not depend on the training
             assert not r['rt_label_allowed']
+        # msg_off: the reader and the verifier on other messages, the candidates on par/a
+        lab, bad, r = one(tkw=dict(msg='par/k2', gen_msg='par/a'))
+        assert lab['primary'] == NO and any('trained on par/k2, not par/a' in x for x in bad) and not any('candidates made' in x for x in bad)
+        # every clause of the change check alone; a NaN change is no change
+        for j, ch in enumerate((dict(tensors=0, changed=5, max_abs=0.01), dict(tensors=10, changed=0, max_abs=0.01), dict(tensors=10, changed=5, max_abs=0.0), dict(tensors=10, changed=5, max_abs=float('nan')))):
+            for which in (0, -1):                                                 # the reader, the verifier
+                sx = scene(td, 1, tag=f'-ch{j}{which}')
+                setsum(sx['train'][which], change=ch)
+                rx = run([sx])[0][1]
+                assert rx['labels']['primary'] == NO and any('did not change' in x for x in rx['training_problems']), (ch, which)
+        # log_none: no log at all, and a log without gnorm lines
+        for j, text in enumerate((None, 'a log without that word\n')):
+            for which, name in ((0, 'recv'), (-1, 'ver')):
+                sx = scene(td, 1, tag=f'-lg{j}{which}')
+                lp = os.path.join(sx['train'][which], 'log.txt')
+                os.remove(lp)
+                if text is not None:
+                    open(lp, 'w').write(text)
+                rx = run([sx])[0][1]
+                assert rx['labels']['primary'] == NO and f'{name}: no gnorm lines in the log' in rx['training_problems'], (text, which)
+        # one_each: two readers of one seed
+        sa, sb = scene(td, 1, tag='-r1'), scene(td, 1, tag='-r2')
+        rx = run([dict(sa, train=sa['train'] + sb['train'][:1])])[0][1]
+        assert rx['labels']['primary'] == NO and 'one of each' in rx['training_problems'][0]
+        rx = run([dict(sa, train=sa['train'] + sb['train'][-1:])])[0][1]
+        assert rx['labels']['primary'] == NO and 'one of each' in rx['training_problems'][0]
+        # cen_always: no RT label -> no centralized label either
+        sx = scene(td, 1, tag='-cen', tkw=dict(change=0))
+        rx = run([sx], [ceil(td, 'READ-cen', 1, 50.0, 50.0)])[0][1]
+        assert rx['labels']['primary'] == NO and rx['labels']['beats_centralized'] is None and rx['labels']['positive'] is None
         # the evaluation must have loaded exactly the trained pair
         for rdr in (OLD, ('z' * 64, 'y' * 64)):
             lab, bad, r = one(rt_reader=rdr)
@@ -214,7 +282,7 @@ def test_training_gates_the_label():
         assert res[1]['labels']['primary'] == NO and 'one of each' in res[1]['training_problems'][0]
         # both seeds: one without a label -> no label
         res, b = run([scene(td, 1, tag='-c'), scene(td, 2, tag='-d', tkw=dict(change=0))])
-        assert b['primary'].startswith('NO LABEL') and b['positive'] is None and b['always_send'] == 'ALWAYS-SEND-NEUTRAL-PAR-N4'
+        assert b['primary'] == f'NO LABEL (READER-RETRAIN-ADDS-BELIEF-N4 / {NO})' and b['positive'] is None and b['always_send'] == 'ALWAYS-SEND-NEUTRAL-PAR-N4'
         res, b = run([scene(td, 1, tag='-e'), scene(td, 2, tag='-f', d_val=3)])
         assert b['primary'].startswith('NO LABEL (the seeds disagree') and b['positive'] is False       # 3 of 200: the interval reaches 0
 
@@ -236,6 +304,31 @@ def test_gate_labels():
             assert lab['always_send'] == RO == lab['top2'] and not r['gate_label_allowed'], kw
         lab, r = one(pfkw=dict(tsend='u' * 64))
         assert lab['primary'].startswith('NO LABEL')                               # two senders: nothing is comparable
+        lab, r = one(zkw=dict(limit=100))                                         # rtok_sender: a limited evaluation, the senders all the same
+        assert lab['primary'].startswith('NO LABEL') and r['checks']['train_sender_same'] and not r['checks']['one_sender']
+        # z_old_want, rtok_zold, gate_zold: Z (and PF) loaded the trained pair -> Z is not the zero-training arm
+        sx = scene(td, 1, tag='-zt')
+        pair = rt_pair(sx)
+        r = run([dict(sx, z=[ev(td, 'Z-zt2', 1, ZARMS, pair)], pf=[ev(td, 'PF-zt2', 1, PFARMS, pair)])])[0][1]
+        assert not r['checks']['z_is_old_reader'] and r['checks']['rt_loaded_trained'] and r['labels']['primary'].startswith('NO LABEL') and r['labels']['always_send'] == RO == r['labels']['top2']
+        # z_old_pf: PF ran with another reader than Z
+        r = run([dict(sx, pf=[ev(td, 'PF-zt3', 1, PFARMS, ('z' * 64, 'y' * 64))])])[0][1]
+        assert not r['checks']['z_is_old_reader'] and r['labels']['primary'].startswith('NO LABEL') and r['labels']['always_send'] == RO
+        # z_old_one: two Z runs with two readers (no PF run at all)
+        za = ev(td, 'Z-zc-a', 1, dict(val={'par/a': oks(120)}, fresh={'par/a': oks(120)}), OLD)
+        zb = ev(td, 'Z-zc-b', 1, dict(val={'par/k2': oks(120)}), ('m' * 64, 'n' * 64))
+        r = run([dict(sx, z=[za, zb], pf=[])])[0][1]
+        assert not r['checks']['z_is_old_reader'] and r['labels']['primary'].startswith('NO LABEL') and 'always_send' not in r['labels']
+        r = run([dict(sx, pf=[])])[0][1]                                          # without PF the RT label does not need it
+        assert r['checks']['z_is_old_reader'] and r['labels']['primary'] == 'READER-RETRAIN-ADDS-BELIEF-N4' and 'always_send' not in r['labels']
+        # gate_onegpu: Z and PF each on the same two GPUs
+        za = ev(td, 'Z-g2-a', 1, dict(val={'par/a': oks(120)}, fresh={'par/a': oks(120)}), OLD, gpu='G')
+        zb = ev(td, 'Z-g2-b', 1, dict(val={'par/k2': oks(120)}), OLD, gpu='H')
+        pa = ev(td, 'PF-g2-a', 1, dict(val={'par/g': oks(118)}), OLD, gpu='G')
+        pb = ev(td, 'PF-g2-b', 1, dict(val={'par/gp': oks(121), 'par/o': oks(124)}), OLD, gpu='H')
+        r = run([dict(sx, z=[za, zb], pf=[pa, pb])])[0][1]
+        assert r['checks']['gpus']['z'] == r['checks']['gpus']['pf'] == ['G', 'H'] and r['checks']['z_is_old_reader'] and r['labels']['always_send'] == RO == r['labels']['top2']
+        assert r['labels']['primary'] == 'READER-RETRAIN-ADDS-BELIEF-N4'           # the RT label does not need one GPU
         # thresholds: PF par/g 59.0; Z par/a 61.0 -> +2.0
         s = scene(td, 1, tag='-t')
         z2 = ev(td, 'Z-t2', 1, dict(val={'par/a': oks(122), 'par/k2': oks(114)}, fresh={'par/a': oks(120), 'par/k2': oks(120)}), OLD)
