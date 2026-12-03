@@ -36,7 +36,7 @@ def one(run):
         if abs(mv - m['ver_sum']) > 1e-9 or abs(base - m['ver_sum_base']) > 1e-9:
             raise SystemExit(f'{run} {sp}: the records do not give the summary numbers')
         lo, hi = boot(ok - okb)
-        repro = abs(base - REF[seed][sp]) <= TOL
+        repro = abs(base - REF[seed][sp]) <= TOL + 1e-9                    # 60.40 against 60.10 is "within 0.3" whatever the float rounding
         ref_used = REF[seed][sp] if repro else base
         out[sp] = dict(n=len(recs), mv=mv, base=base, ref=REF[seed][sp], repro_ok=repro, ref_used=ref_used, d_ref_used=mv - ref_used, d_paired=mv - base, ci_paired=(lo, hi), b4q=B4Q[seed][sp], d_b4q=mv - B4Q[seed][sp],
                        base_any=m['base_any'], ext_any=m['ext_any'], base_size=m['base_size'], ext_size=m['ext_size'], cond_select=m['cond_select'], cond_select_base=m['cond_select_base'],
