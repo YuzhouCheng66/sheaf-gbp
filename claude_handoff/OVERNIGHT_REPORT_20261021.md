@@ -6337,3 +6337,40 @@ H-ceil：本设定里集中式读者的 63 主要是被 8 段干扰文档拉低�
 - 读者没有在"只有金证据"的输入上训过；`gold2` 是这个检查点的读数，对"在干净证据上训练的读者"是下界。
 - 神谕窗口比真实指针窗口长，`recv` / `verify` 没见过这种长度；`orw` 低不等于"证据没用"，要和 `read` 对着看。
 - 只有 N=4、一个基座、两个种子；金证据来自 HotpotQA 的标注（恰好两段）。
+
+### D8-98 附录 25（2026-12-03 13:18 UTC）：CEIL 的实现、审查、测试、冒烟与启动（附录 24 的诊断；启动记录，正文与此前各附录不改）
+
+**一、实现**
+- `scripts/claude_v342/l8_ceil.py`（sha256 `14767d807bdeec90d58b1be420b059f7224e16658da71e41d104b29f288838f8`）：两个作业。
+  - `read`：L1 的 B4 臂（`l1_model.build_pair('B4', …)` + `eval_plain`，原样）加载 B4q 检查点的 392 个 LoRA 张量（名字必须与模型的逐一相同，检查点自带的 `lora_r` / `lora_alpha` / `layer_frac` / `max_ctx_tokens` / `max_new_tokens` 必须与本次运行相同），对每个条件只替换样本的 `all_paragraphs`。
+  - `orw`：`l7_nagents.eval_belief` 原样；`OraclePrompter` 只重写 `windows()`：持证 agent 发 `" Title: <标题>\n<句子>"` 的 token，其余发空列表。
+  - 每个评测结束立即写逐题预测与 `partial.json`；`summary.json` 记录 VAL / fresh 文件的 sha256。
+- `scripts/claude_v342/test_l8_ceil.py`（sha256 `3b60fccdce4dc17162fcfc4108caf365988b7e4015d4f98b33ccc0e4cf2fe071`）：6 个测试，bigboy CPU（`CUDA_VISIBLE_DEVICES=`，离线）`6 passed in 23.00s`。本机 Windows 的环境没有 peft，带模型的测试只能在 bigboy 的沙盒目录 `runs/stage/v8` 里跑。
+- 判定脚本 `claude_handoff/analysis_20261203/ceil_judge.py`（正式运行之前提交）：附录 24 的标签；`read` 的差值是同一次运行、同一批题的配对差，10,000 次自助法；并逐题对比存档的 B4q 预测。
+
+**二、独立审查**（`claude_handoff/analysis_20261203/review_ceil.md`）
+- 结论 **LAUNCH OK**，没有必修项。审查的是修改前的版本（`l8_ceil.py` `cc43904f…`，测试 `93815b82…`）。审查员另做了一个 15,000 行的随机化核对（金段在随机位置、答案在第一 / 第二 / 两段 / 都不在），五个文档集与两种神谕窗口都与"只从原始样本推出的期望"一致；并打印核对了两条正式命令行的全部缺省参数（`read`：上下文 2048、批 16、16 个新 token、LoRA 16 / 32；`orw`：`max_ctx_tokens` 900、`k_ev` 32、`doc_ctx` 768，与 B-PTR 相同）。
+- 审查后的改动（改后的文件**没有再审**）：S1 每个评测后写 `partial.json`；S2 记录数据文件 sha256；S3 核对检查点自带的配置；S4 逐题预测带 `prompt_tokens`；测试夹具增加"金段在随机位置、答案在任一金段"的用例（审查员指出原夹具金段总在第 0、1 位，四个变异杀不掉）。S5（逐题对比存档 B4q）在判定脚本里做。
+- 变异（本机，纯函数部分，先跑通未变异基线）：8 个变异 8 个被杀——其中"金段不排序"第一次存活（N-agent 行的 `gold_title` 本来就是原文顺序，是等价变异），加了两分片行的断言之后被杀。带模型的路径没有做变异。
+- 审查员记下、我接受的读法限制：`orw` 的 `bytes` 一栏无意义（按 32 token 窗口算的），不报告；`recv` / `verify` 训练时没见过空窗口，只在 `ptrn` 评测里见过；`gold` 窗口约 114 token，不截断也不溢出；`orw` 没有同次运行内的锚点，离阈值 0.5 以内时用与存档 B-PTR 逐题配对的差来定。
+
+**三、冒烟（bigboy GPU 0，开始时空闲；64 题，不作统计）**
+- 冒烟一（审查前的版本，13:00–13:09 UTC）：`read` 退出码 0，66 s；`orw` 退出码 0，438 s（每题约 1.7 s）。`all` 条件与存档的 B4q 预测逐题对比（判定脚本）：VAL 64 题答案相同 62、对错相同 64；fresh 64 / 64——检查点与提示加载无误。神谕窗口：空窗口比例 0.5（4 个 agent 里 2 个持证），`tsup` 平均 52–56 token，`gold` 约 114 token。
+- 冒烟二（最终版本 `14767d80…`，`read` 64 题、`orw` 16 题）：13:14–13:17 UTC，两个作业退出码 0（67 s / 116 s）；与冒烟一逐题对比：`read` 的 10 个（切分 × 条件）预测文件答案全部相同（64 / 64，`ans1` 50 / 50、46 / 46），`orw` 四个（切分 × 配置）前 16 题的候选与最终选择全部相同；`partial.json`、`prompt_tokens`、`data` 的两个 sha256 都在。审查后的改动没有改变任何预测。
+- 两台机器上的输入逐个相同（sha256，bigboy 对 uk-linux）：`val_N4.jsonl` `9d336626…`、`fresh_N4.jsonl` `ff39ba0e…`；B0 `70be0cc0…` / `4fb17d86…`；RECV-N4 `e493d994…` / `fe42cc73…`；VER-N4 `4800dcea…` / `791bba73…`；B4q `9d47e069…` / `8e9c64fe…`。
+
+**四、启动**
+- bigboy 两张 RTX 6000 Ada，各一条队列（`claude_handoff/analysis_20261203/stage/ceil_stage.sh`；先 `add_pin.sh` 固定 `l8_ceil.py`）：
+  - GPU 0，种子 342101：租约 139 `CEIL-READ`（上限 3,600 s）→ 141 `CEIL-ORW-tsup`（7,200 s）→ 143 `CEIL-ORW-gold`（7,200 s）。
+  - GPU 1，种子 342202：租约 140 → 142 → 144，同样的上限。
+- **与附录 24 的偏离（组织上的，不改变测量）**：`orw` 的两个配置拆成两个租约（附录 24 写的是一个 12,600 s 的租约），让主判据用的 `tsup` 先出数；因此多用了租约号 143 / 144。
+- 预计：`read` 每个种子约 17 分钟；`orw` 每个配置约 58 分钟。
+
+**五、跑后核对清单**
+1. 六个运行退出码 0、`complete` 为真；`scripts_sha['l8_ceil.py']` = `14767d80…`；`data` 里的两个 sha256 与第三节相同；`limit_eval` 0；每张卡运行期间没有别的作业。
+2. `read`：`reader.sha256` 与第三节相同、`n_tensors` 392；`all` 对存档 B4q 的逐题一致数与 EM 差（附录 24：差 ≤ 0.5 算复现）；`ans1` 的 `n_left_out` 照录；各条件的 `truncation`、`empty_paragraphs` 照录；`all` 被截断的题（`prompt_tokens` 触到 2048）单独看一眼 `gold2 − all`。
+3. `orw`：`recv` / `verify` 的 sha256 与第三节相同；`windows.empty_rate` = 0.5；`doc_ctx` 768。
+4. 判定用 `ceil_judge.py`，输出照录。
+
+**六、如实记下的一处操作失误**
+- 12:58 UTC 在 bigboy 上建测试沙盒时，我没有先看目标就执行了 `rm -rf runs/stage/v6`。原来的 `v6` 是 MV 第三次冒烟（附录 21）用的暂存副本，里面的 `l8_mv.py` 与已固定的 `scripts/l8_mv.py`（`e271b0a5…`）是同一个文件；没有在跑的作业引用它，运行结果、检查点、固定脚本都没有受影响。已按 `v5` 的文件 + 固定的 `l8_mv.py` 重建，并在目录里留了 `RECONSTRUCTED.txt`。CEIL 的沙盒改用 `v7`（审查前）与 `v8`（最终）。此后建目录前先确认不存在（本次 `v8` 即如此）。
