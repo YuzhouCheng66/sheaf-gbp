@@ -1,4 +1,4 @@
-"""mv_judge.py <run dir of seed 342101> <run dir of seed 342202> : the MV criteria of D8-98 appendix 20, from the per-question records.
+"""mv_judge.py <run dir of seed 342101> <run dir of seed 342202> [<out.json>] : the MV criteria of D8-98 appendix 20, from the per-question records.
 
 Written 2026-12-03 before any formal MV run (appendix 21, checklist item 5). CPU only, no model. Reads preds_{val,fresh}_mv_k64.json and
 summary.json of each run. Reference numbers are those of appendices 16 (B-PTR ptr/k64 ver_sum) and 19 (same-base centralized reader B4q).
@@ -57,6 +57,8 @@ def one(run):
 
 
 def main(argv):
+    argv = list(argv)
+    out_json = argv.pop() if argv and argv[-1].endswith('.json') else None
     res = [one(r) for r in argv]
     for o in res:
         print(f"== seed {o['seed']} ({o['run']}; {o['gpu']}; l8_mv {o['l8_mv']}; N {o['n_agents']}; pointer layer {o['ptr_layer']}; window {o['k_win']}; limit {o['limit_eval']}; complete {o['complete']})")
@@ -75,7 +77,8 @@ def main(argv):
         labels = {o['label'] for o in res}
         print(f"BOTH SEEDS: MULTIVIEW-ADDS {'MET' if both('adds') else 'not met'}; MULTIVIEW-MATCHES-CENTRALIZED {'MET' if both('matches_centralized') else 'not met'}; "
               f"labels {[o['label'] for o in res]}{'' if len(labels) == 1 else ' (the seeds disagree: no label holds for both)'}")
-    json.dump(res, open('mv_judge.json', 'w'), indent=1)
+    if out_json:
+        json.dump(res, open(out_json, 'w'), indent=1)
 
 
 if __name__ == '__main__':
