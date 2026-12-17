@@ -1,0 +1,5 @@
+audits/** -text
+relay/results/** -text
+**/*.npz binary
+**/*.npy binary
+**/*.csv -text

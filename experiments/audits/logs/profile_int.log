@@ -1,0 +1,3 @@
+Synthetic full before/after fit checks 520 plus gauge and whole-packet cases
+Smallest positive within-item posterior gap 1/30912 3.2349896480331265e-05
+Exact integer ranking verified against observed probes, oscillation and success {'random_pair': Counter({'n': 4500, 'probed': 4202, 'posterior_min_tie': 582}), 'profile': Counter({'n': 4500, 'probed': 4202, 'posterior_min_tie': 15})}

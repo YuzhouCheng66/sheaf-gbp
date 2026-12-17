@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N dx_gpulive
+#PBS -l select=1:ncpus=4:mem=24gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=00:12:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a-CUDA-12.1.1 
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/code:$PWD/../field/deps:${PYTHONPATH:-}"
+mkdir -p logs results private
+exec >logs/gpulive.log 2>&1
+python3 -Bu code/live.py 0 1 48

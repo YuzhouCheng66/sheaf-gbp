@@ -1,0 +1,11 @@
+affine designs 94 deletions 65152739
+static designs 41 deletions 101246
+K5-star designs 1 deletions 16
+rectangle designs 6 deletions 30676
+{'design': 'K5-star', 'group': 'Z', 't': 1, 'worlds': 19683, 'low_weight': 21, 'first_transcripts': 131, 'list_size_counts': {1: 91, 2: 40}, 'repair_transcripts': 40}
+{'design': 'affine3', 'group': 'Z', 't': 1, 'worlds': 6561, 'low_weight': 19, 'first_transcripts': 49, 'list_size_counts': {1: 13, 2: 36}, 'repair_transcripts': 36}
+{'design': 'affine3', 'group': 'Z', 't': 2, 'worlds': 6561, 'low_weight': 19, 'first_transcripts': 2377, 'list_size_counts': {1: 1567, 2: 756, 3: 54}, 'repair_transcripts': 1026}
+{'design': 'affine3', 'group': 'Z', 't': 3, 'worlds': 6561, 'low_weight': 19, 'first_transcripts': 116961, 'list_size_counts': {1: 97809, 2: 17532, 3: 1620}, 'repair_transcripts': 29520}
+{'design': 'affine3', 'group': 'S3', 't': 1, 'worlds': 1679616, 'low_weight': 46, 'first_transcripts': 211, 'list_size_counts': {1: 121, 2: 90}, 'repair_transcripts': 90}
+{'design': 'affine3', 'group': 'S3', 't': 2, 'worlds': 1679616, 'low_weight': 46, 'first_transcripts': 44416, 'list_size_counts': {1: 35506, 2: 8370, 3: 540}, 'repair_transcripts': 10260}
+PASS finite

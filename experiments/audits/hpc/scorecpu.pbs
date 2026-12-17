@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N dx_parts
+#PBS -l select=1:ncpus=8:mem=28gb:cpu_type=icelake
+#PBS -l walltime=00:35:00
+#PBS -J 0-5
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module purge
+module load tools/prod PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/code:$PWD/../field/deps:${PYTHONPATH:-}"
+export SCORER_DEVICE=cpu
+pids=()
+for i in {0..3};do
+ k=$((PBS_ARRAY_INDEX*4+i))
+ python3 -Bu code/score.py "$k" 24 > "logs/cpu.$k" 2>&1 & pids+=("$!")
+done
+rc=0
+for pid in "${pids[@]}";do wait "$pid" || rc=1;done
+exit "$rc"

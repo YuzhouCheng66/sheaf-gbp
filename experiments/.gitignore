@@ -1,0 +1,15 @@
+**/private/
+**/raw/
+**/.venv/
+**/__pycache__/
+*.parquet
+*.safetensors
+*.pkl
+*.joblib
+*.part
+*.pem
+.env*
+audits/audio/recheck_*/
+audits/audio/new/
+**/cache/
+**/scratch/

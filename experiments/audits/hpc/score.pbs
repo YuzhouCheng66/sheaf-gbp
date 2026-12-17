@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N dx_score
+#PBS -l select=1:ncpus=4:mem=32gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=00:22:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a-CUDA-12.1.1 
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/code:$PWD/../field/deps:${PYTHONPATH:-}"
+mkdir -p logs results private
+exec >logs/score.log 2>&1
+sha256sum code/score.py PLAN.md >logs/score.sha256
+python3 -Bu code/score.py

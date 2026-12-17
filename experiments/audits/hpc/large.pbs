@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N dx_large
+#PBS -l select=1:ncpus=80:mem=110gb:cpu_type=rome
+#PBS -l walltime=00:35:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module purge
+module load tools/prod PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/code:$PWD/../field/deps:${PYTHONPATH:-}"
+export SCORER_DEVICE=cpu
+pids=()
+for k in {4..23};do
+ python3 -Bu code/score.py "$k" 24 > "logs/cpu.$k" 2>&1 & pids+=("$!")
+done
+rc=0
+for pid in "${pids[@]}";do wait "$pid" || rc=1;done
+exit "$rc"

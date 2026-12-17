@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N dx_stage
+#PBS -l select=1:ncpus=2:mem=14gb:cpu_type=icelake
+#PBS -l walltime=00:10:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module purge
+module load tools/prod
+module load SciPy-bundle/2024.05-gfbf-2024a Arrow/17.0.0-gfbf-2024a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/code:${PYTHONPATH:-}"
+mkdir -p logs results private
+exec >logs/stage.log 2>&1
+sha256sum PLAN.md code/stage.py hpc/fetch.sh >logs/plan.sha256
+python3 -Bu code/stage.py

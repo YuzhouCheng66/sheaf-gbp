@@ -1,0 +1,791 @@
+source,table_in_file,line,end_line,latex
+atlas/history/history.tex,1,31,38,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule & Successes & Steps & Rejections & Payload (MB)\\
+\midrule
+Four rounds & 357/364 & 157,073 & 1,803 & 677.73\\
+Cover tree diameter & 359/364 & 145,017 & 1 & 710.63\\
+\bottomrule
+\end{tabular*}"
+atlas/history/history.tex,2,60,69,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Radius (m) & All & 15 & 12 & 10 & 8 & 6\\
+\midrule
+Coordinates sent & 1 & .93 & .77 & .62 & .44 & .27\\
+Known-pixel coverage & 1 & .97 & .86 & .73 & .58 & .43\\
+Reachable-target F1 & .916 & .900 & .873 & .847 & .814 & .787\\
+Full-union F1 & .916 & .879 & .788 & .693 & .572 & .438\\
+\bottomrule
+\end{tabular*}"
+atlas/history/history.tex,3,107,116,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Panel & Frames & $\Delta$ furniture F1 (pp), 95\% interval & Byte ratio\\
+\midrule
+Validation & Aligned & $+0.013\ [-0.034,\phantom{-}0.077]$ & .412--.430\\
+Additional & Aligned & $-0.070\ [-0.150,\phantom{-}0.009]$ & .455--.466\\
+Validation & Drift & $-0.570\ [-0.799,-0.346]$ & .427--.438\\
+Additional & Drift & $-0.752\ [-1.181,-0.364]$ & .463--.480\\
+\bottomrule
+\end{tabular*}"
+study/paper/results.tex,1,19,31,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Estimator & Population & Local & Replication & Half-width\\
+\midrule
+Local only & .500000 & .500435 & .499882 & .000484\\
+Tuned identity GBP & .486327 & .486767 & .486201 & .000479\\
+Best tied linear response & .484127 & .484616 & .483996 & .000474\\
+Optimal shared rank 3 & .452381 & .452907 & .452312 & .000454\\
+Sign, plug-in & .445961 & .446462 & .445897 & .000459\\
+Sign, calibrated & .443294 & .443823 & .443251 & .000451\\
+Exact restricted and matched GBP & .404762 & .405391 & .404702 & .000422\\
+\bottomrule
+\end{tabular*}"
+study/paper/results.tex,2,43,54,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Graph & $\rho$ & $s$ & Exact & Tuned & Tied & Plug-in & Calibrated\\
+\midrule
+$K_{2,2}$ & .8&1&.40591&.45811&.45386&.44657&.44398\\
+$Q_3$ & .8&1&.40541&.47289&.47021&.44725&.44439\\
+$K_6$ & .8&1&.40452&.48701&.48697&.44562&.44290\\
+$K_{6,6}$ & .98&.1&.05595&.08959&.08515&.11767&.08168\\
+$K_{6,6}$ & .4&2&.64225&.66261&.66251&.65118&.65112\\
+$K_{6,6}$ & 0&1&.50005&.50005&.50005&.50005&.50005\\
+\bottomrule
+\end{tabular*}"
+study/paper/maps.tex,1,24,38,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source bits & Sparse MB & Pruned MB & $G$ theory & $G$ MSE & $D$ MSE & $G$ sign error\\
+\midrule
+1&2.293&1.041&.33074&.33074&.18402&.07374\\
+2&3.852&1.749&.27966&.27966&.16582&.05801\\
+3&5.222&2.388&.25770&.25770&.14369&.04919\\
+4&6.523&3.002&.25149&.25149&.13734&.04694\\
+5&7.824&3.615&.24997&.24996&.13573&.04640\\
+6&9.125&4.228&.24961&.24960&.13530&.04627\\
+7&10.426&4.841&.24953&.24952&.13521&.04623\\
+8&11.727&5.455&.24951&.24950&.13518&.04622\\
+Raw&\multicolumn{2}{c}{Continuous reference}&.24969&.24968&.13518&.04621\\
+\bottomrule
+\end{tabular*}"
+study/paper/ablation.tex,1,10,19,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$\lambda$ & $b\times T$ & Zero, abs. & Prev., abs. & Zero, incr. & Prev., incr. & Ideal\\
+\midrule
+1 & $3\times1$ & .06254 & .06254 & .06254 & .06254 & .01260\\
+16 & $7\times2$ & .38570 & .38570 & .42248 & .38421 & .38743\\
+64 & $2\times12$ & 78.39 & 46.60 & 195.20 & .001404 & .0000051\\
+256 & $3\times12$ & 283.38 & 264.16 & 3142.74 & .001499 & .000164\\
+\bottomrule
+\end{tabular*}"
+study/prior/mfeat/mfeat.tex,1,62,73,"\begin{tabular}{rccccccl}
+\hline
+$b$ & PCA & $C_b$ & $E_b$ & $C_{b+1}$ & $C_{5b}$ &
+95\% interval for $C_b-E_b$ & Shift \\
+\hline
+1 & .9445 & .8687 & .8203 & .8049 & .6933 & $[.0432,.0537]$ & $-.0010$ \\
+2 & .8993 & .8049 & .7430 & .7512 & .6213 & $[.0561,.0678]$ & $.0330$ \\
+4 & .8177 & .7167 & .6667 & .6933 & .5828 & $[.0454,.0550]$ & $.0298$ \\
+8 & .7318 & .6396 & .6129 & .6291 & .5634 & $[.0239,.0295]$ & $.0265$ \\
+16 & .6629 & .5932 & .5812 & .5902 & .5577 & $[.0107,.0133]$ & $.0095$ \\
+\hline
+\end{tabular}"
+study/theorycheck/coupled.tex,1,33,51,"\begin{tabular}{lrrrrrrrrrr}
+\hline
+Graph & $\lambda$ & Bayes & Tied & Sym. & Sign & $E_1$ & $E_2$ & $E_4$ & $E_8$ & $E_{16}$\\
+\hline
+Path & 0 & 0.470899 & 0.495874 & 0.495874 & 0.482673 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+Path & 0.05 & 0.461113 & 0.484232 & 0.484192 & 0.472162 & 1.3e-7 & 4.6e-13 & $\cdot$ & $\cdot$ & $\cdot$\\
+Path & 0.25 & 0.426466 & 0.444726 & 0.443951 & 0.439737 & 2.3e-6 & 1.7e-10 & $\cdot$ & $\cdot$ & $\cdot$\\
+Path & 1 & 0.338437 & 0.352895 & 0.346862 & 0.379270 & 1.3e-5 & 1.0e-8 & 6.6e-15 & $\cdot$ & $\cdot$\\
+Path & 4 & 0.206410 & 0.228692 & 0.208477 & 0.319374 & 2.7e-5 & 1.3e-7 & 2.7e-12 & $\cdot$ & $\cdot$\\
+Path & 16 & 0.115767 & 0.148411 & 0.116043 & 0.289246 & 4.4e-5 & 5.1e-7 & 7.2e-11 & $\cdot$ & $\cdot$\\
+\hline
+$K_{6,6}$ & 0 & 0.404762 & 0.484127 & 0.484127 & 0.443294 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+$K_{6,6}$ & 0.05 & 0.395831 & 0.469054 & 0.469017 & 0.431440 & 2.5e-6 & 4.8e-11 & $\cdot$ & $\cdot$ & $\cdot$\\
+$K_{6,6}$ & 0.25 & 0.364587 & 0.419820 & 0.419179 & 0.397480 & 4.5e-5 & 2.1e-8 & 6.4e-14 & $\cdot$ & $\cdot$\\
+$K_{6,6}$ & 1 & 0.287347 & 0.315271 & 0.311262 & 0.342374 & 3.0e-4 & 1.9e-6 & 5.9e-10 & $\cdot$ & $\cdot$\\
+$K_{6,6}$ & 4 & 0.174122 & 0.189450 & 0.178278 & 0.292934 & 7.2e-4 & 3.7e-5 & 2.7e-7 & 2.2e-11 & $\cdot$\\
+$K_{6,6}$ & 16 & 0.093691 & 0.111281 & 0.094058 & 0.265751 & 8.4e-4 & 1.4e-4 & 4.3e-6 & 6.1e-9 & 1.2e-14\\
+\hline
+\end{tabular}"
+study/theorycheck/coupled-adaptive.tex,1,14,26,"\begin{tabular}{rrrrrrr}
+\hline
+ & \multicolumn{2}{c}{Path} & \multicolumn{4}{c}{$K_{6,6}$}\\
+$\lambda$ & Raw & Cavity & Raw & Cavity & Common LB & Rank LB\\
+\hline
+0 & 0.482673 & 0.482673 & 0.443294 & 0.443294 & 0.452381 & 0.452381\\
+0.05 & 0.471862 & 0.471860 & 0.431008 & 0.431004 & 0.439727 & 0.439340\\
+0.25 & 0.434315 & 0.434286 & 0.390232 & 0.390158 & 0.397117 & 0.395817\\
+1 & 0.342169 & 0.341972 & 0.299055 & 0.298647 & 0.300907 & 0.299249\\
+4 & 0.208042 & 0.207562 & 0.178450 & 0.177319 & 0.176030 & 0.175493\\
+16 & 0.117189 & 0.116495 & 0.097438 & 0.095649 & 0.093797 & 0.093745\\
+\hline
+\end{tabular}"
+study/theorycheck/coupled-adaptive.tex,2,38,48,"\begin{tabular}{lrrrrrrr}
+\hline
+& & \multicolumn{3}{c}{Raw minus cavity} & \multicolumn{3}{c}{Symmetric minus cavity}\\
+Graph & $\lambda$ & Exact & Sample & SE & Exact & Sample & SE\\
+\hline
+Path & 1 & $0.1963$ & $0.1917$ & $0.0159$ & $4.8892$ & $4.8617$ & $0.0309$\\
+Path & 16 & $0.6939$ & $0.7120$ & $0.0151$ & $-0.4518$ & $-0.4463$ & $0.0133$\\
+$K_{6,6}$ & 1 & $0.4086$ & $0.4555$ & $0.0302$ & $12.6155$ & $12.7197$ & $0.0536$\\
+$K_{6,6}$ & 16 & $1.7892$ & $1.8209$ & $0.0243$ & $-1.5912$ & $-1.6349$ & $0.0225$\\
+\hline
+\end{tabular}"
+study/theorycheck/progressive.tex,1,77,93,"\begin{tabular}{lrrrrrrrr}
+\hline
+Graph & $\lambda$ & $\Delta_{\rm sym}$ & One hop & Two bits & Static & Progress. & Bound & Sample\\
+\hline
+Path & 1 & 0.00842 & 7.76e-6 & 0.00118 & $2\times1$ & $2\times1$ & 0.669 & 0.167\\
+Path & 4 & 0.00207 & 1.49e-5 & 0.000392 & $3\times1$ & $3\times1$ & 0.45 & 0.072\\
+Path & 16 & 0.000277 & 2.37e-5 & 0.000255 & $5\times1$ & $5\times1$ & 0.703 & 0.181\\
+Path & 64 & 2.33e-5 & 3.27e-5 & 0.000259 & $7\times2$ & $2\times4$ & 0.888 & 0.0601\\
+Path & 256 & 1.59e-6 & 3.66e-5 & 0.000266 & $12\times2$ & $1\times11$ & 0.356 & 0.0309\\
+\hline
+$K_{6,6}$ & 1 & 0.0239 & 0.000134 & 0.00392 & $3\times1$ & $3\times1$ & 0.425 & 0.0626\\
+$K_{6,6}$ & 4 & 0.00416 & 0.000313 & 0.00134 & $5\times1$ & $5\times1$ & 0.535 & 0.179\\
+$K_{6,6}$ & 16 & 0.000367 & 0.000555 & 0.000999 & $7\times2$ & $7\times2$ & 0.777 & 0.386\\
+$K_{6,6}$ & 64 & 2.61e-5 & 0.000681 & 0.00108 & $10\times4$ & $2\times12$ & 0.502 & 0.00141\\
+$K_{6,6}$ & 256 & 1.7e-6 & 0.00072 & 0.00112 & $12\times6$ & $3\times12$ & 0.732 & 0.00149\\
+\hline
+\end{tabular}"
+study/theorycheck/progressive.tex,2,102,118,"\begin{tabular}{lrrrrrrrr}
+\hline
+Graph & $\lambda$ & Cap & Static & Ratio & Progress. & Ratio & Paired gain & SE\\
+\hline
+Path & 1 & 2 & $2\times1$ & 0.167 & $1\times2$ & 0.165 & 0.0015 & 2.47e-5\\
+Path & 4 & 3 & $3\times1$ & 0.072 & $1\times3$ & 0.0693 & 0.00269 & 7.75e-5\\
+Path & 16 & 5 & $5\times1$ & 0.177 & $1\times5$ & 0.0425 & 0.135 & 0.000361\\
+Path & 64 & 8 & $4\times2$ & 1.05 & $1\times8$ & 0.0308 & 1.02 & 0.00587\\
+Path & 256 & 11 & $5\times2$ & 5.18 & $1\times11$ & 0.0253 & 5.16 & 0.0304\\
+\hline
+$K_{6,6}$ & 1 & 3 & $3\times1$ & 0.0626 & $1\times3$ & 0.0566 & 0.00605 & 3.19e-5\\
+$K_{6,6}$ & 4 & 5 & $5\times1$ & 0.174 & $1\times5$ & 0.0277 & 0.146 & 0.000417\\
+$K_{6,6}$ & 16 & 14 & $4\times3$ & 0.145 & $2\times7$ & 0.00153 & 0.144 & 0.000476\\
+$K_{6,6}$ & 64 & 24 & $6\times4$ & 0.482 & $2\times12$ & 0.000348 & 0.481 & 0.00261\\
+$K_{6,6}$ & 256 & 36 & $6\times6$ & 1.76 & $3\times12$ & 0.000425 & 1.76 & 0.018\\
+\hline
+\end{tabular}"
+general/paper/matching.tex,1,62,72,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Response & Population & Observed & Half-width\\\midrule
+Local only & .500000 & .499882 & .000484\\
+Tuned ordinary identity GBP & .486327 & .486201 & .000479\\
+Best common linear response & .484127 & .483996 & .000474\\
+Sign, marginal calibration only & .445961 & .445897 & .000459\\
+Sign, joint linear decoder & .443294 & .443251 & .000451\\
+Matched ordinary pair factors & .404762 & .404702 & .000422\\
+\bottomrule
+\end{tabular*}"
+general/paper/protocol.tex,1,23,35,"\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+Task & Local evidence & Output to preserve & Actual message\\\midrule
+Transport & Handle displacement and velocity, geometry $H_i$ &
+Aggregate planar force and moment & A moment about the source handle\\
+Mapping & Masked votes, one identity likelihood per reported cell &
+A grid of ternary decisions at every node & Subtree counts upward,
+a coded decision downward\\
+Question answering & Hidden increments, scalar reliability times
+identity & Recipient scores or final choice & Signs, or three
+contrasts if a query is revealed\\
+\bottomrule
+\end{tabularx}"
+general/control/control.tex,1,64,81,"\begin{tabular}{lrrrrrrrrrr}
+\hline
+Controller & Base & Gust & $N8$ & $N10$ & $N16$ & $r60$ & Corr. & Wide & All & Bits\\
+\hline
+Feedforward & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0\\
+Local posterior & 88.2 & 48.3 & 48.6 & 84.0 & 86.3 & 45.5 & 66.1 & 26.4 & 61.7 & 0\\
+Local team & 90.3 & 64.4 & 60.2 & 89.8 & 87.8 & 60.4 & 86.1 & 33.9 & 71.6 & 0\\
+Raw identity & 90.8 & 63.0 & 44.1 & 87.3 & 89.9 & 60.4 & 83.0 & 27.4 & 68.3 & 3072\\
+Diagonal identity & 91.7 & 60.4 & 49.7 & 88.4 & 2.4 & 61.1 & 79.3 & 23.4 & 57.1 & 4608\\
+Full one hop & 93.8 & 65.3 & 57.1 & 87.8 & 93.2 & 62.3 & 79.0 & 24.7 & 70.4 & 3072\\
+Receiver loss & 88.9 & 63.9 & 44.6 & 82.3 & 86.1 & 58.2 & 65.8 & 30.9 & 65.1 & 384\\
+Full tree & 94.6 & 70.5 & 67.5 & 94.8 & 91.7 & 66.7 & 91.5 & 31.1 & 76.0 & 2112\\
+Two four-bit values & 93.4 & 68.9 & 65.6 & 93.9 & 90.5 & 67.0 & 89.8 & 33.0 & 75.3 & 96\\
+Nearest helper & 93.9 & 68.1 & 63.2 & 94.3 & 84.7 & 64.9 & 90.8 & 29.3 & 73.7 & 96\\
+One eight-bit value & 94.3 & 70.3 & 66.7 & 93.9 & 91.7 & 65.3 & 91.5 & 30.9 & 75.6 & 96\\
+Matched factors & 94.3 & 70.3 & 66.7 & 93.9 & 91.7 & 65.3 & 91.5 & 30.9 & 75.6 & 96\\
+\hline
+\end{tabular}"
+general/control/compact.tex,1,18,30,"\begin{tabular}{lrrrr}
+\hline
+Method & Successes & Rate (\%) & Bits & Rounds\\
+\hline
+Full tree, float32 & 1,554 & 75.88 & 2,112 & 8\\
+Reduced tree, float32 & 1,554 & 75.88 & 1,920 & 8\\
+Reduced tree, 8 bits per coordinate & 1,539 & 75.15 & 480 & 8\\
+Reduced tree, 4 bits per coordinate & 1,440 & 70.31 & 240 & 8\\
+Reduced tree, 2 bits per coordinate & 976 & 47.66 & 120 & 8\\
+One helper, 8 bits per source & 1,545 & 75.44 & 96 & 1\\
+One helper, 4 bits per source & 1,450 & 70.80 & 48 & 1\\
+\hline
+\end{tabular}"
+general/control/effort-results.tex,1,16,28,"\begin{tabular}{lrrrrrrr}
+\hline
+Allocation & Bits & Success & Joint & Original sum & New sum & Saved & Common mean\\
+\hline
+Original farthest & 96 & 1,535 & 1,535 & 32,967 & 32,967 & 0.00\% & 21.17\\
+Pairwise, fixed links & 96 & 1,539 & 1,530 & 32,859 & 32,785 & 0.23\% & 21.11\\
+Joint, fixed links & 96 & 1,537 & 1,526 & 32,671 & 32,140 & 1.63\% & 20.81\\
+Joint, selected links & 96 & 1,546 & 1,523 & 32,563 & 31,671 & 2.74\% & 20.58\\
+Sensor noise only & 96 & 1,535 & 1,514 & 32,333 & 33,076 & $-2.30$\% & 21.66\\
+Up to two helpers & 192 & 1,543 & 1,513 & 32,253 & 30,302 & 6.05\% & 19.90\\
+Full float32 tree & 2,112 & 1,543 & 1,508 & 32,137 & 24,867 & 22.62\% & 16.42\\
+\hline
+\end{tabular}"
+general/mapping/mapping.tex,1,61,70,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Grid & Noise & Scalar & Context & Projected & Context B & Projected B\\
+\midrule
+2D & Flips & .8623 & .9805 & .9893 & 14,787 & 5,681\\
+2D & With drift & .6644 & .7573 & .7727 & 14,893 & 6,010\\
+3D & Flips & .9410 & .9824 & .9900 & 463,870 & 120,764\\
+3D & With drift & .8150 & .8595 & .8685 & 470,145 & 129,214\\
+\bottomrule
+\end{tabular*}"
+general/mapping/external.tex,1,44,53,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Grid & Noise & Raw & Projected & F1 change (pp) & Wins & B saved\\
+\midrule
+2D & Flips & 0.9816 & 0.9895 & +0.79 [+0.71, +0.91] & 95/96 & 21.9\% \\
+2D & Drift & 0.7718 & 0.7852 & +1.34 [+1.15, +1.52] & 91/96 & 19.4\% \\
+3D & Flips & 0.9909 & 0.9930 & +0.21 [+0.20, +0.22] & 96/96 & 20.7\% \\
+3D & Drift & 0.8154 & 0.8245 & +0.91 [+0.83, +0.98] & 94/96 & 23.5\% \\
+\bottomrule
+\end{tabular*}"
+general/language/language.tex,1,97,117,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & Mean bytes & Accuracy (\%) & Gained & Lost\\\midrule
+Closed MC & 0 & 71.9 & 0 & 0\\
+MC and open question, no message & 0 & 76.6 & 75 & 28\\
+All residuals, equal precision & 5,376 & 80.5 & 118 & 32\\
+All residuals, bid-weighted & 5,379 & 87.8 & 184 & 25\\
+Selected dense residual & 1,796 & 88.6 & 193 & 26\\
+Selected dense state & 1,796 & 90.5 & 213 & 27\\
+Selected state signs, subtract $h_0$ & 116 & 77.9 & 94 & 34\\
+Selected residual signs & 116 & 86.3 & 163 & 19\\
+Residual signs, permuted across questions & 116 & 71.7 & 9 & 11\\
+Internal residual signs and lexical readout & 116 & 75.2 & 47 & 14\\
+Internal dense residual and lexical readout & 1,796 & 75.0 & 55 & 24\\
+One predicted vocabulary ID & 7 & 87.3 & 164 & 10\\
+First 32 bytes of selected passage & 37.0 & 83.0 & 133 & 22\\
+First 112 bytes of selected passage & 112.6 & 88.4 & 195 & 30\\
+Selected passage & 533.2 & 93.0 & 237 & 26\\
+All three passages & 2,235.6 & 89.0 & 234 & 63\\
+\bottomrule
+\end{tabular*}"
+general/language/adaptation.tex,1,47,62,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Packet & Bytes & $\alpha$ & $\beta$ & Correct\\\midrule
+No packet & 0 & 1 & 0 & 766\\
+Equal full residuals & 5,376 & 4 & 8 & 878\\
+Soft full residuals & 5,379 & 2 & 4 & 912\\
+Selected full residual & 1,796 & 1 & 2 & 911\\
+896 residual signs & 116 & 2 & 4 & 902\\
+256 transformed signs & 36 & 4 & 8 & 886\\
+Predicted vocabulary ID & 7 & .5 & 16 & 884\\
+Eight hashed IDs & 12 & .5 & 16 & 896\\
+\midrule
+Disclosed query, float32 & 34 & 1 & 2 & 911\\
+Disclosed query, int8 & 25 & 1 & 2 & 911\\
+\bottomrule
+\end{tabular*}"
+general/language/replication.tex,1,27,38,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & 0.5B / 0.5B & 1.5B / 1.5B & 0.5B / 1.5B\\
+\midrule
+Closed MC & 71.9&88.0&88.0\\
+MC and sender's empty prompt &76.6&89.5&88.0\\
+Selected dense residual &88.6&94.0&93.6\\
+Selected residual signs &86.3&91.7&93.4\\
+Residual signs shifted by 17 &71.7&88.1&87.9\\
+Selected passage &93.0&97.1&97.1\\
+\bottomrule
+\end{tabular*}"
+general/language/replication.tex,2,85,92,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Readout & Gain & Real & Shifted & Difference (pp)\\\midrule
+Final lexical increment & 2 & 863 & 667 & $19.6\ [16.7,22.4]$\\
+Open patch, lexical increment & 1 & 752 & 714 & $3.8\ [2.4,5.2]$\\
+MC patch, answer letters & fixed & 752 & 751 & $0.1\ [-1.3,1.5]$\\
+\bottomrule
+\end{tabular*}"
+general/language/openbook.tex,1,19,35,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Bytes & SciQ (\%) & OpenBookQA (\%) \\\midrule
+MC only & 0 & 71.9 & 43.8\\
+Both local prompts & 0 & 76.6 & 44.4\\
+Original residual signs & 116 & 86.3 & 43.2\\
+Two-gain residual signs & 116 & 90.2 & 40.4\\
+Two-gain transformed signs & 36 & 88.6 & 41.0\\
+Equal full residuals, two gains & 5,376 & 87.8 & 41.4\\
+Soft full residuals, two gains & 5,379 & 91.2 & 44.0\\
+Selected dense residual, two gains & 1,796 & 91.1 & 46.2\\
+Single vocabulary ID, two gains & 7 & 88.4 & 45.6\\
+Eight hashes, two gains & 12 & 89.6 & 46.0\\
+Disclosed query, int8 & 25 & 91.1 & 46.0\\
+Selected text & 56.8 & 93.0 & 58.6\\
+\bottomrule
+\end{tabular*}"
+general/language/diagnosis.tex,1,24,34,"\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Task & Decoder & Items & $D-L$ & $G-D$ & $G-S$ & $S-L$ \\\midrule
+SciQ & Dense, two gains & 884 & $-2.55$ & 19.40 & .57 & 16.29\\
+& Original sign & 884 & $-7.24$ & 25.00 & .68 & 17.08\\
+& Adapted sign & 884 & $-6.33$ & 24.55 & .90 & 17.31\\
+OpenBookQA & Dense, two gains & 500 & $-3.30$ & 7.90 & 2.80 & 1.80\\
+& Original sign & 500 & $-6.60$ & 7.60 & 1.60 & $-.60$\\
+& Adapted sign & 500 & $-4.80$ & 7.00 & 4.20 & $-2.00$\\
+\bottomrule
+\end{tabular}"
+general/language/gate.tex,1,48,61,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Channel & SciQ test & OpenBookQA test & OpenBookQA validation\\
+&1,000 & 500 & 500\\\midrule
+Closed MC &719&219&218\\
+Two local prompts &766&222&205\\
+Sign residual &902 / 902&202 / 207&204 / 209\\
+One predicted ID &884 / 887&228 / 232&219 / 215\\
+Selected dense &911 / 910&231 / 232&215 / 216\\
+Equal dense &878 / 870&207 / 208&187 / 193\\
+Soft dense &912 / 916&220 / 225&203 / 205\\
+Selected passage &930 / 938&293 / 276&285 / 273\\
+\bottomrule
+\end{tabular*}"
+atlas/gbp/bridge.tex,1,167,180,"\begin{tabular}{lrrrrr}
+\hline
+Cover & Cycles & Sweeps & GBP & Compiled & Entries\\
+\hline
+Four-label path & 0 & 5 & 62 & 9 & 12\\
+Three-label loop & 1 & 29 & 294 & 6 & 12\\
+ARC adjacent pairs & 0 & 5 & 68 & 8 & 16\\
+ARC all pairs ($K_4$) & 1 & 3 & 60 & 12 & 24\\
+ARC all triples & 3 & 31 & 564 & 12 & 32\\
+ARC four full copies & 6 & 1 & 30 & 12 & 48\\
+Digits triangle & 7 & 129 & 4,662 & 29 & 170\\
+Digits shifts & 27 & 213 & 19,188 & 80 & 400\\
+\hline
+\end{tabular}"
+atlas/paper/checks.tex,1,3,15,"\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Report family & $K$ & $m$ & $\dim Y$ & $\rank\delta$ & $\beta_1$ & $q_*$ & $d$\\
+\midrule
+Three unions of groups & 10&3&17&7&1&3&2\\
+Adjacent pairs on four labels &4&4&4&0&1&4&2\\
+All six pairs &4&6&6&0&3&3&3\\
+Six pairs plus reversed diagonals &4&8&8&2&3&3&4\\
+Four triples &4&4&8&5&0&0&3\\
+Six omit-one lists &6&6&24&19&0&0&5\\
+Ten five-class specialists, either cover &10&10&40&31&0&0&5\\
+\bottomrule
+\end{tabular}"
+atlas/paper/sim.tex,1,28,36,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+$K$ & 3&4&5&6&7&8&9&10&11&12\\
+\midrule
+Cyclic $d_{\rm pos}$ &1&2&3&3&5&4&6&5&9&6\\
+Selected $d_{\rm pos}$ &1&2&3&4&5&6&7&8&9&10\\
+Selected $\gamma_{K-3}$ &1.50&1.33&.70&.61&.19&.21&.18&.10&.13&.23\\
+\bottomrule
+\end{tabular*}"
+atlas/paper/sim.tex,2,51,63,"\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{No outlier}&\multicolumn{3}{c}{One outlier}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Design & LS & Joint & Trimmed & LS & Joint & Trimmed\\
+\midrule
+Directed ring & .0030 & .0030 & -- & 7.812 & 7.812 & --\\
+One reversal & .3151 & .0060 & -- & 8.125 & 15.446 & --\\
+Alternating & .2525 & -- & -- & 8.067 & -- & --\\
+Source and triangle & .1885 & .0024 & .0061 & 3.301 & 4.188 & .0043\\
+Eight calls & .0014 & .0014 & .0025 & 1.816 & 1.816 & .0018\\
+\bottomrule
+\end{tabular}"
+atlas/classify/classify.tex,1,79,90,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Data & Fault & Vote & Mean & CTMC & KL & Gated KL & LS & Gated LS\\
+\midrule
+Digits & None  & 96.20 & 94.02 & 96.20 & 96.47 & 96.47 & 94.57 & 94.84\\
+       & Scale & 96.20 & 93.15 & 96.20 & 96.28 & 95.92 & 93.32 & 94.48\\
+       & Index & 95.92 & 91.49 & 96.09 & 95.95 & 96.11 & 91.88 & 94.48\\
+Fashion & None  & 84.01 & 80.77 & 84.01 & 84.09 & 84.03 & 81.49 & 81.50\\
+        & Scale & 84.01 & 74.23 & 83.31 & 83.56 & 82.88 & 74.43 & 81.00\\
+        & Index & 84.00 & 74.21 & 83.05 & 83.45 & 84.05 & 74.12 & 81.10\\
+\bottomrule
+\end{tabular*}"
+atlas/classify/classify.tex,2,131,144,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrr@{}}
+\toprule
+Cover & Data & Fault & Gated KL & Hybrid & Change (pp) & Time ($\mu$s)\\
+\midrule
+Cyclic & Digits & Scale & 95.92 & 96.41 & $+0.49$ & 131 / 96\\
+       &        & Index & 96.11 & 96.41 & $+0.30$ & 155 / 123\\
+       & Fashion & Scale & 82.88 & 83.90 & $+1.02$ & 120 / 112\\
+       &         & Index & 84.05 & 84.03 & $-0.02$ & 132 / 105\\
+Second & Digits & Scale & 95.87 & 96.14 & $+0.27$ & 168 / 148\\
+       &        & Index & 94.35 & 96.14 & $+1.79$ & 186 / 155\\
+       & Fashion & Scale & 82.71 & 83.07 & $+0.36$ & 162 / 147\\
+       &         & Index & 80.97 & 83.19 & $+2.22$ & 182 / 156\\
+\bottomrule
+\end{tabular*}"
+atlas/classify/classify.tex,3,225,243,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrrrr@{}}
+\toprule
+Cover & Data & Fault & Vote & CTMC & $C_g$ & $C_-$ & $L_g$ & $L_-$ & KL gate & Hybrid\\
+\midrule
+Cyclic & Digits & None & 96.30 & 96.57 & 96.57 & 96.54 & 96.57 & 96.54 & 96.47 & 96.54\\
+ &  & Scale & 96.30 & 96.46 & 96.46 & 95.95 & 96.55 & 96.56 & 95.71 & 96.54\\
+ &  & Index & 95.94 & 96.27 & 96.27 & 96.40 & 96.56 & 96.56 & 96.14 & 96.56\\
+ & Fashion & None & 84.07 & 83.99 & 83.99 & 83.97 & 83.98 & 83.96 & 84.04 & 84.08\\
+ &  & Scale & 84.07 & 83.27 & 83.27 & 83.36 & 83.72 & 83.84 & 83.29 & 83.90\\
+ &  & Index & 83.98 & 83.02 & 83.02 & 83.68 & 83.90 & 83.94 & 83.79 & 84.02\\
+\midrule
+Weak & Digits & None & 94.29 & 96.26 & 96.26 & 96.13 & 96.03 & 95.69 & 96.33 & 96.16\\
+ &  & Scale & 94.29 & 95.74 & 95.74 & 95.47 & 96.09 & 96.09 & 95.51 & 96.04\\
+ &  & Index & 89.32 & 93.07 & 93.07 & 95.39 & 96.08 & 96.09 & 93.44 & 96.04\\
+ & Fashion & None & 81.38 & 83.72 & 83.72 & 83.59 & 83.71 & 83.54 & 83.72 & 83.64\\
+ &  & Scale & 81.38 & 82.47 & 82.47 & 82.63 & 83.41 & 83.54 & 82.54 & 83.03\\
+ &  & Index & 76.71 & 80.00 & 80.00 & 82.75 & 83.51 & 83.61 & 81.39 & 83.13\\
+\bottomrule
+\end{tabular*}"
+atlas/classify/transfer.tex,1,24,35,"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Cover & Fault & Vote & CTMC & $C_g$ & $C_-$ & $L_g$ & $L_-$ & KL gate & Hybrid\\
+\midrule
+Cyclic & None  & 72.34 & 72.63 & 72.63 & 72.39 & 72.61 & 72.33 & 72.63 & 72.78\\
+       & Scale & 72.34 & 71.75 & 71.75 & 72.14 & 72.53 & 72.54 & 72.13 & 72.67\\
+       & Index & 71.60 & 71.51 & 71.51 & 72.37 & 72.42 & 72.51 & 72.45 & 72.58\\
+Weak   & None  & 69.39 & 71.74 & 71.74 & 71.47 & 71.71 & 71.30 & 71.79 & 71.87\\
+       & Scale & 69.39 & 70.61 & 70.61 & 71.06 & 71.63 & 71.64 & 70.96 & 71.70\\
+       & Index & 65.60 & 68.89 & 68.90 & 71.28 & 71.55 & 71.62 & 69.88 & 71.62\\
+\bottomrule
+\end{tabular*}"
+atlas/classify/transfer.tex,2,88,96,"\begin{tabular}{@{}lrr@{}}
+\toprule
+Dataset & $L_g-C_g$ (95\%) & $L_g-C_-$ (95\%)\\
+\midrule
+Digits  & $3.016\ [1.892,4.331]$ & $0.690\ [0.438,0.975]$\\
+Fashion & $3.509\ [2.233,4.919]$ & $0.764\ [0.376,1.156]$\\
+KMNIST  & $2.658\ [2.400,2.930]$ & $0.271\ [0.167,0.371]$\\
+\bottomrule
+\end{tabular}"
+atlas/qa/results.tex,1,11,36,"\begin{tabular}{@{}lrr rr rr@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Prompt tokens}&\multicolumn{2}{c}{Accuracy (\%)}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Protocol & Calls & Bytes & Chall. & Easy & Chall. & Easy\\
+\midrule
+Directed ring, LS &4&4&321&296&51.89&72.56\\
+\quad Centered mean &4&4&321&296&51.50&72.13\\
+\quad Winner votes from margins &4&4&321&296&42.88&60.19\\
+One reversed edge, LS &4&4&321&296&44.86&63.34\\
+\quad Joint LS &4&4&321&296&50.83&71.52\\
+Two adjacent reversals, LS &4&4&321&296&42.58&59.88\\
+Alternating, LS &4&4&321&296&46.05&65.88\\
+\quad Fixed calibration &4&4&321&296&50.17&70.63\\
+Uniform over all 16 orders, LS &4&4&321&296&45.32&63.95\\
+\midrule
+Ring, both orders &8&8&643&591&53.05&74.00\\
+Balanced eight, LS &8&8&643&591&52.82&74.10\\
+All ordered pairs, LS &12&12&964&887&52.88&74.75\\
+\midrule
+Balanced triples, LS &4&8&364&332&54.59&75.25\\
+Shuffled triples, LS &4&8&364&332&49.96&72.25\\
+One full list, scores &1&3&102&92&43.61&60.50\\
+Full lists, four rotations, LS &4&12&407&369&53.91&75.25\\
+\bottomrule
+\end{tabular}"
+atlas/qa/results.tex,2,139,156,"\begin{tabular}{@{}llrr rr rr@{}}
+\toprule
+&&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{One scaled}
+ &\multicolumn{2}{c}{One reversed}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Calls & Fit & Chall. & Easy & Chall. & Easy & Chall. & Easy\\
+\midrule
+6 & Joint LS &51.90&73.13&40.96&54.84&41.06&54.11\\
+ & Joint LAD &51.64&72.80&46.63&64.18&44.48&60.08\\
+ & Joint trim &51.47&71.88&50.86&71.27&49.36&68.69\\
+ & Trim without offset &44.42&62.89&45.13&63.70&41.20&57.01\\
+\midrule
+8 & Joint LS &52.82&74.10&43.71&59.83&45.39&62.22\\
+ & Joint LAD &52.68&73.38&51.81&72.89&51.59&72.40\\
+ & Joint trim &52.37&73.33&52.34&73.58&52.12&72.96\\
+ & Trim without offset &50.34&70.56&50.36&71.39&45.67&64.50\\
+\bottomrule
+\end{tabular}"
+atlas/emotion/emotion.tex,1,122,141,"\begin{tabular}{llrrrrrr}
+\hline
+Design & Decoder & Stress & Other 18 & All 20 & Six & Fit & Held out\\
+\hline
+$C$ & Plain     & 48.20 & 41.37 & 42.055 & 51.4 & .687 & 1.096\\
+    & Adjusted  & 50.25 & 48.62 & 48.780 & 51.4 & .095 & .242\\
+    & Pooled    & 48.75 & 47.68 & 47.790 & 51.4 & .188 & .300\\
+    & Plurality & 33.35 & 33.17 & 33.190 & 39.6 & -- & --\\
+\hline
+$L$ & Plain     & 41.30 & 42.62 & 42.490 & 51.8 & .699 & 1.116\\
+    & Adjusted  & 48.35 & 48.90 & 48.845 & 51.8 & .107 & .273\\
+    & Pooled    & 48.40 & 47.86 & 47.910 & 51.8 & .200 & .318\\
+    & Plurality & 33.10 & 33.00 & 33.010 & 38.8 & -- & --\\
+\hline
+$F$ & Plain     & 42.75 & 38.04 & 38.510 & 50.2 & .790 & 1.137\\
+    & Adjusted  & 47.45 & 48.11 & 48.045 & 50.2 & .082 & .186\\
+    & Pooled    & 47.75 & 46.99 & 47.070 & 50.2 & .160 & .230\\
+    & Plurality & 28.65 & 28.57 & 28.575 & 32.6 & -- & --\\
+\hline
+\end{tabular}"
+field/tables/ablations.tex,1,5,14,"\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Panel & All smaller & All larger & Mixed & No evidence & No peer & No focus \\
+\midrule
+QASC S & 57.50 & 70.62 & 66.25 & 65.62 & 85 & 14 \\
+QASC L & 70.62 & 80.62 & 78.75 & 76.25 & 44 & 12 \\
+OpenBook S & 51.25 & 73.12 & 65.00 & 64.38 & 48 & 8 \\
+OpenBook L & 72.50 & 86.88 & 84.38 & 85.00 & 23 & 8 \\
+\bottomrule
+\end{tabular}"
+field/tables/contrasts.tex,1,5,14,"\begin{tabular}{@{}llll@{}}
+\toprule
+Panel & vs. coded GBP & vs. rotations & Savings \\
+\midrule
+QASC S & $0.62\ [ -1.89, 3.13 ]$ & $-3.62\ [ -5.89, -1.37 ]$ & $48.97\ [ 47.07, 50.87 ]$ \\
+QASC L & $0.88\ [ -1.00, 2.76 ]$ & $-0.62\ [ -2.51, 1.37 ]$ & $64.46\ [ 63.34, 65.54 ]$ \\
+OpenBook S & $3.00\ [ 0.40, 5.42 ]$ & $-3.60\ [ -6.60, -0.60 ]$ & $47.14\ [ 44.65, 49.66 ]$ \\
+OpenBook L & $0.40\ [ -1.99, 2.60 ]$ & $-2.80\ [ -5.36, -0.40 ]$ & $66.22\ [ 64.90, 67.43 ]$ \\
+\bottomrule
+\end{tabular}"
+field/tables/ext.tex,1,5,28,"\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{QASC S} & \multicolumn{2}{c}{QASC L} & \multicolumn{2}{c}{OpenBook S} & \multicolumn{2}{c}{OpenBook L} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Protocol & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. \\
+\midrule
+Initial, raw & 69.00 & 328 & 80.00 & 328 & 71.00 & 290 & 86.20 & 290 \\
+Cap 1 & 69.88 & 419 & 80.25 & 351 & 70.20 & 390 & 86.40 & 304 \\
+Cap 2 & 70.25 & 480 & 80.38 & 372 & 69.20 & 465 & 86.60 & 322 \\
+Cap 4 & 70.25 & 580 & 81.12 & 416 & 68.80 & 561 & 86.80 & 354 \\
+Cap 2, weight 3 & 70.88 & 438 & 81.88 & 353 & 71.40 & 410 & 87.40 & 313 \\
+No cap, weight 3 & 70.12 & 760 & 83.00 & 761 & 70.20 & 690 & 88.40 & 690 \\
+\midrule
+Two specialists & 67.25 & 164 & 81.88 & 164 & 71.80 & 145 & 86.80 & 145 \\
+Two, full raw & 69.00 & 544 & 82.75 & 544 & 71.40 & 490 & 87.80 & 490 \\
+Two, full cap 2 & 69.12 & 544 & 82.38 & 544 & 72.20 & 490 & 87.40 & 490 \\
+Two, fixed order & 69.12 & 286 & 82.38 & 196 & 72.20 & 268 & 87.40 & 167 \\
+Two, selective & 69.12 & 278 & 82.38 & 193 & 72.20 & 259 & 87.40 & 166 \\
+\midrule
+Two rotations & 70.62 & 167 & 82.50 & 167 & 74.60 & 140 & 89.80 & 140 \\
+Four, cap 2 & 72.25 & 334 & 82.75 & 334 & 76.00 & 280 & 90.20 & 280 \\
+Selective rotations & 72.25 & 202 & 82.75 & 174 & 76.00 & 167 & 90.20 & 145 \\
+\bottomrule
+\end{tabular}"
+field/tables/fault.tex,1,5,33,"\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Panel & World & GBP & First & F-trim & Naive & Mask & Med. & H & HG \\
+\midrule
+QASC S & Clean & 68.50 & 67.62 & 62.75 & 61.62 & 62.88 & 65.75 & 67.75 & 67.62 \\
+ & Strong & 42.91 & 51.78 & 57.41 & 49.59 & 55.38 & 47.62 & 46.03 & 46.84 \\
+ & Soft & 66.72 & 67.06 & 61.06 & 59.78 & 60.25 & 64.62 & 66.12 & 65.62 \\
+ & Cyclic & 60.16 & 57.97 & 55.72 & 57.16 & 56.09 & 58.88 & 59.72 & 59.84 \\
+ & Two & 16.50 & 24.31 & 25.19 & 16.69 & 17.44 & 18.94 & 15.44 & 16.62 \\
+\midrule
+QASC L & Clean & 81.50 & 79.25 & 78.25 & 78.88 & 78.00 & 80.50 & 81.00 & 80.75 \\
+ & Strong & 69.31 & 73.22 & 72.97 & 68.62 & 72.50 & 68.88 & 69.41 & 69.97 \\
+ & Soft & 81.06 & 78.97 & 77.47 & 78.62 & 77.53 & 80.12 & 80.22 & 80.69 \\
+ & Cyclic & 76.56 & 74.22 & 72.72 & 76.75 & 74.44 & 75.84 & 76.22 & 76.66 \\
+ & Two & 30.06 & 42.38 & 41.31 & 30.38 & 30.75 & 29.69 & 27.44 & 27.75 \\
+\midrule
+OpenBook S & Clean & 69.20 & 70.80 & 69.00 & 65.80 & 67.60 & 68.40 & 68.80 & 68.80 \\
+ & Strong & 32.40 & 40.65 & 50.55 & 46.10 & 49.80 & 40.35 & 39.75 & 40.75 \\
+ & Soft & 64.95 & 68.50 & 61.00 & 59.55 & 60.95 & 63.00 & 64.15 & 64.20 \\
+ & Cyclic & 55.95 & 53.85 & 50.10 & 56.70 & 53.75 & 58.10 & 57.85 & 58.35 \\
+ & Two & 24.00 & 31.20 & 33.90 & 25.10 & 28.30 & 25.40 & 23.80 & 25.60 \\
+\midrule
+OpenBook L & Clean & 87.00 & 85.20 & 82.80 & 82.60 & 83.20 & 87.00 & 86.60 & 86.20 \\
+ & Strong & 57.55 & 65.25 & 69.85 & 63.90 & 69.75 & 60.45 & 61.05 & 62.80 \\
+ & Soft & 84.35 & 83.85 & 79.75 & 81.70 & 81.35 & 84.35 & 84.40 & 83.95 \\
+ & Cyclic & 75.95 & 72.80 & 73.25 & 77.15 & 76.05 & 76.60 & 77.80 & 78.10 \\
+ & Two & 29.70 & 41.40 & 45.10 & 33.30 & 37.50 & 30.70 & 27.40 & 30.10 \\
+\bottomrule
+\end{tabular}"
+field/tables/guard.tex,1,5,29,"\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Panel & Calls & $\alpha$ & Trigger & Change & Clean & Strong & Soft & Cyclic & Two \\
+\midrule
+QASC S & 4 & 0.05 & 3.50 & 1.00 & 67.88 & 51.72 & 66.97 & 57.97 & 24.06 \\
+ & 4 & 0.1 & 6.75 & 1.62 & 68.00 & 52.47 & 67.06 & 57.94 & 24.31 \\
+ & 8 & 0.05 & 3.62 & 0.50 & 68.38 & 47.16 & 66.50 & 59.31 & 17.00 \\
+ & 8 & 0.1 & 8.12 & 1.38 & 68.12 & 49.78 & 65.94 & 59.09 & 17.25 \\
+\midrule
+QASC L & 4 & 0.05 & 6.12 & 0.50 & 79.50 & 72.94 & 79.03 & 73.94 & 41.75 \\
+ & 4 & 0.1 & 14.50 & 1.38 & 79.50 & 72.66 & 79.22 & 73.66 & 41.12 \\
+ & 8 & 0.05 & 5.88 & 0.88 & 81.25 & 70.50 & 80.62 & 75.41 & 29.50 \\
+ & 8 & 0.1 & 8.88 & 1.38 & 81.25 & 70.66 & 80.50 & 75.09 & 29.81 \\
+\midrule
+OpenBook S & 4 & 0.05 & 6.20 & 0.60 & 70.40 & 43.75 & 68.20 & 53.05 & 33.90 \\
+ & 4 & 0.1 & 11.00 & 1.60 & 70.20 & 46.45 & 67.40 & 53.00 & 34.00 \\
+ & 8 & 0.05 & 3.20 & 0.00 & 69.20 & 44.20 & 64.65 & 55.50 & 28.60 \\
+ & 8 & 0.1 & 6.00 & 0.60 & 69.00 & 46.30 & 64.50 & 55.65 & 28.70 \\
+\midrule
+OpenBook L & 4 & 0.05 & 6.00 & 1.80 & 84.60 & 65.25 & 83.60 & 72.55 & 42.10 \\
+ & 4 & 0.1 & 9.60 & 2.40 & 84.40 & 65.25 & 83.60 & 72.60 & 44.30 \\
+ & 8 & 0.05 & 4.20 & 0.80 & 87.00 & 60.70 & 84.15 & 74.85 & 37.80 \\
+ & 8 & 0.1 & 4.60 & 1.00 & 86.80 & 61.20 & 84.15 & 75.05 & 37.70 \\
+\bottomrule
+\end{tabular}"
+field/tables/order.tex,1,5,14,"\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Panel & Savings & Influence & Fixed & Random & Conf. & Coarse \\
+\midrule
+QASC S & $19.37\ [ 18.44, 20.34 ]$ & 613.2 & 648.3 & 641.3 & 622.5 & 691.3 \\
+QASC L & $29.47\ [ 28.48, 30.44 ]$ & 536.5 & 582.1 & 573.4 & 563.9 & 629.5 \\
+OpenBook S & $17.90\ [ 16.73, 19.06 ]$ & 566.5 & 599.7 & 593.8 & 580.0 & 622.8 \\
+OpenBook L & $31.89\ [ 30.71, 33.02 ]$ & 470.3 & 519.4 & 511.5 & 499.7 & 552.5 \\
+\bottomrule
+\end{tabular}"
+field/tables/route.tex,1,5,34,"\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & EM & F1 & Titles & Sentences & Calls & Tokens \\
+\midrule
+One article & 35.00 & 44.35 & 0.00 & 0.00 & 2.00 & 278.9 \\
+Two articles & 35.47 & 46.69 & 26.88 & 17.81 & 3.00 & 418.7 \\
+Central top four & 42.03 & 53.68 & 72.66 & 48.28 & 2.00 & 506.0 \\
+Question overlap & 33.44 & 43.06 & 44.53 & 29.69 & 1.00 & 364.6 \\
+Question and excerpt overlap & 38.91 & 50.61 & 65.47 & 43.44 & 3.00 & 565.1 \\
+All ten & 40.62 & 52.22 & 100.00 & 64.06 & 1.00 & 828.4 \\
+\midrule
+Independent second lookup & 39.53 & 50.87 & 63.12 & 42.03 & 7.00 & 1207.9 \\
+Independent, reordered & 38.59 & 50.44 & 63.12 & 42.03 & 7.00 & 1200.9 \\
+Peer-guided second lookup & 38.75 & 50.46 & 58.59 & 39.53 & 7.00 & 1389.1 \\
+Critique and synthesis & 26.72 & 35.18 & 58.59 & 39.53 & 8.00 & 1824.7 \\
+\midrule
+Two per directory & 40.47 & 52.11 & 62.50 & 40.94 & 3.00 & 565.6 \\
+Relative to first choices & 38.91 & 50.81 & 57.19 & 37.50 & 3.00 & 567.2 \\
+No bridge & 39.69 & 51.46 & 65.47 & 42.50 & 5.00 & 1058.3 \\
+Without peer excerpt & 40.94 & 52.04 & 69.53 & 45.16 & 5.00 & 917.9 \\
+Per-title mean & 41.72 & 53.28 & 69.69 & 45.78 & 5.00 & 1074.4 \\
+Tied leader prior & 38.75 & 50.20 & 61.41 & 40.47 & 5.00 & 1075.2 \\
+\midrule
+Unbounded GBP & 40.62 & 52.04 & 71.56 & 46.72 & 5.00 & 1074.3 \\
+Cap 1 & 41.09 & 52.82 & 66.25 & 42.97 & 5.00 & 1073.7 \\
+Cap 4 & 40.31 & 52.23 & 72.66 & 47.19 & 5.00 & 1073.8 \\
+Full bounded GBP & 41.25 & 52.95 & 68.59 & 44.38 & 5.00 & 1073.9 \\
+Selective bounded GBP & 41.25 & 52.95 & 68.59 & 44.38 & 4.68 & 993.0 \\
+\bottomrule
+\end{tabular}"
+field/tables/science.tex,1,5,34,"\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{QASC S} & \multicolumn{2}{c}{QASC L} & \multicolumn{2}{c}{OpenBook S} & \multicolumn{2}{c}{OpenBook L} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Protocol & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. \\
+\midrule
+Direct answer & 65.38 & 84 & 80.88 & 84 & 71.80 & 70 & 88.40 & 70 \\
+Pooled facts & 67.00 & 125 & 80.38 & 125 & 72.80 & 112 & 86.80 & 112 \\
+Focused search & 67.88 & 218 & 79.88 & 219 & 73.00 & 192 & 87.80 & 192 \\
+Rotation plurality & 69.25 & 334 & 83.12 & 334 & 73.40 & 280 & 89.40 & 280 \\
+Rotation scores & 72.75 & 334 & 83.00 & 334 & 75.80 & 280 & 90.20 & 280 \\
+\midrule
+Chair & 55.00 & 492 & 80.25 & 492 & 65.80 & 446 & 83.60 & 447 \\
+Discussion vote & 57.50 & 912 & 79.62 & 913 & 58.60 & 854 & 82.80 & 855 \\
+Discussion fit & 69.25 & 912 & 81.88 & 913 & 68.40 & 854 & 86.60 & 855 \\
+Full menus & 66.75 & 844 & 83.88 & 844 & 67.80 & 742 & 88.80 & 742 \\
+No peer & 70.12 & 673 & 81.25 & 673 & 70.20 & 596 & 86.80 & 596 \\
+No search focus & 68.12 & 759 & 81.50 & 759 & 70.20 & 688 & 86.40 & 689 \\
+Third round & 70.38 & 1212 & 82.25 & 1213 & 68.20 & 1107 & 87.20 & 1108 \\
+\midrule
+First scores & 67.62 & 328 & 79.25 & 328 & 70.80 & 290 & 85.20 & 290 \\
+Revised scores & 67.00 & 760 & 82.38 & 761 & 65.40 & 690 & 84.60 & 690 \\
+All eight votes & 62.62 & 760 & 79.50 & 761 & 66.60 & 690 & 85.40 & 690 \\
+Centered sums & 68.38 & 760 & 81.25 & 761 & 69.20 & 690 & 87.00 & 690 \\
+\midrule
+Raw Gaussian & 69.75 & 760 & 82.38 & 761 & 68.80 & 690 & 87.40 & 690 \\
+Full coded GBP & 68.50 & 760 & 81.50 & 761 & 69.20 & 690 & 87.00 & 690 \\
+Selective coded GBP & 68.50 & 613 & 81.50 & 537 & 69.20 & 567 & 87.00 & 470 \\
+\bottomrule
+\end{tabular}"
+field/paper/cal_results.tex,1,9,23,"\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Booked & Moves & Loss & Raw cost & Tokens & Board bits\\
+\midrule
+First feasible       &360&829&1,223&14,176&0&17,280\\
+Minimum burden       &360&392&476&2,282&0&26,718\\
+Single coordinator   &360&700&1,053&13,354&50,965&27,645\\
+One vote             &360&776&1,152&13,556&155,628&20,265\\
+Revised plurality    &360&774&1,138&12,879&384,646&26,154\\
+Unanimity            &28&52&3,409&1,438&398,300&26,532\\
+\midrule
+Full Gaussian fit    &360&392&481&2,246&387,279&50,668\\
+Adaptive fit         &360&392&481&2,246&298,924&35,767\\
+\bottomrule
+\end{tabular}"
+field/paper/cal_results.tex,2,72,83,"\begin{tabular}{@{}lrrr@{}}
+\toprule
+Review policy & Reviews & Total model waves & Total tokens\\
+\midrule
+Full parallel          &1,080&720&387,279\\
+Minimum single batch   &855&645&345,906\\
+First speaker, then remaining two &663&834&310,312\\
+Last two, then first speaker &695&770&316,218\\
+Sequential certificate &602&962&298,924\\
+Hindsight token bound  &551&---&289,301\\
+\bottomrule
+\end{tabular}"
+field/paper/timing.tex,1,7,18,"\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{One item}&\multicolumn{3}{c}{Eight items}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy&Mean&Median&P95&Mean&Median&P95&Tokens\\
+\midrule
+One answer&18.7&18.7&18.8&20.9&20.9&21.2&82.5\\
+Four rotations&19.5&19.5&19.8&61.9&61.1&70.4&330.0\\
+Full GBP&73.9&73.8&74.6&120.5&120.3&131.0&753.1\\
+Sequential acquisition&83.1&73.5&109.8&185.2&188.9&209.3&597.3\\
+\bottomrule
+\end{tabular}"
+field/paper/grouping.tex,1,8,22,"\begin{tabular}{@{}llrrr@{}}
+\toprule
+Precision&Policy&Single&Batch of eight&Tokens\\
+\midrule
+FP32&Raw GBP, all reviews&84.10&468.94&753.1\\
+&Small first, cap 2&56.31&304.87&492.3\\
+&Large first, cap 2&59.28&336.45&499.2\\
+&All if needed, cap 2&61.36&343.53&531.6\\
+\midrule
+BF16&All reviews, cap 2&75.06&120.25&753.1\\
+&Sequential, cap 2&63.52&171.22&478.0\\
+&Small first, cap 2&52.40&95.17&495.5\\
+&Sequential, four bits&84.75&187.78&597.3\\
+\bottomrule
+\end{tabular}"
+field/paper/hot_results.tex,1,8,29,"\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{0.5B and 1.5B}&\multicolumn{3}{c}{1.5B and 7B}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & EM & F1 & Tokens & EM & F1 & Tokens\\
+\midrule
+One reader, ten titles&24.38&34.30&280&34.38&45.88&279\\
+One reader, five titles&20.00&29.65&241&28.44&39.50&240\\
+Choose a draft&21.25&30.64&547&28.44&40.52&545\\
+Two excerpts&20.00&28.29&418&38.44&47.69&417\\
+Independent second lookup&22.19&30.28&1,210&45.00&54.45&1,206\\
+Peer-guided lookup&22.19&30.55&1,391&44.06&52.39&1,386\\
+Also show both drafts&19.06&27.12&1,405&37.19&46.78&1,400\\
+Also add a critique&17.50&24.33&1,829&29.69&36.24&1,822\\
+\midrule
+Editor score alone&20.62&29.43&907&33.75&43.55&887\\
+Full verification&19.38&28.43&1,671&32.50&43.16&1,592\\
+Selective verification&19.38&28.43&1,242&32.50&43.16&960\\
+West first&19.38&28.43&1,270&32.50&43.16&968\\
+East first&19.38&28.43&1,242&32.50&43.16&968\\
+\bottomrule
+\end{tabular}"
+field/paper/route_results.tex,1,50,62,"\begin{tabular}{@{}lrll@{}}
+\toprule
+Control&Changed&All titles&EM\\
+\midrule
+Local leaders&501&$+11.41\ [7.66,15.00]$&$+2.34\ [-0.16,4.84]$\\
+Two per directory&338&$+6.09\ [3.75,8.44]$&$+0.78\ [-1.09,2.66]$\\
+No bridge&311&$+3.13\ [0.94,5.31]$&$+1.56\ [-0.31,3.44]$\\
+No peer excerpt&162&$-0.94\ [-2.34,0.47]$&$+0.31\ [-0.78,1.56]$\\
+Per-title mean&457&$-1.09\ [-4.22,2.03]$&$-0.47\ [-2.81,1.88]$\\
+Unbounded GBP&384&$-2.97\ [-5.63,-0.31]$&$+0.63\ [-1.41,2.66]$\\
+Central top four&582&$-4.06\ [-8.13,0.00]$&$-0.78\ [-3.44,1.88]$\\
+\bottomrule
+\end{tabular}"

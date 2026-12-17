@@ -1,0 +1,12 @@
+{
+  "zip_sha256": "63938a0ef8dee8870149d18fd455ff86e5edb1c7a783b87dd39f23a730cb6d53",
+  "commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "wave_manifest_sha256": "2f5b502b90695d899cdf062513deed802ccf27fb8646386957d875fdc4808b85",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4",
+  "python": "3.12.3",
+  "workers": 3,
+  "clips": 600,
+  "smoke": false,
+  "cpu": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz"
+}

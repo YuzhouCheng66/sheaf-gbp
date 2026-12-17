@@ -1,0 +1,16 @@
+env,fault,compatible,fallback,tied_extreme,pre_min_tie,pre_second_tie,pre_exact,pre_exact_two,profile_tie,profile_nonunique,random_pair_tie,random_pair_nonunique,cell_fp_at_tie,cell_loc_flip,n,correct_omission
+fractional,0,0,0,147,80,118,5,3,14,14,16,16,5,30,300,0
+fractional,12,0,0,99,32,32,2,0,0,0,2,2,0,0,300,288
+fractional,3,0,0,103,34,35,2,0,0,0,2,2,0,3,300,260
+fractional,joint,0,0,0,0,8,1,0,0,0,0,0,0,3,300,294
+fractional,ramp,0,0,1,1,5,1,0,0,0,0,0,0,1,300,289
+integer,0,298,0,1,2,2,1,1,1,1,2,2,0,1,300,0
+integer,12,0,0,299,299,299,298,298,0,0,280,280,0,0,300,300
+integer,3,0,0,299,299,299,298,298,0,0,280,280,0,0,300,300
+integer,joint,0,0,0,0,298,298,0,0,0,0,0,0,61,300,300
+integer,ramp,0,0,0,0,298,298,0,0,0,0,0,0,61,300,300
+stress,0,0,0,5,0,0,0,0,0,0,0,0,0,1,300,0
+stress,12,0,0,7,0,0,0,0,0,0,0,0,0,0,300,39
+stress,3,0,0,8,0,1,0,0,0,0,0,0,0,0,300,39
+stress,joint,0,0,2,0,0,0,0,0,0,0,0,0,2,300,58
+stress,ramp,0,0,6,0,0,0,0,0,0,0,0,0,1,300,46

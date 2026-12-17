@@ -1,3 +1,15 @@
+# YulinExperiments
+
+**[Experiment guide and results](experiments/README.md)** | [Chinese overview](experiments/README.zh-CN.md) | [Reproduce the numerical checks](experiments/audits/README.md) | [126 historical entries](experiments/audits/archive/data/ledger.csv)
+
+This branch adds reproducible studies of relative scores, faulty observations and the costs of asking another agent. It retains the original mapping project below. Start with a six-report example that exposes an ambiguity ordinary averaging cannot resolve.
+
+```sh
+python3 -B experiments/examples/relative_scores.py
+```
+
+---
+
 # Sheaf-GBP
 
 Multi-agent map compression and fusion with a hard bottleneck: every agent describes its 2D occupancy map with **64 Gaussian variables and 64 diagonal precisions**. Agents exchange these over a radio forest, fuse them with Sheaf-GBP max-precision selection (a lattice join, so the result is exact on cycles, duplicates and stale packets), and decode the fused posterior back into a map. The decoder reads only the bottleneck.

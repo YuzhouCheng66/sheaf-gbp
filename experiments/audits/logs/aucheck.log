@@ -1,0 +1,20 @@
+Analytic isolated spike checks 1200
+Checked 50 clips
+Checked 100 clips
+Checked 150 clips
+Checked 200 clips
+Checked 250 clips
+Checked 300 clips
+PASS 50400 error/cost rows. Time/order sanity only. No waveform regeneration.
+('fractional', '0') ties 84 location changes 32 A/B ties 18 float B at tie 8 {'n': 300, 'score_changed': 40, 'decision_changed': 1, 'measured_success': 225, 'stable_success': 226, 'measured_mean_osc': 1.9315166985289958, 'stable_mean_osc': 1.9289194181870624}
+('fractional', '12') ties 0 location changes 0 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 0, 'decision_changed': 0, 'measured_success': 218, 'stable_success': 218, 'measured_mean_osc': 2.1579713084744467, 'stable_mean_osc': 2.1579713084744467}
+('fractional', '3') ties 8 location changes 4 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 4, 'decision_changed': 0, 'measured_success': 215, 'stable_success': 215, 'measured_mean_osc': 2.0108072289294596, 'stable_mean_osc': 2.004267741916289}
+('fractional', 'joint') ties 8 location changes 2 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 2, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 7.934466695979767, 'stable_mean_osc': 7.93146181572442}
+('integer', '0') ties 1 location changes 187 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 1, 'decision_changed': 0, 'measured_success': 300, 'stable_success': 300, 'measured_mean_osc': 0.00333333333339753, 'stable_mean_osc': 0.005000000000064201}
+('integer', '12') ties 0 location changes 0 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 0, 'decision_changed': 0, 'measured_success': 300, 'stable_success': 300, 'measured_mean_osc': 0.005479166666732232, 'stable_mean_osc': 0.005479166666732232}
+('integer', '3') ties 0 location changes 0 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 0, 'decision_changed': 0, 'measured_success': 300, 'stable_success': 300, 'measured_mean_osc': 0.005479166666730683, 'stable_mean_osc': 0.005479166666730683}
+('integer', 'joint') ties 298 location changes 69 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 69, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 7.201000000000008, 'stable_mean_osc': 7.201000000000007}
+('stress', '0') ties 1 location changes 1 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 1, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 37.573054395548965, 'stable_mean_osc': 37.54692939554896}
+('stress', '12') ties 2 location changes 2 A/B ties 1 float B at tie 1 {'n': 300, 'score_changed': 3, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 38.141280545935814, 'stable_mean_osc': 38.142057120198984}
+('stress', '3') ties 4 location changes 3 A/B ties 0 float B at tie 0 {'n': 300, 'score_changed': 3, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 37.60577526595961, 'stable_mean_osc': 37.57343052774237}
+('stress', 'joint') ties 1 location changes 0 A/B ties 1 float B at tie 1 {'n': 300, 'score_changed': 1, 'decision_changed': 0, 'measured_success': 0, 'stable_success': 0, 'measured_mean_osc': 39.16864983474163, 'stable_mean_osc': 39.14304054900434}
