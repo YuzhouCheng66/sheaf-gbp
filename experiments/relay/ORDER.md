@@ -1,0 +1,3 @@
+# Prompt order ablation
+
+After seeing A answers under the question-first prompt and before seeing B answer scores, keep all articles, shuffled order, reader, system message and short-answer instruction fixed. Move the original question to the line immediately before the instruction. Evaluate all ten documents versus full pair selection as the primary contrast in B, with closed, gold, archived Beam, raw Gaussian and BM25 controls. Repeat A for exploration. Report output scores, template token counts, elapsed reader service plus selection cost where measured, and the interaction in EM between restricting the input to the selected pair and moving the question. Treat all intervals as descriptive.

@@ -1,5 +1,9 @@
 # YulinExperiments
 
+[**New two-hop experiments**](experiments/relay/README.md) · [中文结论](experiments/relay/README.zh-CN.md) · [跨领域对照](experiments/relay/DOMAINS.zh-CN.md)
+
+In the 1,536-question confirmation panel, the local joint model recovered 1,415 gold pairs. Consulting an archived expert on 400 questions raised this to 1,492, matching the count for always using the expert. An ordinary Gaussian readout with transformed observations was competitive. The experiments distinguish measured latency from estimated expert costs.
+
 **[Experiment guide and results](experiments/README.md)** | [Chinese overview](experiments/README.zh-CN.md) | [Reproduce the numerical checks](experiments/audits/README.md) | [126 historical entries](experiments/audits/archive/data/ledger.csv)
 
 This branch adds reproducible studies of relative scores, faulty observations and the costs of asking another agent. It retains the original mapping project below. Start with a six-report example that exposes an ambiguity ordinary averaging cannot resolve.

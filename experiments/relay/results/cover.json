@@ -1,0 +1,7 @@
+{
+  "train_rows": 180000,
+  "features": 100,
+  "assembly_ns": 924857723,
+  "fit_ns": 14546419931,
+  "model_bytes": 243616
+}

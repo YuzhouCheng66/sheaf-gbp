@@ -1,0 +1,78 @@
+{
+  "script_sha256": "4d15ea5c65c002f72c0b22ae4c37ad73a172643eff74959226022ad83ffd2ad5",
+  "suites": [
+    {
+      "n": 1,
+      "weights": [
+        1,
+        2
+      ],
+      "named_keys": 1,
+      "cases": 32,
+      "tied": 0,
+      "empty": 32,
+      "disagreements": 0
+    },
+    {
+      "n": 2,
+      "weights": [
+        1,
+        2
+      ],
+      "named_keys": 2,
+      "cases": 16384,
+      "tied": 0,
+      "empty": 0,
+      "disagreements": 0
+    },
+    {
+      "n": 3,
+      "weights": [],
+      "named_keys": 1,
+      "cases": 512,
+      "tied": 266,
+      "empty": 0,
+      "disagreements": 0
+    },
+    {
+      "n": 3,
+      "weights": [
+        0,
+        2
+      ],
+      "named_keys": 1,
+      "cases": 32768,
+      "tied": 16088,
+      "empty": 0,
+      "disagreements": 0
+    },
+    {
+      "n": 3,
+      "weights": [
+        1,
+        2
+      ],
+      "named_keys": 1,
+      "cases": 32768,
+      "tied": 13334,
+      "empty": 0,
+      "disagreements": 0
+    },
+    {
+      "n": 4,
+      "weights": [
+        1,
+        2
+      ],
+      "named_keys": 0,
+      "cases": 4096,
+      "tied": 2368,
+      "empty": 0,
+      "disagreements": 0
+    }
+  ],
+  "cases": 86560,
+  "tied": 32056,
+  "empty": 32,
+  "disagreements": 0
+}

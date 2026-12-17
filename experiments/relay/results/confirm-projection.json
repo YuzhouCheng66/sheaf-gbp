@@ -1,0 +1,19 @@
+{
+  "tilt": {
+    "certificate": 1246,
+    "agreement": 1523,
+    "n": 1536
+  },
+  "cold": {
+    "certificate": 1501,
+    "agreement": 1536,
+    "n": 1536
+  },
+  "raw": {
+    "certificate": 0,
+    "agreement": 1222,
+    "n": 1536,
+    "max_regret": 11.57527298959727,
+    "positive_regret": 314
+  }
+}

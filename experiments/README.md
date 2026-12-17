@@ -1,5 +1,7 @@
 # Relative evidence across agents
 
+**New study** · [When should agents share a key?](relay/README.md) covers 5,672 new question groups, two prompt orders, a fixed reader and an archived expert. The [cross-domain overview](relay/DOMAINS.zh-CN.md) compares results, runtime and resource units from the earlier reports.
+
 [中文速览](README.zh-CN.md) · [Mapping project](../README.md#sheaf-gbp) · [Reproduction guide](audits/README.md) · [Historical comparison register](audits/archive/data/families.csv)
 
 What does an extra measurement buy when different agents use different score origins? This branch separates three choices. We assign items to agents, decide whether another measurement is necessary, then estimate a global score. The final Gaussian fit can be implemented with ordinary block GBP. The design is useful when the available comparisons leave a small, identifiable set of alternatives.

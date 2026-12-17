@@ -1,0 +1,14 @@
+{
+  "joins": {
+    "disagreements": 0,
+    "empty": 289,
+    "instances": 6561,
+    "tied_nonempty": 2596
+  },
+  "n": 8,
+  "oracle_n": 5,
+  "oracle_rows": 27,
+  "pointwise_rows": 36,
+  "script_sha256": "3e91b269f058e06152fb0d5239736c1757c5cefc514f27c17eb3e9b0d0337269",
+  "width_rows": 36
+}

@@ -3,3 +3,6 @@ relay/results/** -text
 **/*.npz binary
 **/*.npy binary
 **/*.csv -text
+
+relay/** -text
+relay/results/**/*.npz binary

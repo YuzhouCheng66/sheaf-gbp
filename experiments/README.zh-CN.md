@@ -1,5 +1,7 @@
 # Sheaf GBP 实验导览
 
+**最新结果**　[联合检索和专家审计](relay/README.zh-CN.md)新增 5,672 组问题。在 1,536 题复验里，按需请求 400 次专家判断，和全调专家同样选对 1,492 组证据。专家调用量按公开预测回放计算。另见[所有历史领域的效果、效率、成本与空缺](relay/DOMAINS.zh-CN.md)。
+
 [English](README.md) · [实验总表](audits/archive/data/families.csv) · [历史记录](audits/archive/data/ledger.csv) · [复现方法](audits/README.md)
 
 研究的起点是每个智能体只能比较一部分对象，而且每份报告都有自己的零点。我们要设计哪些对象一起被观察、何时再问一对、如何从互相矛盾的报告恢复结果。

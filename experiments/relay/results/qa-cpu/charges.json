@@ -1,0 +1,14 @@
+{
+  "unique": {
+    "calls": 1673,
+    "input": 851976,
+    "output": 7685,
+    "timed_ns": 28771528006125
+  },
+  "logical": {
+    "calls": 4608,
+    "input": 1671999,
+    "output": 20835,
+    "timed_ns": 65655200432367
+  }
+}

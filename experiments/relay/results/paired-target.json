@@ -1,0 +1,143 @@
+{
+  "policy": "beam_archive",
+  "split": "target",
+  "source": "https://raw.githubusercontent.com/canghongjian/beam_retriever/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval/hotpot_pred_best_retr.json",
+  "revision": "902980bfb5bd47a963569ab9c3621fd5ae81204a",
+  "blob": "030c5f972311b2a1b78f756c877f633fcd6563e4",
+  "prediction_sha256": "07e4d1c3bb75f9be87f26910d1cb4d350092e104e9ea085df6708176055d7e4c",
+  "validation_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+  "mapped": 2600,
+  "full_development": {
+    "n": 7405,
+    "exact": 7204,
+    "em": 0.9728561782579338,
+    "f1": 0.9854827819041189,
+    "gold_counts": {
+      "2": 7405
+    }
+  },
+  "panels": {
+    "panel": {
+      "n": 2600,
+      "exact": 2528,
+      "em": 0.9723076923076923,
+      "recall": 0.9853846153846154
+    },
+    "reader": {
+      "n": 384,
+      "exact": 377,
+      "em": 0.9817708333333334,
+      "recall": 0.9908854166666666
+    },
+    "bridge": {
+      "n": 2083,
+      "exact": 2014,
+      "em": 0.9668746999519923,
+      "recall": 0.9824771963514163
+    },
+    "comparison": {
+      "n": 517,
+      "exact": 514,
+      "em": 0.9941972920696325,
+      "recall": 0.9970986460348162
+    }
+  },
+  "paired": {
+    "doc": {
+      "n": 2600,
+      "exact": 2043,
+      "wins": 13,
+      "losses": 498,
+      "em_minus_archive": {
+        "mean": -0.18653846153846154,
+        "lo": -0.201923076923077,
+        "hi": -0.17115384615384624
+      },
+      "recall_minus_archive": {
+        "mean": -0.0948076923076923,
+        "lo": -0.10250000000000008,
+        "hi": -0.08673076923076928
+      }
+    },
+    "full": {
+      "n": 2600,
+      "exact": 2408,
+      "wins": 21,
+      "losses": 141,
+      "em_minus_archive": {
+        "mean": -0.046153846153846156,
+        "lo": -0.055769230769230765,
+        "hi": -0.03692307692307692
+      },
+      "recall_minus_archive": {
+        "mean": -0.028076923076923076,
+        "lo": -0.03403846153846153,
+        "hi": -0.0225
+      }
+    },
+    "gaussian": {
+      "n": 2600,
+      "exact": 2061,
+      "wins": 14,
+      "losses": 481,
+      "em_minus_archive": {
+        "mean": -0.17961538461538462,
+        "lo": -0.19538461538461552,
+        "hi": -0.16461538461538466
+      },
+      "recall_minus_archive": {
+        "mean": -0.09230769230769231,
+        "lo": -0.10057692307692313,
+        "hi": -0.08442307692307696
+      }
+    },
+    "maxsum": {
+      "n": 2600,
+      "exact": 2408,
+      "wins": 21,
+      "losses": 141,
+      "em_minus_archive": {
+        "mean": -0.046153846153846156,
+        "lo": -0.055769230769230765,
+        "hi": -0.03692307692307692
+      },
+      "recall_minus_archive": {
+        "mean": -0.028076923076923076,
+        "lo": -0.03403846153846153,
+        "hi": -0.0225
+      }
+    },
+    "pair": {
+      "n": 2600,
+      "exact": 1994,
+      "wins": 13,
+      "losses": 547,
+      "em_minus_archive": {
+        "mean": -0.2053846153846154,
+        "lo": -0.22153846153846166,
+        "hi": -0.18961538461538474
+      },
+      "recall_minus_archive": {
+        "mean": -0.10576923076923077,
+        "lo": -0.11403846153846163,
+        "hi": -0.09750000000000006
+      }
+    },
+    "shuffle": {
+      "n": 2600,
+      "exact": 1156,
+      "wins": 5,
+      "losses": 1377,
+      "em_minus_archive": {
+        "mean": -0.5276923076923077,
+        "lo": -0.5465384615384626,
+        "hi": -0.5084615384615394
+      },
+      "recall_minus_archive": {
+        "mean": -0.36,
+        "lo": -0.3744230769230772,
+        "hi": -0.3455769230769235
+      }
+    }
+  }
+}
