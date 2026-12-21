@@ -429,19 +429,102 @@ h(A)=\min_{B\supseteq A}(f(B)-z(B)).
 $$
 Monotonicity follows by containment of feasible sets. Uncrossing minimizing supersets gives submodularity since $f-z$ is submodular. Also $f(B)\ge g(B\cap E)\ge z(B)$, so $h(\varnothing)=0$. For an auxiliary collection $W\subseteq B$, $f(B)-z(B)\ge f(W)+f(B\cap E\mid W)-f(B\cap E\mid X)\ge f(W)$. Taking $B=W$ shows that auxiliary ranks are preserved. A recovery relation at bounded entropy cost persists under h by adjoining the decoded variable to a minimizing superset and conditioning. Thus h(E)=H+O(1/L), h(A)≥p(A)−1−O(1/L) for p(A) active components after deleting A. Moreover $\sum_v h(\delta v)-2h(E)\le D_*/L$ by the modular cancellation and h(E)=f(E)−z(E) (adding auxiliaries to E can only increase f).
 
-**Uniform subdivisions with arbitrary cyclic gadgets.** Take a connected bipartite skeleton with $k\ge2$ active terminals on one side and the inactive relays on the other. Replace each link p by a separate connected two-port graph with private inactive internal vertices and common shortest port distance $b\ge1$, allowing internal cycles. Retain all physical vertices in the original baseline. Its digital coefficient is $K_\beta$ exactly. The skeleton value is $\beta_0=H+\xi$. The new value is $b\beta_0$ by lifting a multicast along shortest paths and averaging the capacities on the b distance-layer cuts per gadget to obtain a feasible fractional skeleton multicast. For the latter, independently choose one cut per separated gadget lifting any skeleton cut, placing unseparated gadgets wholly on one side.
+### H.1 Different distances and cyclic two-port networks
 
-Contract layers of equal distance from the active endpoint, capped at b, deleting internal cells. This cannot increase the total incident h, and every cut of the resulting paths lifts. Write $E_{p,a}$ for the bundle at step a along path p. At each fixed $a$ these cells together have h-rank H up to bounded errors, and every skeleton boundary recovers the required group sum. Apply the proof of G.4 with $h$ in place of normalized entropy. This function need not be entropic. Chain decompositions, conditioning, data processing for sublists and the recovery constraints used there only require submodularity and monotonicity. This gives
+Start with a connected bipartite skeleton, with $k\ge2$ active terminals $A$ on one side and inactive relays on the other. Replace each incidence $p=ij$ by a connected two-port graph with private inactive internal vertices. Allow cycles. Write $b_p$ for the shortest port distance, $s=\min_p b_p$, and $z_p=b_p/s-1$. These $z_p$ are price increments, unrelated to the modular vector used above. Keep the physical vertex count in the baseline. Write $H=k-1$.
+
+**A certificate for unequal distances.** Take a chain of partitions of $A$ with nonnegative weights $y_\ell$ and order the terminals so that every block is an interval. Let $f_j$ be the first neighbor of relay $j$. Define $v=\sum_\ell y_\ell r_{\pi_\ell}(A)$. Suppose for every nonempty $C\subseteq N_j$ we have
 $$
-\sum_i h(\mathrm{row}_{i,1})+\sum_j h(\mathrm{col}_{j,1})\ge 2H+\xi-O(1/L),\qquad
-\sum_p h(E_{p,a})\ge H+\xi-O(1/L).
+\sum_\ell y_\ell r_{\pi_\ell}(C)\le
+1+\sum_{i\in C\setminus\{f_j\}}z_{ij}. \tag{H1}
 $$
-The second inequality uses the same restoration lower bound and bounds each retained list from above by the sum of its singleton ranks, each charged once. For the first, use the usual histories upper bound. Now
+Then Theorem B's digital lower bound holds with $s(H+v)$ in place of $\beta$. If this number equals $\beta$, the coefficient is sharp. It is always sharp at equal distances. It is also sharp when one terminal touches every relay via a shortest-distance-$s$ gadget, with arbitrary distances on the other incidences. Root that ordering at this terminal. There is no bound on the number of adjacent relays within a gadget.
+
+**Why this target?** The physical bidirected optimum equals that of the skeleton at prices $b_p$. Lift along shortest paths for one direction. Conversely layer each gadget by distance from its active end, capped at $b_p$. For each arc orientation average capacities across the $b_p$ successive layer boundaries. Each skeleton cut lifts by choosing one boundary independently in each crossing gadget and keeping every other gadget intact. Averaging these inequalities proves feasibility at no greater cost.
+
+On the skeleton, the weighted partition equivalence in G.2 applies. The normalized cost of a star on $C$ of size at least two is $|C|+\sum_{i\in C}z_{ij}$. Subtract its rank $|C|-1$. The remaining charge is monotone under inclusion, with singletons free. The same shrinking proof gives $\beta/s=H+\max v$ under the full constraints
 $$
-\sum_j h(\mathrm{col}_{j,a})\le \sum_j h(\mathrm{col}_{j,a+1})+
-\sum_p[h(E_{p,a},E_{p,a+1})-h(E_{p,a+1})].
+\sum_\ell y_\ell r_{\pi_\ell}(C)\le 1+\sum_{i\in C}z_{ij}. \tag{H2}
 $$
-Telescoping, the incident sum is at least $2H+\xi+(b-1)(H+\xi)=H+b\beta_0$ up to bounded errors. Hence $D_*\ge(\beta-H)L-O(1)$, as required.
+Uncrossing gives a chain for (H2). The common shortest neighbor can come first in an interval ordering of any chain by always placing its block first. With that order (H1) and (H2) coincide in the stated sharp class. More generally, any optimal chain with an interval order satisfying (H1) suffices. We do not use uncrossing for a fixed order with interval constraints. The certificate can be sought by enumerating ordered hierarchies.
+
+**Proof.** Suppress $O(1/L)$ errors for this fixed graph and chain. Contract equal distance layers as above. Deleting internal links and taking unions cannot increase total incident rank. Among the consecutive link bundles on path $p$ choose one, $E_p$, of least $h$-rank. Call the array of these chosen cells $T$. All skeleton cuts lift, so $h(T)=H$ and group sums are recoverable as in G.4. Write $R$ for the sum of the ranks of the rows and columns of $T$. The original sum of incident ranks is at least
+$$
+R+\sum_p(b_p-1)h(E_p). \tag{H3}
+$$
+Indeed from both endpoints move each star's incidence one step at a time towards the chosen bundle. For outside cells $D$, current bundle $U$ and next bundle $V$, submodularity gives $h(D,U)+h(U,V)\ge h(D,V)+h(U)$. Each internal star along the path pays once, leaving at least $h(E_p)$.
+
+Apply G.4 on $T$ with $h$ replacing normalized entropy. Chain rules, conditioning inequalities and recovery there require only monotonicity, submodularity and the auxiliary ranks. Keep the special lists unchanged. Shorten each ordinary deletion interval for block $B$ other than the first neighboring block at level $\ell$ in column $j$ to a length $\tau_{\ell B}\in[0,y_\ell]$ depending on the column. Pack these lengths without gaps in the same order. We claim that their total can be at most one while
+$$
+\sum_{\ell,B\ni i}(y_\ell-\tau_{\ell B})\le z_{ij}
+$$
+for each neighbor $i$, summing only over the nonfirst neighboring blocks.
+
+Fix the column. The dual of minimizing total length under these deficits and interval bounds has value
+$$
+\max_{p_i\ge0}\left\{
+\sum_{\ell,B}y_\ell\min\left(1,\sum_{i\in B\cap N_j}p_i\right)
+-\sum_{i\in N_j}z_{ij}p_i\right\}.
+$$
+Set $p_{f_j}=0$ and truncate all entries at one without loss. Lay out segments of lengths $p_i$ consecutively in row order. Select the subset $C'$ of segments hit by $U+\mathbb Z$ for uniform $U\in[0,1)$, using half-open segments. The probability of selecting a row is $p_i$. The probability of hitting a block is the indicated minimum by contiguity. The number of nonfirst blocks hit at level $\ell$ equals $r_{\pi_\ell}(C'\cup\{f_j\})$. Taking expectations in (H1) bounds the dual by one. This proves the claim.
+
+In the restoration proof use the new cumulative endpoints $\sum_{h\le\ell,B}\tau_{hB}$ to order columns at level $\ell$. Each conditional increment is now paid for at most $y_\ell$ units of time, so the lower bound is unchanged. In the upper bound, each cell is retained with weight between one and $1+z_p$. Charge extra occurrences by its singleton rank. Put $Z'=\sum_p z_p h(E_p)$ and $a'=\sum_p h(E_p)$. The history bound and the alternative bound by summing singleton ranks of all retained cells give, respectively,
+$$
+R-2H+Z'\ge v,\qquad a'-H+Z'\ge v .
+$$
+Add the first inequality to $s-1$ times the second. Since $(s-1)+sz_p=b_p-1$, the right side of (H3) is at least $H+s(H+v)$. Subtract $2H$ to obtain $D_*/L\ge s(H+v)-H-O(1/L)$, as required. $\square$
+
+### H.2 A finite certificate for infinitely many lengths
+
+**Proposition H.** In the seven-site example of Section 1 replace the nine links by separate two-port networks as in H.1. For **arbitrary** positive integer port distances the leading digital coefficient is $K_\beta$ on the resulting physical graph.
+
+The anchoring condition alone can miss. We give a computer-assisted proof. The same certification problem can be posed for any fixed skeleton. This reduces an unbounded family of lengths to finite inequalities, with no assurance that all of them will hold.
+
+**General test.** The representative construction (H3) works for any skeleton by choosing one endpoint per gadget to start the layers. On the representative cells let $\mathcal P$ consist of normalized monotone submodular functions with $h(E)=H$ and $h(J)\ge p(J)-1$, where $p(J)$ counts components containing terminals upon deleting links $J$. These inequalities hold up to bounded errors by recovering the component sums at lifted boundaries. Write $R(h)=\sum_v h(\delta v)$ on the skeleton. The following test is sufficient:
+$$
+R(h)-H+\sum_e (b_e-1)h(e)\ \ge\ \beta(b)
+\quad(h\in\mathcal P,\ b_e\ge1). \tag{H4}
+$$
+Here $\beta(b)$ denotes the bidirected optimum on the skeleton at prices $b$. The physical $\beta$ equals this value as in H.1. Let $w_U\ge0$ index terminal cuts omitting the root. For nonnegative $u,z_e$ impose $\sum_{U:\,a\in\delta^-(U)} w_U\le u+z_e$ on each orientation $a$ of edge $e$. It suffices on each extreme ray to prove
+$$
+u(R(h)-H)+\sum_e z_e h(e)\ge\sum_U w_U .
+$$
+Indeed the pointed polyhedral cone is generated by its extreme rays. Set $u=1$, $z=b-1$ and use bidirected linear programming duality. Rays with $u=0$ must be included. Conversely, given (H4) for all real $b\ge1$, rescale by $u$ for $u>0$ and pass to the limit for $u=0$. This equivalence is for the relaxation with continuous prices. There is no claim that an arbitrary $h\in\mathcal P$ corresponds to a protocol. In the application to fixed port distances, any finite dual decomposition uses fixed coefficients, preserving the $O(1/L)$ remainder.
+
+**An equivalent routing test.** For a fixed $h$, (H4) over all real prices $b\ge1$ is equivalent to the existence of a fractional bidirected multicast with combined edge loads $x$ satisfying
+$$
+\mathbf1^\top x\le R(h)-H,\qquad x_e\le h(e)\quad(e\in E). \tag{H6}
+$$
+One direction follows by evaluating its price. For the other, consider the closed polyhedron of pairs $(\mathbf1^\top x,x)$ for $x\in P_{\rm MC}$ plus the nonnegative orthant. If the desired budget vector lies outside, a strictly separating linear functional has nonnegative coefficients $(u,z)$ when oriented to minimize on the polyhedron. For $u>0$ divide by $u$ to contradict (H4) at $b=\mathbf1+z/u$. For $u=0$ first add a sufficiently small positive weight on total load, which preserves strict separation since feasible total loads are nonnegative. Thus the test asks for one fractional route meeting all the rank budgets simultaneously. This is a sufficient test for integer distances. The exact equivalence concerns real prices and $h\in\mathcal P$. For transcript ranks with bounded recovery errors the inequalities for a fixed price incur $O(1/L)$ slack. The fractional solution need not reproduce the actual messages of a digital protocol.
+
+**Smaller test for bipartite skeletons.** Use the derivation of (H2) with normalization one, permissible for every $b_e\ge1$. For each maximal partition chain take the cone of nonnegative $(u,z,y)$ with
+$$
+\sum_\ell y_\ell r_{\pi_\ell}(C)\le u+\sum_{i\in C}z_{ij}
+\qquad(j,\ C\subseteq N_j,\ |C|\ge2).
+$$
+For $v=\sum_\ell y_\ell r_{\pi_\ell}(A)$ it suffices to show
+$$
+u(R(h)-2H)+\sum_e z_e h(e)\ge v \tag{H5}
+$$
+on each ray. An optimal dual for (H2) can be supported on a chain extended by zero weights to a maximal chain. For $v=0$, (H5) follows by expanding the stars in a common edge order. Each global chain increment occurs at both ends and cannot increase on conditioning on more edges.
+
+**Proof for the specified skeleton.** Number the four terminals from zero. The three neighborhoods are 012, 013 and 023. There are 18 maximal chains. Each cone has 13 variables and twelve star inequalities in addition to nonnegativity. Starting from the coordinate rays, insert one inequality at a time. Retain all rays on the nonnegative side and intersect the boundary with each two-dimensional face whose two extreme rays have opposite signs. This is exhaustive since a new ray in the relative interior of an old face requires a drop to dimension one by adding a single equality. The common active equalities of a pair cut out their smallest common face. This face is two-dimensional precisely when no third ray lies on it. The [enumerator](../../experiments/gaussian_routes/cone.py) uses this criterion. The [independent verifier](../../experiments/gaussian_routes/check_cone.py) reverses the relay order, generates the chains by merges and checks that the common equations have rank eleven by integer elimination. The cones stay full dimensional since positive $u,z$ and sufficiently small positive $y$ allow strict feasibility. Both enumerations normalize to primitive integer rays.
+
+Across chains there are 2,349 ray occurrences, yielding 490 distinct $(u,z,v)$ tuples after exact duplicate removal, 480 with positive $v$. Permutations of the nonroot sites and corresponding relays leave 104 positive cases, including 37 at $u=0$. For each tuple we saved a [rational certificate](../../experiments/gaussian_routes/cone/cone.json) for (H5). The allowed inequalities are monotonicity at the top, elementary two-element submodularity conditional on every subset of other cells, and the component lower bounds defining $\mathcal P$. With $h(\varnothing)=0$ and $h(E)=3$ substituted, the checker expands each nonnegative linear combination and verifies all 510 remaining coefficients and the constant in rational arithmetic. Every tuple passes. Combining (H4) with (H3) and the protocol of G.1 proves Proposition H. $\square$
+
+**An exact comparison.** Give root incidences distance two and each other terminal $i$ distance $l_i\ge2$ on both its incidences. Then $\beta=\sum_i l_i+3$ and the cheapest terminal tree costs $\sum_i l_i+4$. Half of each three-terminal star attains the former. For the converse subtract $l_i-2$ from the price on each incidence of nonroot terminal $i$. Each such terminal needs at least one unit of incoming capacity. The remaining bidirected cost is at least twice the unit-price value $9/2$. A tree needs at least two relays and hence costs at least twice five plus these same increments. Two root-attached stars trimmed to cover each nonroot once attain that value. The difference is one unit on the precision reduction. It need not yield an appreciable saving on the entire posterior.
+
+### H.3 Joining certified graphs at a vertex
+
+Suppose connected pieces with disjoint edge sets meet only at articulation vertices and the piece-articulation incidence graph is a tree. For a piece $B$, deleting its edges leaves one exterior component at each vertex of $B$, possibly just the vertex itself. Mark that vertex if its component contains an active site. Denote the marks by $S_B$. If the lattice transcript converse of this paper holds on every piece for its marked set, it holds on the entire graph. Assume the global active set is nonempty.
+
+In fact $\beta(G,S)=\sum_B\beta(B,S_B)$. Root the whole graph at an active site. For each piece root its local problem at the vertex whose exterior component contains that site. Any local terminal cut lifts by including the corresponding entire exterior components. Conversely concatenate the local multicasts in tree order at their common vertices. This gives the reverse inequality, or equivalently one may concatenate a unit flow to each global terminal, with capacities shared across destinations. The value on a piece with only one mark is zero.
+
+To lower-bound the bits on $B$, simulate each exterior component as a single site. In the independent box experiment of Appendix B reveal the remainders and all but one vector index tuple per component and one precision index tuple per marked component. These two tuples can be selected at different physical sites. The free tuples are independent uniform grids. Outside simulation is internal to the new site. At each new site the original output at its attachment vertex still permits estimation of the two global sums because the site knows that vertex's inputs. Subtract the revealed offsets. The incident transcript and cut arguments thus apply with the indicated free indices. Bounded recovery costs hold on average over the conditioning as in D.1. No claim about a particular low-probability exterior realization is needed. The one-mark case needs only $D_*\ge0$ and the baseline $(2r+t)(|V_B|-1)a-O(1)$ of Appendix B.
+
+Apply this argument separately to each piece. An index may be free in more than one argument. The charged packet sets are disjoint and $\sum_B(|V_B|-1)=n-1$. Summation gives the global coefficient, attained by G.1. This result allows arbitrarily many copies of certified networks joined at marked terminals. If a joint vertex was originally inactive, its effective mark must be checked before applying a piece certificate.
+
+### H.4 Fixed graph checks
 
 **Certificate search.** With $h(\varnothing)=0$ minimize $\sum_v h(\delta v)-H$ over normalized monotone submodular link functions of total rank $H$ satisfying $h(A)\ge p(A)-1$. A dual of value $\beta$ proves the desired lower bound. Errors of order $1/L$ change a fixed certificate by $O(1/L)$. The [solver](../../experiments/gaussian_routes/entropy.py) uses elemental submodularity inequalities and monotonicity at the largest sets. A [rational audit](../../experiments/gaussian_routes/check_entropy.py) checks the coefficient of every subset in the weighted sum, as well as both directions of the bidirected optimum. We include every connected simple graph on five or six vertices with at most eight links, at least three active and two inactive vertices, no direct active edges, no inactive leaves and at least one relay-to-relay link, up to permutations preserving activity. All 75 classes give equality and no gain over a tree. Adding one relay link to the seven-site example of Section 1 also gives equality, now at $9/2$ versus a tree cost of five. The conjecture in Theorem B concerns actual protocols. We have no proof that the weaker submodular constraints alone suffice on all graphs. A gap in this relaxation would leave the possibility of stronger information inequalities. The numerical solver's first choice of dual basis on this last graph did not give an exact certificate. A second linear program searched for a sparser dual with the same objective. The accepted identities are exact.
 

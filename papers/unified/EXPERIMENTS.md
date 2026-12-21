@@ -275,3 +275,18 @@ Within each split take the per-row difference after averaging the complete menu 
 | File order | Five updates | 6,6 | 7,5 | .081902 | +.000105 [−.000083, .000305] |
 
 The native baseline already recovers the gap to the equal-width CCA policy of study 5.15. The small residual difference for decision weights reverses across the two overlapping splits. Thus this replay supports distributing messages across links under a peak cap, and choosing which coordinates to send. It gives no stable preference for a learned rotation over a tuned subset of ordinary coordinates. These are sensitivity checks on previously used labels.
+
+## Certificate checks for Appendix H
+
+These computational checks concern the cost law itself and have no prediction labels. The [unequal-distance protocol](../../experiments/gaussian_routes/STRETCH.md) fixes the families, seed and expected equalities. The [solver](../../experiments/gaussian_routes/stretch.py) saves a feasible hyperstar mixture and matching partition dual, an ordered chain with the stronger anchor constraints, and the minimum tree cost. The [rational verifier](../../experiments/gaussian_routes/check_stretch.py) regenerates the labeled cases, verifies both sides of the relaxation and computes the tree cost independently by merging components. In the third row every member has an advantage of exactly one over the cheapest terminal tree. Counts treat permutations as distinct and may overlap across rows.
+
+| Family | Assignments | Equal lower and upper bounds from H.1 | Strict improvement over a tree | Both |
+|---|---:|---:|---:|---:|
+| Three relays, each distance 1 or 2 | 512 | 375 | 50 | 18 |
+| Three relays, shortest common root arms | 128 | 128 | 2 | 2 |
+| Three relays, lengths tied by remote terminal | 27 | 27 | 27 | 27 |
+| Four relays, all distinct triples as neighborhoods | 128 | 15 | 3 | 0 |
+
+“Strict improvement” compares the fractional attainable reduction price with the integral tree price. The third column counts equality certificates found by searching anchored chains. A failure to certify says nothing about the existence of a better code. [All 795 records](../../experiments/gaussian_routes/stretch/stretch.json) include the unsuccessful anchored bounds.
+
+After seeing incomplete coverage in the first family we specified a [homogeneous test](../../experiments/gaussian_routes/CONE.md) for the three-relay skeleton. The exact calculation in H.2 resolves all 137 missed binary assignments simultaneously and covers unbounded distances. It has no implication for the 113 missing four-relay certificates. A floating-point optimizer proposes dual weights. [Verification](../../experiments/gaussian_routes/check_cone.py) uses only integer and rational arithmetic, including a second enumeration of the entire cone. The 104 checked objectives are symmetry classes of inequalities, not independent samples.

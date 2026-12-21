@@ -8,6 +8,8 @@
 
 主文的四个定理分别回答链路负载、总比特、峰值带宽和区域后验问题。主文、技术附录与实验记录构成一篇研究稿。附录 H 的[相邻中继实验](../experiments/gaussian_routes/check_entropy.py)通过 76 组有理数核验。[真实关节力矩实验](../experiments/gaussian_routes/FIELD_BRIDGE.md)中，重连与投影改善了后验精度。若只需预测力矩，[分布式岭回归](../experiments/gaussian_routes/RIDGE.md)在官方测试集上用更少的比特实现了更低的均方误差。
 
+七节点例子中，九条链路可以分别替换成任意长度、内部允许有环的双端网络，内部节点不提供私有精度更新。附录 H.2 把所有长度情形归约到 [104 组有理数证书](../experiments/gaussian_routes/check_cone.py)。[795 组不等长对照](../experiments/gaussian_routes/check_stretch.py)另含一个四中继结构，有 113 组尚未被当前判据证明最优。附录 H.3 说明哪些结构能在割点处拼接。
+
 如果各关节在通信后才知道要做哪项阈值决策，附录 J 证明在指定的高斯模型下，期望决策遗憾与后验 KL 所需比特数的首项相同。[真实数据回放](../experiments/gaussian_routes/DECISIONS.md)改用了完整联合高斯模型。[逐链路同成本对照](../experiments/gaussian_routes/MATCHED.md)表明，给原始坐标分配不同位宽后，学习投影剩余的优势很小，换一种数据划分后还会反转。[离线核验](../experiments/gaussian_routes/check_views.py)保留全部分配结果。
 
 主论文第 3 节从高斯推断所需的充分统计量出发，证明双向链路负载的可达范围，并给出一类中继图上后验误差随比特预算衰减的速率。第 5 节区分了路由、消息编码和数值精度的贡献。117 张图里，90 张比单树降低峰值负载，允许多棵树分摊流量后仍有 6 张能靠编码进一步降低峰值。[数字消息核验](../experiments/gaussian_routes/check_digital.py)和[预测曲线核验](../experiments/gaussian_routes/check_score.py)可离线运行。[几何图实验](../experiments/gaussian_routes/check_geometry.py)新增 3,000 张图，2,700 张网关图中有 98 张的总通信量可通过编码进一步降低。全活跃的[每链路预算实验](../experiments/gaussian_routes/check_bandwidth.py)表明，多树调度在链路受限时能提高后验精度，改为总字节受限后排序会反转。在桥连接的两个区域，[事前预测](../experiments/gaussian_routes/BRIDGE.md)和[双区域实验](../experiments/gaussian_routes/check_bridge.py)明确区分图重连、低秩消息和两者的组合。桥的秩为 1、2 时，只有组合改变了合成任务的后验误差衰减指数。秩为 3 时指数优势消失。[按切分大小计费](../experiments/gaussian_routes/check_compact.py)复核了单树对照。附录 A–J 给出证明、积分计算和 All-Reduce 对照，并说明中继彼此不直接相连时，实数和数字消息的最优系数如何统一。[小图核验](../experiments/gaussian_routes/check_clutter.py)检查全部 175 个同构类的有理数证书。[早期实验与模型扩展](unified/EXTENSIONS.md)独立编号。配对论文单独冻结。

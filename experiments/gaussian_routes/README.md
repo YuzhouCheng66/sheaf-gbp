@@ -30,7 +30,9 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.15 | [Decisions](DECISIONS.md), [Gaussian model](decisions.py), [grids](decisions/decisions.json), [audit](check_decisions.py) | At the 24-bit peak cap rotating stars score .088395 with the full unrotated correction and .078788 with a rank-three canonical view. The model and task differ from 5.13. |
 | 5.16 | [Direction weighting](MENU.md), [updates](menu.py), [curves](menu/menu.json), [checks](check_views.py) | Model regret drops with tangent updates. Official quantized Brier increases slightly. |
 | 5.17 | [Per-link matching](MATCHED.md), [allocations](matched.py), [selections](matched/matched.json), [checks](check_views.py) | At 374.33 bits, tuned native coordinates score .078736 against .078282 for decision-weighted views. The order reverses on the second split. |
-| Appendix H | [Entropy design](ENTROPY.md), [solver](entropy.py), [certificates](entropy/entropy.json), [rational verifier](check_entropy.py) | All 76 networks meet the fractional optimum. The last one improves on a tree. |
+| Appendix H.1 | [Unequal distances](STRETCH.md), [solver](stretch.py), [795 assignments](stretch/stretch.json), [audit](check_stretch.py) | Ordered chains certify all 155 shortest-root controls and 375 of 512 binary assignments. |
+| Appendix H.2 | [All lengths](CONE.md), [cone enumeration](cone.py), [witnesses](cone/cone.json), [rational verification](check_cone.py) | For three relays on neighborhoods 012, 013, 023, all 104 inequality classes pass. This includes the 137 binary cases missed by anchoring. |
+| Appendix H.4 | [Entropy design](ENTROPY.md), [solver](entropy.py), [certificates](entropy/entropy.json), [rational verifier](check_entropy.py) | All 76 networks meet the fractional optimum. The last one improves on a tree. |
 | Appendix G | [Design](HYPERGRAPH.md), [enumeration](clutter.py), [rational certificates](clut/clutter.json), [checker](check_clutter.py) | All 175 classes admit a restricted entropy certificate, with 26 strict fractional improvements. The analytic bound in Appendix G.4 removes the size limitation. |
 
 Use the offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
@@ -116,6 +118,8 @@ python3 -B check_compact.py
 python3 -B check_clutter.py
 python3 -B check_bridge.py
 python3 -B check_entropy.py
+python3 -B check_stretch.py
+python3 -B check_cone.py
 python3 -B check_field_bridge.py
 python3 -B check_task_ridge.py
 python3 -B check_decisions.py
