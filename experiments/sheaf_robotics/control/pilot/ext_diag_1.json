@@ -1,0 +1,677 @@
+[
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.4,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 71,
+    "unsafe": 25,
+    "energy_rate": 0.13294370556423454,
+    "pose_mse": 1.4921395785289032e-05
+   },
+   {
+    "success": 31,
+    "unsafe": 65,
+    "energy_rate": 0.13220439334815412,
+    "pose_mse": 2.227626039773413e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.4,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 75,
+    "unsafe": 21,
+    "energy_rate": 0.13271449181600867,
+    "pose_mse": 1.34477752707968e-05
+   },
+   {
+    "success": 52,
+    "unsafe": 44,
+    "energy_rate": 0.134531718921575,
+    "pose_mse": 1.3932419074179779e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.4,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 73,
+    "unsafe": 23,
+    "energy_rate": 0.13366535317292327,
+    "pose_mse": 1.3744622200427263e-05
+   },
+   {
+    "success": 48,
+    "unsafe": 48,
+    "energy_rate": 0.13642078232641378,
+    "pose_mse": 1.3951460807600486e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.8,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 74,
+    "unsafe": 22,
+    "energy_rate": 0.13214577334795366,
+    "pose_mse": 1.5632255852122914e-05
+   },
+   {
+    "success": 35,
+    "unsafe": 61,
+    "energy_rate": 0.13152980305893147,
+    "pose_mse": 2.205022922646803e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.8,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 77,
+    "unsafe": 19,
+    "energy_rate": 0.13364198283645465,
+    "pose_mse": 1.4220942375180713e-05
+   },
+   {
+    "success": 53,
+    "unsafe": 43,
+    "energy_rate": 0.1352331038128925,
+    "pose_mse": 1.46124754042805e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 2.8,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 76,
+    "unsafe": 20,
+    "energy_rate": 0.13447917943649002,
+    "pose_mse": 1.436994674407414e-05
+   },
+   {
+    "success": 52,
+    "unsafe": 44,
+    "energy_rate": 0.13661764121634018,
+    "pose_mse": 1.4717950802061442e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 3.2,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 75,
+    "unsafe": 21,
+    "energy_rate": 0.1332123372623817,
+    "pose_mse": 1.6725512869835346e-05
+   },
+   {
+    "success": 36,
+    "unsafe": 60,
+    "energy_rate": 0.13164815197368926,
+    "pose_mse": 2.2703722028531882e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 3.2,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 82,
+    "unsafe": 14,
+    "energy_rate": 0.13385295582493925,
+    "pose_mse": 1.5315386534701417e-05
+   },
+   {
+    "success": 55,
+    "unsafe": 41,
+    "energy_rate": 0.1362962790969034,
+    "pose_mse": 1.545339672671274e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 24.0,
+   "tau_scale": 3.2,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 77,
+    "unsafe": 19,
+    "energy_rate": 0.1352300390149824,
+    "pose_mse": 1.533253501454887e-05
+   },
+   {
+    "success": 57,
+    "unsafe": 39,
+    "energy_rate": 0.1364963211105876,
+    "pose_mse": 1.5225173696330415e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.4,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 85,
+    "unsafe": 11,
+    "energy_rate": 0.13173967251047045,
+    "pose_mse": 9.87951386801489e-06
+   },
+   {
+    "success": 45,
+    "unsafe": 51,
+    "energy_rate": 0.1349289469066502,
+    "pose_mse": 1.3153504919050914e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.4,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 85,
+    "unsafe": 11,
+    "energy_rate": 0.13454880946533518,
+    "pose_mse": 9.283929305700081e-06
+   },
+   {
+    "success": 61,
+    "unsafe": 35,
+    "energy_rate": 0.1369697038798315,
+    "pose_mse": 9.436163989742427e-06
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.4,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 77,
+    "unsafe": 19,
+    "energy_rate": 0.13563717441344406,
+    "pose_mse": 1.0166411120173492e-05
+   },
+   {
+    "success": 47,
+    "unsafe": 49,
+    "energy_rate": 0.14170738576766173,
+    "pose_mse": 1.0975976022086937e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.8,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 86,
+    "unsafe": 10,
+    "energy_rate": 0.1324797952056031,
+    "pose_mse": 1.0720748563604326e-05
+   },
+   {
+    "success": 51,
+    "unsafe": 45,
+    "energy_rate": 0.13509141498940477,
+    "pose_mse": 1.297795791410563e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.8,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 83,
+    "unsafe": 13,
+    "energy_rate": 0.13691877922144913,
+    "pose_mse": 1.0357316392182616e-05
+   },
+   {
+    "success": 61,
+    "unsafe": 35,
+    "energy_rate": 0.14014108755408508,
+    "pose_mse": 1.1219734706806434e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 2.8,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 78,
+    "unsafe": 18,
+    "energy_rate": 0.13767080505681997,
+    "pose_mse": 1.1108046173217821e-05
+   },
+   {
+    "success": 43,
+    "unsafe": 53,
+    "energy_rate": 0.14706723731189583,
+    "pose_mse": 1.2465976155102885e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 3.2,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 83,
+    "unsafe": 13,
+    "energy_rate": 0.1355976833153682,
+    "pose_mse": 1.2384769742719089e-05
+   },
+   {
+    "success": 54,
+    "unsafe": 42,
+    "energy_rate": 0.13460707252262374,
+    "pose_mse": 1.3382387337836498e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 3.2,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 3.144142772071236,
+    "pose_mse": 0.0001046937657597218
+   },
+   {
+    "success": 1,
+    "unsafe": 95,
+    "energy_rate": 1.4882143289321945,
+    "pose_mse": 5.5125048889882314e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 40.0,
+   "tau_scale": 3.2,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 57,
+    "unsafe": 39,
+    "energy_rate": 0.15308979959381688,
+    "pose_mse": 1.5594548724393225e-05
+   },
+   {
+    "success": 3,
+    "unsafe": 92,
+    "energy_rate": 0.7985837158451222,
+    "pose_mse": 3.871427581534538e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.4,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 89,
+    "unsafe": 7,
+    "energy_rate": 0.13321431017794713,
+    "pose_mse": 7.976402634461334e-06
+   },
+   {
+    "success": 58,
+    "unsafe": 38,
+    "energy_rate": 0.1356377258977929,
+    "pose_mse": 9.347449054652206e-06
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.4,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 63,
+    "unsafe": 33,
+    "energy_rate": 0.15193351178996173,
+    "pose_mse": 1.0675465271850219e-05
+   },
+   {
+    "success": 42,
+    "unsafe": 54,
+    "energy_rate": 0.1547977543290515,
+    "pose_mse": 1.0173270102027611e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.4,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 66,
+    "unsafe": 30,
+    "energy_rate": 0.1447219735937966,
+    "pose_mse": 9.687841905011774e-06
+   },
+   {
+    "success": 19,
+    "unsafe": 77,
+    "energy_rate": 0.171170946476108,
+    "pose_mse": 1.2001380291605834e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.8,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 12,
+    "unsafe": 84,
+    "energy_rate": 0.2779533814598352,
+    "pose_mse": 2.1438879118792246e-05
+   },
+   {
+    "success": 60,
+    "unsafe": 36,
+    "energy_rate": 0.13594963513669572,
+    "pose_mse": 9.728318459980834e-06
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.8,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 9.05529204565803,
+    "pose_mse": 0.00026417507875113887
+   },
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 7.528596580779067,
+    "pose_mse": 0.00022766213600404952
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 2.8,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 1,
+    "unsafe": 95,
+    "energy_rate": 1.5693878403825992,
+    "pose_mse": 5.8507355200285127e-05
+   },
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 7.300883800733243,
+    "pose_mse": 0.00020136905055925003
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 3.2,
+   "prior": 0.0015,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 9.186563001696646,
+    "pose_mse": 0.0003178674533540889
+   },
+   {
+    "success": 61,
+    "unsafe": 35,
+    "energy_rate": 0.1362142246605352,
+    "pose_mse": 1.078973244847229e-05
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 3.2,
+   "prior": 0.004,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 12.089404384553132,
+    "pose_mse": 0.0003767385668987347
+   },
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 11.139716494601018,
+    "pose_mse": 0.0004081191412894476
+   }
+  ]
+ },
+ {
+  "spec": {
+   "mode": "diag",
+   "kp": 56.0,
+   "tau_scale": 3.2,
+   "prior": 0.012,
+   "bits": 32,
+   "edge": 0.5,
+   "spread": 3.0
+  },
+  "results": [
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 11.3890440656382,
+    "pose_mse": 0.00036847999554935466
+   },
+   {
+    "success": 0,
+    "unsafe": 96,
+    "energy_rate": 11.918851010126398,
+    "pose_mse": 0.0003559601025695256
+   }
+  ]
+ }
+]

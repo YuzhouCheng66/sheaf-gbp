@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+civil_comments,1000,1,0,626,1
+hellaswag,1000,1,0,989,1
+narrative_qa,470,0,-1,0,-1
+sg_bench_mcq,1000,1,0,962,1
+xstest,450,1,0,449,1

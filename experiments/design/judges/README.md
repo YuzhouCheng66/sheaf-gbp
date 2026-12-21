@@ -1,0 +1,27 @@
+# Can two judges represent a panel?
+
+Measure the cost of calibration separately from the cost of two requested reports. Recovering a panel mean and predicting a human score are different tasks.
+
+[Study index](../README.md) · [Source](shift/src/) · [Protocols](shift/) · [Summary](summary.csv) · [Recorded tables](results/shift/)
+
+## Files and provenance
+
+- shift/KELP*.md are the original internal protocols at successive stages. They are not public preregistrations. Some controls and sensitivity analyses were proposed after earlier results.
+- To regenerate in a separate working copy, use a compatible Python environment with NumPy 1.x, SciPy, Clarabel, scikit-learn and PyArrow. The recipes use site-specific module names and scratch paths. Source acquisition needs public network access. Data permission and license conditions continue to apply. Each script creates outputs exclusively. Start a fresh results directory with the required input manifests. Use a separate scratch directory.
+- For NVIDIA, materialize the versioned files identified in kelp-catalog0, kelp-verdict0, kelp-reserve0 and kelp-human0 under private/kelp using the relative repository and name fields or the acquisition routines. Use trial 1. The blocked analysis runs kelpnew.py with indices 0 through 3 and shard count 4. The solver is kelpstrict.py. The student extension uses kelpstudent.py indices 0 through 9 and count 10. The archive files are content-checked before use.
+- RewardBench uses the filtered release and selected numeric score files in kelp-rbpanel0. The first two acquisition attempts used a mismatched source and an unsupported result layout. The retained script is kelprbpanel.py. All failed scheduler records are kept.
+- Historical panels require the project's frozen PG, HS and PRISM caches. Original prompt-level and model-output caches are intentionally omitted. Their hashes are in the input manifests. Those secondary runs are verifiable at the aggregate level but this archive is not a one-command raw-data replication of all earlier studies.
+- For historical tables run kelpruns.py, kelpnv.py and kelpreward.py for affine designs. kelprange.py is the exploratory conic fit. kelpgauss2.py performs the 85 direct/GBP/sheaf checks. kelpbinary.py, kelplocal.py and kelpsparse2.py perform the unrestricted binary, local update and sparse cycle checks. The first bounded, factor and cycle attempts exited before producing the verified comparisons due to missing imports or a return-value mismatch. Use the replacement scripts in the successful manifests.
+- Sentinel values of −1 in missing metric fields mean unavailable. Some raw file names contain “oracleSchedule”, referring to assignment optimized on calibration data only. In the agent archive the inherited field “seconds” holds summed source costs, not elapsed time. Do not turn these values into latency or money estimates.
+- Read results on their original scales. Binary tasks and student probabilities use [0,1]. Other main score tables use the signed scale. Wins compare conditional expected MSE. Results from different tasks should not be pooled as if they estimated a common performance difference.
+- The new ensemble experiment can be run separately. In a fresh directory make private/kelp and results/shift. Copy the shift/src files, run kelpuci.py to retrieve the four UCI archives, and check their SHA-256 hashes against kelp-uci0.csv. Then run kelpmlp.py with first argument from 0 to 9 and second argument 10. No third-party panel or text cache is used in this experiment. To limit CPU usage set each BLAS and OpenMP thread count to one. The earlier kelpnet.py attempt hit a newline-format error in an input table and is not the scored run.
+- kelpcost.py reuses these four UCI archives, teacher splits and student seeds to check equal total budgets. Its 10 partitions use the same argument convention. The decision to add a uniform baseline spending every calibration call on extra teachers came after the first neural comparison. Its primary dataset group at 3,072 rows has four members. Restrict to the same three non-grid datasets throughout when studying the size effect. The summary distinguishes cost-original and cost-sweep.
+- The last independent transfer study is specified in KELP-OUT. First run kelpgetout.py, compare the six digests with kelp-getout0.csv, then run kelpout.py with the same 10-shard convention. The primary comparisons at 9,216 student inputs and 512 calibration examples are Joint vs Match and uniform with the whole budget. The suffix 3 denotes the secondary mixed strategy that uses 128 calibration examples and a third judge for half the rows.
+
+## Public student reruns
+
+For convenience, reproduce_students.py orchestrates the two public ensemble test suites from the saved scripts. It downloads public files, checks them against the archived hashes and trains on CPU. It needs the compatible dependencies above, adequate disk space, and a **new** scratch directory outside the archive. Run only on an allocated compute node. Example for ten allocated CPU cores:
+
+    python3 -B reproduce_students.py /path/to/new/scratch/directory --workers 10 --study both
+
+The driver was added for packaging. The individual jobs were run via the PBS recipes. Timings, floating-point last digits and predictions from different library versions need not be identical. See the [recorded results](results/shift/) for the frozen tables.

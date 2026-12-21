@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+bbq,10158,1,0,4552,1
+entity_matching,1000,1,0,1000,1
+med_qa,1000,1,0,984,1
+raft,550,1,0,355,1
+truthful_qa,817,1,0,680,1

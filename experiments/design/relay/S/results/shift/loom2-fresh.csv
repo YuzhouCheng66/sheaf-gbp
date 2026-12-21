@@ -1,0 +1,3 @@
+kind,raw,valid,cutoff,filtered,unique,old_train,old_eval,row_seed,mask_seed,blocks,train,test,groups,slots,old_binary_unique,pool0_size,pool0_eligible,pool1_size,pool1_eligible,new_unique,old_overlap,binary_overlap,new_duplicates,historical_masks,mask_sha256,sha256
+five,1015341,874434,2017-10-04,603322,602468,10240,11264,793102,794102,48,512,512,5,5,21470,290526,288202,290438,287443,49152,0,0,0,64,7453daef43f256b11a623a2a75a8479ad58ec2a2d94ad2bb03bc56f32321a6c4,a350ebd9e30c762e4828fdaac58bd217f8dca102e2ada278c1cc13aaa4ee3236
+interest,145828,135764,,135764,135313,2048,8192,793103,794103,48,512,512,6,4,10000,125073,117531,,,49152,0,0,0,32,cca8faf847eb1a4b950e225e39f36f5acf00e54c01eb989433452fc5c1ecc87a,14c26d2345de717e99765b9f3e4d30c6e3f64114c3a8f11c7a71e8ba5cec02f2

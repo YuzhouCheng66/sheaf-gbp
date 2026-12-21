@@ -1,0 +1,4 @@
+file,source,sha256,size
+private/loom2/kmnist-train-imgs.npz,https://codh.rois.ac.jp/kmnist/dataset/kmnist/kmnist-train-imgs.npz,11d69e17c8fd294905864aef177fd10c2185e5a3655f4da03d72ea5a64c17a72,18384171
+private/loom2/kmnist-test-imgs.npz,https://codh.rois.ac.jp/kmnist/dataset/kmnist/kmnist-test-imgs.npz,692d824896bec8f3c357ebf7a0fe904ed67ac632ce953d0b58f7fbef7bb27d87,3079479
+private/loom2/cifar-10-binary.tar.gz,https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz,c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd,170052171

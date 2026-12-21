@@ -1,0 +1,2 @@
+# Testing perturbation bounds after a review request
+At each of four multiplicative deviations (.02, .10, .25, .45) draw 40 cases with d=8, 8 leaves and four scalar relays. Randomly rotate the prior perturbation and the 64x64 stacked noise perturbation independently. Log the realized guarantee relative to a computable upper bound, and include the deterministic adverse corner. These checks test implementation and conservatism. They are not estimated drift radii for the recordings.

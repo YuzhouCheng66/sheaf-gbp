@@ -1,6 +1,10 @@
 # Relative evidence across agents
 
-**New study** · [When should agents share a key?](relay/README.md) covers 5,672 new question groups, two prompt orders, a fixed reader and an archived expert. The [cross-domain overview](relay/DOMAINS.zh-CN.md) compares results, runtime and resource units from the earlier reports.
+**[Eight main experiment tracks](MAINLINE.md)** · [中文导览](MAINLINE.zh-CN.md) · [Offline checks](check_mainline.py)
+
+This page preserves the earlier relative-score, verification and retrieval studies.
+
+**Two-hop study** · [When should agents share a key?](relay/README.md) covers 5,672 new question groups, two prompt orders, a fixed reader and an archived expert. The [cross-domain overview](relay/DOMAINS.zh-CN.md) compares results, runtime and resource units from the earlier reports.
 
 [中文速览](README.zh-CN.md) · [Mapping project](../README.md#sheaf-gbp) · [Reproduction guide](audits/README.md) · [Historical comparison register](audits/archive/data/families.csv)
 

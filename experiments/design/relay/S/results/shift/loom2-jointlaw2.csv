@@ -1,0 +1,7 @@
+kind,mode,policy,conditioned,mse,share
+kmnist,independent,static,0,0.08848814217585832,0.4666
+kmnist,independent,preview,0,0.08804530153266316,0.4666
+kmnist,coupled,static,0,0.0900248732551751,0.4666
+kmnist,coupled,static,1,0.08788049780957119,0.4666
+kmnist,coupled,preview,0,0.08962738812007627,0.4666
+kmnist,coupled,preview,1,0.08771095011804643,0.4666

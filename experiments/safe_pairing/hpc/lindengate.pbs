@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N ry_ligate
+#PBS -l select=1:ncpus=10:mem=30gb:cpu_type=icelake
+#PBS -l walltime=00:28:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/lindengate.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/private/fc/pa:$PWD/private/fc/pkg:$PWD/shift/src:$PWD/private/hs/pkg:$PWD/private/ov/vendor/pkg:$PWD/private/shift/sk311:$PWD/private/shift/deps311:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/linden-gatecode.sha256
+pids=()
+for i in {0..5};do
+ (python3 -Bu shift/src/lindengate.py "$i")& pids+=($!)
+done
+for p in "${pids[@]}";do wait "$p";done
+sha256sum results/shift/linden-aligned0.csv results/shift/linden-gate0.csv results/shift/linden-gate1.csv results/shift/linden-gate2.csv results/shift/linden-gate3.csv results/shift/linden-gate4.csv results/shift/linden-gate5.csv >results/shift/linden-gateout.sha256
+sha256sum --quiet -c results/shift/linden-gateout.sha256

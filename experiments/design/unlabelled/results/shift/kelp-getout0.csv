@@ -1,0 +1,7 @@
+k,url,n,d,h,ok,state
+0,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary/a9a,24947,123,f5d5ffd8d865ff41328e7ee043e4b020816914ff6843ff15b98905ddbedce906,1,ok
+1,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary/ijcnn1.bz2,49990,22,450dee8470b168e47b9fae1fc160396b8a809c675737837fce3acd51dcdc0481,1,ok
+2,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary/covtype.libsvm.binary.bz2,581012,54,fbcdd4f2ab981b598f2d9688860b20556b515770b1ed1b5629178e889cc4e89d,1,ok
+3,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary/skin_nonskin,51433,3,914f83d1578d63fe84c27465d2e6a49a0442e95c5bf7cf824fed3ace3a81b10a,1,ok
+4,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary/w8a,34704,300,6a9fa8fd5f524303240a5db07d4b3d4a51e8b7b4b20a914105d8e3e8c81640f2,1,ok
+5,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass/Sensorless,58509,48,03f5c17167d8954bdb2c52d75edd10aed5bdc36dd5a79d30f11afda8353976dd,1,ok

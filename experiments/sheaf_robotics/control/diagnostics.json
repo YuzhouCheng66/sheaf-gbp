@@ -1,0 +1,469 @@
+{
+  "reference_max_abs": 2.384185791015625e-07,
+  "cases": {
+    "main": {
+      "rank": {
+        "least_row": 0.06947529224699937,
+        "max_row": 0.4930605081986303,
+        "least_conditional_variance": 2.090485933833948e-08,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 1.8884893648873913e-13,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.6653345369377348e-16
+        },
+        "edge_count": 24,
+        "tree_rounds": 8,
+        "max_reference_force": 3.03448083392905
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.999255896644585,
+          "radius": 0.8528999181433032,
+          "calibration_error": 0.001890944542873953
+        },
+        "tree": {
+          "gain_norm": 0.9992558966445845,
+          "radius": 0.8528999181433031,
+          "calibration_error": 0.0018909445428738029
+        },
+        "local": {
+          "gain_norm": 1.0994183992119444,
+          "radius": 0.832733882378373,
+          "calibration_error": 0.32690424635255244
+        },
+        "raw": {
+          "gain_norm": 1.2537246132452968,
+          "radius": 0.8068787662364761,
+          "calibration_error": 0.39433948231137644
+        },
+        "diag": {
+          "gain_norm": 1.1171139829664398,
+          "radius": 0.7763600380558863,
+          "calibration_error": 0.4088499009866781
+        },
+        "directed": {
+          "gain_norm": 1.0626257776988104,
+          "radius": 0.8317490397288254,
+          "calibration_error": 0.17435385090025826
+        },
+        "full": {
+          "gain_norm": 1.072071371664462,
+          "radius": 0.7747886439442324,
+          "calibration_error": 0.36151665991235343
+        },
+        "local_team": {
+          "gain_norm": 1.0389143900387103,
+          "radius": 0.8530598818157905,
+          "calibration_error": 0.1775794976796821
+        }
+      }
+    },
+    "gust": {
+      "rank": {
+        "least_row": 0.056716674587413564,
+        "max_row": 0.5563383729640606,
+        "least_conditional_variance": 4.498907021517258e-08,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 4.50195436485501e-14,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.6653345369377348e-16
+        },
+        "edge_count": 24,
+        "tree_rounds": 8,
+        "max_reference_force": 3.03448083392905
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.998029603328971,
+          "radius": 0.8528790913918324,
+          "calibration_error": 0.005337755304991347
+        },
+        "tree": {
+          "gain_norm": 0.9980296033289706,
+          "radius": 0.8528790913918328,
+          "calibration_error": 0.005337755304991247
+        },
+        "local": {
+          "gain_norm": 0.8845348297318153,
+          "radius": 0.8275855667179745,
+          "calibration_error": 0.512380066687145
+        },
+        "raw": {
+          "gain_norm": 1.2364712257210542,
+          "radius": 0.8065374794521203,
+          "calibration_error": 0.4386290107892242
+        },
+        "diag": {
+          "gain_norm": 0.8614840905224876,
+          "radius": 0.7661058316735796,
+          "calibration_error": 0.5802852717685301
+        },
+        "directed": {
+          "gain_norm": 1.0997658452864552,
+          "radius": 0.8321686898724129,
+          "calibration_error": 0.3031401228117928
+        },
+        "full": {
+          "gain_norm": 0.9460083067929703,
+          "radius": 0.7702978528127867,
+          "calibration_error": 0.5114448410315593
+        },
+        "local_team": {
+          "gain_norm": 1.0331835134771974,
+          "radius": 0.8527167008589236,
+          "calibration_error": 0.36138654676050586
+        }
+      }
+    },
+    "handles8": {
+      "rank": {
+        "least_row": 0.09980081253484803,
+        "max_row": 1.0722141240290073,
+        "least_conditional_variance": 3.635891882189025e-08,
+        "rankone_residual": {
+          "couple": 2.220446049250313e-16,
+          "factor": 1.0458300891968975e-13,
+          "densewire": 2.220446049250313e-16,
+          "near": 2.220446049250313e-16
+        },
+        "edge_count": 10,
+        "tree_rounds": 10,
+        "max_reference_force": 4.817058236811292
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.9993290220426364,
+          "radius": 0.8528921302027551,
+          "calibration_error": 0.00547456591333216
+        },
+        "tree": {
+          "gain_norm": 0.9993290220426366,
+          "radius": 0.8528921302027551,
+          "calibration_error": 0.005474565913332229
+        },
+        "local": {
+          "gain_norm": 1.165558808049622,
+          "radius": 0.8331927728551914,
+          "calibration_error": 0.5237749294048748
+        },
+        "raw": {
+          "gain_norm": 1.335276478403076,
+          "radius": 0.8083198463757455,
+          "calibration_error": 0.5715553932731099
+        },
+        "diag": {
+          "gain_norm": 0.9769919803052645,
+          "radius": 0.7685470106371146,
+          "calibration_error": 0.7076677379781942
+        },
+        "directed": {
+          "gain_norm": 1.105848961425533,
+          "radius": 0.8328625005869883,
+          "calibration_error": 0.3143369747099045
+        },
+        "full": {
+          "gain_norm": 1.0377143785110023,
+          "radius": 0.7701528832724267,
+          "calibration_error": 0.6388704120536159
+        },
+        "local_team": {
+          "gain_norm": 1.0589276500317806,
+          "radius": 0.8527606641343262,
+          "calibration_error": 0.4200822049628419
+        }
+      }
+    },
+    "handles10": {
+      "rank": {
+        "least_row": 0.026363225285459903,
+        "max_row": 0.8194210164095519,
+        "least_conditional_variance": 6.4106810737141915e-09,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 6.612765890423589e-14,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.1102230246251565e-16
+        },
+        "edge_count": 16,
+        "tree_rounds": 8,
+        "max_reference_force": 4.069155946100318
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.9988774329203984,
+          "radius": 0.8528983842932564,
+          "calibration_error": 0.0019238833056129008
+        },
+        "tree": {
+          "gain_norm": 0.9988774329203984,
+          "radius": 0.8528983842932557,
+          "calibration_error": 0.001923883305612899
+        },
+        "local": {
+          "gain_norm": 1.104533065430379,
+          "radius": 0.8328097460855103,
+          "calibration_error": 0.3501952576486452
+        },
+        "raw": {
+          "gain_norm": 1.2509722344034648,
+          "radius": 0.8066427583636913,
+          "calibration_error": 0.4266311226317113
+        },
+        "diag": {
+          "gain_norm": 1.0515477247820573,
+          "radius": 0.7739160820338157,
+          "calibration_error": 0.4917277909737061
+        },
+        "directed": {
+          "gain_norm": 1.0764706686518872,
+          "radius": 0.8321439112506512,
+          "calibration_error": 0.22337327007964636
+        },
+        "full": {
+          "gain_norm": 1.0409336722935298,
+          "radius": 0.773312296766976,
+          "calibration_error": 0.435015494454998
+        },
+        "local_team": {
+          "gain_norm": 1.0437627324718044,
+          "radius": 0.8532231154188772,
+          "calibration_error": 0.18624053147243308
+        }
+      }
+    },
+    "handles16": {
+      "rank": {
+        "least_row": 0.013290412783201346,
+        "max_row": 0.4088237886692196,
+        "least_conditional_variance": 7.110409481525544e-10,
+        "rankone_residual": {
+          "couple": 1.6653345369377348e-16,
+          "factor": 2.6756374893466273e-13,
+          "densewire": 1.6653345369377348e-16,
+          "near": 1.1102230246251565e-16
+        },
+        "edge_count": 52,
+        "tree_rounds": 6,
+        "max_reference_force": 2.886392882525251
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.999606810174786,
+          "radius": 0.8529026586425444,
+          "calibration_error": 0.001817650777378503
+        },
+        "tree": {
+          "gain_norm": 0.9996068101747861,
+          "radius": 0.8529026586425446,
+          "calibration_error": 0.001817650777378021
+        },
+        "local": {
+          "gain_norm": 1.2035107867731265,
+          "radius": 0.8340585085040484,
+          "calibration_error": 0.47851550515491403
+        },
+        "raw": {
+          "gain_norm": 1.398186561191586,
+          "radius": 0.8320717049588576,
+          "calibration_error": 0.5371125695008364
+        },
+        "diag": {
+          "gain_norm": 1.3498003064058763,
+          "radius": 1.0445345928289114,
+          "calibration_error": 0.6288858828267061
+        },
+        "directed": {
+          "gain_norm": 1.06249689524921,
+          "radius": 0.8320399992089813,
+          "calibration_error": 0.14419943814494895
+        },
+        "full": {
+          "gain_norm": 1.1190149137390641,
+          "radius": 0.7757114270694296,
+          "calibration_error": 0.39076153319465434
+        },
+        "local_team": {
+          "gain_norm": 1.0314207011903207,
+          "radius": 0.8531510088159102,
+          "calibration_error": 0.17170270300711954
+        }
+      }
+    },
+    "radius60": {
+      "rank": {
+        "least_row": 0.056716674587413564,
+        "max_row": 0.5563383729640606,
+        "least_conditional_variance": 4.498907021517258e-08,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 4.50195436485501e-14,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.6653345369377348e-16
+        },
+        "edge_count": 32,
+        "tree_rounds": 6,
+        "max_reference_force": 3.03448083392905
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.9980296033289708,
+          "radius": 0.8528790913918326,
+          "calibration_error": 0.005337755304991589
+        },
+        "tree": {
+          "gain_norm": 0.9980296033289706,
+          "radius": 0.8528790913918328,
+          "calibration_error": 0.005337755304991247
+        },
+        "local": {
+          "gain_norm": 0.8845348297318153,
+          "radius": 0.8275855667179745,
+          "calibration_error": 0.512380066687145
+        },
+        "raw": {
+          "gain_norm": 1.2404577722428232,
+          "radius": 0.8066194174811653,
+          "calibration_error": 0.5036720980567705
+        },
+        "diag": {
+          "gain_norm": 0.9769491056168771,
+          "radius": 0.7710084328525499,
+          "calibration_error": 0.5875265851480803
+        },
+        "directed": {
+          "gain_norm": 1.052158886602925,
+          "radius": 0.8319736007506142,
+          "calibration_error": 0.18609166528440937
+        },
+        "full": {
+          "gain_norm": 0.9781331295497716,
+          "radius": 0.7717832642832408,
+          "calibration_error": 0.48189039738368256
+        },
+        "local_team": {
+          "gain_norm": 1.0331835134771974,
+          "radius": 0.8527167008589236,
+          "calibration_error": 0.36138654676050586
+        }
+      }
+    },
+    "shared": {
+      "rank": {
+        "least_row": 0.025984338285738415,
+        "max_row": 0.5232730363263755,
+        "least_conditional_variance": 1.6672414063137453e-09,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 1.9984014443252818e-13,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.1102230246251565e-16
+        },
+        "edge_count": 24,
+        "tree_rounds": 8,
+        "max_reference_force": 3.03448083392905
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.9992674019430389,
+          "radius": 0.8529006369696038,
+          "calibration_error": 0.0014971600342192986
+        },
+        "tree": {
+          "gain_norm": 0.9992674019430384,
+          "radius": 0.8529006369696035,
+          "calibration_error": 0.001497160034219059
+        },
+        "local": {
+          "gain_norm": 0.8909512042754477,
+          "radius": 0.8276530454258446,
+          "calibration_error": 0.4884959056834773
+        },
+        "raw": {
+          "gain_norm": 1.2370016119876612,
+          "radius": 0.8065251187971278,
+          "calibration_error": 0.4153101230871192
+        },
+        "diag": {
+          "gain_norm": 0.889179750539597,
+          "radius": 0.7669014294552715,
+          "calibration_error": 0.5471387161958294
+        },
+        "directed": {
+          "gain_norm": 1.1013098255477405,
+          "radius": 0.8322020812565345,
+          "calibration_error": 0.2784053882497719
+        },
+        "full": {
+          "gain_norm": 0.9569486801893423,
+          "radius": 0.7702567824438614,
+          "calibration_error": 0.48108577586889223
+        },
+        "local_team": {
+          "gain_norm": 1.0505211747601784,
+          "radius": 0.8530147692842929,
+          "calibration_error": 0.16324711376098297
+        }
+      }
+    },
+    "wide": {
+      "rank": {
+        "least_row": 0.00684214178981991,
+        "max_row": 0.2619891704547991,
+        "least_conditional_variance": 1.3258961734554778e-09,
+        "rankone_residual": {
+          "couple": 1.1102230246251565e-16,
+          "factor": 2.0095036745715333e-14,
+          "densewire": 1.1102230246251565e-16,
+          "near": 1.1102230246251565e-16
+        },
+        "edge_count": 24,
+        "tree_rounds": 8,
+        "max_reference_force": 3.03448083392905
+      },
+      "linear": {
+        "couple": {
+          "gain_norm": 0.9938380436689619,
+          "radius": 0.8528092322927637,
+          "calibration_error": 0.009467948002278664
+        },
+        "tree": {
+          "gain_norm": 0.9938380436689617,
+          "radius": 0.8528092322927652,
+          "calibration_error": 0.00946794800227869
+        },
+        "local": {
+          "gain_norm": 0.6373427792272802,
+          "radius": 0.8112335836822194,
+          "calibration_error": 0.5874011198925113
+        },
+        "raw": {
+          "gain_norm": 1.1765709517692933,
+          "radius": 0.8051841876354756,
+          "calibration_error": 0.3657740742604407
+        },
+        "diag": {
+          "gain_norm": 0.5341475579756283,
+          "radius": 0.7139816152185359,
+          "calibration_error": 0.6503236931755001
+        },
+        "directed": {
+          "gain_norm": 1.0373028585035158,
+          "radius": 0.8306519697930107,
+          "calibration_error": 0.31878935765270056
+        },
+        "full": {
+          "gain_norm": 0.6551304990616582,
+          "radius": 0.745158681888468,
+          "calibration_error": 0.5803091106107894
+        },
+        "local_team": {
+          "gain_norm": 0.8184907422810277,
+          "radius": 0.8496373158727443,
+          "calibration_error": 0.4070981359161944
+        }
+      }
+    }
+  }
+}

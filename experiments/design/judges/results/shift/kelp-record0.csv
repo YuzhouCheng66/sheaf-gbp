@@ -1,0 +1,17 @@
+block,file,rows,missing,invalid,ok
+0,benchmark/judge_results/CohereLabs_c4ai-command-r7b-12-2024/trial1.json,2406,0,19,2387
+0,benchmark/judge_results/MaziyarPanahi_calme-3.2-instruct-78b/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen2.5-32B-Instruct/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen2.5-72B-Instruct/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen2.5-7B-Instruct/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen3-14B/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen3-30B-A3B-Instruct-2507/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/Qwen_Qwen3-4B-Instruct-2507/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/ai21labs_AI21-Jamba-Mini-1.7/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/claude-sonnet-4/trial1.json,2406,0,171,2235
+0,benchmark/judge_results/deepseek-ai_DeepSeek-Coder-V2-Lite-Instruct/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/gemini_gemini-2.0-flash-lite/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/gemini_gemini-2.0-flash/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/gemini_gemini-2.5-flash-lite/trial1.json,2406,0,0,2406
+0,benchmark/judge_results/google_gemma-2-2b-it/trial1.json,2489,0,0,2406
+0,benchmark/judge_results/google_gemma-3-12b-it/trial1.json,2406,0,0,2406

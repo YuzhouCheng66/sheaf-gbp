@@ -1,6 +1,26 @@
 # YulinExperiments
 
-[**New two-hop experiments**](experiments/relay/README.md) · [中文结论](experiments/relay/README.zh-CN.md) · [跨领域对照](experiments/relay/DOMAINS.zh-CN.md)
+**[GBP and Sheaf GBP experiments](experiments/MAINLINE.md)** · **[中文实验导览](experiments/MAINLINE.zh-CN.md)** · [Offline checks](experiments/check_mainline.py)
+
+Which observations should we buy, how should we route them and what must each receiver see? The eight tracks compare predictive error, runtime and communication or query cost. Start with the [results and limitations](experiments/MAINLINE.md#results-at-a-glance).
+
+| Research question | Experiments |
+|---|---|
+| When is Gaussian inference sufficient? | [Binary and Gaussian trees](experiments/gbp_trees/) · [Residual spectrum](experiments/spectrum/) |
+| Can fewer observations support prediction? | [Questionnaires and benchmarks](experiments/short_forms/) · [Models and agents](experiments/ml_agents/) |
+| Where does communication constrain recovery? | [Rewiring and MPNNs](experiments/graph_rewiring/) · [Sheaf robotics and six views](experiments/sheaf_robotics/) |
+| Which measurement policy is worth its cost? | [14 supporting studies](experiments/design/) · [Two-objective pairing](experiments/safe_pairing/) |
+
+For a first offline check, use Python 3.11+ from the repository root. The full command also needs NumPy.
+
+~~~sh
+python3 -B experiments/check_mainline.py --track graph_rewiring
+python3 -B experiments/check_mainline.py
+~~~
+
+## Earlier experiments
+
+[**Two-hop experiments**](experiments/relay/README.md) · [中文结论](experiments/relay/README.zh-CN.md) · [跨领域对照](experiments/relay/DOMAINS.zh-CN.md)
 
 In the 1,536-question confirmation panel, the local joint model recovered 1,415 gold pairs. Consulting an archived expert on 400 questions raised this to 1,492, matching the count for always using the expert. An ordinary Gaussian readout with transformed observations was competitive. The experiments distinguish measured latency from estimated expert costs.
 

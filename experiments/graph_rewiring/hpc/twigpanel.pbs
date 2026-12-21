@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N ry_twpanel
+#PBS -l select=1:ncpus=8:mem=24gb:cpu_type=icelake
+#PBS -l walltime=00:15:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/twigpanel.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/shift/src:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/twig-panelcode.sha256
+sha256sum --quiet -c shift/twig-input.sha256
+pids=()
+for ((i=0;i<8;i++));do python3 -Bu shift/src/twigpanel.py panel "$i" 8 & pids+=($!);done
+fail=0
+for p in "${pids[@]}";do wait "$p" || fail=1; done
+test "$fail" = 0
+sha256sum results/shift/twig-panel0.csv results/shift/twig-panel1.csv results/shift/twig-panel2.csv results/shift/twig-panel3.csv results/shift/twig-panel4.csv results/shift/twig-panel5.csv results/shift/twig-panel6.csv results/shift/twig-panel7.csv >results/shift/twig-panelout.sha256
+sha256sum --quiet -c results/shift/twig-panelout.sha256

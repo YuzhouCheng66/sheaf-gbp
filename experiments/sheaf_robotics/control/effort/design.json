@@ -1,0 +1,2288 @@
+{
+  "main": {
+    "selected_objective_trace": [
+      0.0036774694911496657,
+      0.003589735931994401,
+      0.0035473846531362497,
+      0.0035473846531362497
+    ],
+    "noise_objective_trace": [
+      2.5086763643099056e-05,
+      1.9583390237158518e-05,
+      1.9583390237158518e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 7.328866317726391,
+        "expected_correction_noise_squared": 0.041099528179680274,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "pair": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 7.226493265469271,
+        "expected_correction_noise_squared": 0.04048162861615747,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.883951185839465,
+        "expected_correction_noise_squared": 0.05666292101870424,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.675815445017999,
+        "expected_correction_noise_squared": 0.05649096414027664,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 8.33541087348095,
+        "expected_correction_noise_squared": 0.03133342437945363,
+        "bits_per_tick": 96,
+        "max_wrench_error": 5.551115123125783e-17
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "expected_correction_squared": 4.315576588727691,
+        "expected_correction_noise_squared": 0.10290753717013383,
+        "bits_per_tick": 192,
+        "max_wrench_error": 2.220446049250313e-16
+      }
+    }
+  },
+  "gust": {
+    "selected_objective_trace": [
+      0.004440996302365384,
+      0.004308664347359261,
+      0.004294267654947132,
+      0.004294267654947132
+    ],
+    "noise_objective_trace": [
+      7.136404007340933e-05,
+      5.500639546334961e-05,
+      5.500639546334961e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 8.763498776217954,
+        "expected_correction_noise_squared": 0.11739187149907232,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "pair": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 8.62986216990612,
+        "expected_correction_noise_squared": 0.11536875408248584,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 7.105594083784614,
+        "expected_correction_noise_squared": 0.1617810717134604,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 6.870828247915411,
+        "expected_correction_noise_squared": 0.16583916444816996,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 9.733357966278703,
+        "expected_correction_noise_squared": 0.08801023274135937,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "expected_correction_squared": 5.253529692944578,
+        "expected_correction_noise_squared": 0.24010180437289472,
+        "bits_per_tick": 192,
+        "max_wrench_error": 3.469446951953614e-16
+      }
+    }
+  },
+  "handles8": {
+    "selected_objective_trace": [
+      0.01486281876915695,
+      0.011576960940481097,
+      0.011576960940481097
+    ],
+    "noise_objective_trace": [
+      0.00010877933368417562,
+      0.00010873248548373346,
+      0.00010873248548373346
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "expected_correction_squared": 25.49219283872966,
+        "expected_correction_noise_squared": 0.1751987990634514,
+        "bits_per_tick": 64,
+        "max_wrench_error": 2.220446049250313e-16
+      },
+      "pair": {
+        "support": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "expected_correction_squared": 25.867820756026795,
+        "expected_correction_noise_squared": 0.17434835067075247,
+        "bits_per_tick": 64,
+        "max_wrench_error": 2.220446049250313e-16
+      },
+      "joint": {
+        "support": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "expected_correction_squared": 23.78051003065112,
+        "expected_correction_noise_squared": 0.20449595829603748,
+        "bits_per_tick": 64,
+        "max_wrench_error": 2.220446049250313e-16
+      },
+      "selected": {
+        "support": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ],
+        "expected_correction_squared": 18.523137504769753,
+        "expected_correction_noise_squared": 0.5063078360138284,
+        "bits_per_tick": 64,
+        "max_wrench_error": 2.220446049250313e-16
+      },
+      "noise": {
+        "support": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            5
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "expected_correction_squared": 27.526633295225572,
+        "expected_correction_noise_squared": 0.17397197677397352,
+        "bits_per_tick": 64,
+        "max_wrench_error": 3.3306690738754696e-16
+      },
+      "two": {
+        "support": [
+          [
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "expected_correction_squared": 10.509451908305142,
+        "expected_correction_noise_squared": 0.5301964661284723,
+        "bits_per_tick": 112,
+        "max_wrench_error": 6.661338147750939e-16
+      }
+    }
+  },
+  "handles10": {
+    "selected_objective_trace": [
+      0.009874715883373138,
+      0.008689326170600304,
+      0.008454888831539954,
+      0.008454888831539954
+    ],
+    "noise_objective_trace": [
+      5.545006860230045e-05,
+      5.169479312732053e-05,
+      5.169479312732053e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ]
+        ],
+        "expected_correction_squared": 19.9673408358781,
+        "expected_correction_noise_squared": 0.08958430671921155,
+        "bits_per_tick": 80,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "pair": {
+        "support": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ]
+        ],
+        "expected_correction_squared": 19.552210965677798,
+        "expected_correction_noise_squared": 0.08915726762415337,
+        "bits_per_tick": 80,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ]
+        ],
+        "expected_correction_squared": 15.79954541339702,
+        "expected_correction_noise_squared": 0.2179660789418387,
+        "bits_per_tick": 80,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            1
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            9
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 13.527822130463926,
+        "expected_correction_noise_squared": 0.23919190664645015,
+        "bits_per_tick": 80,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            7
+          ]
+        ],
+        "expected_correction_squared": 21.102027042759723,
+        "expected_correction_noise_squared": 0.08271166900371285,
+        "bits_per_tick": 80,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "expected_correction_squared": 9.727132674283022,
+        "expected_correction_noise_squared": 0.35818643064057454,
+        "bits_per_tick": 144,
+        "max_wrench_error": 4.440892098500626e-16
+      }
+    }
+  },
+  "handles16": {
+    "selected_objective_trace": [
+      0.004565449403576907,
+      0.0039114721491673955,
+      0.0036053995203398624,
+      0.0035794725271358872
+    ],
+    "noise_objective_trace": [
+      2.5890008723618888e-05,
+      2.1300263030799787e-05,
+      2.1300263030799787e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            8
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            0
+          ],
+          [
+            7
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "expected_correction_squared": 7.661221038018646,
+        "expected_correction_noise_squared": 0.04226369786693323,
+        "bits_per_tick": 128,
+        "max_wrench_error": 5.551115123125783e-17
+      },
+      "pair": {
+        "support": [
+          [
+            8
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            0
+          ],
+          [
+            7
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "expected_correction_squared": 7.57989036424902,
+        "expected_correction_noise_squared": 0.04193130882671249,
+        "bits_per_tick": 128,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            8
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            0
+          ],
+          [
+            7
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "expected_correction_squared": 7.3047190457230515,
+        "expected_correction_noise_squared": 0.04640367519114296,
+        "bits_per_tick": 128,
+        "max_wrench_error": 5.551115123125783e-17
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            15
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "expected_correction_squared": 5.72715604341742,
+        "expected_correction_noise_squared": 0.07568700403413127,
+        "bits_per_tick": 128,
+        "max_wrench_error": 5.551115123125783e-17
+      },
+      "noise": {
+        "support": [
+          [
+            8
+          ],
+          [
+            4
+          ],
+          [
+            0
+          ],
+          [
+            10
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            15
+          ],
+          [
+            14
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "expected_correction_squared": 8.78081542578003,
+        "expected_correction_noise_squared": 0.03408042084927966,
+        "bits_per_tick": 128,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "expected_correction_squared": 4.019818304976701,
+        "expected_correction_noise_squared": 0.0570641809989124,
+        "bits_per_tick": 256,
+        "max_wrench_error": 2.7755575615628914e-16
+      }
+    }
+  },
+  "radius60": {
+    "selected_objective_trace": [
+      0.003408145790523667,
+      0.003029332546895431,
+      0.0029945953620406675,
+      0.0029945953620406675
+    ],
+    "noise_objective_trace": [
+      5.6983971396315755e-05,
+      4.143681631426685e-05,
+      4.143681631426685e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 6.143031710686721,
+        "expected_correction_noise_squared": 0.09383807368550673,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "pair": {
+        "support": [
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 6.120334740325774,
+        "expected_correction_noise_squared": 0.09202458588266858,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.453033264837867,
+        "expected_correction_noise_squared": 0.11284655208924123,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            1
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            4
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 4.791352579265068,
+        "expected_correction_noise_squared": 0.09714403199198435,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            5
+          ],
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 7.185979798474215,
+        "expected_correction_noise_squared": 0.06629890610282696,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "expected_correction_squared": 4.030802104771447,
+        "expected_correction_noise_squared": 0.09805420764824949,
+        "bits_per_tick": 192,
+        "max_wrench_error": 1.6653345369377348e-16
+      }
+    }
+  },
+  "shared": {
+    "selected_objective_trace": [
+      0.004528262309787012,
+      0.003950134270126399,
+      0.003828781114285461,
+      0.003828781114285461
+    ],
+    "noise_objective_trace": [
+      5.642011663657651e-05,
+      3.7817938757360456e-05,
+      3.576594254026634e-05,
+      3.576594254026634e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 8.572103555097092,
+        "expected_correction_noise_squared": 0.10271751343202372,
+        "bits_per_tick": 96,
+        "max_wrench_error": 2.220446049250313e-16
+      },
+      "pair": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 8.590290303223561,
+        "expected_correction_noise_squared": 0.10156161042758874,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 7.245219695659219,
+        "expected_correction_noise_squared": 0.14626422903035724,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            2
+          ],
+          [
+            10
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ]
+        ],
+        "expected_correction_squared": 6.126049782856738,
+        "expected_correction_noise_squared": 0.2571154401835507,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ]
+        ],
+        "expected_correction_squared": 15.313803666927,
+        "expected_correction_noise_squared": 0.057225508064426146,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ]
+        ],
+        "expected_correction_squared": 4.806429272028341,
+        "expected_correction_noise_squared": 0.31092937176487967,
+        "bits_per_tick": 192,
+        "max_wrench_error": 2.498001805406602e-16
+      }
+    }
+  },
+  "wide": {
+    "selected_objective_trace": [
+      0.003176184809453301,
+      0.0029487387445033438,
+      0.0029087783806431237,
+      0.0028805430334027243
+    ],
+    "noise_objective_trace": [
+      9.361678668020837e-05,
+      7.688868437173729e-05,
+      7.688868437173729e-05
+    ],
+    "modes": {
+      "original": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.585468969562635,
+        "expected_correction_noise_squared": 0.16180729687347262,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "pair": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.5622002053833475,
+        "expected_correction_noise_squared": 0.15144119459782024,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "joint": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ],
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.081895695125282,
+        "expected_correction_noise_squared": 0.17507328573163916,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "selected": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [
+            4
+          ],
+          [
+            9
+          ],
+          [
+            2
+          ],
+          [
+            9
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 4.608868853444359,
+        "expected_correction_noise_squared": 0.16638280415425516,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "noise": {
+        "support": [
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            3
+          ],
+          [
+            9
+          ],
+          [
+            3
+          ],
+          [
+            11
+          ],
+          [
+            11
+          ],
+          [
+            9
+          ],
+          [
+            8
+          ]
+        ],
+        "expected_correction_squared": 5.359035500389845,
+        "expected_correction_noise_squared": 0.12302189499477965,
+        "bits_per_tick": 96,
+        "max_wrench_error": 1.1102230246251565e-16
+      },
+      "two": {
+        "support": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "expected_correction_squared": 3.834565001516495,
+        "expected_correction_noise_squared": 0.23302700288397446,
+        "bits_per_tick": 192,
+        "max_wrench_error": 2.7755575615628914e-16
+      }
+    }
+  }
+}

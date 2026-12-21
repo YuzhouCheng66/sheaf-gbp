@@ -1,0 +1,1782 @@
+{
+  "calibration": [
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.125,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 88,
+          "unsafe": 8,
+          "energy_rate": 0.13657087260504772,
+          "pose_mse": 9.139344802803476e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.14405326066602575,
+          "pose_mse": 9.321321789526136e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.25,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 87,
+          "unsafe": 9,
+          "energy_rate": 0.14084992054135184,
+          "pose_mse": 8.881132255746241e-06
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.1507810569118028,
+          "pose_mse": 8.89723294759934e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 91,
+          "unsafe": 5,
+          "energy_rate": 0.14995247938857212,
+          "pose_mse": 8.157631570566937e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.16633292582597262,
+          "pose_mse": 7.925923702061259e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.75,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 88,
+          "unsafe": 8,
+          "energy_rate": 0.15442241164977535,
+          "pose_mse": 8.296098962023355e-06
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.17997189089926613,
+          "pose_mse": 8.41698965677944e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.0,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 89,
+          "unsafe": 7,
+          "energy_rate": 0.15939939655126398,
+          "pose_mse": 7.98054905864139e-06
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.18919628979030398,
+          "pose_mse": 8.368938030627115e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.5,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 81,
+          "unsafe": 15,
+          "energy_rate": 0.18060757073951197,
+          "pose_mse": 8.432480403467744e-06
+        },
+        {
+          "success": 55,
+          "unsafe": 41,
+          "energy_rate": 0.20736513522817127,
+          "pose_mse": 9.304364083466401e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 2.0,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.22226749515080768,
+          "pose_mse": 1.0260314091539922e-05
+        },
+        {
+          "success": 44,
+          "unsafe": 52,
+          "energy_rate": 0.23991462349166462,
+          "pose_mse": 1.007490249283811e-05
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "gaussian"
+      },
+      "results": [
+        {
+          "success": 25,
+          "unsafe": 71,
+          "energy_rate": 0.369056493476641,
+          "pose_mse": 1.6930980914280576e-05
+        },
+        {
+          "success": 26,
+          "unsafe": 70,
+          "energy_rate": 0.38860292223873866,
+          "pose_mse": 1.3923699667061823e-05
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.125,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 87,
+          "unsafe": 9,
+          "energy_rate": 0.1356086965914269,
+          "pose_mse": 9.460347609262903e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.14137916490811622,
+          "pose_mse": 9.659269615781314e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.25,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 89,
+          "unsafe": 7,
+          "energy_rate": 0.1384212847245038,
+          "pose_mse": 8.870170739999465e-06
+        },
+        {
+          "success": 69,
+          "unsafe": 27,
+          "energy_rate": 0.14572759571870245,
+          "pose_mse": 9.170261842209558e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.1457960350934035,
+          "pose_mse": 8.494962200606069e-06
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.15798657854503326,
+          "pose_mse": 8.737136803489035e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.75,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 87,
+          "unsafe": 9,
+          "energy_rate": 0.152429544100415,
+          "pose_mse": 8.788117154037952e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.16944362248923892,
+          "pose_mse": 8.298609572448696e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.0,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 89,
+          "unsafe": 7,
+          "energy_rate": 0.15715784060909274,
+          "pose_mse": 8.376855623804427e-06
+        },
+        {
+          "success": 66,
+          "unsafe": 30,
+          "energy_rate": 0.18363735043142734,
+          "pose_mse": 8.532813848373842e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.5,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 80,
+          "unsafe": 16,
+          "energy_rate": 0.1546891597070628,
+          "pose_mse": 9.202977027742635e-06
+        },
+        {
+          "success": 62,
+          "unsafe": 34,
+          "energy_rate": 0.2049007987614958,
+          "pose_mse": 8.74675125490254e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 2.0,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 83,
+          "unsafe": 13,
+          "energy_rate": 0.14891326962177645,
+          "pose_mse": 9.03996865454906e-06
+        },
+        {
+          "success": 52,
+          "unsafe": 44,
+          "energy_rate": 0.2108445637793397,
+          "pose_mse": 9.955888528962908e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "results": [
+        {
+          "success": 86,
+          "unsafe": 10,
+          "energy_rate": 0.14309275349870207,
+          "pose_mse": 8.234456973973462e-06
+        },
+        {
+          "success": 37,
+          "unsafe": 59,
+          "energy_rate": 0.18434087994936366,
+          "pose_mse": 1.1549204760729608e-05
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.125,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 88,
+          "unsafe": 8,
+          "energy_rate": 0.1346739224389413,
+          "pose_mse": 9.357523450613211e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.14064991339953656,
+          "pose_mse": 9.624633790287137e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.25,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 88,
+          "unsafe": 8,
+          "energy_rate": 0.1365390957752722,
+          "pose_mse": 9.142460084522944e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.14400478327543786,
+          "pose_mse": 9.32661384671251e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 87,
+          "unsafe": 9,
+          "energy_rate": 0.1407920329283832,
+          "pose_mse": 8.883447742240298e-06
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.15033458149709403,
+          "pose_mse": 8.863080001019067e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.75,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.14563266124029117,
+          "pose_mse": 8.169730521122094e-06
+        },
+        {
+          "success": 63,
+          "unsafe": 33,
+          "energy_rate": 0.15833534515894696,
+          "pose_mse": 9.094745412043957e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.0,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.1500545372395307,
+          "pose_mse": 8.30465938058119e-06
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.16619288967617696,
+          "pose_mse": 8.038413067660871e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 1.5,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.15608046792341762,
+          "pose_mse": 8.162317360977349e-06
+        },
+        {
+          "success": 69,
+          "unsafe": 27,
+          "energy_rate": 0.18021499988313536,
+          "pose_mse": 8.274420487135353e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 2.0,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 86,
+          "unsafe": 10,
+          "energy_rate": 0.1629751160891497,
+          "pose_mse": 8.065618921967313e-06
+        },
+        {
+          "success": 63,
+          "unsafe": 33,
+          "energy_rate": 0.19129488667434366,
+          "pose_mse": 8.6220456117843e-06
+        }
+      ]
+    },
+    {
+      "spec": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "rise"
+      },
+      "results": [
+        {
+          "success": 80,
+          "unsafe": 16,
+          "energy_rate": 0.19132848467426491,
+          "pose_mse": 8.82852742978893e-06
+        },
+        {
+          "success": 56,
+          "unsafe": 40,
+          "energy_rate": 0.21864453800084446,
+          "pose_mse": 9.491035640593303e-06
+        }
+      ]
+    }
+  ],
+  "n": 128,
+  "seeds": [
+    61922491,
+    61922513,
+    61922521
+  ],
+  "columns": [
+    "ticks",
+    "contact",
+    "success",
+    "force_energy",
+    "saturation",
+    "pose_sse",
+    "wire_bits",
+    "packets"
+  ],
+  "panels": {
+    "main": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 50.12917289898639,
+        "tau_scale": 2.270714314523396,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "gust": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "handles8": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "handles10": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 53.254834450434956,
+        "tau_scale": 2.3404358813908748,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "handles16": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 41.48761837898202,
+        "tau_scale": 2.0657439072667207,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "radius60": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "shared": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    },
+    "wide": {
+      "single4": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree_same": {
+        "mode": "tree",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single32_same": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "dense2": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "dense2_gaussian": {
+        "mode": "densewire",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 0.5,
+        "coding": "gaussian"
+      },
+      "shared_axis": {
+        "mode": "shared_axis",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "pca": {
+        "mode": "pca",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "diagonal": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "normalized": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "single8": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "tree": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "raw": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0,
+        "coding": "tread"
+      },
+      "local_team": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0,
+        "coding": "tread"
+      }
+    }
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "batch": 192,
+  "seed_rule": "seeds[shard] + 1019 * panel_index",
+  "seeds": [
+    77490371,
+    77490523,
+    77490649
+  ],
+  "panels": [
+    {
+      "name": "main",
+      "n": 12,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.001,
+      "ratio": 3.0,
+      "force_noise": 0.03,
+      "force_bias": 0.009,
+      "gain": 0.03,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "name": "gust",
+      "n": 12,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.0016,
+      "ratio": 4.0,
+      "force_noise": 0.04,
+      "force_bias": 0.015,
+      "gain": 0.04,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.2,
+      "rotation": 0.0
+    },
+    {
+      "name": "handles8",
+      "n": 8,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.001,
+      "ratio": 3.0,
+      "force_noise": 0.03,
+      "force_bias": 0.009,
+      "gain": 0.03,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "name": "handles10",
+      "n": 10,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.001,
+      "ratio": 3.0,
+      "force_noise": 0.03,
+      "force_bias": 0.009,
+      "gain": 0.03,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "name": "handles16",
+      "n": 16,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.001,
+      "ratio": 3.0,
+      "force_noise": 0.03,
+      "force_bias": 0.009,
+      "gain": 0.03,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "name": "radius60",
+      "n": 12,
+      "gap": 0.72,
+      "radius": 0.6,
+      "noise": 0.0016,
+      "ratio": 4.0,
+      "force_noise": 0.04,
+      "force_bias": 0.015,
+      "gain": 0.04,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 0.2,
+      "rotation": 0.0
+    },
+    {
+      "name": "shared",
+      "n": 12,
+      "gap": 0.72,
+      "radius": 0.4,
+      "noise": 0.0016,
+      "ratio": 4.0,
+      "force_noise": 0.03,
+      "force_bias": 0.009,
+      "gain": 0.03,
+      "initial": 1.0,
+      "corr": 0.55,
+      "shared": 0.65,
+      "pulse": 0.0,
+      "rotation": 0.61
+    },
+    {
+      "name": "wide",
+      "n": 12,
+      "gap": 0.736,
+      "radius": 0.4,
+      "noise": 0.0028,
+      "ratio": 5.0,
+      "force_noise": 0.09,
+      "force_bias": 0.02,
+      "gain": 0.07,
+      "initial": 1.0,
+      "corr": 0.0,
+      "shared": 0.0,
+      "pulse": 1.1,
+      "rotation": 1.1
+    }
+  ],
+  "columns": [
+    "ticks",
+    "contact",
+    "success",
+    "force_energy",
+    "saturation",
+    "pose_sse",
+    "wire_bits",
+    "packets"
+  ],
+  "policies": {
+    "couple": {
+      "mode": "couple",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "local_team": {
+      "mode": "local_team",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.0015,
+      "bits": 32,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "tree": {
+      "mode": "tree",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 32,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "raw": {
+      "mode": "raw",
+      "kp": 40.0,
+      "tau_scale": 2.4,
+      "prior": 0.012,
+      "bits": 32,
+      "edge": 0.1,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "diag": {
+      "mode": "diag",
+      "kp": 56.0,
+      "tau_scale": 2.4,
+      "prior": 0.0015,
+      "bits": 32,
+      "edge": 0.5,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "local": {
+      "mode": "local",
+      "kp": 40.0,
+      "tau_scale": 2.8,
+      "prior": 0.004,
+      "bits": 32,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "directed": {
+      "mode": "directed",
+      "kp": 40.0,
+      "tau_scale": 2.8,
+      "prior": 0.004,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "full": {
+      "mode": "full",
+      "kp": 56.0,
+      "tau_scale": 2.4,
+      "prior": 0.0015,
+      "bits": 32,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "densewire": {
+      "mode": "densewire",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.004,
+      "bits": 4,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "couple4": {
+      "mode": "couple",
+      "kp": 56.0,
+      "tau_scale": 2.4,
+      "prior": 0.004,
+      "bits": 4,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "dense4": {
+      "mode": "densewire",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 2,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "open": {
+      "mode": "open",
+      "kp": 40.0,
+      "tau_scale": 1.5,
+      "prior": 0.006,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "matched": {
+      "mode": "factor",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "float": {
+      "mode": "couple",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 32,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "near": {
+      "mode": "near",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "missing": {
+      "mode": "missing",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "yawblind": {
+      "mode": "yawblind",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "naive": {
+      "mode": "uncalibrated",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "sensor": {
+      "mode": "sensor",
+      "kp": 40.0,
+      "tau_scale": 2.8,
+      "prior": 0.004,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "axis": {
+      "mode": "common",
+      "kp": 40.0,
+      "tau_scale": 2.8,
+      "prior": 0.004,
+      "bits": 8,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "full4": {
+      "mode": "full",
+      "kp": 56.0,
+      "tau_scale": 2.4,
+      "prior": 0.0015,
+      "bits": 4,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "tread"
+    },
+    "dense4rise": {
+      "mode": "densewire",
+      "kp": 40.0,
+      "tau_scale": 3.2,
+      "prior": 0.012,
+      "bits": 2,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "rise"
+    },
+    "couple4rise": {
+      "mode": "couple",
+      "kp": 56.0,
+      "tau_scale": 2.4,
+      "prior": 0.004,
+      "bits": 4,
+      "edge": 1.0,
+      "spread": 3.0,
+      "coding": "rise"
+    }
+  },
+  "tuning": {
+    "couple": {
+      "spec": {
+        "mode": "couple",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 91,
+          "unsafe": 5,
+          "energy_rate": 0.15633806580175683,
+          "pose_mse": 1.0766612510172619e-05
+        },
+        {
+          "success": 73,
+          "unsafe": 23,
+          "energy_rate": 0.18452520723742483,
+          "pose_mse": 9.951572988005149e-06
+        }
+      ],
+      "count": 72
+    },
+    "local_team": {
+      "spec": {
+        "mode": "local_team",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 89,
+          "unsafe": 7,
+          "energy_rate": 0.1408289177096078,
+          "pose_mse": 1.123174880950584e-05
+        },
+        {
+          "success": 67,
+          "unsafe": 29,
+          "energy_rate": 0.14385406731145609,
+          "pose_mse": 1.0200954677435728e-05
+        }
+      ],
+      "count": 72
+    },
+    "tree": {
+      "spec": {
+        "mode": "tree",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 91,
+          "unsafe": 5,
+          "energy_rate": 0.13601197056828185,
+          "pose_mse": 1.0704140738416158e-05
+        },
+        {
+          "success": 73,
+          "unsafe": 23,
+          "energy_rate": 0.13981308959496455,
+          "pose_mse": 9.610340143942742e-06
+        }
+      ],
+      "count": 72
+    },
+    "raw": {
+      "spec": {
+        "mode": "raw",
+        "kp": 40.0,
+        "tau_scale": 2.4,
+        "prior": 0.012,
+        "bits": 32,
+        "edge": 0.1,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 88,
+          "unsafe": 8,
+          "energy_rate": 0.13192572424849372,
+          "pose_mse": 9.72189407637309e-06
+        },
+        {
+          "success": 70,
+          "unsafe": 26,
+          "energy_rate": 0.13544954898119518,
+          "pose_mse": 1.0126918219838117e-05
+        }
+      ],
+      "count": 216
+    },
+    "diag": {
+      "spec": {
+        "mode": "diag",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 0.5,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 89,
+          "unsafe": 7,
+          "energy_rate": 0.13321431017794713,
+          "pose_mse": 7.976402634461334e-06
+        },
+        {
+          "success": 58,
+          "unsafe": 38,
+          "energy_rate": 0.1356377258977929,
+          "pose_mse": 9.347449054652206e-06
+        }
+      ],
+      "count": 216
+    },
+    "local": {
+      "spec": {
+        "mode": "local",
+        "kp": 40.0,
+        "tau_scale": 2.8,
+        "prior": 0.004,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 83,
+          "unsafe": 13,
+          "energy_rate": 0.13504282402219503,
+          "pose_mse": 1.080610962146874e-05
+        },
+        {
+          "success": 53,
+          "unsafe": 43,
+          "energy_rate": 0.13803795763634874,
+          "pose_mse": 1.218907054058287e-05
+        }
+      ],
+      "count": 72
+    },
+    "directed": {
+      "spec": {
+        "mode": "directed",
+        "kp": 40.0,
+        "tau_scale": 2.8,
+        "prior": 0.004,
+        "bits": 8,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 86,
+          "unsafe": 10,
+          "energy_rate": 0.1343777485509944,
+          "pose_mse": 1.0408631039459237e-05
+        },
+        {
+          "success": 68,
+          "unsafe": 28,
+          "energy_rate": 0.1360053533377793,
+          "pose_mse": 9.994591340386463e-06
+        }
+      ],
+      "count": 72
+    },
+    "full": {
+      "spec": {
+        "mode": "full",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.0015,
+        "bits": 32,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.13308298901336432,
+          "pose_mse": 7.749724911717237e-06
+        },
+        {
+          "success": 63,
+          "unsafe": 33,
+          "energy_rate": 0.13508320696352652,
+          "pose_mse": 8.544508689165938e-06
+        }
+      ],
+      "count": 72
+    },
+    "densewire": {
+      "spec": {
+        "mode": "densewire",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 90,
+          "unsafe": 6,
+          "energy_rate": 0.154338245441606,
+          "pose_mse": 1.0953274989524886e-05
+        },
+        {
+          "success": 74,
+          "unsafe": 22,
+          "energy_rate": 0.1755520866306579,
+          "pose_mse": 9.852205406746674e-06
+        }
+      ],
+      "count": 72
+    },
+    "couple4": {
+      "spec": {
+        "mode": "couple",
+        "kp": 56.0,
+        "tau_scale": 2.4,
+        "prior": 0.004,
+        "bits": 4,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 92,
+          "unsafe": 4,
+          "energy_rate": 0.15651756750425005,
+          "pose_mse": 7.40351932430419e-06
+        },
+        {
+          "success": 71,
+          "unsafe": 25,
+          "energy_rate": 0.1839105368566519,
+          "pose_mse": 7.188441326453874e-06
+        }
+      ],
+      "count": 72
+    },
+    "dense4": {
+      "spec": {
+        "mode": "densewire",
+        "kp": 40.0,
+        "tau_scale": 3.2,
+        "prior": 0.012,
+        "bits": 2,
+        "edge": 1.0,
+        "spread": 3.0
+      },
+      "results": [
+        {
+          "success": 85,
+          "unsafe": 11,
+          "energy_rate": 0.13874833920753174,
+          "pose_mse": 1.2397715757738726e-05
+        },
+        {
+          "success": 62,
+          "unsafe": 34,
+          "energy_rate": 0.14592138258749332,
+          "pose_mse": 1.2310873299641018e-05
+        }
+      ],
+      "count": 72
+    }
+  }
+}

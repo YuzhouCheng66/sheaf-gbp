@@ -1,0 +1,3 @@
+url,rows,sha256,file,dupes,testunique
+https://gaussianprocess.org/gpml/data/sarcos_inv.mat,44484,b8a249733253ba6097372fedee7696833fcf30de42037d5b4a7227f21a6d1d97,private/branch/sarcos_inv.mat,4428,4449
+https://gaussianprocess.org/gpml/data/sarcos_inv_test.mat,4449,161a59b5c3b4f4b404584323f181607b2acbe620eb134dc720760dc3f38f5cec,private/branch/sarcos_inv_test.mat,4428,4449

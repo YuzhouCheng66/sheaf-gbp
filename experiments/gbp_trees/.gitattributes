@@ -1,0 +1,3 @@
+# Preserve original protocol and program byte digests, including their whitespace.
+shift/CROWN-REPLICA.md whitespace=-blank-at-eol
+shift/src/crownproj.py whitespace=-blank-at-eof

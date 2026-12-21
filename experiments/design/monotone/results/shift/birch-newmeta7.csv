@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+cnn_dm,1000,0,-1,0,-1
+imdb,1000,1,0,977,1
+natural_questions,1000,1,0,1000,0
+sgxs_test,200,0,-1,0,-1
+xsum,1000,1,0,1000,0

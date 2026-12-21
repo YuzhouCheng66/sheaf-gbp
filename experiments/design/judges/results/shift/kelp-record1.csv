@@ -1,0 +1,17 @@
+block,file,rows,missing,invalid,ok
+1,benchmark/judge_results/google_gemma-3-1b-it/trial1.json,2406,0,4,2402
+1,benchmark/judge_results/google_gemma-3-27b-it/trial1.json,2489,0,1,2405
+1,benchmark/judge_results/gpt-4.1-mini/trial1.json,2406,0,12,2394
+1,benchmark/judge_results/gpt-4.1/trial1.json,2406,0,7,2399
+1,benchmark/judge_results/gpt-4.5/trial1.json,2406,0,18,2388
+1,benchmark/judge_results/gpt-4/trial1.json,2406,0,22,2384
+1,benchmark/judge_results/gpt-4o-mini/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/gpt-4o/trial1.json,2406,0,4,2402
+1,benchmark/judge_results/gpt-5-chat/trial1.json,2406,0,57,2349
+1,benchmark/judge_results/jondurbin_bagel-34b-v0.2/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/jondurbin_bagel-dpo-8x7b-v0.2/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/meta-llama_Llama-3.3-70B-Instruct/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/meta-llama_Meta-Llama-3-70B-Instruct/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/meta-llama_Meta-Llama-3-8B-Instruct/trial1.json,2406,0,0,2406
+1,benchmark/judge_results/meta_llama-3.1-405b-instruct/trial1.json,2489,0,0,2406
+1,benchmark/judge_results/meta_llama-3.1-70b-instruct/trial1.json,2489,0,0,2406

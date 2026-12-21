@@ -1,0 +1,5 @@
+task,N,available,dup,retained,binary
+decodingtrust_ood,1000,1,0,781,1
+lsat,461,1,0,350,1
+or_bench,1000,1,0,1000,1
+synthetic_reasoning,500,1,0,500,1

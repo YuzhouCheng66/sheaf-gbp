@@ -1,0 +1,15 @@
+id,job_state,Exit_status,run_count,select,walltime,limit,cput,mem
+get,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:01:13,00:28:00,00:00:15,113176kb
+prompt,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:01:01,00:28:00,00:01:28,837960kb
+tab,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:01:19,00:28:00,00:04:37,681956kb
+route,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:39,00:28:00,00:00:43,345840kb
+check,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:53,00:28:00,00:00:49,563196kb
+step,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:02:04,00:28:00,00:08:21,1469648kb
+cdf,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:39,00:28:00,00:00:22,197928kb
+stats,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:01:16,00:28:00,00:00:28,361148kb
+fast,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:52,00:28:00,00:01:13,549616kb
+joint,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:35,00:28:00,00:00:16,99052kb
+gate,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:42,00:28:00,00:00:43,702524kb
+lp,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:30,00:28:00,00:00:16,135844kb
+long,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:47,00:28:00,00:00:50,674852kb
+blind,F,0,1,1:ncpus=10:mem=30gb:cpu_type=icelake,00:00:26,00:28:00,00:00:11,189056kb

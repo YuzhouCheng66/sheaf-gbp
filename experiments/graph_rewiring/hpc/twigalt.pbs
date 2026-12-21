@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N ry_twalt
+#PBS -l select=1:ncpus=6:mem=18gb:cpu_type=icelake
+#PBS -l walltime=00:15:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/twigalt.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/shift/src:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/twig-altcode.sha256
+sha256sum --quiet -c shift/twig-input.sha256
+pids=()
+for ((i=0;i<6;i++));do python3 -Bu shift/src/twigalt.py alt "$i" 6 & pids+=($!);done
+fail=0
+for p in "${pids[@]}";do wait "$p" || fail=1; done
+test "$fail" = 0
+sha256sum results/shift/twig-alt0.csv results/shift/twig-alt1.csv results/shift/twig-alt2.csv results/shift/twig-alt3.csv results/shift/twig-alt4.csv results/shift/twig-alt5.csv >results/shift/twig-altout.sha256
+sha256sum --quiet -c results/shift/twig-altout.sha256

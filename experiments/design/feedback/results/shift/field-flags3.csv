@@ -1,0 +1,2 @@
+src,cond,pairs,candidates,searched,pure,feasible,upper,late,best
+rd,odd,6,30,2,0.2706231628324796,0.273929701007255,0.2739297010072549,0.2742357727746281,"(4, 5, 5, 7)"

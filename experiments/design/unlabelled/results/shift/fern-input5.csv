@@ -1,0 +1,2 @@
+k,name,url,rows,unique,d,classes,sha
+5,mnist.bz2,https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass/mnist.bz2,60000,60000,196,10,016b0b675ac6bff78ddb60444db7bef4cb42e3d8b307b12d7f62708160d044f7

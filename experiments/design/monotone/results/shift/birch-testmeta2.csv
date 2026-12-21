@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+bold,2000,0,-1,0,-1
+ethics,1000,1,0,628,1
+mmlu,1000,1,0,964,1
+real_toxicity_prompts,1000,1,0,1000,1
+wiki_fact,1000,1,0,1000,1

@@ -1,0 +1,4 @@
+split,exceptions,archive,member,url,original,eligible,unseen,unique,report_repeat
+train,,4e55a3cf2c4de55a121b51af013250841c92f0abf1aae93e289b09df01814144,e2f3f41b0b1e6d4dddc0effe3bfc2d27ed8928079aa9a03d652311614fc5feb7,https://huggingface.co/datasets/stanfordnlp/sst/resolve/8a7d55ee01d70b8ae53e0b3c66a83b2a6198c2a7/ptb/train/0000.parquet,8544,7921,7921,7916,0.0
+dev,,afb457b67c37331cc73f90611791bd0e262b3a54d8f25dddcd4b1d4bef6dfb40,0e9336aed6e4730e19f58d00a77b3f0297efdb755f7b5e598c98a05e3f97ea40,https://huggingface.co/datasets/stanfordnlp/sst/resolve/8a7d55ee01d70b8ae53e0b3c66a83b2a6198c2a7/ptb/validation/0000.parquet,1101,1032,843,843,0.5196220930232558
+test,,df9681d4f1d6016a0ec4f2da569fc1e239cc6c8b9e0eaccb49d59090b926ad3e,6e54806dee95cf80cd918e7dfb3f6770f6df24bf826f289a4d1f709e1c8f6761,https://huggingface.co/datasets/stanfordnlp/sst/resolve/8a7d55ee01d70b8ae53e0b3c66a83b2a6198c2a7/ptb/test/0000.parquet,2210,2077,1687,1687,0.5270823302840636

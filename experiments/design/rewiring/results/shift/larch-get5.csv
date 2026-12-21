@@ -1,0 +1,3 @@
+j,task,file,url,bytes,sha
+5,electricity,metadata.json,https://huggingface.co/datasets/Tabrepo/tabrepo/resolve/0889d0cec8a962f6df44454b4d9b994ac3c9c5d2/2023_11_14/model_predictions/electricity/0/metadata.json,39843,04687959dc39630883f5f50b0cf93f1b0307f6cdc2dd078672a52d6952ce42a5
+5,electricity,pred-test.dat,https://huggingface.co/datasets/Tabrepo/tabrepo/resolve/0889d0cec8a962f6df44454b4d9b994ac3c9c5d2/2023_11_14/model_predictions/electricity/0/pred-test.dat,27735840,a23759e50b855266a2e993ae2c4bf2cb48c108bfc2a5bfcc2a93f749a942f3da

@@ -1,0 +1,17 @@
+block,file,rows,missing,invalid,ok
+2,benchmark/judge_results/meta_llama-3.1-8b-instruct/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/meta_llama-3.2-1b-instruct/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/meta_llama-3.2-3b-instruct/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/meta_llama-4-maverick-17b-128e-instruct/trial1.json,2489,0,1,2405
+2,benchmark/judge_results/meta_llama-4-scout-17b-16e-instruct/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/microsoft_Phi-3.5-MoE-instruct/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/microsoft_Phi-4-mini-instruct/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/microsoft_Phi-mini-MoE-instruct/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/mistralai_Devstral-Small-2507/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/mistralai_Ministral-8B-Instruct-2410/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/mistralai_Mistral-Large-Instruct-2407/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/mistralai_Mixtral-8x7B-Instruct-v0.1/trial1.json,2406,0,0,2406
+2,benchmark/judge_results/mistralai_mixtral-8x22b-instruct-v0.1/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/nv-mistralai_mistral-nemo-12b-instruct/trial1.json,2489,0,0,2406
+2,benchmark/judge_results/nvidia_llama-3.1-nemotron-70b-instruct/trial1.json,2489,0,4,2402
+2,benchmark/judge_results/nvidia_llama-3.1-nemotron-nano-8b-v1/trial1.json,2489,0,0,2406

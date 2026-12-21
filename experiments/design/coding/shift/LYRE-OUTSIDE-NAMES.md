@@ -1,0 +1,1 @@
+Archive headers seen before any of these test fits. SML first file is named NEW-DATA-1.T15.txt. Keep all prospectively recorded numerical indices. Jena columns 11 and 12 mean density and wind speed, not wind and maximum wind as first described. Archive identifiers and source hashes are fixed at acquisition.

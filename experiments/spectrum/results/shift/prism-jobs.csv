@@ -1,0 +1,15 @@
+Job_Name,job_state,Exit_status,run_count,select,walltime,limit,cput,mem
+ry_prismtau,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:02:37,00:20:00,00:00:29,836680kb
+ry_prismextra,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:58,00:10:00,00:00:15,600732kb
+ry_prismpanel,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:01:16,00:09:00,00:00:23,202440kb
+ry_prismpre,F,0,1,2:ncpus=8:mpiprocs=8:mem=24gb:cpu_type=rome,00:01:10,00:07:00,00:01:11,3475960kb
+ry_prismtree,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:40,00:08:00,00:00:15,51096kb
+ry_prismtest,F,0,1,2:ncpus=12:mpiprocs=12:mem=36gb:cpu_type=rome,00:01:10,00:10:00,00:05:54,5757928kb
+ry_prismfield,F,0,1,2:ncpus=12:mpiprocs=12:mem=36gb:cpu_type=rome,00:01:11,00:12:00,00:01:59,5294436kb
+ry_prismstrong,F,0,1,2:ncpus=8:mpiprocs=8:mem=24gb:cpu_type=rome,00:01:14,00:10:00,00:01:12,3334128kb
+ry_prismgate,F,0,1,2:ncpus=12:mpiprocs=12:mem=36gb:cpu_type=rome,00:01:10,00:12:00,00:02:00,5330852kb
+ry_prismstar,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:41,00:06:00,00:00:15,190584kb
+ry_prismangles,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:40,00:06:00,00:00:16,50200kb
+ry_prismweak,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:39,00:08:00,00:00:16,44452kb
+ry_prismstable,F,0,1,2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome,00:00:50,00:08:00,00:00:21,44496kb
+ry_prismprobe,F,0,1,2:ncpus=8:mpiprocs=8:mem=24gb:cpu_type=rome,00:01:07,00:10:00,00:03:36,3497440kb

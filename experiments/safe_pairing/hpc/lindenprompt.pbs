@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N ry_liprompt
+#PBS -l select=1:ncpus=10:mem=30gb:cpu_type=icelake
+#PBS -l walltime=00:28:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/lindenprompt.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/private/fc/pa:$PWD/private/fc/pkg:$PWD/shift/src:$PWD/private/hs/pkg:$PWD/private/ov/vendor/pkg:$PWD/private/shift/sk311:$PWD/private/shift/deps311:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/linden-promptcode.sha256
+export LINDEN_SO="$TMPDIR/linden.so"
+g++ -std=c++17 -O3 -fPIC -shared shift/src/linden.cpp shift/src/lindenbase.cpp -o "$LINDEN_SO"
+pids=()
+for i in {0..7};do
+ ( python3 -Bu shift/src/lindenrun.py prompt "$i" 8 ) & pids+=($!)
+done
+for p in "${pids[@]}";do wait "$p";done
+sha256sum results/shift/linden-prompt0.csv results/shift/linden-promptmeta0.csv results/shift/linden-prompt1.csv results/shift/linden-promptmeta1.csv results/shift/linden-prompt2.csv results/shift/linden-promptmeta2.csv results/shift/linden-prompt3.csv results/shift/linden-promptmeta3.csv results/shift/linden-prompt4.csv results/shift/linden-promptmeta4.csv results/shift/linden-prompt5.csv results/shift/linden-promptmeta5.csv results/shift/linden-prompt6.csv results/shift/linden-promptmeta6.csv results/shift/linden-prompt7.csv results/shift/linden-promptmeta7.csv >results/shift/linden-promptout.sha256
+sha256sum --quiet -c results/shift/linden-promptout.sha256

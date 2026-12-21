@@ -1,0 +1,5 @@
+# Secondary engineering analysis
+
+Keep all linear choices fixed. Train a nonlinear quantization-aware encoder and decoder for each of no bit, width bit, task bit, and the same late task bit on the all-target task. Freeze 3 seeds, prefix loss across both widths for unknown width and width-specific training given the width bit. Exact same pairs as the respective linear design, no access to subject identity. Use an MLP with residual initialization from fitted regression for speed and to retain the linear solution at epoch 0. Fixed 24 epochs, AdamW learning rate 0.001, mini-batches roughly 128, no test or validation selection. Time fitting and warm single-request encode and decode separately. No claim about an exhaustive search over neural models.
+
+For a stronger sensor comparison, also allow three sensors with no feedback or with advance width. On full tasks compare a shared third device at equal byte budget. Compare own-location persistence with a larger oracle grant of the request. These are secondary practical baselines, not new primary endpoints.

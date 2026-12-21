@@ -1,0 +1,5 @@
+task,N,available,dup,retained,binary
+data_imputation,424,1,0,424,1
+legal_support,1000,1,0,936,1
+openbook_qa,1000,1,0,962,1
+sorry_bench,1000,1,0,1000,1

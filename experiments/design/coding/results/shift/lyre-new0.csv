@@ -1,0 +1,4 @@
+idx,url,file,digest,raw
+0,https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip,jena_climate_2009_2016.csv,63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b,9626d3964f7afb3fa94b6f3d3a0e92fe96e4a4477c31ed9875cc64d6717c129f
+1,https://archive.ics.uci.edu/static/public/360/air+quality.zip,AirQualityUCI.csv,d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a,13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996
+2,https://archive.ics.uci.edu/static/public/274/sml2010.zip,NEW-DATA-1.T15.txt,c270da7bca968dba4c117c3580b56d49a5031afea5cbf483951aa21f174545fa,bd5a4c4f1f6a0652258179c9963fb5c90885eedee4a981617898c18d6b5c4541

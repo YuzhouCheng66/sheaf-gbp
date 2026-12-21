@@ -1,0 +1,2 @@
+# Correction before any traffic outcomes were inspected
+The audit gain must be relative to the same fixed prior in numerator and denominator. Test intervals of PeMS need not have training means. Add squared train-to-test mean shift to the retrospectively optimized denominator (the separate per-width optimization returns gain relative to the best test constant). The earlier road job is invalid regardless of status. Report only flow. On balanced digit folds the correction is identically zero.

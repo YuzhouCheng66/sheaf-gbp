@@ -1,0 +1,5 @@
+split,person,n,rejected,nraw
+train,7,4072,91,418392
+train,15,1373,0,137646
+test,7,1300,0,130494
+test,15,1373,0,138278

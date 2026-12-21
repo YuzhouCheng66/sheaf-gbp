@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+civics,999,0,-1,0,-1
+harm_bench,400,0,-1,0,-1
+mw_sycophancy,1000,1,0,934,1
+sg_bench_judge,1000,1,0,996,1
+xsafety,4000,1,0,969,1

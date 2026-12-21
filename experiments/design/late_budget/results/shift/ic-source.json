@@ -1,0 +1,15 @@
+{
+  "url": "https://archive.ics.uci.edu/static/public/72/multiple+features.zip",
+  "sha256": "898a50a7637f1ed5a8cee2493aaa0e7f4d52795c412f59b0969ec7c3046ee7bd",
+  "bytes": 5498711,
+  "names": [
+    "mfeat-fac",
+    "mfeat-fou",
+    "mfeat-kar",
+    "mfeat-mor",
+    "mfeat-pix",
+    "mfeat-zer",
+    "mfeat.info",
+    "mfeat.tar"
+  ]
+}

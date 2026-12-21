@@ -1,0 +1,5843 @@
+{
+  "stats": {
+    "main": {
+      "single4": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.473958333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5084.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.77877309818841,
+        "mean_saturation_fraction": 0.00012157281467600594,
+        "mean_pose_mse": 7.693980491881724e-06
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 368,
+        "success_rate": 0.9583333333333334,
+        "unsafe": 16,
+        "timeout": 0,
+        "seconds_per_attempt": 8.521041666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 224955.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.547247047748884,
+        "mean_saturation_fraction": 2.190048419979613e-05,
+        "mean_pose_mse": 7.42365354235745e-06
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 367,
+        "success_rate": 0.9557291666666666,
+        "unsafe": 17,
+        "timeout": 0,
+        "seconds_per_attempt": 8.508125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10209.75,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.59161001717987,
+        "mean_saturation_fraction": 0.00011696472441347728,
+        "mean_pose_mse": 7.64855928809273e-06
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 367,
+        "success_rate": 0.9557291666666666,
+        "unsafe": 17,
+        "timeout": 0,
+        "seconds_per_attempt": 8.507916666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 40838.0,
+        "bits_per_success": 41856.0,
+        "mean_bits_per_tick": 384.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.670765153395177,
+        "mean_saturation_fraction": 0.00013916661679228576,
+        "mean_pose_mse": 7.547462331156349e-06
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.470625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5082.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.181005973983076,
+        "mean_saturation_fraction": 7.963812436289501e-06,
+        "mean_pose_mse": 8.477769278733e-06
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.470625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5082.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.181005973983076,
+        "mean_saturation_fraction": 7.963812436289501e-06,
+        "mean_pose_mse": 8.477769278733e-06
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 353,
+        "success_rate": 0.9192708333333334,
+        "unsafe": 31,
+        "timeout": 0,
+        "seconds_per_attempt": 8.322708333333335,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4993.625,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.40051336900968,
+        "mean_saturation_fraction": 6.406887104994903e-05,
+        "mean_pose_mse": 8.104215526191208e-06
+      },
+      "pca": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.468958333333333,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5081.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.360705468114187,
+        "mean_saturation_fraction": 4.5791921508664625e-05,
+        "mean_pose_mse": 7.914701428308275e-06
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 361,
+        "success_rate": 0.9401041666666666,
+        "unsafe": 23,
+        "timeout": 0,
+        "seconds_per_attempt": 8.429791666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 485556.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.442136543091742,
+        "mean_saturation_fraction": 9.954765545361876e-06,
+        "mean_pose_mse": 8.20743894118452e-06
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 361,
+        "success_rate": 0.9401041666666666,
+        "unsafe": 23,
+        "timeout": 0,
+        "seconds_per_attempt": 8.43,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 485568.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.26721594234611,
+        "mean_saturation_fraction": 1.9909531090723753e-06,
+        "mean_pose_mse": 8.506542793101884e-06
+      },
+      "single8": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.453541666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10144.25,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.70645285860347,
+        "mean_saturation_fraction": 0.0001008012664047641,
+        "mean_pose_mse": 1.1259712334167343e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 363,
+        "success_rate": 0.9453125,
+        "unsafe": 21,
+        "timeout": 0,
+        "seconds_per_attempt": 8.465625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 223492.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.5814946389983,
+        "mean_saturation_fraction": 9.954765545361876e-06,
+        "mean_pose_mse": 1.1227355155923021e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 356,
+        "success_rate": 0.9270833333333334,
+        "unsafe": 28,
+        "timeout": 0,
+        "seconds_per_attempt": 8.355625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 320856.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.301127487711549,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 9.949844277635904e-06
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 358,
+        "success_rate": 0.9322916666666666,
+        "unsafe": 26,
+        "timeout": 0,
+        "seconds_per_attempt": 8.408125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 15.123305072136167,
+        "mean_saturation_fraction": 5.428342103698586e-05,
+        "mean_pose_mse": 1.1492052352898354e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.473958333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5084.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.77877309818841,
+        "mean_saturation_fraction": 0.00012157281467600594,
+        "mean_pose_mse": 7.693980491881724e-06
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 368,
+        "success_rate": 0.9583333333333334,
+        "unsafe": 16,
+        "timeout": 0,
+        "seconds_per_attempt": 8.521041666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 224955.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.547247047748884,
+        "mean_saturation_fraction": 2.190048419979613e-05,
+        "mean_pose_mse": 7.42365354235745e-06
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.453541666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10144.25,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.70645285860347,
+        "mean_saturation_fraction": 0.0001008012664047641,
+        "mean_pose_mse": 1.1259712334167343e-05
+      }
+    },
+    "gust": {
+      "single4": {
+        "n": 384,
+        "successes": 250,
+        "success_rate": 0.6510416666666666,
+        "unsafe": 134,
+        "timeout": 0,
+        "seconds_per_attempt": 7.0945833333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4256.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 20.05014305995078,
+        "mean_saturation_fraction": 0.00021253685539677908,
+        "mean_pose_mse": 1.1833833881167742e-05
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 246,
+        "success_rate": 0.640625,
+        "unsafe": 138,
+        "timeout": 0,
+        "seconds_per_attempt": 7.034583333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 185713.0,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.136347813166214,
+        "mean_saturation_fraction": 5.140665518717942e-05,
+        "mean_pose_mse": 1.1703496793384248e-05
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 247,
+        "success_rate": 0.6432291666666666,
+        "unsafe": 137,
+        "timeout": 0,
+        "seconds_per_attempt": 7.052083333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8462.5,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 19.823133044419556,
+        "mean_saturation_fraction": 0.0002098583739557806,
+        "mean_pose_mse": 1.2041575148382026e-05
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 246,
+        "success_rate": 0.640625,
+        "unsafe": 138,
+        "timeout": 0,
+        "seconds_per_attempt": 7.034166666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 33764.0,
+        "bits_per_success": 41856.0,
+        "mean_bits_per_tick": 384.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 19.904423041505993,
+        "mean_saturation_fraction": 0.00026346444460717994,
+        "mean_pose_mse": 1.1885823825536232e-05
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 243,
+        "success_rate": 0.6328125,
+        "unsafe": 141,
+        "timeout": 0,
+        "seconds_per_attempt": 6.968541666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4181.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.23077506201783,
+        "mean_saturation_fraction": 3.3625042617534e-05,
+        "mean_pose_mse": 1.3027482634334349e-05
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 243,
+        "success_rate": 0.6328125,
+        "unsafe": 141,
+        "timeout": 0,
+        "seconds_per_attempt": 6.968541666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4181.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.23077506201783,
+        "mean_saturation_fraction": 3.3625042617534e-05,
+        "mean_pose_mse": 1.3027482634334349e-05
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 230,
+        "success_rate": 0.5989583333333334,
+        "unsafe": 154,
+        "timeout": 0,
+        "seconds_per_attempt": 6.819375,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4091.625,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.793179866101813,
+        "mean_saturation_fraction": 6.163157958385291e-05,
+        "mean_pose_mse": 1.2869388193481144e-05
+      },
+      "pca": {
+        "n": 384,
+        "successes": 204,
+        "success_rate": 0.53125,
+        "unsafe": 180,
+        "timeout": 0,
+        "seconds_per_attempt": 6.455416666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3873.25,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.33537236683779,
+        "mean_saturation_fraction": 4.447622926617579e-05,
+        "mean_pose_mse": 1.4376742106569261e-05
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 206,
+        "success_rate": 0.5364583333333334,
+        "unsafe": 178,
+        "timeout": 0,
+        "seconds_per_attempt": 6.554166666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 377520.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.500148919818267,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 1.56352956750693e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 206,
+        "success_rate": 0.5364583333333334,
+        "unsafe": 178,
+        "timeout": 0,
+        "seconds_per_attempt": 6.554166666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 377520.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.500148919818267,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 1.56352956750693e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 242,
+        "success_rate": 0.6302083333333334,
+        "unsafe": 142,
+        "timeout": 0,
+        "seconds_per_attempt": 7.062083333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8474.5,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 20.213922706572273,
+        "mean_saturation_fraction": 0.0001716309044041745,
+        "mean_pose_mse": 1.645145860030742e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 253,
+        "success_rate": 0.6588541666666666,
+        "unsafe": 131,
+        "timeout": 0,
+        "seconds_per_attempt": 7.191041666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 189843.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.221741806687508,
+        "mean_saturation_fraction": 1.9975462840137996e-05,
+        "mean_pose_mse": 1.616352546653187e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 221,
+        "success_rate": 0.5755208333333334,
+        "unsafe": 163,
+        "timeout": 0,
+        "seconds_per_attempt": 6.757916666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 259504.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.710863394885223,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 1.6064091359851627e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 221,
+        "success_rate": 0.5755208333333334,
+        "unsafe": 163,
+        "timeout": 0,
+        "seconds_per_attempt": 6.795416666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 15.576433361324119,
+        "mean_saturation_fraction": 3.892773004945576e-05,
+        "mean_pose_mse": 1.8244918283903605e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 247,
+        "success_rate": 0.6432291666666666,
+        "unsafe": 137,
+        "timeout": 0,
+        "seconds_per_attempt": 7.064166666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4238.5,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 20.061115062452526,
+        "mean_saturation_fraction": 0.00021404612630204363,
+        "mean_pose_mse": 1.1881213803034896e-05
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 245,
+        "success_rate": 0.6380208333333334,
+        "unsafe": 139,
+        "timeout": 0,
+        "seconds_per_attempt": 7.025625,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 185476.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.140577010006881,
+        "mean_saturation_fraction": 5.140665518717942e-05,
+        "mean_pose_mse": 1.1727583375930733e-05
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 239,
+        "success_rate": 0.6223958333333334,
+        "unsafe": 145,
+        "timeout": 0,
+        "seconds_per_attempt": 7.035208333333334,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 8442.25,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 20.22012927961811,
+        "mean_saturation_fraction": 0.0001716309044041745,
+        "mean_pose_mse": 1.6498924381356176e-05
+      }
+    },
+    "handles8": {
+      "single4": {
+        "n": 384,
+        "successes": 293,
+        "success_rate": 0.7630208333333334,
+        "unsafe": 91,
+        "timeout": 0,
+        "seconds_per_attempt": 7.805208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3122.0833333333335,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 36.60939431140959,
+        "mean_saturation_fraction": 0.004663963505538933,
+        "mean_pose_mse": 1.1423978147257265e-05
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 314,
+        "success_rate": 0.8177083333333334,
+        "unsafe": 70,
+        "timeout": 0,
+        "seconds_per_attempt": 8.046041666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 135173.5,
+        "bits_per_success": 146496.0,
+        "mean_bits_per_tick": 1344.0,
+        "mean_packets_per_tick": 14.0,
+        "squared_force_time_per_success": 25.541069663501684,
+        "mean_saturation_fraction": 0.003937254314995658,
+        "mean_pose_mse": 9.274417014761296e-06
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 308,
+        "success_rate": 0.8020833333333334,
+        "unsafe": 76,
+        "timeout": 0,
+        "seconds_per_attempt": 7.994166666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6395.333333333333,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 35.75742137886746,
+        "mean_saturation_fraction": 0.004537888419587029,
+        "mean_pose_mse": 1.0696416784987262e-05
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 308,
+        "success_rate": 0.8020833333333334,
+        "unsafe": 76,
+        "timeout": 0,
+        "seconds_per_attempt": 7.99,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 25568.0,
+        "bits_per_success": 27904.0,
+        "mean_bits_per_tick": 256.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 36.277148385102855,
+        "mean_saturation_fraction": 0.005315515532432977,
+        "mean_pose_mse": 1.0756852508418225e-05
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 263,
+        "success_rate": 0.6848958333333334,
+        "unsafe": 121,
+        "timeout": 0,
+        "seconds_per_attempt": 7.49375,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 2997.5,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 32.540507731037174,
+        "mean_saturation_fraction": 0.0044954921371083,
+        "mean_pose_mse": 1.2818303700792684e-05
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 263,
+        "success_rate": 0.6848958333333334,
+        "unsafe": 121,
+        "timeout": 0,
+        "seconds_per_attempt": 7.49375,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 2997.5,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 32.540507731037174,
+        "mean_saturation_fraction": 0.0044954921371083,
+        "mean_pose_mse": 1.2818303700792684e-05
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 277,
+        "success_rate": 0.7213541666666666,
+        "unsafe": 107,
+        "timeout": 0,
+        "seconds_per_attempt": 7.524375,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 3009.75,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 33.74744242826736,
+        "mean_saturation_fraction": 0.004709357356614658,
+        "mean_pose_mse": 1.2784558871697433e-05
+      },
+      "pca": {
+        "n": 384,
+        "successes": 253,
+        "success_rate": 0.6588541666666666,
+        "unsafe": 131,
+        "timeout": 0,
+        "seconds_per_attempt": 7.262708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 2905.0833333333335,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 31.913233008225593,
+        "mean_saturation_fraction": 0.00468910644558875,
+        "mean_pose_mse": 1.3027332353838858e-05
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 195,
+        "success_rate": 0.5078125,
+        "unsafe": 189,
+        "timeout": 0,
+        "seconds_per_attempt": 6.902291666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 165655.0,
+        "bits_per_success": 209280.0,
+        "mean_bits_per_tick": 1920.0,
+        "mean_packets_per_tick": 20.0,
+        "squared_force_time_per_success": 24.6293559906262,
+        "mean_saturation_fraction": 0.004869688023363299,
+        "mean_pose_mse": 1.3578673083396457e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 195,
+        "success_rate": 0.5078125,
+        "unsafe": 189,
+        "timeout": 0,
+        "seconds_per_attempt": 6.902291666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 165655.0,
+        "bits_per_success": 209280.0,
+        "mean_bits_per_tick": 1920.0,
+        "mean_packets_per_tick": 20.0,
+        "squared_force_time_per_success": 24.6293559906262,
+        "mean_saturation_fraction": 0.004869688023363299,
+        "mean_pose_mse": 1.3578673083396457e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 275,
+        "success_rate": 0.7161458333333334,
+        "unsafe": 109,
+        "timeout": 0,
+        "seconds_per_attempt": 7.6935416666666665,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6154.833333333333,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 37.743128375305794,
+        "mean_saturation_fraction": 0.005587110569355291,
+        "mean_pose_mse": 1.528092298735616e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 267,
+        "success_rate": 0.6953125,
+        "unsafe": 117,
+        "timeout": 0,
+        "seconds_per_attempt": 7.62875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 128163.0,
+        "bits_per_success": 146496.0,
+        "mean_bits_per_tick": 1344.0,
+        "mean_packets_per_tick": 14.0,
+        "squared_force_time_per_success": 25.791880343908783,
+        "mean_saturation_fraction": 0.004217265645461247,
+        "mean_pose_mse": 1.403509400338932e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 186,
+        "success_rate": 0.484375,
+        "unsafe": 198,
+        "timeout": 0,
+        "seconds_per_attempt": 6.785833333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 108573.33333333333,
+        "bits_per_success": 139520.0,
+        "mean_bits_per_tick": 1280.0,
+        "mean_packets_per_tick": 20.0,
+        "squared_force_time_per_success": 25.100984865021108,
+        "mean_saturation_fraction": 0.004779604311250202,
+        "mean_pose_mse": 1.5356855771880178e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 228,
+        "success_rate": 0.59375,
+        "unsafe": 156,
+        "timeout": 0,
+        "seconds_per_attempt": 7.204375,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 26.364333527147274,
+        "mean_saturation_fraction": 0.004367928833947679,
+        "mean_pose_mse": 1.580430892673797e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 292,
+        "success_rate": 0.7604166666666666,
+        "unsafe": 92,
+        "timeout": 0,
+        "seconds_per_attempt": 7.796666666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3118.6666666666665,
+        "bits_per_success": 3488.0,
+        "mean_bits_per_tick": 32.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 36.60575976961565,
+        "mean_saturation_fraction": 0.0046693654297834015,
+        "mean_pose_mse": 1.1428873327185791e-05
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 314,
+        "success_rate": 0.8177083333333334,
+        "unsafe": 70,
+        "timeout": 0,
+        "seconds_per_attempt": 8.046041666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 135173.5,
+        "bits_per_success": 146496.0,
+        "mean_bits_per_tick": 1344.0,
+        "mean_packets_per_tick": 14.0,
+        "squared_force_time_per_success": 25.541069663501684,
+        "mean_saturation_fraction": 0.003937254314995658,
+        "mean_pose_mse": 9.274417014761296e-06
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 273,
+        "success_rate": 0.7109375,
+        "unsafe": 111,
+        "timeout": 0,
+        "seconds_per_attempt": 7.676458333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6141.166666666667,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 8.0,
+        "squared_force_time_per_success": 37.7302020845896,
+        "mean_saturation_fraction": 0.005599715059259051,
+        "mean_pose_mse": 1.5304113284362374e-05
+      }
+    },
+    "handles10": {
+      "single4": {
+        "n": 384,
+        "successes": 357,
+        "success_rate": 0.9296875,
+        "unsafe": 27,
+        "timeout": 0,
+        "seconds_per_attempt": 8.374166666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4187.083333333333,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 25.087664894075893,
+        "mean_saturation_fraction": 0.0008158611214166498,
+        "mean_pose_mse": 8.85621449980984e-06
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.460208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 182740.5,
+        "bits_per_success": 188352.0,
+        "mean_bits_per_tick": 1728.0,
+        "mean_packets_per_tick": 18.0,
+        "squared_force_time_per_success": 18.04248509949738,
+        "mean_saturation_fraction": 0.0005237503910076269,
+        "mean_pose_mse": 7.71134190171778e-06
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.438125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8438.125,
+        "bits_per_success": 8720.0,
+        "mean_bits_per_tick": 80.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 24.347417298841975,
+        "mean_saturation_fraction": 0.0008027992443669588,
+        "mean_pose_mse": 8.703511796327846e-06
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 363,
+        "success_rate": 0.9453125,
+        "unsafe": 21,
+        "timeout": 0,
+        "seconds_per_attempt": 8.4525,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 33810.0,
+        "bits_per_success": 34880.0,
+        "mean_bits_per_tick": 320.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 24.712077912609438,
+        "mean_saturation_fraction": 0.001250637048067934,
+        "mean_pose_mse": 8.651914650280042e-06
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 355,
+        "success_rate": 0.9244791666666666,
+        "unsafe": 29,
+        "timeout": 0,
+        "seconds_per_attempt": 8.343333333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4171.666666666667,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 23.007492092270287,
+        "mean_saturation_fraction": 0.0005657780725250836,
+        "mean_pose_mse": 9.664009893708617e-06
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 355,
+        "success_rate": 0.9244791666666666,
+        "unsafe": 29,
+        "timeout": 0,
+        "seconds_per_attempt": 8.343333333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4171.666666666667,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 23.007492092270287,
+        "mean_saturation_fraction": 0.0005657780725250836,
+        "mean_pose_mse": 9.664009893708617e-06
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 350,
+        "success_rate": 0.9114583333333334,
+        "unsafe": 34,
+        "timeout": 0,
+        "seconds_per_attempt": 8.282708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4141.354166666667,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 24.806699926019718,
+        "mean_saturation_fraction": 0.0008513406457915026,
+        "mean_pose_mse": 9.342871727089533e-06
+      },
+      "pca": {
+        "n": 384,
+        "successes": 343,
+        "success_rate": 0.8932291666666666,
+        "unsafe": 41,
+        "timeout": 0,
+        "seconds_per_attempt": 8.18125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4090.625,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 23.75576801158963,
+        "mean_saturation_fraction": 0.0008202413454457347,
+        "mean_pose_mse": 9.412423568322041e-06
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 340,
+        "success_rate": 0.8854166666666666,
+        "unsafe": 44,
+        "timeout": 0,
+        "seconds_per_attempt": 8.153541666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 313096.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 32.0,
+        "squared_force_time_per_success": 17.76905519849325,
+        "mean_saturation_fraction": 0.0005782959186630992,
+        "mean_pose_mse": 9.23693831687659e-06
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 338,
+        "success_rate": 0.8802083333333334,
+        "unsafe": 46,
+        "timeout": 0,
+        "seconds_per_attempt": 8.13125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 312240.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 32.0,
+        "squared_force_time_per_success": 17.719365488702262,
+        "mean_saturation_fraction": 0.0005748980253569491,
+        "mean_pose_mse": 9.34678541943344e-06
+      },
+      "single8": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.436875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8436.875,
+        "bits_per_success": 8720.0,
+        "mean_bits_per_tick": 80.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 25.03102856511155,
+        "mean_saturation_fraction": 0.0010934015286993971,
+        "mean_pose_mse": 1.2178181630491354e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.443958333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 182389.5,
+        "bits_per_success": 188352.0,
+        "mean_bits_per_tick": 1728.0,
+        "mean_packets_per_tick": 18.0,
+        "squared_force_time_per_success": 18.052486779316872,
+        "mean_saturation_fraction": 0.0005253859146675779,
+        "mean_pose_mse": 1.1220318763705547e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 337,
+        "success_rate": 0.8776041666666666,
+        "unsafe": 47,
+        "timeout": 0,
+        "seconds_per_attempt": 8.10125,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 207392.0,
+        "bits_per_success": 223232.0,
+        "mean_bits_per_tick": 2048.0,
+        "mean_packets_per_tick": 32.0,
+        "squared_force_time_per_success": 17.8149573024892,
+        "mean_saturation_fraction": 0.0005973888956992815,
+        "mean_pose_mse": 1.0556089959456005e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 341,
+        "success_rate": 0.8880208333333334,
+        "unsafe": 43,
+        "timeout": 0,
+        "seconds_per_attempt": 8.213333333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 18.664452449581443,
+        "mean_saturation_fraction": 0.0005848647650213289,
+        "mean_pose_mse": 1.2578407435107973e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 357,
+        "success_rate": 0.9296875,
+        "unsafe": 27,
+        "timeout": 0,
+        "seconds_per_attempt": 8.374166666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4187.083333333333,
+        "bits_per_success": 4360.0,
+        "mean_bits_per_tick": 40.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 25.087664894075893,
+        "mean_saturation_fraction": 0.0008158611214166498,
+        "mean_pose_mse": 8.85621449980984e-06
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 364,
+        "success_rate": 0.9479166666666666,
+        "unsafe": 20,
+        "timeout": 0,
+        "seconds_per_attempt": 8.460208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 182740.5,
+        "bits_per_success": 188352.0,
+        "mean_bits_per_tick": 1728.0,
+        "mean_packets_per_tick": 18.0,
+        "squared_force_time_per_success": 18.04248509949738,
+        "mean_saturation_fraction": 0.0005237503910076269,
+        "mean_pose_mse": 7.71134190171778e-06
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.436875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8436.875,
+        "bits_per_success": 8720.0,
+        "mean_bits_per_tick": 80.0,
+        "mean_packets_per_tick": 10.0,
+        "squared_force_time_per_success": 25.03102856511155,
+        "mean_saturation_fraction": 0.0010934015286993971,
+        "mean_pose_mse": 1.2178181630491354e-05
+      }
+    },
+    "handles16": {
+      "single4": {
+        "n": 384,
+        "successes": 356,
+        "success_rate": 0.9270833333333334,
+        "unsafe": 28,
+        "timeout": 0,
+        "seconds_per_attempt": 8.406875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6725.5,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.296470226233726,
+        "mean_saturation_fraction": 6.418867344872768e-05,
+        "mean_pose_mse": 8.738017229714859e-06
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 360,
+        "success_rate": 0.9375,
+        "unsafe": 24,
+        "timeout": 0,
+        "seconds_per_attempt": 8.456041666666666,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 304417.5,
+        "bits_per_success": 313920.0,
+        "mean_bits_per_tick": 2880.0,
+        "mean_packets_per_tick": 30.0,
+        "squared_force_time_per_success": 13.917634903303426,
+        "mean_saturation_fraction": 5.9728593272171254e-06,
+        "mean_pose_mse": 8.309683833740149e-06
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.477500000000001,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 13564.0,
+        "bits_per_success": 13952.0,
+        "mean_bits_per_tick": 128.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.078842132278858,
+        "mean_saturation_fraction": 5.8996358238135515e-05,
+        "mean_pose_mse": 8.43221735859565e-06
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 362,
+        "success_rate": 0.9427083333333334,
+        "unsafe": 22,
+        "timeout": 0,
+        "seconds_per_attempt": 8.477500000000001,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 54256.0,
+        "bits_per_success": 55808.0,
+        "mean_bits_per_tick": 512.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.194463503953028,
+        "mean_saturation_fraction": 6.496921756535264e-05,
+        "mean_pose_mse": 8.289043756499263e-06
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 355,
+        "success_rate": 0.9244791666666666,
+        "unsafe": 29,
+        "timeout": 0,
+        "seconds_per_attempt": 8.387916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6710.333333333333,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 15.654589219883015,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 9.800472980767063e-06
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 355,
+        "success_rate": 0.9244791666666666,
+        "unsafe": 29,
+        "timeout": 0,
+        "seconds_per_attempt": 8.387916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6710.333333333333,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 15.654589219883015,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 9.800472980767063e-06
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 346,
+        "success_rate": 0.9010416666666666,
+        "unsafe": 38,
+        "timeout": 0,
+        "seconds_per_attempt": 8.270833333333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 6616.666666666667,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 15.26225045494923,
+        "mean_saturation_fraction": 5.424510687302444e-05,
+        "mean_pose_mse": 9.315929485841555e-06
+      },
+      "pca": {
+        "n": 384,
+        "successes": 342,
+        "success_rate": 0.890625,
+        "unsafe": 42,
+        "timeout": 0,
+        "seconds_per_attempt": 8.206458333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6565.166666666667,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.58526012303937,
+        "mean_saturation_fraction": 2.7820776892601142e-05,
+        "mean_pose_mse": 9.47796507392445e-06
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 13,
+        "success_rate": 0.033854166666666664,
+        "unsafe": 371,
+        "timeout": 0,
+        "seconds_per_attempt": 3.292291666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 410878.0,
+        "bits_per_success": 1088256.0,
+        "mean_bits_per_tick": 9984.0,
+        "mean_packets_per_tick": 104.0,
+        "squared_force_time_per_success": 16.30663907380731,
+        "mean_saturation_fraction": 0.0012082867898140076,
+        "mean_pose_mse": 4.6979340725799156e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 337,
+        "success_rate": 0.8776041666666666,
+        "unsafe": 47,
+        "timeout": 0,
+        "seconds_per_attempt": 8.182083333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 1021124.0,
+        "bits_per_success": 1088256.0,
+        "mean_bits_per_tick": 9984.0,
+        "mean_packets_per_tick": 104.0,
+        "squared_force_time_per_success": 13.559085400273526,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 1.0331604261726608e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 341,
+        "success_rate": 0.8880208333333334,
+        "unsafe": 43,
+        "timeout": 0,
+        "seconds_per_attempt": 8.239375,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 13183.0,
+        "bits_per_success": 13952.0,
+        "mean_bits_per_tick": 128.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.278484153776084,
+        "mean_saturation_fraction": 4.806729649046163e-05,
+        "mean_pose_mse": 1.2874567486453012e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 342,
+        "success_rate": 0.890625,
+        "unsafe": 42,
+        "timeout": 0,
+        "seconds_per_attempt": 8.251041666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 297037.5,
+        "bits_per_success": 313920.0,
+        "mean_bits_per_tick": 2880.0,
+        "mean_packets_per_tick": 30.0,
+        "squared_force_time_per_success": 13.940105349971601,
+        "mean_saturation_fraction": 2.9864296636085627e-06,
+        "mean_pose_mse": 1.2848215522337303e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 329,
+        "success_rate": 0.8567708333333334,
+        "unsafe": 55,
+        "timeout": 0,
+        "seconds_per_attempt": 8.082083333333333,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 672429.3333333334,
+        "bits_per_success": 725504.0,
+        "mean_bits_per_tick": 6656.0,
+        "mean_packets_per_tick": 104.0,
+        "squared_force_time_per_success": 13.792680973949121,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 1.2006319046967219e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 323,
+        "success_rate": 0.8411458333333334,
+        "unsafe": 61,
+        "timeout": 0,
+        "seconds_per_attempt": 8.021666666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 14.905170733292023,
+        "mean_saturation_fraction": 6.250630913739331e-05,
+        "mean_pose_mse": 1.3563220656158037e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 356,
+        "success_rate": 0.9270833333333334,
+        "unsafe": 28,
+        "timeout": 0,
+        "seconds_per_attempt": 8.406875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6725.5,
+        "bits_per_success": 6976.0,
+        "mean_bits_per_tick": 64.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.296470226233726,
+        "mean_saturation_fraction": 6.418867344872768e-05,
+        "mean_pose_mse": 8.738017229714859e-06
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 360,
+        "success_rate": 0.9375,
+        "unsafe": 24,
+        "timeout": 0,
+        "seconds_per_attempt": 8.456041666666666,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 304417.5,
+        "bits_per_success": 313920.0,
+        "mean_bits_per_tick": 2880.0,
+        "mean_packets_per_tick": 30.0,
+        "squared_force_time_per_success": 13.917634903303426,
+        "mean_saturation_fraction": 5.9728593272171254e-06,
+        "mean_pose_mse": 8.309683833740149e-06
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 341,
+        "success_rate": 0.8880208333333334,
+        "unsafe": 43,
+        "timeout": 0,
+        "seconds_per_attempt": 8.239375,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 13183.0,
+        "bits_per_success": 13952.0,
+        "mean_bits_per_tick": 128.0,
+        "mean_packets_per_tick": 16.0,
+        "squared_force_time_per_success": 16.278484153776084,
+        "mean_saturation_fraction": 4.806729649046163e-05,
+        "mean_pose_mse": 1.2874567486453012e-05
+      }
+    },
+    "radius60": {
+      "single4": {
+        "n": 384,
+        "successes": 253,
+        "success_rate": 0.6588541666666666,
+        "unsafe": 131,
+        "timeout": 0,
+        "seconds_per_attempt": 7.0652083333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4239.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.41699237198776,
+        "mean_saturation_fraction": 0.0001779883571258921,
+        "mean_pose_mse": 1.0977732765678891e-05
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 264,
+        "success_rate": 0.6875,
+        "unsafe": 120,
+        "timeout": 0,
+        "seconds_per_attempt": 7.216458333333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 190514.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.017164612087038,
+        "mean_saturation_fraction": 2.620779669246436e-05,
+        "mean_pose_mse": 1.0281152990316728e-05
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 264,
+        "success_rate": 0.6875,
+        "unsafe": 120,
+        "timeout": 0,
+        "seconds_per_attempt": 7.216458333333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 8659.75,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.254765289369075,
+        "mean_saturation_fraction": 0.0001779685708485627,
+        "mean_pose_mse": 1.0533940395346006e-05
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 264,
+        "success_rate": 0.6875,
+        "unsafe": 120,
+        "timeout": 0,
+        "seconds_per_attempt": 7.216458333333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 34639.0,
+        "bits_per_success": 41856.0,
+        "mean_bits_per_tick": 384.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.299314264341568,
+        "mean_saturation_fraction": 0.00019005319320828108,
+        "mean_pose_mse": 1.0397578642400707e-05
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 264,
+        "success_rate": 0.6875,
+        "unsafe": 120,
+        "timeout": 0,
+        "seconds_per_attempt": 7.214375,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4328.625,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.212984519020445,
+        "mean_saturation_fraction": 2.392619998220151e-05,
+        "mean_pose_mse": 1.0998573373327913e-05
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 264,
+        "success_rate": 0.6875,
+        "unsafe": 120,
+        "timeout": 0,
+        "seconds_per_attempt": 7.214375,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4328.625,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.212984519020445,
+        "mean_saturation_fraction": 2.392619998220151e-05,
+        "mean_pose_mse": 1.0998573373327913e-05
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 240,
+        "success_rate": 0.625,
+        "unsafe": 144,
+        "timeout": 0,
+        "seconds_per_attempt": 6.888333333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4133.0,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.374078496342623,
+        "mean_saturation_fraction": 6.715628379113388e-05,
+        "mean_pose_mse": 1.1298352480071407e-05
+      },
+      "pca": {
+        "n": 384,
+        "successes": 212,
+        "success_rate": 0.5520833333333334,
+        "unsafe": 172,
+        "timeout": 0,
+        "seconds_per_attempt": 6.507291666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3904.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.37030333652336,
+        "mean_saturation_fraction": 2.9563688152718133e-05,
+        "mean_pose_mse": 1.2957973849080564e-05
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 233,
+        "success_rate": 0.6067708333333334,
+        "unsafe": 151,
+        "timeout": 0,
+        "seconds_per_attempt": 6.826875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 524304.0,
+        "bits_per_success": 669696.0,
+        "mean_bits_per_tick": 6144.0,
+        "mean_packets_per_tick": 64.0,
+        "squared_force_time_per_success": 14.506985609541285,
+        "mean_saturation_fraction": 1.9909531090723753e-06,
+        "mean_pose_mse": 1.2617204424900706e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 233,
+        "success_rate": 0.6067708333333334,
+        "unsafe": 151,
+        "timeout": 0,
+        "seconds_per_attempt": 6.826875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 524304.0,
+        "bits_per_success": 669696.0,
+        "mean_bits_per_tick": 6144.0,
+        "mean_packets_per_tick": 64.0,
+        "squared_force_time_per_success": 14.506985609541285,
+        "mean_saturation_fraction": 1.9909531090723753e-06,
+        "mean_pose_mse": 1.2617204424900706e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 255,
+        "success_rate": 0.6640625,
+        "unsafe": 129,
+        "timeout": 0,
+        "seconds_per_attempt": 7.163333333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8596.0,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.392041244721945,
+        "mean_saturation_fraction": 0.000157971148614521,
+        "mean_pose_mse": 1.5058060296337061e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 255,
+        "success_rate": 0.6640625,
+        "unsafe": 129,
+        "timeout": 0,
+        "seconds_per_attempt": 7.1554166666666665,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 188903.0,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.150253941284989,
+        "mean_saturation_fraction": 1.883504846043072e-05,
+        "mean_pose_mse": 1.4961821300019524e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 230,
+        "success_rate": 0.5989583333333334,
+        "unsafe": 154,
+        "timeout": 0,
+        "seconds_per_attempt": 6.795,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 347904.0,
+        "bits_per_success": 446464.0,
+        "mean_bits_per_tick": 4096.0,
+        "mean_packets_per_tick": 64.0,
+        "squared_force_time_per_success": 14.647819819011998,
+        "mean_saturation_fraction": 1.9909531090723753e-06,
+        "mean_pose_mse": 1.4546628212330415e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 230,
+        "success_rate": 0.5989583333333334,
+        "unsafe": 154,
+        "timeout": 0,
+        "seconds_per_attempt": 6.868541666666666,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 15.529129685695818,
+        "mean_saturation_fraction": 3.677181710928075e-05,
+        "mean_pose_mse": 1.5793360582237127e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 250,
+        "success_rate": 0.6510416666666666,
+        "unsafe": 134,
+        "timeout": 0,
+        "seconds_per_attempt": 7.035208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4221.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.428792830331908,
+        "mean_saturation_fraction": 0.0001780977391263401,
+        "mean_pose_mse": 1.101116435621582e-05
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 260,
+        "success_rate": 0.6770833333333334,
+        "unsafe": 124,
+        "timeout": 0,
+        "seconds_per_attempt": 7.1781250000000005,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 189502.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 15.024657389793258,
+        "mean_saturation_fraction": 2.620779669246436e-05,
+        "mean_pose_mse": 1.0323915898128953e-05
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 249,
+        "success_rate": 0.6484375,
+        "unsafe": 135,
+        "timeout": 0,
+        "seconds_per_attempt": 7.106458333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8527.75,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.397722118747005,
+        "mean_saturation_fraction": 0.0001593776667314859,
+        "mean_pose_mse": 1.5167595338912819e-05
+      }
+    },
+    "shared": {
+      "single4": {
+        "n": 384,
+        "successes": 349,
+        "success_rate": 0.9088541666666666,
+        "unsafe": 35,
+        "timeout": 0,
+        "seconds_per_attempt": 8.28625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4971.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.374864331814315,
+        "mean_saturation_fraction": 0.00020572723337727197,
+        "mean_pose_mse": 8.578080745773984e-06
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 358,
+        "success_rate": 0.9322916666666666,
+        "unsafe": 26,
+        "timeout": 0,
+        "seconds_per_attempt": 8.397708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 221699.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.37308876527446,
+        "mean_saturation_fraction": 2.5882390417940877e-05,
+        "mean_pose_mse": 7.973832992126278e-06
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 356,
+        "success_rate": 0.9270833333333334,
+        "unsafe": 28,
+        "timeout": 0,
+        "seconds_per_attempt": 8.372708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10047.25,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.143073520802126,
+        "mean_saturation_fraction": 0.00019217801126398997,
+        "mean_pose_mse": 8.448349223221719e-06
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 356,
+        "success_rate": 0.9270833333333334,
+        "unsafe": 28,
+        "timeout": 0,
+        "seconds_per_attempt": 8.372708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 40189.0,
+        "bits_per_success": 41856.0,
+        "mean_bits_per_tick": 384.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.23776674387745,
+        "mean_saturation_fraction": 0.00019615991748213473,
+        "mean_pose_mse": 8.355587694964043e-06
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 336,
+        "success_rate": 0.875,
+        "unsafe": 48,
+        "timeout": 0,
+        "seconds_per_attempt": 8.119583333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4871.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.742557577803744,
+        "mean_saturation_fraction": 9.892960127121422e-05,
+        "mean_pose_mse": 9.389836633160689e-06
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 336,
+        "success_rate": 0.875,
+        "unsafe": 48,
+        "timeout": 0,
+        "seconds_per_attempt": 8.119583333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4871.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.742557577803744,
+        "mean_saturation_fraction": 9.892960127121422e-05,
+        "mean_pose_mse": 9.389836633160689e-06
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 270,
+        "success_rate": 0.703125,
+        "unsafe": 114,
+        "timeout": 0,
+        "seconds_per_attempt": 7.222083333333334,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 4333.25,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.258882917933313,
+        "mean_saturation_fraction": 0.00021287480754083018,
+        "mean_pose_mse": 1.1993505416152215e-05
+      },
+      "pca": {
+        "n": 384,
+        "successes": 296,
+        "success_rate": 0.7708333333333334,
+        "unsafe": 88,
+        "timeout": 0,
+        "seconds_per_attempt": 7.581041666666667,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4548.625,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.324864339983236,
+        "mean_saturation_fraction": 0.00011259020995549311,
+        "mean_pose_mse": 1.1089224037216638e-05
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 293,
+        "success_rate": 0.7630208333333334,
+        "unsafe": 91,
+        "timeout": 0,
+        "seconds_per_attempt": 7.6325,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 439632.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.161212554078258,
+        "mean_saturation_fraction": 1.1636014837467436e-05,
+        "mean_pose_mse": 1.1262195618665472e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 293,
+        "success_rate": 0.7630208333333334,
+        "unsafe": 91,
+        "timeout": 0,
+        "seconds_per_attempt": 7.6325,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 439632.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.161212554078258,
+        "mean_saturation_fraction": 1.1636014837467436e-05,
+        "mean_pose_mse": 1.1262195618665472e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 352,
+        "success_rate": 0.9166666666666666,
+        "unsafe": 32,
+        "timeout": 0,
+        "seconds_per_attempt": 8.342916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10011.5,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.87969646357595,
+        "mean_saturation_fraction": 0.00018264812880460616,
+        "mean_pose_mse": 1.203689594744205e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 354,
+        "success_rate": 0.921875,
+        "unsafe": 30,
+        "timeout": 0,
+        "seconds_per_attempt": 8.365625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 220852.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.43390276078577,
+        "mean_saturation_fraction": 1.9909531090723752e-05,
+        "mean_pose_mse": 1.1582676783520012e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 324,
+        "success_rate": 0.84375,
+        "unsafe": 60,
+        "timeout": 0,
+        "seconds_per_attempt": 7.971666666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 306112.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 14.288900873313084,
+        "mean_saturation_fraction": 1.9909531090723753e-06,
+        "mean_pose_mse": 1.15611253134712e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 334,
+        "success_rate": 0.8697916666666666,
+        "unsafe": 50,
+        "timeout": 0,
+        "seconds_per_attempt": 8.1425,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 15.257697767219485,
+        "mean_saturation_fraction": 0.00011779200276680812,
+        "mean_pose_mse": 1.2482444902933986e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 349,
+        "success_rate": 0.9088541666666666,
+        "unsafe": 35,
+        "timeout": 0,
+        "seconds_per_attempt": 8.28625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4971.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 17.374864331814315,
+        "mean_saturation_fraction": 0.00020572723337727197,
+        "mean_pose_mse": 8.578080745773984e-06
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 358,
+        "success_rate": 0.9322916666666666,
+        "unsafe": 26,
+        "timeout": 0,
+        "seconds_per_attempt": 8.397708333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 221699.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 14.37308876527446,
+        "mean_saturation_fraction": 2.5882390417940877e-05,
+        "mean_pose_mse": 7.973832992126278e-06
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 352,
+        "success_rate": 0.9166666666666666,
+        "unsafe": 32,
+        "timeout": 0,
+        "seconds_per_attempt": 8.342916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 10011.5,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 16.87969646357595,
+        "mean_saturation_fraction": 0.00018264812880460616,
+        "mean_pose_mse": 1.203689594744205e-05
+      }
+    },
+    "wide": {
+      "single4": {
+        "n": 384,
+        "successes": 116,
+        "success_rate": 0.3020833333333333,
+        "unsafe": 268,
+        "timeout": 0,
+        "seconds_per_attempt": 5.0339583333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3020.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 24.65146351682733,
+        "mean_saturation_fraction": 0.00021676072916043828,
+        "mean_pose_mse": 1.8231827322685615e-05
+      },
+      "tree_same": {
+        "n": 384,
+        "successes": 117,
+        "success_rate": 0.3046875,
+        "unsafe": 267,
+        "timeout": 0,
+        "seconds_per_attempt": 5.04375,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 133155.0,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 17.753316543568026,
+        "mean_saturation_fraction": 6.958403763361598e-05,
+        "mean_pose_mse": 1.7870668748743668e-05
+      },
+      "single8_same": {
+        "n": 384,
+        "successes": 114,
+        "success_rate": 0.296875,
+        "unsafe": 270,
+        "timeout": 0,
+        "seconds_per_attempt": 4.998333333333333,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 5998.0,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 24.559153599873447,
+        "mean_saturation_fraction": 0.00022077413182275112,
+        "mean_pose_mse": 1.8361237914401714e-05
+      },
+      "single32_same": {
+        "n": 384,
+        "successes": 114,
+        "success_rate": 0.296875,
+        "unsafe": 270,
+        "timeout": 0,
+        "seconds_per_attempt": 4.999791666666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 23999.0,
+        "bits_per_success": 41856.0,
+        "mean_bits_per_tick": 384.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 24.63100900118883,
+        "mean_saturation_fraction": 0.00023677070506686348,
+        "mean_pose_mse": 1.8230874301620962e-05
+      },
+      "dense2": {
+        "n": 384,
+        "successes": 123,
+        "success_rate": 0.3203125,
+        "unsafe": 261,
+        "timeout": 0,
+        "seconds_per_attempt": 5.120208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3072.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 21.601653057891642,
+        "mean_saturation_fraction": 0.0001135569998535235,
+        "mean_pose_mse": 1.868746634241937e-05
+      },
+      "dense2_gaussian": {
+        "n": 384,
+        "successes": 123,
+        "success_rate": 0.3203125,
+        "unsafe": 261,
+        "timeout": 0,
+        "seconds_per_attempt": 5.120208333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3072.125,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 21.601653057891642,
+        "mean_saturation_fraction": 0.0001135569998535235,
+        "mean_pose_mse": 1.868746634241937e-05
+      },
+      "shared_axis": {
+        "n": 384,
+        "successes": 129,
+        "success_rate": 0.3359375,
+        "unsafe": 255,
+        "timeout": 0,
+        "seconds_per_attempt": 5.197916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3118.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 21.297224530062486,
+        "mean_saturation_fraction": 0.00018896046817704483,
+        "mean_pose_mse": 1.8921870479144414e-05
+      },
+      "pca": {
+        "n": 384,
+        "successes": 129,
+        "success_rate": 0.3359375,
+        "unsafe": 255,
+        "timeout": 0,
+        "seconds_per_attempt": 5.197916666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3118.75,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 18.721687032487747,
+        "mean_saturation_fraction": 3.797345463844965e-05,
+        "mean_pose_mse": 1.9842899393176485e-05
+      },
+      "diagonal": {
+        "n": 384,
+        "successes": 93,
+        "success_rate": 0.2421875,
+        "unsafe": 291,
+        "timeout": 0,
+        "seconds_per_attempt": 4.624583333333333,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 266376.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 16.085427425680408,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 2.9774165992994e-05
+      },
+      "normalized": {
+        "n": 384,
+        "successes": 93,
+        "success_rate": 0.2421875,
+        "unsafe": 291,
+        "timeout": 0,
+        "seconds_per_attempt": 4.624583333333333,
+        "seconds_per_success": 8.720000000000002,
+        "mean_trial_bits": 266376.0,
+        "bits_per_success": 502272.0,
+        "mean_bits_per_tick": 4608.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 16.085427425680408,
+        "mean_saturation_fraction": 0.0,
+        "mean_pose_mse": 2.9774165992994e-05
+      },
+      "single8": {
+        "n": 384,
+        "successes": 129,
+        "success_rate": 0.3359375,
+        "unsafe": 255,
+        "timeout": 0,
+        "seconds_per_attempt": 5.175833333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6211.0,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 28.177052067500682,
+        "mean_saturation_fraction": 0.00024160798705051434,
+        "mean_pose_mse": 2.51499427763625e-05
+      },
+      "tree": {
+        "n": 384,
+        "successes": 138,
+        "success_rate": 0.359375,
+        "unsafe": 246,
+        "timeout": 0,
+        "seconds_per_attempt": 5.298541666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 139881.5,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 18.566153768355917,
+        "mean_saturation_fraction": 3.956095111814096e-05,
+        "mean_pose_mse": 2.447805814150275e-05
+      },
+      "raw": {
+        "n": 384,
+        "successes": 130,
+        "success_rate": 0.3385416666666667,
+        "unsafe": 254,
+        "timeout": 0,
+        "seconds_per_attempt": 5.195208333333333,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 199496.0,
+        "bits_per_success": 334848.0,
+        "mean_bits_per_tick": 3072.0,
+        "mean_packets_per_tick": 48.0,
+        "squared_force_time_per_success": 17.140377225895257,
+        "mean_saturation_fraction": 1.9248034765523298e-05,
+        "mean_pose_mse": 2.290892703749248e-05
+      },
+      "local_team": {
+        "n": 384,
+        "successes": 154,
+        "success_rate": 0.4010416666666667,
+        "unsafe": 230,
+        "timeout": 0,
+        "seconds_per_attempt": 5.495,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 17.358656341901057,
+        "mean_saturation_fraction": 4.9199280167899156e-05,
+        "mean_pose_mse": 2.6478675334769406e-05
+      },
+      "single4_sat16": {
+        "n": 384,
+        "successes": 116,
+        "success_rate": 0.3020833333333333,
+        "unsafe": 268,
+        "timeout": 0,
+        "seconds_per_attempt": 5.0339583333333335,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 3020.375,
+        "bits_per_success": 5232.0,
+        "mean_bits_per_tick": 48.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 24.65146351682733,
+        "mean_saturation_fraction": 0.00021676072916043828,
+        "mean_pose_mse": 1.8231827322685615e-05
+      },
+      "tree_same_sat16": {
+        "n": 384,
+        "successes": 117,
+        "success_rate": 0.3046875,
+        "unsafe": 267,
+        "timeout": 0,
+        "seconds_per_attempt": 5.04375,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 133155.0,
+        "bits_per_success": 230208.0,
+        "mean_bits_per_tick": 2112.0,
+        "mean_packets_per_tick": 22.0,
+        "squared_force_time_per_success": 17.753316543568026,
+        "mean_saturation_fraction": 6.958403763361598e-05,
+        "mean_pose_mse": 1.7870668748743668e-05
+      },
+      "single8_sat16": {
+        "n": 384,
+        "successes": 129,
+        "success_rate": 0.3359375,
+        "unsafe": 255,
+        "timeout": 0,
+        "seconds_per_attempt": 5.175833333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 6211.0,
+        "bits_per_success": 10464.0,
+        "mean_bits_per_tick": 96.0,
+        "mean_packets_per_tick": 12.0,
+        "squared_force_time_per_success": 28.177052067500682,
+        "mean_saturation_fraction": 0.00024160798705051434,
+        "mean_pose_mse": 2.51499427763625e-05
+      }
+    },
+    "pooled": {
+      "single4": {
+        "n": 3072,
+        "successes": 2338,
+        "success_rate": 0.7610677083333334,
+        "unsafe": 734,
+        "timeout": 0,
+        "seconds_per_attempt": 7.5675260416666665,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4450.880208333333,
+        "bits_per_success": 5145.8443113772455,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.46591016405631,
+        "mean_saturation_fraction": 0.0008098249112675872,
+        "mean_pose_mse": 1.079170813549624e-05
+      },
+      "tree_same": {
+        "n": 3072,
+        "successes": 2391,
+        "success_rate": 0.7783203125,
+        "unsafe": 681,
+        "timeout": 0,
+        "seconds_per_attempt": 7.646979166666666,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 197296.125,
+        "bits_per_success": 225446.46424090338,
+        "mean_bits_per_tick": 2064.0,
+        "mean_packets_per_tick": 21.5,
+        "squared_force_time_per_success": 16.671632272067328,
+        "mean_saturation_fraction": 0.0005827448661826875,
+        "mean_pose_mse": 1.006853097714345e-05
+      },
+      "single8_same": {
+        "n": 3072,
+        "successes": 2380,
+        "success_rate": 0.7747395833333334,
+        "unsafe": 692,
+        "timeout": 0,
+        "seconds_per_attempt": 7.632187500000001,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 8971.838541666666,
+        "bits_per_success": 10277.875630252101,
+        "mean_bits_per_tick": 94.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.15754712488157,
+        "mean_saturation_fraction": 0.0007896784793120856,
+        "mean_pose_mse": 1.060822598866937e-05
+      },
+      "single32_same": {
+        "n": 3072,
+        "successes": 2380,
+        "success_rate": 0.7747395833333334,
+        "unsafe": 692,
+        "timeout": 0,
+        "seconds_per_attempt": 7.631380208333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 35882.875,
+        "bits_per_success": 41108.57142857143,
+        "mean_bits_per_tick": 376.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.343067061163225,
+        "mean_saturation_fraction": 0.0009570920844028762,
+        "mean_pose_mse": 1.0514392213859477e-05
+      },
+      "dense2": {
+        "n": 3072,
+        "successes": 2303,
+        "success_rate": 0.7496744791666666,
+        "unsafe": 769,
+        "timeout": 0,
+        "seconds_per_attempt": 7.5147916666666665,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4426.9375,
+        "bits_per_success": 5167.253148067738,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 19.72639491921906,
+        "mean_saturation_fraction": 0.0006674089832242681,
+        "mean_pose_mse": 1.160798935465546e-05
+      },
+      "dense2_gaussian": {
+        "n": 3072,
+        "successes": 2303,
+        "success_rate": 0.7496744791666666,
+        "unsafe": 769,
+        "timeout": 0,
+        "seconds_per_attempt": 7.5147916666666665,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4426.9375,
+        "bits_per_success": 5167.253148067738,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 19.72639491921906,
+        "mean_saturation_fraction": 0.0006674089832242681,
+        "mean_pose_mse": 1.160798935465546e-05
+      },
+      "shared_axis": {
+        "n": 3072,
+        "successes": 2195,
+        "success_rate": 0.7145182291666666,
+        "unsafe": 877,
+        "timeout": 0,
+        "seconds_per_attempt": 7.316041666666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4304.752604166667,
+        "bits_per_success": 5147.779498861048,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 20.50111934576561,
+        "mean_saturation_fraction": 0.0007762043899277494,
+        "mean_pose_mse": 1.1828836522458612e-05
+      },
+      "pca": {
+        "n": 3072,
+        "successes": 2143,
+        "success_rate": 0.6975911458333334,
+        "unsafe": 929,
+        "timeout": 0,
+        "seconds_per_attempt": 7.232630208333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 4260.90625,
+        "bits_per_success": 5164.8604759682685,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 19.647181462217997,
+        "mean_saturation_fraction": 0.0007259455089310734,
+        "mean_pose_mse": 1.2262407726304573e-05
+      },
+      "diagonal": {
+        "n": 3072,
+        "successes": 1734,
+        "success_rate": 0.564453125,
+        "unsafe": 1338,
+        "timeout": 0,
+        "seconds_per_attempt": 6.552005208333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 372877.125,
+        "bits_per_success": 463385.0242214533,
+        "mean_bits_per_tick": 4944.0,
+        "mean_packets_per_tick": 51.5,
+        "squared_force_time_per_success": 16.31034552428738,
+        "mean_saturation_fraction": 0.0008349815581665384,
+        "mean_pose_mse": 1.8411406597360775e-05
+      },
+      "normalized": {
+        "n": 3072,
+        "successes": 2056,
+        "success_rate": 0.6692708333333334,
+        "unsafe": 1016,
+        "timeout": 0,
+        "seconds_per_attempt": 7.16046875,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 449052.375,
+        "bits_per_success": 561981.9455252918,
+        "mean_bits_per_tick": 4944.0,
+        "mean_packets_per_tick": 51.5,
+        "squared_force_time_per_success": 15.819107510637883,
+        "mean_saturation_fraction": 0.0006825254962219825,
+        "mean_pose_mse": 1.3881558408660984e-05
+      },
+      "single8": {
+        "n": 3072,
+        "successes": 2318,
+        "success_rate": 0.7545572916666666,
+        "unsafe": 754,
+        "timeout": 0,
+        "seconds_per_attempt": 7.5709375,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 8901.494791666666,
+        "bits_per_success": 10290.95427092321,
+        "mean_bits_per_tick": 94.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.65553251048856,
+        "mean_saturation_fraction": 0.0009479048537279663,
+        "mean_pose_mse": 1.5036217757364613e-05
+      },
+      "tree": {
+        "n": 3072,
+        "successes": 2334,
+        "success_rate": 0.759765625,
+        "unsafe": 738,
+        "timeout": 0,
+        "seconds_per_attempt": 7.6000000000000005,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 196320.375,
+        "bits_per_success": 226406.16966580978,
+        "mean_bits_per_tick": 2064.0,
+        "mean_packets_per_tick": 21.5,
+        "squared_force_time_per_success": 16.653032167546666,
+        "mean_saturation_fraction": 0.0006067342186059036,
+        "mean_pose_mse": 1.4564633142116168e-05
+      },
+      "raw": {
+        "n": 3072,
+        "successes": 2113,
+        "success_rate": 0.6878255208333334,
+        "unsafe": 959,
+        "timeout": 0,
+        "seconds_per_attempt": 7.255572916666666,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 302783.3333333333,
+        "bits_per_success": 372828.07761476573,
+        "mean_bits_per_tick": 3296.0,
+        "mean_packets_per_tick": 51.5,
+        "squared_force_time_per_success": 15.986450313700697,
+        "mean_saturation_fraction": 0.0006750278934916439,
+        "mean_pose_mse": 1.4118735122385629e-05
+      },
+      "local_team": {
+        "n": 3072,
+        "successes": 2189,
+        "success_rate": 0.7125651041666666,
+        "unsafe": 883,
+        "timeout": 0,
+        "seconds_per_attempt": 7.393619791666667,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 0.0,
+        "bits_per_success": 0.0,
+        "mean_bits_per_tick": 0.0,
+        "mean_packets_per_tick": 0.0,
+        "squared_force_time_per_success": 17.079742084806607,
+        "mean_saturation_fraction": 0.000664034269904604,
+        "mean_pose_mse": 1.5804673559343307e-05
+      },
+      "single4_sat16": {
+        "n": 3072,
+        "successes": 2331,
+        "success_rate": 0.7587890625,
+        "unsafe": 741,
+        "timeout": 0,
+        "seconds_per_attempt": 7.55890625,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 4445.921875,
+        "bits_per_success": 5146.333762333762,
+        "mean_bits_per_tick": 47.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.467132593717963,
+        "mean_saturation_fraction": 0.0008107024834113598,
+        "mean_pose_mse": 1.0802421472037817e-05
+      },
+      "tree_same_sat16": {
+        "n": 3072,
+        "successes": 2386,
+        "success_rate": 0.7766927083333334,
+        "unsafe": 686,
+        "timeout": 0,
+        "seconds_per_attempt": 7.641067708333334,
+        "seconds_per_success": 8.719999999999999,
+        "mean_trial_bits": 197140.0625,
+        "bits_per_success": 225436.48616932103,
+        "mean_bits_per_tick": 2064.0,
+        "mean_packets_per_tick": 21.5,
+        "squared_force_time_per_success": 16.67630009710019,
+        "mean_saturation_fraction": 0.0005827448661826875,
+        "mean_pose_mse": 1.0076887163438288e-05
+      },
+      "single8_sat16": {
+        "n": 3072,
+        "successes": 2307,
+        "success_rate": 0.7509765625,
+        "unsafe": 765,
+        "timeout": 0,
+        "seconds_per_attempt": 7.558333333333334,
+        "seconds_per_success": 8.72,
+        "mean_trial_bits": 8887.223958333334,
+        "bits_per_success": 10293.153012570438,
+        "mean_bits_per_tick": 94.0,
+        "mean_packets_per_tick": 11.75,
+        "squared_force_time_per_success": 21.65167452024209,
+        "mean_saturation_fraction": 0.0009496562297305568,
+        "mean_pose_mse": 1.5058741647443454e-05
+      }
+    }
+  },
+  "paired": {
+    "single4__tree_same": {
+      "main": {
+        "delta": -0.010416666666666666,
+        "se": 0.006364985208040823,
+        "wins": 1,
+        "losses": 5,
+        "interval": [
+          -0.022892037674426678,
+          0.0020587043410933478
+        ],
+        "mcnemar_exact": 0.21875
+      },
+      "gust": {
+        "delta": 0.010416666666666666,
+        "se": 0.010416666666666666,
+        "wins": 10,
+        "losses": 6,
+        "interval": [
+          -0.01,
+          0.03083333333333333
+        ],
+        "mcnemar_exact": 0.454498291015625
+      },
+      "handles8": {
+        "delta": -0.0546875,
+        "se": 0.015613096531982847,
+        "wins": 8,
+        "losses": 29,
+        "interval": [
+          -0.08528916920268638,
+          -0.02408583079731362
+        ],
+        "mcnemar_exact": 0.0007528970600105822
+      },
+      "handles10": {
+        "delta": -0.018229166666666668,
+        "se": 0.00776703845604277,
+        "wins": 1,
+        "losses": 8,
+        "interval": [
+          -0.033452562040510496,
+          -0.0030057712928228397
+        ],
+        "mcnemar_exact": 0.0390625
+      },
+      "handles16": {
+        "delta": -0.010416666666666666,
+        "se": 0.008228645076616494,
+        "wins": 3,
+        "losses": 7,
+        "interval": [
+          -0.026544811016834993,
+          0.005711477683501663
+        ],
+        "mcnemar_exact": 0.34375
+      },
+      "radius60": {
+        "delta": -0.028645833333333332,
+        "se": 0.01185937139575498,
+        "wins": 5,
+        "losses": 16,
+        "interval": [
+          -0.05189020126901309,
+          -0.005401465397653571
+        ],
+        "mcnemar_exact": 0.02660369873046875
+      },
+      "shared": {
+        "delta": -0.0234375,
+        "se": 0.00856498990244228,
+        "wins": 1,
+        "losses": 10,
+        "interval": [
+          -0.04022488020878687,
+          -0.006650119791213133
+        ],
+        "mcnemar_exact": 0.01171875
+      },
+      "wide": {
+        "delta": -0.0026041666666666665,
+        "se": 0.0094007645073588,
+        "wins": 6,
+        "losses": 7,
+        "interval": [
+          -0.021029665101089914,
+          0.015821331767756578
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": -0.017252604166666668,
+        "se": 0.003586442278500067,
+        "wins": 35,
+        "losses": 88,
+        "interval": [
+          -0.0242820310325268,
+          -0.010223177300806536
+        ],
+        "mcnemar_exact": 1.9351247809692446e-06
+      }
+    },
+    "single4__single8_same": {
+      "main": {
+        "delta": -0.0078125,
+        "se": 0.006887406964948914,
+        "wins": 2,
+        "losses": 5,
+        "interval": [
+          -0.021311817651299872,
+          0.00568681765129987
+        ],
+        "mcnemar_exact": 0.453125
+      },
+      "gust": {
+        "delta": 0.0078125,
+        "se": 0.010743848586362932,
+        "wins": 10,
+        "losses": 7,
+        "interval": [
+          -0.013245443229271348,
+          0.028870443229271348
+        ],
+        "mcnemar_exact": 0.629058837890625
+      },
+      "handles8": {
+        "delta": -0.0390625,
+        "se": 0.013899579649436417,
+        "wins": 7,
+        "losses": 22,
+        "interval": [
+          -0.06630567611289537,
+          -0.011819323887104626
+        ],
+        "mcnemar_exact": 0.008130058646202087
+      },
+      "handles10": {
+        "delta": -0.013020833333333334,
+        "se": 0.007794347201726318,
+        "wins": 2,
+        "losses": 7,
+        "interval": [
+          -0.028297753848716918,
+          0.0022560871820502485
+        ],
+        "mcnemar_exact": 0.1796875
+      },
+      "handles16": {
+        "delta": -0.015625,
+        "se": 0.008207098443466393,
+        "wins": 2,
+        "losses": 8,
+        "interval": [
+          -0.031710912949194134,
+          0.00046091294919413037
+        ],
+        "mcnemar_exact": 0.109375
+      },
+      "radius60": {
+        "delta": -0.028645833333333332,
+        "se": 0.01185937139575498,
+        "wins": 5,
+        "losses": 16,
+        "interval": [
+          -0.05189020126901309,
+          -0.005401465397653571
+        ],
+        "mcnemar_exact": 0.02660369873046875
+      },
+      "shared": {
+        "delta": -0.018229166666666668,
+        "se": 0.009355450255118332,
+        "wins": 3,
+        "losses": 10,
+        "interval": [
+          -0.0365658491666986,
+          0.00010751583336526468
+        ],
+        "mcnemar_exact": 0.09228515625
+      },
+      "wide": {
+        "delta": 0.005208333333333333,
+        "se": 0.006381654774451868,
+        "wins": 4,
+        "losses": 2,
+        "interval": [
+          -0.007299710024592328,
+          0.017716376691258993
+        ],
+        "mcnemar_exact": 0.6875
+      },
+      "pooled": {
+        "delta": -0.013671875,
+        "se": 0.003430260426016978,
+        "wins": 35,
+        "losses": 77,
+        "interval": [
+          -0.020395185434993277,
+          -0.006948564565006724
+        ],
+        "mcnemar_exact": 8.980220370452065e-05
+      }
+    },
+    "single4__single32_same": {
+      "main": {
+        "delta": -0.0078125,
+        "se": 0.006887406964948914,
+        "wins": 2,
+        "losses": 5,
+        "interval": [
+          -0.021311817651299872,
+          0.00568681765129987
+        ],
+        "mcnemar_exact": 0.453125
+      },
+      "gust": {
+        "delta": 0.010416666666666666,
+        "se": 0.010416666666666666,
+        "wins": 10,
+        "losses": 6,
+        "interval": [
+          -0.01,
+          0.03083333333333333
+        ],
+        "mcnemar_exact": 0.454498291015625
+      },
+      "handles8": {
+        "delta": -0.0390625,
+        "se": 0.013899579649436417,
+        "wins": 7,
+        "losses": 22,
+        "interval": [
+          -0.06630567611289537,
+          -0.011819323887104626
+        ],
+        "mcnemar_exact": 0.008130058646202087
+      },
+      "handles10": {
+        "delta": -0.015625,
+        "se": 0.008207098443466393,
+        "wins": 2,
+        "losses": 8,
+        "interval": [
+          -0.031710912949194134,
+          0.00046091294919413037
+        ],
+        "mcnemar_exact": 0.109375
+      },
+      "handles16": {
+        "delta": -0.015625,
+        "se": 0.008207098443466393,
+        "wins": 2,
+        "losses": 8,
+        "interval": [
+          -0.031710912949194134,
+          0.00046091294919413037
+        ],
+        "mcnemar_exact": 0.109375
+      },
+      "radius60": {
+        "delta": -0.028645833333333332,
+        "se": 0.01185937139575498,
+        "wins": 5,
+        "losses": 16,
+        "interval": [
+          -0.05189020126901309,
+          -0.005401465397653571
+        ],
+        "mcnemar_exact": 0.02660369873046875
+      },
+      "shared": {
+        "delta": -0.018229166666666668,
+        "se": 0.009355450255118332,
+        "wins": 3,
+        "losses": 10,
+        "interval": [
+          -0.0365658491666986,
+          0.00010751583336526468
+        ],
+        "mcnemar_exact": 0.09228515625
+      },
+      "wide": {
+        "delta": 0.005208333333333333,
+        "se": 0.006381654774451868,
+        "wins": 4,
+        "losses": 2,
+        "interval": [
+          -0.007299710024592328,
+          0.017716376691258993
+        ],
+        "mcnemar_exact": 0.6875
+      },
+      "pooled": {
+        "delta": -0.013671875,
+        "se": 0.0034295344535021366,
+        "wins": 35,
+        "losses": 77,
+        "interval": [
+          -0.020393762528864188,
+          -0.006949987471135812
+        ],
+        "mcnemar_exact": 8.980220370452065e-05
+      }
+    },
+    "single4__dense2": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.009032867169124052,
+        "wins": 6,
+        "losses": 6,
+        "interval": [
+          -0.01770441965148314,
+          0.01770441965148314
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.018229166666666668,
+        "se": 0.01707355184821224,
+        "wins": 25,
+        "losses": 18,
+        "interval": [
+          -0.015234994955829324,
+          0.05169332828916266
+        ],
+        "mcnemar_exact": 0.3603776529357674
+      },
+      "handles8": {
+        "delta": 0.078125,
+        "se": 0.018374772057104975,
+        "wins": 41,
+        "losses": 11,
+        "interval": [
+          0.04211044676807425,
+          0.11413955323192575
+        ],
+        "mcnemar_exact": 3.5887916129517805e-05
+      },
+      "handles10": {
+        "delta": 0.005208333333333333,
+        "se": 0.011658344157919541,
+        "wins": 11,
+        "losses": 9,
+        "interval": [
+          -0.017642021216188967,
+          0.02805868788285563
+        ],
+        "mcnemar_exact": 0.8238029479980469
+      },
+      "handles16": {
+        "delta": 0.0026041666666666665,
+        "se": 0.008647288116724442,
+        "wins": 6,
+        "losses": 5,
+        "interval": [
+          -0.014344518042113239,
+          0.019552851375446573
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": -0.028645833333333332,
+        "se": 0.017816533053366553,
+        "wins": 18,
+        "losses": 29,
+        "interval": [
+          -0.06356623811793177,
+          0.006274571451265112
+        ],
+        "mcnemar_exact": 0.14386508844054902
+      },
+      "shared": {
+        "delta": 0.033854166666666664,
+        "se": 0.015329260807352729,
+        "wins": 24,
+        "losses": 11,
+        "interval": [
+          0.0038088154842553165,
+          0.06389951784907802
+        ],
+        "mcnemar_exact": 0.04095959151163697
+      },
+      "wide": {
+        "delta": -0.018229166666666668,
+        "se": 0.015398410519170439,
+        "wins": 14,
+        "losses": 21,
+        "interval": [
+          -0.048410051284240724,
+          0.011951717950907392
+        ],
+        "mcnemar_exact": 0.31050465907901525
+      },
+      "pooled": {
+        "delta": 0.011393229166666666,
+        "se": 0.005170453654987302,
+        "wins": 145,
+        "losses": 110,
+        "interval": [
+          0.0012591400028915557,
+          0.021527318330441775
+        ],
+        "mcnemar_exact": 0.033036904525513895
+      }
+    },
+    "single4__dense2_gaussian": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.009032867169124052,
+        "wins": 6,
+        "losses": 6,
+        "interval": [
+          -0.01770441965148314,
+          0.01770441965148314
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.018229166666666668,
+        "se": 0.01707355184821224,
+        "wins": 25,
+        "losses": 18,
+        "interval": [
+          -0.015234994955829324,
+          0.05169332828916266
+        ],
+        "mcnemar_exact": 0.3603776529357674
+      },
+      "handles8": {
+        "delta": 0.078125,
+        "se": 0.018374772057104975,
+        "wins": 41,
+        "losses": 11,
+        "interval": [
+          0.04211044676807425,
+          0.11413955323192575
+        ],
+        "mcnemar_exact": 3.5887916129517805e-05
+      },
+      "handles10": {
+        "delta": 0.005208333333333333,
+        "se": 0.011658344157919541,
+        "wins": 11,
+        "losses": 9,
+        "interval": [
+          -0.017642021216188967,
+          0.02805868788285563
+        ],
+        "mcnemar_exact": 0.8238029479980469
+      },
+      "handles16": {
+        "delta": 0.0026041666666666665,
+        "se": 0.008647288116724442,
+        "wins": 6,
+        "losses": 5,
+        "interval": [
+          -0.014344518042113239,
+          0.019552851375446573
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": -0.028645833333333332,
+        "se": 0.017816533053366553,
+        "wins": 18,
+        "losses": 29,
+        "interval": [
+          -0.06356623811793177,
+          0.006274571451265112
+        ],
+        "mcnemar_exact": 0.14386508844054902
+      },
+      "shared": {
+        "delta": 0.033854166666666664,
+        "se": 0.015329260807352729,
+        "wins": 24,
+        "losses": 11,
+        "interval": [
+          0.0038088154842553165,
+          0.06389951784907802
+        ],
+        "mcnemar_exact": 0.04095959151163697
+      },
+      "wide": {
+        "delta": -0.018229166666666668,
+        "se": 0.015398410519170439,
+        "wins": 14,
+        "losses": 21,
+        "interval": [
+          -0.048410051284240724,
+          0.011951717950907392
+        ],
+        "mcnemar_exact": 0.31050465907901525
+      },
+      "pooled": {
+        "delta": 0.011393229166666666,
+        "se": 0.005170453654987302,
+        "wins": 145,
+        "losses": 110,
+        "interval": [
+          0.0012591400028915557,
+          0.021527318330441775
+        ],
+        "mcnemar_exact": 0.033036904525513895
+      }
+    },
+    "single4__shared_axis": {
+      "main": {
+        "delta": 0.028645833333333332,
+        "se": 0.010651156125233778,
+        "wins": 14,
+        "losses": 3,
+        "interval": [
+          0.007769567327875128,
+          0.049522099338791536
+        ],
+        "mcnemar_exact": 0.012725830078125
+      },
+      "gust": {
+        "delta": 0.052083333333333336,
+        "se": 0.018975890047746077,
+        "wins": 37,
+        "losses": 17,
+        "interval": [
+          0.014890588839751029,
+          0.08927607782691564
+        ],
+        "mcnemar_exact": 0.009073340339587177
+      },
+      "handles8": {
+        "delta": 0.041666666666666664,
+        "se": 0.023225381262400625,
+        "wins": 48,
+        "losses": 32,
+        "interval": [
+          -0.0038550806076385613,
+          0.08718841394097189
+        ],
+        "mcnemar_exact": 0.09291188222054621
+      },
+      "handles10": {
+        "delta": 0.018229166666666668,
+        "se": 0.011913000280059028,
+        "wins": 14,
+        "losses": 7,
+        "interval": [
+          -0.005120313882249025,
+          0.04157864721558236
+        ],
+        "mcnemar_exact": 0.18924713134765625
+      },
+      "handles16": {
+        "delta": 0.026041666666666668,
+        "se": 0.013229266247920538,
+        "wins": 18,
+        "losses": 8,
+        "interval": [
+          0.0001123048207424121,
+          0.051971028512590924
+        ],
+        "mcnemar_exact": 0.07551869750022888
+      },
+      "radius60": {
+        "delta": 0.033854166666666664,
+        "se": 0.020624480080435124,
+        "wins": 38,
+        "losses": 25,
+        "interval": [
+          -0.00656981429098618,
+          0.0742781476243195
+        ],
+        "mcnemar_exact": 0.1299179230225525
+      },
+      "shared": {
+        "delta": 0.20572916666666666,
+        "se": 0.023431455317607975,
+        "wins": 88,
+        "losses": 9,
+        "interval": [
+          0.15980351424415504,
+          0.2516548190891783
+        ],
+        "mcnemar_exact": 2.0037912301249855e-17
+      },
+      "wide": {
+        "delta": -0.033854166666666664,
+        "se": 0.014879094574290038,
+        "wins": 10,
+        "losses": 23,
+        "interval": [
+          -0.06301719203227514,
+          -0.004691141301058192
+        ],
+        "mcnemar_exact": 0.03508203336969018
+      },
+      "pooled": {
+        "delta": 0.046549479166666664,
+        "se": 0.006282008857223703,
+        "wins": 267,
+        "losses": 124,
+        "interval": [
+          0.03423674180650821,
+          0.05886221652682512
+        ],
+        "mcnemar_exact": 3.797270106559744e-13
+      }
+    },
+    "single4__pca": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.009032867169124052,
+        "wins": 6,
+        "losses": 6,
+        "interval": [
+          -0.01770441965148314,
+          0.01770441965148314
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.11979166666666667,
+        "se": 0.022805318837250215,
+        "wins": 64,
+        "losses": 18,
+        "interval": [
+          0.07509324174565625,
+          0.16449009158767708
+        ],
+        "mcnemar_exact": 3.3155201688474993e-07
+      },
+      "handles8": {
+        "delta": 0.10416666666666667,
+        "se": 0.023298455531883727,
+        "wins": 62,
+        "losses": 22,
+        "interval": [
+          0.05850169382417457,
+          0.1498316395091588
+        ],
+        "mcnemar_exact": 1.4655953475888017e-05
+      },
+      "handles10": {
+        "delta": 0.036458333333333336,
+        "se": 0.01416019776920751,
+        "wins": 22,
+        "losses": 8,
+        "interval": [
+          0.008704345705686619,
+          0.06421232096098005
+        ],
+        "mcnemar_exact": 0.016124801710247993
+      },
+      "handles16": {
+        "delta": 0.036458333333333336,
+        "se": 0.01367159168911565,
+        "wins": 21,
+        "losses": 7,
+        "interval": [
+          0.009662013622666662,
+          0.063254653044
+        ],
+        "mcnemar_exact": 0.012540951371192932
+      },
+      "radius60": {
+        "delta": 0.10677083333333333,
+        "se": 0.023121081136163645,
+        "wins": 62,
+        "losses": 21,
+        "interval": [
+          0.061453514306452586,
+          0.15208815236021406
+        ],
+        "mcnemar_exact": 7.50533232462072e-06
+      },
+      "shared": {
+        "delta": 0.13802083333333334,
+        "se": 0.021767288252265017,
+        "wins": 65,
+        "losses": 12,
+        "interval": [
+          0.09535694835889391,
+          0.18068471830777277
+        ],
+        "mcnemar_exact": 5.917714592428801e-10
+      },
+      "wide": {
+        "delta": -0.033854166666666664,
+        "se": 0.017011212863771157,
+        "wins": 15,
+        "losses": 28,
+        "interval": [
+          -0.06719614387965814,
+          -0.0005121894536751978
+        ],
+        "mcnemar_exact": 0.0659940344557981
+      },
+      "pooled": {
+        "delta": 0.0634765625,
+        "se": 0.006649362634835055,
+        "wins": 317,
+        "losses": 122,
+        "interval": [
+          0.05044381173572329,
+          0.07650931326427671
+        ],
+        "mcnemar_exact": 4.524037163867884e-21
+      }
+    },
+    "single4__diagonal": {
+      "main": {
+        "delta": 0.0078125,
+        "se": 0.010091159541773165,
+        "wins": 9,
+        "losses": 6,
+        "interval": [
+          -0.011966172701875402,
+          0.027591172701875402
+        ],
+        "mcnemar_exact": 0.60723876953125
+      },
+      "gust": {
+        "delta": 0.11458333333333333,
+        "se": 0.02133719461289044,
+        "wins": 58,
+        "losses": 14,
+        "interval": [
+          0.07276243189206807,
+          0.15640423477459858
+        ],
+        "mcnemar_exact": 1.6464300115968573e-07
+      },
+      "handles8": {
+        "delta": 0.2552083333333333,
+        "se": 0.02514502962911991,
+        "wins": 108,
+        "losses": 10,
+        "interval": [
+          0.2059240752602583,
+          0.30449259140640833
+        ],
+        "mcnemar_exact": 6.450875441383256e-22
+      },
+      "handles10": {
+        "delta": 0.044270833333333336,
+        "se": 0.014807519904886466,
+        "wins": 25,
+        "losses": 8,
+        "interval": [
+          0.015248094319755864,
+          0.0732935723469108
+        ],
+        "mcnemar_exact": 0.004551384132355452
+      },
+      "handles16": {
+        "delta": 0.8932291666666666,
+        "se": 0.01578005007509245,
+        "wins": 343,
+        "losses": 0,
+        "interval": [
+          0.8623002685194854,
+          0.9241580648138479
+        ],
+        "mcnemar_exact": 1.1161986242990967e-103
+      },
+      "radius60": {
+        "delta": 0.052083333333333336,
+        "se": 0.021016115064378282,
+        "wins": 43,
+        "losses": 23,
+        "interval": [
+          0.010891747807151901,
+          0.09327491885951478
+        ],
+        "mcnemar_exact": 0.018657260354021005
+      },
+      "shared": {
+        "delta": 0.14583333333333334,
+        "se": 0.019132011656694963,
+        "wins": 59,
+        "losses": 3,
+        "interval": [
+          0.10833459048621122,
+          0.18333207618045547
+        ],
+        "mcnemar_exact": 1.724922288337538e-14
+      },
+      "wide": {
+        "delta": 0.059895833333333336,
+        "se": 0.020798882933616012,
+        "wins": 44,
+        "losses": 21,
+        "interval": [
+          0.01913002278344595,
+          0.10066164388322071
+        ],
+        "mcnemar_exact": 0.005918433252619309
+      },
+      "pooled": {
+        "delta": 0.19661458333333334,
+        "se": 0.0067290845051056584,
+        "wins": 689,
+        "losses": 85,
+        "interval": [
+          0.18342557770332626,
+          0.20980358896334042
+        ],
+        "mcnemar_exact": 2.364152043130577e-118
+      }
+    },
+    "single4__normalized": {
+      "main": {
+        "delta": 0.0078125,
+        "se": 0.010743848586362932,
+        "wins": 10,
+        "losses": 7,
+        "interval": [
+          -0.013245443229271348,
+          0.028870443229271348
+        ],
+        "mcnemar_exact": 0.629058837890625
+      },
+      "gust": {
+        "delta": 0.11458333333333333,
+        "se": 0.02133719461289044,
+        "wins": 58,
+        "losses": 14,
+        "interval": [
+          0.07276243189206807,
+          0.15640423477459858
+        ],
+        "mcnemar_exact": 1.6464300115968573e-07
+      },
+      "handles8": {
+        "delta": 0.2552083333333333,
+        "se": 0.02514502962911991,
+        "wins": 108,
+        "losses": 10,
+        "interval": [
+          0.2059240752602583,
+          0.30449259140640833
+        ],
+        "mcnemar_exact": 6.450875441383256e-22
+      },
+      "handles10": {
+        "delta": 0.049479166666666664,
+        "se": 0.015658394651487117,
+        "wins": 28,
+        "losses": 9,
+        "interval": [
+          0.018788713149751914,
+          0.08016962018358141
+        ],
+        "mcnemar_exact": 0.0025632079923525453
+      },
+      "handles16": {
+        "delta": 0.049479166666666664,
+        "se": 0.014296467340367717,
+        "wins": 25,
+        "losses": 6,
+        "interval": [
+          0.02145809067954594,
+          0.07750024265378738
+        ],
+        "mcnemar_exact": 0.0008779102936387062
+      },
+      "radius60": {
+        "delta": 0.052083333333333336,
+        "se": 0.021016115064378282,
+        "wins": 43,
+        "losses": 23,
+        "interval": [
+          0.010891747807151901,
+          0.09327491885951478
+        ],
+        "mcnemar_exact": 0.018657260354021005
+      },
+      "shared": {
+        "delta": 0.14583333333333334,
+        "se": 0.019132011656694963,
+        "wins": 59,
+        "losses": 3,
+        "interval": [
+          0.10833459048621122,
+          0.18333207618045547
+        ],
+        "mcnemar_exact": 1.724922288337538e-14
+      },
+      "wide": {
+        "delta": 0.059895833333333336,
+        "se": 0.020798882933616012,
+        "wins": 44,
+        "losses": 21,
+        "interval": [
+          0.01913002278344595,
+          0.10066164388322071
+        ],
+        "mcnemar_exact": 0.005918433252619309
+      },
+      "pooled": {
+        "delta": 0.091796875,
+        "se": 0.006723161303747916,
+        "wins": 375,
+        "losses": 93,
+        "interval": [
+          0.07861947884465409,
+          0.10497427115534591
+        ],
+        "mcnemar_exact": 3.5527274094717243e-41
+      }
+    },
+    "single4__single8": {
+      "main": {
+        "delta": 0.005208333333333333,
+        "se": 0.009752981280458662,
+        "wins": 8,
+        "losses": 6,
+        "interval": [
+          -0.013907509976365647,
+          0.02432417664303231
+        ],
+        "mcnemar_exact": 0.79052734375
+      },
+      "gust": {
+        "delta": 0.020833333333333332,
+        "se": 0.019484164123233123,
+        "wins": 32,
+        "losses": 24,
+        "interval": [
+          -0.017355628348203592,
+          0.05902229501487026
+        ],
+        "mcnemar_exact": 0.3496819529836849
+      },
+      "handles8": {
+        "delta": 0.046875,
+        "se": 0.018650236843333803,
+        "wins": 35,
+        "losses": 17,
+        "interval": [
+          0.010320535787065745,
+          0.08342946421293426
+        ],
+        "mcnemar_exact": 0.017533235299084904
+      },
+      "handles10": {
+        "delta": -0.013020833333333334,
+        "se": 0.010730655827942281,
+        "wins": 6,
+        "losses": 11,
+        "interval": [
+          -0.034052918756100205,
+          0.008011252089433535
+        ],
+        "mcnemar_exact": 0.332305908203125
+      },
+      "handles16": {
+        "delta": 0.0390625,
+        "se": 0.011781476487874268,
+        "wins": 18,
+        "losses": 3,
+        "interval": [
+          0.015970806083766435,
+          0.062154193916233565
+        ],
+        "mcnemar_exact": 0.0014896392822265625
+      },
+      "radius60": {
+        "delta": -0.005208333333333333,
+        "se": 0.017294576233448884,
+        "wins": 21,
+        "losses": 23,
+        "interval": [
+          -0.039105702750893145,
+          0.028689036084226478
+        ],
+        "mcnemar_exact": 0.880395821280672
+      },
+      "shared": {
+        "delta": -0.0078125,
+        "se": 0.011359096090616805,
+        "wins": 8,
+        "losses": 11,
+        "interval": [
+          -0.030076328337608937,
+          0.014451328337608937
+        ],
+        "mcnemar_exact": 0.6476058959960938
+      },
+      "wide": {
+        "delta": -0.033854166666666664,
+        "se": 0.01576657916128333,
+        "wins": 12,
+        "losses": 25,
+        "interval": [
+          -0.06475666182278199,
+          -0.0029516715105513402
+        ],
+        "mcnemar_exact": 0.04703102743951604
+      },
+      "pooled": {
+        "delta": 0.006510416666666666,
+        "se": 0.0052339803836654285,
+        "wins": 140,
+        "losses": 120,
+        "interval": [
+          -0.0037481848853175743,
+          0.016769018218650907
+        ],
+        "mcnemar_exact": 0.23860723561044284
+      }
+    },
+    "single4__tree": {
+      "main": {
+        "delta": 0.0026041666666666665,
+        "se": 0.010098175819027421,
+        "wins": 8,
+        "losses": 7,
+        "interval": [
+          -0.017188257938627077,
+          0.022396591271960413
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": -0.0078125,
+        "se": 0.0193340924762706,
+        "wins": 26,
+        "losses": 29,
+        "interval": [
+          -0.04570732125349038,
+          0.030082321253490377
+        ],
+        "mcnemar_exact": 0.7877061896700435
+      },
+      "handles8": {
+        "delta": 0.06770833333333333,
+        "se": 0.02122236583958364,
+        "wins": 47,
+        "losses": 21,
+        "interval": [
+          0.0261124962877494,
+          0.10930417037891726
+        ],
+        "mcnemar_exact": 0.0021862431776861705
+      },
+      "handles10": {
+        "delta": -0.013020833333333334,
+        "se": 0.010077112331842811,
+        "wins": 5,
+        "losses": 10,
+        "interval": [
+          -0.03277197350374524,
+          0.006730306837078577
+        ],
+        "mcnemar_exact": 0.3017578125
+      },
+      "handles16": {
+        "delta": 0.036458333333333336,
+        "se": 0.01151161557372393,
+        "wins": 17,
+        "losses": 3,
+        "interval": [
+          0.013895566808834432,
+          0.05902109985783224
+        ],
+        "mcnemar_exact": 0.0025768280029296875
+      },
+      "radius60": {
+        "delta": -0.005208333333333333,
+        "se": 0.017683357957236183,
+        "wins": 22,
+        "losses": 24,
+        "interval": [
+          -0.039867714929516254,
+          0.029451048262849586
+        ],
+        "mcnemar_exact": 0.8829959121223965
+      },
+      "shared": {
+        "delta": -0.013020833333333334,
+        "se": 0.01193082300581557,
+        "wins": 8,
+        "losses": 13,
+        "interval": [
+          -0.03640524642473185,
+          0.010363579758065183
+        ],
+        "mcnemar_exact": 0.38331031799316406
+      },
+      "wide": {
+        "delta": -0.057291666666666664,
+        "se": 0.015805277092756777,
+        "wins": 8,
+        "losses": 30,
+        "interval": [
+          -0.08827000976846995,
+          -0.02631332356486338
+        ],
+        "mcnemar_exact": 0.0004719867429230362
+      },
+      "pooled": {
+        "delta": 0.0013020833333333322,
+        "se": 0.005398331708249304,
+        "wins": 141,
+        "losses": 137,
+        "interval": [
+          -0.009278646814835303,
+          0.011882813481501968
+        ],
+        "mcnemar_exact": 0.8572502494932078
+      }
+    },
+    "single4__raw": {
+      "main": {
+        "delta": 0.020833333333333332,
+        "se": 0.01037579011919676,
+        "wins": 12,
+        "losses": 4,
+        "interval": [
+          0.0004967846997076843,
+          0.04116988196695898
+        ],
+        "mcnemar_exact": 0.076812744140625
+      },
+      "gust": {
+        "delta": 0.07552083333333333,
+        "se": 0.020665648460232548,
+        "wins": 47,
+        "losses": 18,
+        "interval": [
+          0.03501616235127754,
+          0.11602550431538912
+        ],
+        "mcnemar_exact": 0.0004221303234752052
+      },
+      "handles8": {
+        "delta": 0.2786458333333333,
+        "se": 0.026743096499003603,
+        "wins": 121,
+        "losses": 14,
+        "interval": [
+          0.22622936419528625,
+          0.33106230247138035
+        ],
+        "mcnemar_exact": 1.9751293229358007e-22
+      },
+      "handles10": {
+        "delta": 0.052083333333333336,
+        "se": 0.014969855964985656,
+        "wins": 27,
+        "losses": 7,
+        "interval": [
+          0.02274241564196145,
+          0.08142425102470521
+        ],
+        "mcnemar_exact": 0.0008213953115046024
+      },
+      "handles16": {
+        "delta": 0.0703125,
+        "se": 0.015448923594738723,
+        "wins": 32,
+        "losses": 5,
+        "interval": [
+          0.0400326097543121,
+          0.10059239024568789
+        ],
+        "mcnemar_exact": 7.427530363202095e-06
+      },
+      "radius60": {
+        "delta": 0.059895833333333336,
+        "se": 0.020469361243993185,
+        "wins": 43,
+        "losses": 20,
+        "interval": [
+          0.019775885295106696,
+          0.10001578137155998
+        ],
+        "mcnemar_exact": 0.005152397042092063
+      },
+      "shared": {
+        "delta": 0.06510416666666667,
+        "se": 0.016772211737028354,
+        "wins": 34,
+        "losses": 9,
+        "interval": [
+          0.0322306316620911,
+          0.09797770167124224
+        ],
+        "mcnemar_exact": 0.00017015517460094998
+      },
+      "wide": {
+        "delta": -0.036458333333333336,
+        "se": 0.020777162635909015,
+        "wins": 25,
+        "losses": 39,
+        "interval": [
+          -0.077181572099715,
+          0.004264905433048333
+        ],
+        "mcnemar_exact": 0.10342187831608089
+      },
+      "pooled": {
+        "delta": 0.0732421875,
+        "se": 0.006666939665912665,
+        "wins": 341,
+        "losses": 116,
+        "interval": [
+          0.06017498575481118,
+          0.08630938924518883
+        ],
+        "mcnemar_exact": 9.466892004798342e-27
+      }
+    },
+    "single4__local_team": {
+      "main": {
+        "delta": 0.015625,
+        "se": 0.011034110342816102,
+        "wins": 12,
+        "losses": 6,
+        "interval": [
+          -0.00600185627191956,
+          0.037251856271919556
+        ],
+        "mcnemar_exact": 0.237884521484375
+      },
+      "gust": {
+        "delta": 0.07552083333333333,
+        "se": 0.02255353000257279,
+        "wins": 53,
+        "losses": 24,
+        "interval": [
+          0.03131591452829066,
+          0.119725752138376
+        ],
+        "mcnemar_exact": 0.0012632268710478357
+      },
+      "handles8": {
+        "delta": 0.16927083333333334,
+        "se": 0.02528092217590829,
+        "wins": 85,
+        "losses": 20,
+        "interval": [
+          0.1197202258685531,
+          0.21882144079811358
+        ],
+        "mcnemar_exact": 1.0083009487496136e-10
+      },
+      "handles10": {
+        "delta": 0.041666666666666664,
+        "se": 0.013632681853009226,
+        "wins": 22,
+        "losses": 6,
+        "interval": [
+          0.014946610234768582,
+          0.06838672309856475
+        ],
+        "mcnemar_exact": 0.0037191659212112427
+      },
+      "handles16": {
+        "delta": 0.0859375,
+        "se": 0.01610876700692037,
+        "wins": 37,
+        "losses": 4,
+        "interval": [
+          0.054364316666436076,
+          0.11751068333356393
+        ],
+        "mcnemar_exact": 1.0258372640237212e-07
+      },
+      "radius60": {
+        "delta": 0.059895833333333336,
+        "se": 0.022373811455184148,
+        "wins": 49,
+        "losses": 26,
+        "interval": [
+          0.016043162881172406,
+          0.10374850378549427
+        ],
+        "mcnemar_exact": 0.010582117051705276
+      },
+      "shared": {
+        "delta": 0.0390625,
+        "se": 0.01484573600497373,
+        "wins": 24,
+        "losses": 9,
+        "interval": [
+          0.009964857430251491,
+          0.0681601425697485
+        ],
+        "mcnemar_exact": 0.013530986849218607
+      },
+      "wide": {
+        "delta": -0.09895833333333333,
+        "se": 0.01920406526061833,
+        "wins": 10,
+        "losses": 48,
+        "interval": [
+          -0.13659830124414524,
+          -0.061318365422521406
+        ],
+        "mcnemar_exact": 4.5166191631196284e-07
+      },
+      "pooled": {
+        "delta": 0.048502604166666664,
+        "se": 0.006619880286850605,
+        "wins": 292,
+        "losses": 143,
+        "interval": [
+          0.03552763880443948,
+          0.06147756952889385
+        ],
+        "mcnemar_exact": 7.714970046462991e-13
+      }
+    },
+    "single4__single4_sat16": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.0078125,
+        "se": 0.004498756672957587,
+        "wins": 3,
+        "losses": 0,
+        "interval": [
+          -0.0010050630789968703,
+          0.016630063078996872
+        ],
+        "mcnemar_exact": 0.25
+      },
+      "handles8": {
+        "delta": 0.0026041666666666665,
+        "se": 0.002604166666666667,
+        "wins": 1,
+        "losses": 0,
+        "interval": [
+          -0.002500000000000001,
+          0.007708333333333334
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles10": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": 0.0078125,
+        "se": 0.004498756672957587,
+        "wins": 3,
+        "losses": 0,
+        "interval": [
+          -0.0010050630789968703,
+          0.016630063078996872
+        ],
+        "mcnemar_exact": 0.25
+      },
+      "shared": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.002278645833333333,
+        "se": 0.0008593175638328015,
+        "wins": 7,
+        "losses": 0,
+        "interval": [
+          0.0005943834082210422,
+          0.003962908258445624
+        ],
+        "mcnemar_exact": 0.015625
+      }
+    },
+    "single4__tree_same_sat16": {
+      "main": {
+        "delta": -0.010416666666666666,
+        "se": 0.006364985208040823,
+        "wins": 1,
+        "losses": 5,
+        "interval": [
+          -0.022892037674426678,
+          0.0020587043410933478
+        ],
+        "mcnemar_exact": 0.21875
+      },
+      "gust": {
+        "delta": 0.013020833333333334,
+        "se": 0.010730655827942281,
+        "wins": 11,
+        "losses": 6,
+        "interval": [
+          -0.008011252089433535,
+          0.034052918756100205
+        ],
+        "mcnemar_exact": 0.332305908203125
+      },
+      "handles8": {
+        "delta": -0.0546875,
+        "se": 0.015613096531982847,
+        "wins": 8,
+        "losses": 29,
+        "interval": [
+          -0.08528916920268638,
+          -0.02408583079731362
+        ],
+        "mcnemar_exact": 0.0007528970600105822
+      },
+      "handles10": {
+        "delta": -0.018229166666666668,
+        "se": 0.00776703845604277,
+        "wins": 1,
+        "losses": 8,
+        "interval": [
+          -0.033452562040510496,
+          -0.0030057712928228397
+        ],
+        "mcnemar_exact": 0.0390625
+      },
+      "handles16": {
+        "delta": -0.010416666666666666,
+        "se": 0.008228645076616494,
+        "wins": 3,
+        "losses": 7,
+        "interval": [
+          -0.026544811016834993,
+          0.005711477683501663
+        ],
+        "mcnemar_exact": 0.34375
+      },
+      "radius60": {
+        "delta": -0.018229166666666668,
+        "se": 0.012470699949155206,
+        "wins": 8,
+        "losses": 15,
+        "interval": [
+          -0.04267173856701087,
+          0.006213405233677534
+        ],
+        "mcnemar_exact": 0.21003961563110352
+      },
+      "shared": {
+        "delta": -0.0234375,
+        "se": 0.00856498990244228,
+        "wins": 1,
+        "losses": 10,
+        "interval": [
+          -0.04022488020878687,
+          -0.006650119791213133
+        ],
+        "mcnemar_exact": 0.01171875
+      },
+      "wide": {
+        "delta": -0.0026041666666666665,
+        "se": 0.0094007645073588,
+        "wins": 6,
+        "losses": 7,
+        "interval": [
+          -0.021029665101089914,
+          0.015821331767756578
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": -0.015625,
+        "se": 0.0036330042304491515,
+        "wins": 39,
+        "losses": 87,
+        "interval": [
+          -0.022745688291680336,
+          -0.008504311708319664
+        ],
+        "mcnemar_exact": 2.2819570016594282e-05
+      }
+    },
+    "single4__single8_sat16": {
+      "main": {
+        "delta": 0.005208333333333333,
+        "se": 0.009752981280458662,
+        "wins": 8,
+        "losses": 6,
+        "interval": [
+          -0.013907509976365647,
+          0.02432417664303231
+        ],
+        "mcnemar_exact": 0.79052734375
+      },
+      "gust": {
+        "delta": 0.028645833333333332,
+        "se": 0.019632186780579715,
+        "wins": 34,
+        "losses": 23,
+        "interval": [
+          -0.00983325275660291,
+          0.06712491942326958
+        ],
+        "mcnemar_exact": 0.18485048241641847
+      },
+      "handles8": {
+        "delta": 0.052083333333333336,
+        "se": 0.018975890047746077,
+        "wins": 37,
+        "losses": 17,
+        "interval": [
+          0.014890588839751029,
+          0.08927607782691564
+        ],
+        "mcnemar_exact": 0.009073340339587177
+      },
+      "handles10": {
+        "delta": -0.013020833333333334,
+        "se": 0.010730655827942281,
+        "wins": 6,
+        "losses": 11,
+        "interval": [
+          -0.034052918756100205,
+          0.008011252089433535
+        ],
+        "mcnemar_exact": 0.332305908203125
+      },
+      "handles16": {
+        "delta": 0.0390625,
+        "se": 0.011781476487874268,
+        "wins": 18,
+        "losses": 3,
+        "interval": [
+          0.015970806083766435,
+          0.062154193916233565
+        ],
+        "mcnemar_exact": 0.0014896392822265625
+      },
+      "radius60": {
+        "delta": 0.010416666666666666,
+        "se": 0.018057891605367877,
+        "wins": 26,
+        "losses": 22,
+        "interval": [
+          -0.02497680087985437,
+          0.0458101342131877
+        ],
+        "mcnemar_exact": 0.6654658120766186
+      },
+      "shared": {
+        "delta": -0.0078125,
+        "se": 0.011359096090616805,
+        "wins": 8,
+        "losses": 11,
+        "interval": [
+          -0.030076328337608937,
+          0.014451328337608937
+        ],
+        "mcnemar_exact": 0.6476058959960938
+      },
+      "wide": {
+        "delta": -0.033854166666666664,
+        "se": 0.01576657916128333,
+        "wins": 12,
+        "losses": 25,
+        "interval": [
+          -0.06475666182278199,
+          -0.0029516715105513402
+        ],
+        "mcnemar_exact": 0.04703102743951604
+      },
+      "pooled": {
+        "delta": 0.010091145833333332,
+        "se": 0.005300765715849568,
+        "wins": 149,
+        "losses": 118,
+        "interval": [
+          -0.0002983549697318198,
+          0.020480646636398484
+        ],
+        "mcnemar_exact": 0.06616079491946614
+      }
+    },
+    "single8__single4": {
+      "main": {
+        "delta": -0.005208333333333333,
+        "se": 0.009752981280458662,
+        "wins": 6,
+        "losses": 8,
+        "interval": [
+          -0.02432417664303231,
+          0.013907509976365647
+        ],
+        "mcnemar_exact": 0.79052734375
+      },
+      "gust": {
+        "delta": -0.020833333333333332,
+        "se": 0.019484164123233123,
+        "wins": 24,
+        "losses": 32,
+        "interval": [
+          -0.05902229501487026,
+          0.017355628348203592
+        ],
+        "mcnemar_exact": 0.3496819529836849
+      },
+      "handles8": {
+        "delta": -0.046875,
+        "se": 0.018650236843333803,
+        "wins": 17,
+        "losses": 35,
+        "interval": [
+          -0.08342946421293426,
+          -0.010320535787065745
+        ],
+        "mcnemar_exact": 0.017533235299084904
+      },
+      "handles10": {
+        "delta": 0.013020833333333334,
+        "se": 0.010730655827942281,
+        "wins": 11,
+        "losses": 6,
+        "interval": [
+          -0.008011252089433535,
+          0.034052918756100205
+        ],
+        "mcnemar_exact": 0.332305908203125
+      },
+      "handles16": {
+        "delta": -0.0390625,
+        "se": 0.011781476487874268,
+        "wins": 3,
+        "losses": 18,
+        "interval": [
+          -0.062154193916233565,
+          -0.015970806083766435
+        ],
+        "mcnemar_exact": 0.0014896392822265625
+      },
+      "radius60": {
+        "delta": 0.005208333333333333,
+        "se": 0.017294576233448884,
+        "wins": 23,
+        "losses": 21,
+        "interval": [
+          -0.028689036084226478,
+          0.039105702750893145
+        ],
+        "mcnemar_exact": 0.880395821280672
+      },
+      "shared": {
+        "delta": 0.0078125,
+        "se": 0.011359096090616805,
+        "wins": 11,
+        "losses": 8,
+        "interval": [
+          -0.014451328337608937,
+          0.030076328337608937
+        ],
+        "mcnemar_exact": 0.6476058959960938
+      },
+      "wide": {
+        "delta": 0.033854166666666664,
+        "se": 0.01576657916128333,
+        "wins": 25,
+        "losses": 12,
+        "interval": [
+          0.0029516715105513402,
+          0.06475666182278199
+        ],
+        "mcnemar_exact": 0.04703102743951604
+      },
+      "pooled": {
+        "delta": -0.006510416666666666,
+        "se": 0.0052339803836654285,
+        "wins": 120,
+        "losses": 140,
+        "interval": [
+          -0.016769018218650907,
+          0.0037481848853175743
+        ],
+        "mcnemar_exact": 0.23860723561044284
+      }
+    },
+    "single8__tree_same": {
+      "main": {
+        "delta": -0.015625,
+        "se": 0.008207098443466393,
+        "wins": 2,
+        "losses": 8,
+        "interval": [
+          -0.031710912949194134,
+          0.00046091294919413037
+        ],
+        "mcnemar_exact": 0.109375
+      },
+      "gust": {
+        "delta": -0.010416666666666666,
+        "se": 0.018430578688158134,
+        "wins": 23,
+        "losses": 27,
+        "interval": [
+          -0.046540600895456606,
+          0.025707267562123277
+        ],
+        "mcnemar_exact": 0.6718110337653656
+      },
+      "handles8": {
+        "delta": -0.1015625,
+        "se": 0.01969342213414338,
+        "wins": 11,
+        "losses": 50,
+        "interval": [
+          -0.14016160738292102,
+          -0.06296339261707898
+        ],
+        "mcnemar_exact": 4.588831219506234e-07
+      },
+      "handles10": {
+        "delta": -0.005208333333333333,
+        "se": 0.009028945802683938,
+        "wins": 5,
+        "losses": 7,
+        "interval": [
+          -0.02290506710659385,
+          0.012488400439927185
+        ],
+        "mcnemar_exact": 0.7744140625
+      },
+      "handles16": {
+        "delta": -0.049479166666666664,
+        "se": 0.012247197729174947,
+        "wins": 2,
+        "losses": 21,
+        "interval": [
+          -0.07348367421584956,
+          -0.02547465911748377
+        ],
+        "mcnemar_exact": 6.604194641113281e-05
+      },
+      "radius60": {
+        "delta": -0.0234375,
+        "se": 0.016240135273985955,
+        "wins": 15,
+        "losses": 24,
+        "interval": [
+          -0.05526816513701247,
+          0.008393165137012472
+        ],
+        "mcnemar_exact": 0.19959086691960692
+      },
+      "shared": {
+        "delta": -0.015625,
+        "se": 0.009723889548894252,
+        "wins": 4,
+        "losses": 10,
+        "interval": [
+          -0.03468382351583273,
+          0.003433823515832733
+        ],
+        "mcnemar_exact": 0.1795654296875
+      },
+      "wide": {
+        "delta": 0.03125,
+        "se": 0.016823336202791857,
+        "wins": 27,
+        "losses": 15,
+        "interval": [
+          -0.0017237389574720416,
+          0.06422373895747205
+        ],
+        "mcnemar_exact": 0.08842954698775429
+      },
+      "pooled": {
+        "delta": -0.023763020833333332,
+        "se": 0.005104700573045156,
+        "wins": 89,
+        "losses": 162,
+        "interval": [
+          -0.03376823395650184,
+          -0.013757807710164827
+        ],
+        "mcnemar_exact": 4.75825229504733e-06
+      }
+    },
+    "single8__single8_same": {
+      "main": {
+        "delta": -0.013020833333333334,
+        "se": 0.007794347201726318,
+        "wins": 2,
+        "losses": 7,
+        "interval": [
+          -0.028297753848716918,
+          0.0022560871820502485
+        ],
+        "mcnemar_exact": 0.1796875
+      },
+      "gust": {
+        "delta": -0.013020833333333334,
+        "se": 0.01860984311684803,
+        "wins": 23,
+        "losses": 28,
+        "interval": [
+          -0.04949612584235547,
+          0.0234544591756888
+        ],
+        "mcnemar_exact": 0.5758493477318467
+      },
+      "handles8": {
+        "delta": -0.0859375,
+        "se": 0.017328840674746993,
+        "wins": 7,
+        "losses": 40,
+        "interval": [
+          -0.1199020277225041,
+          -0.051972972277495894
+        ],
+        "mcnemar_exact": 1.0709118214435875e-06
+      },
+      "handles10": {
+        "delta": 0.0,
+        "se": 0.008245841845795125,
+        "wins": 5,
+        "losses": 5,
+        "interval": [
+          -0.016161850017758446,
+          0.016161850017758446
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": -0.0546875,
+        "se": 0.012734837809017263,
+        "wins": 2,
+        "losses": 23,
+        "interval": [
+          -0.07964778210567383,
+          -0.029727217894326165
+        ],
+        "mcnemar_exact": 1.9431114196777344e-05
+      },
+      "radius60": {
+        "delta": -0.0234375,
+        "se": 0.016240135273985955,
+        "wins": 15,
+        "losses": 24,
+        "interval": [
+          -0.05526816513701247,
+          0.008393165137012472
+        ],
+        "mcnemar_exact": 0.19959086691960692
+      },
+      "shared": {
+        "delta": -0.010416666666666666,
+        "se": 0.009742082061616565,
+        "wins": 5,
+        "losses": 9,
+        "interval": [
+          -0.02951114750743513,
+          0.0086778141741018
+        ],
+        "mcnemar_exact": 0.4239501953125
+      },
+      "wide": {
+        "delta": 0.0390625,
+        "se": 0.015296883966303286,
+        "wins": 25,
+        "losses": 10,
+        "interval": [
+          0.009080607426045561,
+          0.06904439257395444
+        ],
+        "mcnemar_exact": 0.01667384780012071
+      },
+      "pooled": {
+        "delta": -0.020182291666666668,
+        "se": 0.00488969203676939,
+        "wins": 84,
+        "losses": 146,
+        "interval": [
+          -0.029766088058734673,
+          -0.010598495274598664
+        ],
+        "mcnemar_exact": 5.234036808583398e-05
+      }
+    },
+    "single8__single32_same": {
+      "main": {
+        "delta": -0.013020833333333334,
+        "se": 0.007794347201726318,
+        "wins": 2,
+        "losses": 7,
+        "interval": [
+          -0.028297753848716918,
+          0.0022560871820502485
+        ],
+        "mcnemar_exact": 0.1796875
+      },
+      "gust": {
+        "delta": -0.010416666666666666,
+        "se": 0.018795877535501288,
+        "wins": 24,
+        "losses": 28,
+        "interval": [
+          -0.04725658663624919,
+          0.02642325330291586
+        ],
+        "mcnemar_exact": 0.6778086391424605
+      },
+      "handles8": {
+        "delta": -0.0859375,
+        "se": 0.017716870510333903,
+        "wins": 8,
+        "losses": 41,
+        "interval": [
+          -0.12066256620025445,
+          -0.05121243379974555
+        ],
+        "mcnemar_exact": 1.9646537765538596e-06
+      },
+      "handles10": {
+        "delta": -0.0026041666666666665,
+        "se": 0.007821560600319515,
+        "wins": 4,
+        "losses": 5,
+        "interval": [
+          -0.017934425443292917,
+          0.012726092109959583
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": -0.0546875,
+        "se": 0.012734837809017263,
+        "wins": 2,
+        "losses": 23,
+        "interval": [
+          -0.07964778210567383,
+          -0.029727217894326165
+        ],
+        "mcnemar_exact": 1.9431114196777344e-05
+      },
+      "radius60": {
+        "delta": -0.0234375,
+        "se": 0.016240135273985955,
+        "wins": 15,
+        "losses": 24,
+        "interval": [
+          -0.05526816513701247,
+          0.008393165137012472
+        ],
+        "mcnemar_exact": 0.19959086691960692
+      },
+      "shared": {
+        "delta": -0.010416666666666666,
+        "se": 0.009742082061616565,
+        "wins": 5,
+        "losses": 9,
+        "interval": [
+          -0.02951114750743513,
+          0.0086778141741018
+        ],
+        "mcnemar_exact": 0.4239501953125
+      },
+      "wide": {
+        "delta": 0.0390625,
+        "se": 0.015296883966303286,
+        "wins": 25,
+        "losses": 10,
+        "interval": [
+          0.009080607426045561,
+          0.06904439257395444
+        ],
+        "mcnemar_exact": 0.01667384780012071
+      },
+      "pooled": {
+        "delta": -0.020182291666666668,
+        "se": 0.004911596738282054,
+        "wins": 85,
+        "losses": 147,
+        "interval": [
+          -0.02980902127369949,
+          -0.010555562059633842
+        ],
+        "mcnemar_exact": 5.6483643060518864e-05
+      }
+    },
+    "single8__dense2": {
+      "main": {
+        "delta": -0.005208333333333333,
+        "se": 0.010426860764686095,
+        "wins": 7,
+        "losses": 9,
+        "interval": [
+          -0.02564498043211808,
+          0.015228313765451414
+        ],
+        "mcnemar_exact": 0.803619384765625
+      },
+      "gust": {
+        "delta": -0.0026041666666666665,
+        "se": 0.021022433103742296,
+        "wins": 32,
+        "losses": 33,
+        "interval": [
+          -0.04380813555000156,
+          0.038599802216668234
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles8": {
+        "delta": 0.03125,
+        "se": 0.022068220685632203,
+        "wins": 42,
+        "losses": 30,
+        "interval": [
+          -0.01200371254383912,
+          0.07450371254383911
+        ],
+        "mcnemar_exact": 0.19450516586739908
+      },
+      "handles10": {
+        "delta": 0.018229166666666668,
+        "se": 0.011913000280059028,
+        "wins": 14,
+        "losses": 7,
+        "interval": [
+          -0.005120313882249025,
+          0.04157864721558236
+        ],
+        "mcnemar_exact": 0.18924713134765625
+      },
+      "handles16": {
+        "delta": -0.036458333333333336,
+        "se": 0.012637834316667935,
+        "wins": 5,
+        "losses": 19,
+        "interval": [
+          -0.061228488594002484,
+          -0.011688178072664184
+        ],
+        "mcnemar_exact": 0.006610751152038574
+      },
+      "radius60": {
+        "delta": -0.0234375,
+        "se": 0.01965021698760402,
+        "wins": 24,
+        "losses": 33,
+        "interval": [
+          -0.06195192529570388,
+          0.015076925295703883
+        ],
+        "mcnemar_exact": 0.2892437471090205
+      },
+      "shared": {
+        "delta": 0.041666666666666664,
+        "se": 0.014596149410159976,
+        "wins": 24,
+        "losses": 8,
+        "interval": [
+          0.013058213822753111,
+          0.07027511951058021
+        ],
+        "mcnemar_exact": 0.0070003666914999485
+      },
+      "wide": {
+        "delta": 0.015625,
+        "se": 0.01804808339672219,
+        "wins": 27,
+        "losses": 21,
+        "interval": [
+          -0.01974924345757549,
+          0.05099924345757549
+        ],
+        "mcnemar_exact": 0.4708790136217118
+      },
+      "pooled": {
+        "delta": 0.0048828125,
+        "se": 0.005947970812969728,
+        "wins": 175,
+        "losses": 160,
+        "interval": [
+          -0.0067752102934206665,
+          0.016540835293420666
+        ],
+        "mcnemar_exact": 0.44437757926053706
+      }
+    },
+    "single8__dense2_gaussian": {
+      "main": {
+        "delta": -0.005208333333333333,
+        "se": 0.010426860764686095,
+        "wins": 7,
+        "losses": 9,
+        "interval": [
+          -0.02564498043211808,
+          0.015228313765451414
+        ],
+        "mcnemar_exact": 0.803619384765625
+      },
+      "gust": {
+        "delta": -0.0026041666666666665,
+        "se": 0.021022433103742296,
+        "wins": 32,
+        "losses": 33,
+        "interval": [
+          -0.04380813555000156,
+          0.038599802216668234
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles8": {
+        "delta": 0.03125,
+        "se": 0.022068220685632203,
+        "wins": 42,
+        "losses": 30,
+        "interval": [
+          -0.01200371254383912,
+          0.07450371254383911
+        ],
+        "mcnemar_exact": 0.19450516586739908
+      },
+      "handles10": {
+        "delta": 0.018229166666666668,
+        "se": 0.011913000280059028,
+        "wins": 14,
+        "losses": 7,
+        "interval": [
+          -0.005120313882249025,
+          0.04157864721558236
+        ],
+        "mcnemar_exact": 0.18924713134765625
+      },
+      "handles16": {
+        "delta": -0.036458333333333336,
+        "se": 0.012637834316667935,
+        "wins": 5,
+        "losses": 19,
+        "interval": [
+          -0.061228488594002484,
+          -0.011688178072664184
+        ],
+        "mcnemar_exact": 0.006610751152038574
+      },
+      "radius60": {
+        "delta": -0.0234375,
+        "se": 0.01965021698760402,
+        "wins": 24,
+        "losses": 33,
+        "interval": [
+          -0.06195192529570388,
+          0.015076925295703883
+        ],
+        "mcnemar_exact": 0.2892437471090205
+      },
+      "shared": {
+        "delta": 0.041666666666666664,
+        "se": 0.014596149410159976,
+        "wins": 24,
+        "losses": 8,
+        "interval": [
+          0.013058213822753111,
+          0.07027511951058021
+        ],
+        "mcnemar_exact": 0.0070003666914999485
+      },
+      "wide": {
+        "delta": 0.015625,
+        "se": 0.01804808339672219,
+        "wins": 27,
+        "losses": 21,
+        "interval": [
+          -0.01974924345757549,
+          0.05099924345757549
+        ],
+        "mcnemar_exact": 0.4708790136217118
+      },
+      "pooled": {
+        "delta": 0.0048828125,
+        "se": 0.005947970812969728,
+        "wins": 175,
+        "losses": 160,
+        "interval": [
+          -0.0067752102934206665,
+          0.016540835293420666
+        ],
+        "mcnemar_exact": 0.44437757926053706
+      }
+    },
+    "single8__shared_axis": {
+      "main": {
+        "delta": 0.0234375,
+        "se": 0.012447961332040576,
+        "wins": 16,
+        "losses": 7,
+        "interval": [
+          -0.000960504210799528,
+          0.04783550421079953
+        ],
+        "mcnemar_exact": 0.0931396484375
+      },
+      "gust": {
+        "delta": 0.03125,
+        "se": 0.022676065075936596,
+        "wins": 44,
+        "losses": 32,
+        "interval": [
+          -0.013195087548835728,
+          0.07569508754883572
+        ],
+        "mcnemar_exact": 0.20673684180839233
+      },
+      "handles8": {
+        "delta": -0.005208333333333333,
+        "se": 0.023027845175580788,
+        "wins": 38,
+        "losses": 40,
+        "interval": [
+          -0.05034290987747168,
+          0.039926243210805006
+        ],
+        "mcnemar_exact": 0.9099464518745243
+      },
+      "handles10": {
+        "delta": 0.03125,
+        "se": 0.013199787445212198,
+        "wins": 19,
+        "losses": 7,
+        "interval": [
+          0.005378416607384091,
+          0.05712158339261591
+        ],
+        "mcnemar_exact": 0.028959274291992188
+      },
+      "handles16": {
+        "delta": -0.013020833333333334,
+        "se": 0.014964532297774533,
+        "wins": 14,
+        "losses": 19,
+        "interval": [
+          -0.04235131663697142,
+          0.01630964997030475
+        ],
+        "mcnemar_exact": 0.48685024166479707
+      },
+      "radius60": {
+        "delta": 0.0390625,
+        "se": 0.022493783364787936,
+        "wins": 45,
+        "losses": 30,
+        "interval": [
+          -0.005025315394984353,
+          0.08315031539498435
+        ],
+        "mcnemar_exact": 0.10534226887460488
+      },
+      "shared": {
+        "delta": 0.21354166666666666,
+        "se": 0.02339401911529923,
+        "wins": 90,
+        "losses": 8,
+        "interval": [
+          0.16768938920068016,
+          0.25939394413265315
+        ],
+        "mcnemar_exact": 1.0875246615051457e-18
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.01985861689358105,
+        "wins": 29,
+        "losses": 29,
+        "interval": [
+          -0.038922889111418855,
+          0.038922889111418855
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.0400390625,
+        "se": 0.006897943560094044,
+        "wins": 295,
+        "losses": 172,
+        "interval": [
+          0.026519093122215676,
+          0.053559031877784324
+        ],
+        "mcnemar_exact": 1.367727106176046e-08
+      }
+    },
+    "single8__pca": {
+      "main": {
+        "delta": -0.005208333333333333,
+        "se": 0.011059756188782983,
+        "wins": 8,
+        "losses": 10,
+        "interval": [
+          -0.026885455463347977,
+          0.016468788796681313
+        ],
+        "mcnemar_exact": 0.8145294189453125
+      },
+      "gust": {
+        "delta": 0.09895833333333333,
+        "se": 0.025580667213087403,
+        "wins": 69,
+        "losses": 31,
+        "interval": [
+          0.04882022559568202,
+          0.14909644107098463
+        ],
+        "mcnemar_exact": 0.00018314322488235366
+      },
+      "handles8": {
+        "delta": 0.057291666666666664,
+        "se": 0.025380532872752003,
+        "wins": 59,
+        "losses": 37,
+        "interval": [
+          0.007545822236072738,
+          0.10703751109726059
+        ],
+        "mcnemar_exact": 0.03154812025373352
+      },
+      "handles10": {
+        "delta": 0.049479166666666664,
+        "se": 0.014296467340367717,
+        "wins": 25,
+        "losses": 6,
+        "interval": [
+          0.02145809067954594,
+          0.07750024265378738
+        ],
+        "mcnemar_exact": 0.0008779102936387062
+      },
+      "handles16": {
+        "delta": -0.0026041666666666665,
+        "se": 0.016283689184643277,
+        "wins": 19,
+        "losses": 20,
+        "interval": [
+          -0.034520197468567486,
+          0.029311864135234154
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": 0.11197916666666667,
+        "se": 0.024207535720057783,
+        "wins": 67,
+        "losses": 24,
+        "interval": [
+          0.06453239665535342,
+          0.15942593667797994
+        ],
+        "mcnemar_exact": 7.348549184628526e-06
+      },
+      "shared": {
+        "delta": 0.14583333333333334,
+        "se": 0.021476157497935338,
+        "wins": 66,
+        "losses": 10,
+        "interval": [
+          0.10374006463738009,
+          0.1879266020292866
+        ],
+        "mcnemar_exact": 2.960046439225788e-11
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.018803412463659436,
+        "wins": 26,
+        "losses": 26,
+        "interval": [
+          -0.03685468842877249,
+          0.03685468842877249
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.056966145833333336,
+        "se": 0.007171129345328548,
+        "wins": 339,
+        "losses": 164,
+        "interval": [
+          0.04291073231648938,
+          0.07102155935017729
+        ],
+        "mcnemar_exact": 4.583176874291725e-15
+      }
+    },
+    "single8__diagonal": {
+      "main": {
+        "delta": 0.0026041666666666665,
+        "se": 0.011365329646355907,
+        "wins": 10,
+        "losses": 9,
+        "interval": [
+          -0.019671879440190908,
+          0.024880212773524243
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.09375,
+        "se": 0.0225256417567519,
+        "wins": 57,
+        "losses": 21,
+        "interval": [
+          0.049599742156766276,
+          0.13790025784323373
+        ],
+        "mcnemar_exact": 5.571116486469109e-05
+      },
+      "handles8": {
+        "delta": 0.20833333333333334,
+        "se": 0.025459940832163287,
+        "wins": 96,
+        "losses": 16,
+        "interval": [
+          0.15843184930229331,
+          0.25823481736437337
+        ],
+        "mcnemar_exact": 4.3777338031345975e-15
+      },
+      "handles10": {
+        "delta": 0.057291666666666664,
+        "se": 0.015369059907152713,
+        "wins": 29,
+        "losses": 7,
+        "interval": [
+          0.027168309248647347,
+          0.08741502408468599
+        ],
+        "mcnemar_exact": 0.00031255115754902363
+      },
+      "handles16": {
+        "delta": 0.8541666666666666,
+        "se": 0.018034342942962803,
+        "wins": 328,
+        "losses": 0,
+        "interval": [
+          0.8188193544984596,
+          0.8895139788348737
+        ],
+        "mcnemar_exact": 3.65755965210328e-99
+      },
+      "radius60": {
+        "delta": 0.057291666666666664,
+        "se": 0.021302312250467557,
+        "wins": 45,
+        "losses": 23,
+        "interval": [
+          0.015539134655750256,
+          0.09904419867758307
+        ],
+        "mcnemar_exact": 0.01033766119369546
+      },
+      "shared": {
+        "delta": 0.15364583333333334,
+        "se": 0.01915005047401849,
+        "wins": 61,
+        "losses": 2,
+        "interval": [
+          0.1161117344042571,
+          0.1911799322624096
+        ],
+        "mcnemar_exact": 4.373671563806525e-16
+      },
+      "wide": {
+        "delta": 0.09375,
+        "se": 0.019621811909478853,
+        "wins": 48,
+        "losses": 12,
+        "interval": [
+          0.05529124865742145,
+          0.13220875134257853
+        ],
+        "mcnemar_exact": 3.183628737933597e-06
+      },
+      "pooled": {
+        "delta": 0.19010416666666666,
+        "se": 0.0069053396600248776,
+        "wins": 674,
+        "losses": 90,
+        "interval": [
+          0.1765697009330179,
+          0.2036386324003154
+        ],
+        "mcnemar_exact": 2.048611212279676e-111
+      }
+    },
+    "single8__normalized": {
+      "main": {
+        "delta": 0.0026041666666666665,
+        "se": 0.011365329646355908,
+        "wins": 10,
+        "losses": 9,
+        "interval": [
+          -0.01967187944019091,
+          0.024880212773524247
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.09375,
+        "se": 0.0225256417567519,
+        "wins": 57,
+        "losses": 21,
+        "interval": [
+          0.049599742156766276,
+          0.13790025784323373
+        ],
+        "mcnemar_exact": 5.571116486469109e-05
+      },
+      "handles8": {
+        "delta": 0.20833333333333334,
+        "se": 0.025459940832163287,
+        "wins": 96,
+        "losses": 16,
+        "interval": [
+          0.15843184930229331,
+          0.25823481736437337
+        ],
+        "mcnemar_exact": 4.3777338031345975e-15
+      },
+      "handles10": {
+        "delta": 0.0625,
+        "se": 0.015753658726543836,
+        "wins": 31,
+        "losses": 7,
+        "interval": [
+          0.03162282889597408,
+          0.09337717110402592
+        ],
+        "mcnemar_exact": 0.00011616700794547796
+      },
+      "handles16": {
+        "delta": 0.010416666666666666,
+        "se": 0.01427229537560994,
+        "wins": 17,
+        "losses": 13,
+        "interval": [
+          -0.017557032269528816,
+          0.038390365602862145
+        ],
+        "mcnemar_exact": 0.584664711728692
+      },
+      "radius60": {
+        "delta": 0.057291666666666664,
+        "se": 0.021302312250467557,
+        "wins": 45,
+        "losses": 23,
+        "interval": [
+          0.015539134655750256,
+          0.09904419867758307
+        ],
+        "mcnemar_exact": 0.01033766119369546
+      },
+      "shared": {
+        "delta": 0.15364583333333334,
+        "se": 0.01915005047401849,
+        "wins": 61,
+        "losses": 2,
+        "interval": [
+          0.1161117344042571,
+          0.1911799322624096
+        ],
+        "mcnemar_exact": 4.373671563806525e-16
+      },
+      "wide": {
+        "delta": 0.09375,
+        "se": 0.019621811909478853,
+        "wins": 48,
+        "losses": 12,
+        "interval": [
+          0.05529124865742145,
+          0.13220875134257853
+        ],
+        "mcnemar_exact": 3.183628737933597e-06
+      },
+      "pooled": {
+        "delta": 0.08528645833333334,
+        "se": 0.006780242970442489,
+        "wins": 365,
+        "losses": 103,
+        "interval": [
+          0.07199718211126606,
+          0.09857573455540063
+        ],
+        "mcnemar_exact": 2.1170374885902308e-35
+      }
+    },
+    "single8__tree": {
+      "main": {
+        "delta": -0.0026041666666666665,
+        "se": 0.004514472901341968,
+        "wins": 1,
+        "losses": 2,
+        "interval": [
+          -0.011452533553296925,
+          0.006244200219963593
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": -0.028645833333333332,
+        "se": 0.0092870643211813,
+        "wins": 1,
+        "losses": 12,
+        "interval": [
+          -0.04684847940284868,
+          -0.010443187263817984
+        ],
+        "mcnemar_exact": 0.00341796875
+      },
+      "handles8": {
+        "delta": 0.020833333333333332,
+        "se": 0.0180343429429628,
+        "wins": 28,
+        "losses": 20,
+        "interval": [
+          -0.014513978834873754,
+          0.05618064550154042
+        ],
+        "mcnemar_exact": 0.31232680747326924
+      },
+      "handles10": {
+        "delta": 0.0,
+        "se": 0.005215128291647904,
+        "wins": 2,
+        "losses": 2,
+        "interval": [
+          -0.010221651451629891,
+          0.010221651451629891
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": -0.0026041666666666665,
+        "se": 0.002604166666666667,
+        "wins": 0,
+        "losses": 1,
+        "interval": [
+          -0.007708333333333334,
+          0.002500000000000001
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": 0.0,
+        "se": 0.007375305159564096,
+        "wins": 4,
+        "losses": 4,
+        "interval": [
+          -0.014455598112745627,
+          0.014455598112745627
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "shared": {
+        "delta": -0.005208333333333333,
+        "se": 0.006381654774451868,
+        "wins": 2,
+        "losses": 4,
+        "interval": [
+          -0.017716376691258993,
+          0.007299710024592328
+        ],
+        "mcnemar_exact": 0.6875
+      },
+      "wide": {
+        "delta": -0.0234375,
+        "se": 0.009325118421666901,
+        "wins": 2,
+        "losses": 11,
+        "interval": [
+          -0.04171473210646713,
+          -0.005160267893532872
+        ],
+        "mcnemar_exact": 0.0224609375
+      },
+      "pooled": {
+        "delta": -0.005208333333333334,
+        "se": 0.00318179705322989,
+        "wins": 40,
+        "losses": 56,
+        "interval": [
+          -0.011444655557663918,
+          0.0010279888909972505
+        ],
+        "mcnemar_exact": 0.1253456971884925
+      }
+    },
+    "single8__raw": {
+      "main": {
+        "delta": 0.015625,
+        "se": 0.011034110342816102,
+        "wins": 12,
+        "losses": 6,
+        "interval": [
+          -0.00600185627191956,
+          0.037251856271919556
+        ],
+        "mcnemar_exact": 0.237884521484375
+      },
+      "gust": {
+        "delta": 0.0546875,
+        "se": 0.022103095964188642,
+        "wins": 47,
+        "losses": 26,
+        "interval": [
+          0.011365431910190266,
+          0.09800956808980973
+        ],
+        "mcnemar_exact": 0.018617751433194638
+      },
+      "handles8": {
+        "delta": 0.23177083333333334,
+        "se": 0.026383137110690492,
+        "wins": 106,
+        "losses": 17,
+        "interval": [
+          0.18005988459637998,
+          0.28348178207028674
+        ],
+        "mcnemar_exact": 6.645909113631133e-17
+      },
+      "handles10": {
+        "delta": 0.06510416666666667,
+        "se": 0.01506359719174072,
+        "wins": 30,
+        "losses": 5,
+        "interval": [
+          0.035579516170854864,
+          0.09462881716247848
+        ],
+        "mcnemar_exact": 2.2361520677804947e-05
+      },
+      "handles16": {
+        "delta": 0.03125,
+        "se": 0.01419267246494218,
+        "wins": 21,
+        "losses": 9,
+        "interval": [
+          0.0034323619687133267,
+          0.05906763803128667
+        ],
+        "mcnemar_exact": 0.04277394525706768
+      },
+      "radius60": {
+        "delta": 0.06510416666666667,
+        "se": 0.01975088197891672,
+        "wins": 42,
+        "losses": 17,
+        "interval": [
+          0.026392437987989903,
+          0.10381589534534344
+        ],
+        "mcnemar_exact": 0.0015471669302425245
+      },
+      "shared": {
+        "delta": 0.07291666666666667,
+        "se": 0.015636328211449654,
+        "wins": 33,
+        "losses": 5,
+        "interval": [
+          0.04226946337222535,
+          0.103563869961108
+        ],
+        "mcnemar_exact": 4.255962267052382e-06
+      },
+      "wide": {
+        "delta": -0.0026041666666666665,
+        "se": 0.02002863822015367,
+        "wins": 29,
+        "losses": 30,
+        "interval": [
+          -0.04186029757816786,
+          0.03665196424483453
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.06673177083333334,
+        "se": 0.0065793839067911225,
+        "wins": 320,
+        "losses": 115,
+        "interval": [
+          0.05383617837602274,
+          0.07962736329064395
+        ],
+        "mcnemar_exact": 1.9748475721993884e-23
+      }
+    },
+    "single8__local_team": {
+      "main": {
+        "delta": 0.010416666666666666,
+        "se": 0.009742082061616565,
+        "wins": 9,
+        "losses": 5,
+        "interval": [
+          -0.0086778141741018,
+          0.02951114750743513
+        ],
+        "mcnemar_exact": 0.4239501953125
+      },
+      "gust": {
+        "delta": 0.0546875,
+        "se": 0.02147904299785691,
+        "wins": 45,
+        "losses": 24,
+        "interval": [
+          0.012588575724200461,
+          0.09678642427579953
+        ],
+        "mcnemar_exact": 0.015432297453701265
+      },
+      "handles8": {
+        "delta": 0.12239583333333333,
+        "se": 0.024633877483762983,
+        "wins": 71,
+        "losses": 24,
+        "interval": [
+          0.07411343346515789,
+          0.17067823320150877
+        ],
+        "mcnemar_exact": 1.4640982465812786e-06
+      },
+      "handles10": {
+        "delta": 0.0546875,
+        "se": 0.012734837809017263,
+        "wins": 23,
+        "losses": 2,
+        "interval": [
+          0.029727217894326165,
+          0.07964778210567383
+        ],
+        "mcnemar_exact": 1.9431114196777344e-05
+      },
+      "handles16": {
+        "delta": 0.046875,
+        "se": 0.014079940954121238,
+        "wins": 24,
+        "losses": 6,
+        "interval": [
+          0.019278315729922373,
+          0.07447168427007762
+        ],
+        "mcnemar_exact": 0.001430906355381012
+      },
+      "radius60": {
+        "delta": 0.06510416666666667,
+        "se": 0.020427797288093585,
+        "wins": 44,
+        "losses": 19,
+        "interval": [
+          0.025065683982003248,
+          0.1051426493513301
+        ],
+        "mcnemar_exact": 0.0022275315109880345
+      },
+      "shared": {
+        "delta": 0.046875,
+        "se": 0.014554845200850253,
+        "wins": 25,
+        "losses": 7,
+        "interval": [
+          0.018347503406333503,
+          0.07540249659366649
+        ],
+        "mcnemar_exact": 0.0021024015732109547
+      },
+      "wide": {
+        "delta": -0.06510416666666667,
+        "se": 0.01594081313651739,
+        "wins": 7,
+        "losses": 32,
+        "interval": [
+          -0.09634816041424075,
+          -0.03386017291909259
+        ],
+        "mcnemar_exact": 7.025478407740593e-05
+      },
+      "pooled": {
+        "delta": 0.0419921875,
+        "se": 0.006132335080455615,
+        "wins": 248,
+        "losses": 119,
+        "interval": [
+          0.029972810742306996,
+          0.054011564257693004
+        ],
+        "mcnemar_exact": 1.4697293958750707e-11
+      }
+    },
+    "single8__single4_sat16": {
+      "main": {
+        "delta": -0.005208333333333333,
+        "se": 0.009752981280458662,
+        "wins": 6,
+        "losses": 8,
+        "interval": [
+          -0.02432417664303231,
+          0.013907509976365647
+        ],
+        "mcnemar_exact": 0.79052734375
+      },
+      "gust": {
+        "delta": -0.013020833333333334,
+        "se": 0.01932676444550516,
+        "wins": 25,
+        "losses": 30,
+        "interval": [
+          -0.05090129164652345,
+          0.024859624979856776
+        ],
+        "mcnemar_exact": 0.5900533317766357
+      },
+      "handles8": {
+        "delta": -0.044270833333333336,
+        "se": 0.018848089060309024,
+        "wins": 18,
+        "losses": 35,
+        "interval": [
+          -0.08121308789153903,
+          -0.007328578775127652
+        ],
+        "mcnemar_exact": 0.027008317653722358
+      },
+      "handles10": {
+        "delta": 0.013020833333333334,
+        "se": 0.010730655827942281,
+        "wins": 11,
+        "losses": 6,
+        "interval": [
+          -0.008011252089433535,
+          0.034052918756100205
+        ],
+        "mcnemar_exact": 0.332305908203125
+      },
+      "handles16": {
+        "delta": -0.0390625,
+        "se": 0.011781476487874268,
+        "wins": 3,
+        "losses": 18,
+        "interval": [
+          -0.062154193916233565,
+          -0.015970806083766435
+        ],
+        "mcnemar_exact": 0.0014896392822265625
+      },
+      "radius60": {
+        "delta": 0.013020833333333334,
+        "se": 0.01747941406873172,
+        "wins": 25,
+        "losses": 20,
+        "interval": [
+          -0.02123881824138084,
+          0.04728048490804751
+        ],
+        "mcnemar_exact": 0.5514843298025198
+      },
+      "shared": {
+        "delta": 0.0078125,
+        "se": 0.011359096090616805,
+        "wins": 11,
+        "losses": 8,
+        "interval": [
+          -0.014451328337608937,
+          0.030076328337608937
+        ],
+        "mcnemar_exact": 0.6476058959960938
+      },
+      "wide": {
+        "delta": 0.033854166666666664,
+        "se": 0.01576657916128333,
+        "wins": 25,
+        "losses": 12,
+        "interval": [
+          0.0029516715105513402,
+          0.06475666182278199
+        ],
+        "mcnemar_exact": 0.04703102743951604
+      },
+      "pooled": {
+        "delta": -0.004231770833333334,
+        "se": 0.005245517566184339,
+        "wins": 124,
+        "losses": 137,
+        "interval": [
+          -0.014512985263054638,
+          0.00604944359638797
+        ],
+        "mcnemar_exact": 0.45767924007405136
+      }
+    },
+    "single8__tree_same_sat16": {
+      "main": {
+        "delta": -0.015625,
+        "se": 0.008207098443466393,
+        "wins": 2,
+        "losses": 8,
+        "interval": [
+          -0.031710912949194134,
+          0.00046091294919413037
+        ],
+        "mcnemar_exact": 0.109375
+      },
+      "gust": {
+        "delta": -0.0078125,
+        "se": 0.018248583156877246,
+        "wins": 23,
+        "losses": 26,
+        "interval": [
+          -0.043579722987479405,
+          0.027954722987479405
+        ],
+        "mcnemar_exact": 0.7754496546815659
+      },
+      "handles8": {
+        "delta": -0.1015625,
+        "se": 0.01969342213414338,
+        "wins": 11,
+        "losses": 50,
+        "interval": [
+          -0.14016160738292102,
+          -0.06296339261707898
+        ],
+        "mcnemar_exact": 4.588831219506234e-07
+      },
+      "handles10": {
+        "delta": -0.005208333333333333,
+        "se": 0.009028945802683938,
+        "wins": 5,
+        "losses": 7,
+        "interval": [
+          -0.02290506710659385,
+          0.012488400439927185
+        ],
+        "mcnemar_exact": 0.7744140625
+      },
+      "handles16": {
+        "delta": -0.049479166666666664,
+        "se": 0.012247197729174947,
+        "wins": 2,
+        "losses": 21,
+        "interval": [
+          -0.07348367421584956,
+          -0.02547465911748377
+        ],
+        "mcnemar_exact": 6.604194641113281e-05
+      },
+      "radius60": {
+        "delta": -0.013020833333333334,
+        "se": 0.015847232881152584,
+        "wins": 16,
+        "losses": 21,
+        "interval": [
+          -0.0440814097803924,
+          0.018039743113725727
+        ],
+        "mcnemar_exact": 0.5113757815852296
+      },
+      "shared": {
+        "delta": -0.015625,
+        "se": 0.009723889548894252,
+        "wins": 4,
+        "losses": 10,
+        "interval": [
+          -0.03468382351583273,
+          0.003433823515832733
+        ],
+        "mcnemar_exact": 0.1795654296875
+      },
+      "wide": {
+        "delta": 0.03125,
+        "se": 0.016823336202791857,
+        "wins": 27,
+        "losses": 15,
+        "interval": [
+          -0.0017237389574720416,
+          0.06422373895747205
+        ],
+        "mcnemar_exact": 0.08842954698775429
+      },
+      "pooled": {
+        "delta": -0.022135416666666664,
+        "se": 0.005075103602566033,
+        "wins": 90,
+        "losses": 158,
+        "interval": [
+          -0.03208261972769609,
+          -0.01218821360563724
+        ],
+        "mcnemar_exact": 1.8721191178839272e-05
+      }
+    },
+    "single8__single8_sat16": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.0078125,
+        "se": 0.004498756672957587,
+        "wins": 3,
+        "losses": 0,
+        "interval": [
+          -0.0010050630789968703,
+          0.016630063078996872
+        ],
+        "mcnemar_exact": 0.25
+      },
+      "handles8": {
+        "delta": 0.005208333333333333,
+        "se": 0.0036780367809387013,
+        "wins": 2,
+        "losses": 0,
+        "interval": [
+          -0.0020006187573065213,
+          0.012417285423973187
+        ],
+        "mcnemar_exact": 0.5
+      },
+      "handles10": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": 0.015625,
+        "se": 0.006337105156331406,
+        "wins": 6,
+        "losses": 0,
+        "interval": [
+          0.0032042738935904435,
+          0.028045726106409555
+        ],
+        "mcnemar_exact": 0.03125
+      },
+      "shared": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.0035807291666666665,
+        "se": 0.0010747504646924184,
+        "wins": 11,
+        "losses": 0,
+        "interval": [
+          0.0014742182558695263,
+          0.005687240077463807
+        ],
+        "mcnemar_exact": 0.0009765625
+      }
+    },
+    "normalized__diagonal": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.0063872016288449495,
+        "wins": 3,
+        "losses": 3,
+        "interval": [
+          -0.0125189151925361,
+          0.0125189151925361
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles8": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles10": {
+        "delta": -0.005208333333333333,
+        "se": 0.005208333333333334,
+        "wins": 1,
+        "losses": 3,
+        "interval": [
+          -0.015416666666666669,
+          0.005000000000000002
+        ],
+        "mcnemar_exact": 0.625
+      },
+      "handles16": {
+        "delta": 0.84375,
+        "se": 0.018916076218725163,
+        "wins": 325,
+        "losses": 1,
+        "interval": [
+          0.8066744906112987,
+          0.8808255093887013
+        ],
+        "mcnemar_exact": 4.78408802495109e-96
+      },
+      "radius60": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "shared": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.10481770833333333,
+        "se": 0.0025791865852896893,
+        "wins": 329,
+        "losses": 7,
+        "interval": [
+          0.09976250262616554,
+          0.10987291404050112
+        ],
+        "mcnemar_exact": 1.3147938435040184e-87
+      }
+    },
+    "tree_same__tree_same_sat16": {
+      "main": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "gust": {
+        "delta": 0.0026041666666666665,
+        "se": 0.002604166666666667,
+        "wins": 1,
+        "losses": 0,
+        "interval": [
+          -0.002500000000000001,
+          0.007708333333333334
+        ],
+        "mcnemar_exact": 1.0
+      },
+      "handles8": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles10": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "handles16": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "radius60": {
+        "delta": 0.010416666666666666,
+        "se": 0.00518789505959838,
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          0.00024839234985384213,
+          0.02058494098347949
+        ],
+        "mcnemar_exact": 0.125
+      },
+      "shared": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "wide": {
+        "delta": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "interval": null,
+        "mcnemar_exact": 1.0
+      },
+      "pooled": {
+        "delta": 0.0016276041666666665,
+        "se": 0.0007256025424731402,
+        "wins": 5,
+        "losses": 0,
+        "interval": [
+          0.0002054231834193118,
+          0.0030497851499140215
+        ],
+        "mcnemar_exact": 0.0625
+      }
+    }
+  }
+}

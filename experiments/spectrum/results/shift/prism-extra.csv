@@ -1,0 +1,2 @@
+idx,model,domain,size,sha,etag,n,trials,unique,complete,usable,is_binary,costs,seeds,panelhash
+32,gpt-5-4_sierra_2026-03-25,banking_knowledge,232042897,642d0263af447d923c192e17d4217e1b2f1e487d905f3ac44ed0b9c87ec7843b,5ff17c044793e7472446e9bc9f1b3ffb-28,97,388,388,97,388,True,388,4,96bf465e870a54e278d08247136f6eaab7b326e58ce590802cf3d8aba4a9e3e9

@@ -1,0 +1,5 @@
+k,sha,url,files
+0,ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379,https://archive.ics.uci.edu/static/public/372/htru2.zip,HTRU_2.csv|HTRU_2.arff|Readme.txt
+1,252e0a78333c108d0ea54537b61154aa781e95a15675e65ddf9b76993617191d,https://archive.ics.uci.edu/static/public/159/magic+gamma+telescope.zip,magic04.data|magic04.names
+2,49e7cbd14d303d63e772c7fcffa6b063bc52b97a7fa01b1135a9907b7715f415,https://archive.ics.uci.edu/static/public/264/eeg+eye+state.zip,EEG Eye State.arff
+3,32eeb20cf1877127aade7c9a76a6ab6f2ff1fdd05270bc591d549f26c7402cad,https://archive.ics.uci.edu/static/public/471/electrical+grid+stability+simulated+data.zip,Data_for_UCI_named.csv

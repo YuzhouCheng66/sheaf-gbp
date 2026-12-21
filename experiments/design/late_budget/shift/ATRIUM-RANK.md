@@ -1,0 +1,2 @@
+# After first continuous price bound
+A fixed source code measuring r distinct axes has conditional centroids in their span. Use min(number of measured axes, 4^k−1) in reverse transport before maximization. Conditional higher-dimensional coordinates have zero means because they are unused. Enforce input and assertion checks. Recompute all moments and integer price intervals and compare using a separate threshold checker. The earlier exploratory box programs with truncated endpoints are not used.

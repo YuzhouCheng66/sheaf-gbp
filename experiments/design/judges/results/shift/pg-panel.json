@@ -1,0 +1,103 @@
+{
+  "mm": {
+    "names": [
+      "Athene-70B",
+      "Hermes-3-Llama-3.1-70B",
+      "Meta-Llama-3-70B-Instruct",
+      "Meta-Llama-3-8B-Instruct",
+      "Meta-Llama-3-8B",
+      "Mistral-7B-Instruct-v0.1",
+      "Mistral-7B-Instruct-v0.2",
+      "Mistral-7B-OpenOrca",
+      "Mixtral-8x7B-Instruct-v0.1",
+      "OpenHermes-2-Mistral-7B",
+      "OpenHermes-2.5-Mistral-7B",
+      "Qwen2-72B-Instruct",
+      "StableBeluga-7B",
+      "Starling-LM-7B-alpha",
+      "dolphin-2.1-mistral-7b",
+      "dolphin-2.5-mixtral-8x7b",
+      "zephyr-7b-beta"
+    ],
+    "n": 28084,
+    "models": [
+      "Nexusflow/Athene-70B",
+      "NousResearch/Hermes-3-Llama-3.1-70B",
+      "meta-llama/Meta-Llama-3-70B-Instruct",
+      "meta-llama/Meta-Llama-3-8B-Instruct",
+      "meta-llama/Meta-Llama-3-8B",
+      "mistralai/Mistral-7B-Instruct-v0.1",
+      "mistralai/Mistral-7B-Instruct-v0.2",
+      "Open-Orca/Mistral-7B-OpenOrca",
+      "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "teknium/OpenHermes-2-Mistral-7B",
+      "teknium/OpenHermes-2.5-Mistral-7B",
+      "Qwen/Qwen2-72B-Instruct",
+      "stabilityai/StableBeluga-7B",
+      "berkeley-nest/Starling-LM-7B-alpha",
+      "cognitivecomputations/dolphin-2.1-mistral-7b",
+      "cognitivecomputations/dolphin-2.5-mixtral-8x7b",
+      "HuggingFaceH4/zephyr-7b-beta"
+    ]
+  },
+  "tq": {
+    "names": [
+      "Athene-70B",
+      "Hermes-3-Llama-3.1-70B",
+      "Meta-Llama-3-70B-Instruct",
+      "Meta-Llama-3-8B-Instruct",
+      "Meta-Llama-3-8B",
+      "Mistral-7B-Instruct-v0.1",
+      "Mistral-7B-Instruct-v0.2",
+      "Mistral-7B-OpenOrca",
+      "Mixtral-8x7B-Instruct-v0.1",
+      "OpenHermes-2-Mistral-7B",
+      "OpenHermes-2.5-Mistral-7B",
+      "Qwen2-72B-Instruct",
+      "StableBeluga-7B",
+      "Starling-LM-7B-alpha",
+      "dolphin-2.1-mistral-7b",
+      "dolphin-2.5-mixtral-8x7b",
+      "zephyr-7b-beta"
+    ],
+    "n": 5918,
+    "models": [
+      "Nexusflow/Athene-70B",
+      "NousResearch/Hermes-3-Llama-3.1-70B",
+      "meta-llama/Meta-Llama-3-70B-Instruct",
+      "meta-llama/Meta-Llama-3-8B-Instruct",
+      "meta-llama/Meta-Llama-3-8B",
+      "mistralai/Mistral-7B-Instruct-v0.1",
+      "mistralai/Mistral-7B-Instruct-v0.2",
+      "Open-Orca/Mistral-7B-OpenOrca",
+      "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "teknium/OpenHermes-2-Mistral-7B",
+      "teknium/OpenHermes-2.5-Mistral-7B",
+      "Qwen/Qwen2-72B-Instruct",
+      "stabilityai/StableBeluga-7B",
+      "berkeley-nest/Starling-LM-7B-alpha",
+      "cognitivecomputations/dolphin-2.1-mistral-7b",
+      "cognitivecomputations/dolphin-2.5-mixtral-8x7b",
+      "HuggingFaceH4/zephyr-7b-beta"
+    ]
+  },
+  "he": {
+    "names": [
+      "Athene-70B",
+      "Hermes-3-Llama-3.1-70B",
+      "Meta-Llama-3-70B-Instruct",
+      "Mixtral-8x7B-Instruct-v0.1",
+      "Qwen2-72B-Instruct",
+      "dolphin-2.5-mixtral-8x7b"
+    ],
+    "n": 20000,
+    "models": [
+      "Nexusflow/Athene-70B",
+      "NousResearch/Hermes-3-Llama-3.1-70B",
+      "meta-llama/Meta-Llama-3-70B-Instruct",
+      "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "Qwen/Qwen2-72B-Instruct",
+      "cognitivecomputations/dolphin-2.5-mixtral-8x7b"
+    ]
+  }
+}

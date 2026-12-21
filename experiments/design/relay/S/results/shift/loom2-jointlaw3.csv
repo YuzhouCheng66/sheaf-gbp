@@ -1,0 +1,7 @@
+kind,mode,policy,conditioned,mse,share
+cifar,independent,static,0,0.03350982130292797,0.5146
+cifar,independent,preview,0,0.03318009122804995,0.5146
+cifar,coupled,static,0,0.03239190036420031,0.5146
+cifar,coupled,static,1,0.032090140254474236,0.5146
+cifar,coupled,preview,0,0.032081929638280965,0.5146
+cifar,coupled,preview,1,0.03185272739757803,0.5146

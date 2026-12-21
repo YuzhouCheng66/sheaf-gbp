@@ -1,0 +1,7 @@
+kind,mode,policy,conditioned,mse,share
+fashion,independent,static,0,0.05149402658438537,0.4969
+fashion,independent,preview,0,0.05097682603354456,0.4969
+fashion,coupled,static,0,0.05172173718048262,0.4969
+fashion,coupled,static,1,0.04966911274909505,0.4969
+fashion,coupled,preview,0,0.05125134946881952,0.4969
+fashion,coupled,preview,1,0.04935141308210994,0.4969

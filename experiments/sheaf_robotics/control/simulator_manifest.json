@@ -1,0 +1,12 @@
+{
+  "commit": "4a45c66f271cd759d0b825aeacc019c96ee1c520",
+  "sha256": {
+    "src/piano_movers/__init__.py": "add81f1dbd184c385ba1ce94ee5fdba28b9831b00b0bc80aa79a0b26afc5304e",
+    "src/piano_movers/env.py": "2313dc3329bc341c1b9c842b47c5fbdecc8b8108a13dab5d88910e9a76337a25",
+    "src/piano_movers/config.py": "7d4ef9e5ba434975dc9a2da58871eeccede7a3ba2d81f1d1d3b5a4dcbaa50eeb",
+    "src/piano_movers/linear_solve.py": "1daf101810f327960e11ce931c1108179bd20b1dcc189ef0e8ed784b7b5b29d7",
+    "src/piano_movers/payload_shapes.py": "8eadf41cfd89cac19b7c899280d8ebcf7bb7ce59592ba2e09429176ecd160d45",
+    "tests/fixtures/single_slit_T_executable_teacher_0p720.json": "de16d0295d96c8a319a8a58e6688b29d7988babed14f4e9c90d5676af0e7396b",
+    "tests/fixtures/single_slit_T_executable_teacher_0p720.rollout.npz": "1b0951240dea654b9f398882b49c1e73aae8f0106b6a8d8b31b53348c2ebc373"
+  }
+}

@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N ry_prismtest
+#PBS -l select=2:ncpus=12:mpiprocs=12:mem=36gb:cpu_type=rome
+#PBS -l walltime=00:10:00
+#PBS -j oe
+#PBS -l place=scatter
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/prismtest.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u; hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+module load mpi4py/3.1.4-gompi-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/private/hz/pkg:$PWD/shift/src:$PWD/private/shift/sk311:$PWD/private/shift/deps311:${PYTHONPATH:-}"
+export PYTHONPATH="$PWD/private/ov/vendor/pkg:$PWD/private/hs/pkg:$PYTHONPATH"
+
+sha256sum --quiet -c results/shift/prism-testcode.sha256
+sha256sum --quiet -c results/shift/prism-panelout.sha256
+sha256sum --quiet -c results/shift/prism-preout.sha256
+sha256sum --quiet -c results/shift/prism-precode.sha256
+sha256sum --quiet -c results/shift/facet-verifyout.sha256
+mpirun --hostfile "$PBS_NODEFILE" --mca plm rsh --mca plm_rsh_agent "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes" --timeout 560 -x PATH -x LD_LIBRARY_PATH -x PYTHONPATH -x OPENBLAS_NUM_THREADS -x MKL_NUM_THREADS -x OMP_NUM_THREADS -np 24 --map-by ppr:12:node --bind-to core python3 -Bu shift/src/prismscore.py
+sha256sum results/shift/prism-{scores,gains}.csv >results/shift/prism-testout.sha256
+sha256sum --quiet -c results/shift/prism-testout.sha256

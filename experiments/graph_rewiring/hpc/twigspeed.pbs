@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N ry_twspeed
+#PBS -l select=1:ncpus=1:mem=6gb:cpu_type=icelake
+#PBS -l walltime=00:10:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/twigspeed.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/shift/src:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/twig-speedcode.sha256
+sha256sum --quiet -c shift/twig-input.sha256
+sha256sum --quiet -c results/shift/twig-fitout.sha256
+o=$(mktemp -d)
+trap 'rc=$?;rm -f "$o/bench.so";rmdir "$o";echo STATUS=$rc JOB=$PBS_JOBID;date -u' EXIT
+g++ -std=c++17 -O3 -march=native -ffp-contract=off -fPIC -shared shift/src/twigspeed.cpp -o "$o/bench.so"
+python3 -Bu shift/src/twigspeed.py "$o/bench.so"
+sha256sum results/shift/twig-speed.csv >results/shift/twig-speedout.sha256
+sha256sum --quiet -c results/shift/twig-speedout.sha256

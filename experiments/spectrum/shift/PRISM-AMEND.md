@@ -1,0 +1,3 @@
+# Coverage amendment before scoring
+
+The [ingest](../results/shift/prism-intake.csv) showed that GLM-5 banking has only 16/97 tasks with four trials, so it cannot supply the locked 48 training rows. Exclude banking from the locked primary analysis, which now uses the three domains with official splits. Report an additional banking analysis separately, replacing the incomplete configuration with the first later listed banking model (line index 32, GPT-5.4) if the resulting common panel admits the specified split. Do not change any other role. Use only complete binary rewards, and assess cost on complete agent+user costs only. Record number of omitted tasks by split. All of this is decided before scoring. The sampled archive is not a live deployment.

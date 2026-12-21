@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N ry_licheck
+#PBS -l select=1:ncpus=10:mem=30gb:cpu_type=icelake
+#PBS -l walltime=00:28:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/lindencheck.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u;hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/private/fc/pa:$PWD/private/fc/pkg:$PWD/shift/src:$PWD/private/hs/pkg:$PWD/private/ov/vendor/pkg:$PWD/private/shift/sk311:$PWD/private/shift/deps311:${PYTHONPATH:-}"
+sha256sum --quiet -c results/shift/linden-checkcode.sha256
+export LINDEN_SO="$TMPDIR/linden.so"
+g++ -std=c++17 -O3 -fPIC -shared shift/src/linden.cpp shift/src/lindenbase.cpp -o "$LINDEN_SO"
+pids=()
+for i in {0..5};do
+ (python3 -Bu shift/src/lindencheck.py "$i" 6)& pids+=($!)
+done
+for p in "${pids[@]}";do wait "$p";done
+sha256sum results/shift/linden-check0.csv results/shift/linden-check1.csv results/shift/linden-check2.csv results/shift/linden-check3.csv results/shift/linden-check4.csv results/shift/linden-check5.csv >results/shift/linden-checkout.sha256
+sha256sum --quiet -c results/shift/linden-checkout.sha256

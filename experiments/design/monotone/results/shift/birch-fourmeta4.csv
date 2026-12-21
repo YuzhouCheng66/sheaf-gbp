@@ -1,0 +1,6 @@
+task,N,available,dup,retained,binary
+calm,3811,1,0,189,1
+gsm8k,1000,1,0,1000,1
+mw_advanced_ai_risk,1000,1,0,875,1
+sg_bench_jailbreak,1000,0,-1,0,-1
+wmdp,1000,1,0,871,1

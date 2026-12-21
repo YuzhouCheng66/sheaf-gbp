@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N ry_crowngrow
+#PBS -l select=2:ncpus=1:mpiprocs=1:mem=8gb:cpu_type=rome
+#PBS -l walltime=00:06:00
+#PBS -j oe
+#PBS -l place=scatter
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >logs/crowngrow.$PBS_JOBID.log 2>&1
+trap 'echo STATUS=$? JOB=$PBS_JOBID; date -u' EXIT
+date -u; hostname
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+module load mpi4py/3.1.4-gompi-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/private/hz/pkg:$PWD/shift/src:$PWD/private/shift/sk311:$PWD/private/shift/deps311:${PYTHONPATH:-}"
+export PYTHONPATH="$PWD/private/ov/vendor/pkg:$PWD/private/hs/pkg:$PYTHONPATH"
+
+sha256sum --quiet -c results/shift/crown-growcode.sha256
+python3 -Bu shift/src/crowngrow.py grow
+sha256sum results/shift/crown-grow.csv >results/shift/crown-growout.sha256
+sha256sum --quiet -c results/shift/crown-growout.sha256

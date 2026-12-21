@@ -1,0 +1,2 @@
+# Secondary controls after first robot scores
+Three seeds, learned nonlinear encoder on each link, identical int8 channels. Fitted linear maps initialize residual models. Shared network versus branch networks for the training-selected binary partition and anatomical groups. Unrestricted central network sees all 21 values. Star comparison with bit-packed joint vectors (3,3,2 bits at +/-3, trained neural decoder) and central gradient boosting. Additional analysis on both splits. No live robot or energy claims.

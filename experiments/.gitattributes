@@ -2,7 +2,22 @@ audits/** -text
 relay/results/** -text
 **/*.npz binary
 **/*.npy binary
-**/*.csv -text
+**/*.csv -text whitespace=cr-at-eol
 
 relay/** -text
 relay/results/**/*.npz binary
+
+# Keep the byte sequences of the deposited evidence on every platform.
+safe_pairing/** -text whitespace=cr-at-eol
+graph_rewiring/** -text whitespace=cr-at-eol
+sheaf_robotics/** -text whitespace=cr-at-eol
+gbp_trees/** -text whitespace=cr-at-eol
+spectrum/** -text whitespace=cr-at-eol
+short_forms/** -text whitespace=cr-at-eol
+ml_agents/** -text whitespace=cr-at-eol
+design/** -text whitespace=cr-at-eol
+graph_rewiring/shift/src/jobase.py whitespace=-blank-at-eof
+graph_rewiring/shift/src/twigbench.py whitespace=-blank-at-eof
+design/overlap/shift/src/jnbase.py whitespace=-blank-at-eof
+design/relay/S/shift/loom2rebuild/historical/jobase.py whitespace=-blank-at-eof
+design/relay/S/shift/src/jobase.py whitespace=-blank-at-eof
