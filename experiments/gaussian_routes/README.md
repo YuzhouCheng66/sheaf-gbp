@@ -10,7 +10,7 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 
 [Graph design](CYCLES.md) · [Budget design](BATCH.md) · [Verifier](check_cycles.py) · [Technical supplement](../../papers/unified/SUPPLEMENT.md)
 
-| Main section | Implementation and data | Finding |
+| Study in the [experimental record](../../papers/unified/EXPERIMENTS.md) | Implementation and data | Finding |
 |---|---|---|
 | 5.1 | [Cut enumeration](cut_audit.py) and [117 primal/dual certificates](cuts/cuts.json) | The three missing-neighbor networks admit a strict reduction. All 72 random graphs, 36 grids and six additional controls tie. The verifier checks the rational inequalities and optimum equality exactly. |
 | 5.2 | [Packet encoder and decoder](relay_moments.py) and [traces](moments/moments.json) | Of nine binary64 settings the busiest link improves in all nine. Including 16-byte headers reduces total bits in only one. At 8, 12 and 16 bits no setting wins on total bytes. |
@@ -25,6 +25,9 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.10 | [Bandwidth design](BANDWIDTH.md), [routing and inference](bandwidth.py), [grids](bw/bandwidth.json), [check](check_bandwidth.py) | Two datasets and two splits each. At equal per-link capacity on SARCOS the packed solution reduces KL from .151706 to .000334 but spends 168 vs 72 total bytes. An equal-total control favors the single tree. |
 | 5.11 | [Cut-size accounting](check_compact.py) on [archived grids](bw/bandwidth.json) | All 1,183 and 384 feasible fixed trees repriced. The KL comparison reverses when aggregate traffic replaces peak traffic. |
 | 5.12 | [Bridge design](BRIDGE.md), [two-region GBP](bridge.py), [measurements](bridge/bridge.json), [slope checks](check_bridge.py) | A rank-one bridge needs two cavity coordinates. Only joint routing and compression increase the KL exponent at ranks one and two. Rank three gives a tie in exponents. |
+| 5.13 | [Measured design](FIELD_BRIDGE.md), [regional model](field_bridge.py), [validation grids](field/field_bridge.json), [offline verification](check_field_bridge.py) | Rank two on the official split. At 24 bits the rotating projected policy lowers MSE from .47771 to .45684, mostly due to rotation. |
+| 5.14 | [Post hoc control](RIDGE.md), [code](task_ridge.py), [results](task/task_ridge.json), [checks](check_task_ridge.py) | Task-specific distributed ridge scores .32081 at 188.13 total bits. A trained local readout over rotating projected GBP scores .38154 on the KL-selected schedule. |
+| Appendix H | [Entropy design](ENTROPY.md), [solver](entropy.py), [certificates](entropy/entropy.json), [rational verifier](check_entropy.py) | All 76 networks meet the fractional optimum. The last one improves on a tree. |
 | Appendix G | [Design](HYPERGRAPH.md), [enumeration](clutter.py), [rational certificates](clut/clutter.json), [checker](check_clutter.py) | All 175 classes admit a restricted entropy certificate, with 26 strict fractional improvements. The analytic bound in Appendix G.4 removes the size limitation. |
 
 Use the nine offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
@@ -109,6 +112,9 @@ python3 -B check_bandwidth.py
 python3 -B check_compact.py
 python3 -B check_clutter.py
 python3 -B check_bridge.py
+python3 -B check_entropy.py
+python3 -B check_field_bridge.py
+python3 -B check_task_ridge.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -123,6 +129,8 @@ cp owner1/inputs.sha256 "$run/"
 while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
 (cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
 ~~~
+
+For the [task-specific ridge job](task_ridge.pbs), also copy field/field_bridge.json into the job directory as field_bridge.json. Its SHA-256 is checked by the submission script. Reproduce the [measured torque job](field_bridge.pbs) first if needed. The [entropy program](entropy.pbs) uses SciPy. The checker verifies rational certificates independently of LP optimality tolerances.
 
 The [clutter job](clutter.pbs) uses SciPy for candidate LP solutions and Python fractions for certificate checks. The [Gaussian bridge job](bridge.pbs) uses NumPy and imports the tree schedules from bandwidth.py. The offline checks recompute the prices and slopes from saved data. Repeat the jobs for new simulated data or likelihoods.
 
