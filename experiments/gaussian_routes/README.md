@@ -6,7 +6,7 @@
 
 The precision graph stays fixed. Each tree connects the same sites and carries the messages needed for Gaussian elimination. A site can request just its mean, its marginal variances, or its entire covariance block. Ordinary Gaussian factors implement the same messages as a sheaf with those restrictions. An edge count alone does not specify the payload.
 
-## Main paper · Can cycles beat every tree?
+## Main paper · Which communication budget limits the posterior?
 
 [Graph design](CYCLES.md) · [Budget design](BATCH.md) · [Verifier](check_cycles.py) · [Technical supplement](../../papers/unified/SUPPLEMENT.md)
 
@@ -21,8 +21,10 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.6 | [Cyclic MPI](relay_mpi.py) · [first](rc1/relay_mpi.json) · [second](rc2/relay_mpi.json) · [third](rc3/relay_mpi.json) · [check](check_relay.py) | Seven workers on two hosts. A coded implementation minimizes peak bytes in 24/24 comparisons. Native Allreduce, free to ignore the graph, wins on latency throughout. |
 | 5.7 | [Fixed-point protocol](DIGITAL.md), [mixed-radix code](digital.py), [results](digital/digital.json), [check](check_digital.py) | Exhaust all 50 spanning trees for the required sums. With 16-bit sources and 32 frames, coding uses 7,121 vs 7,180 bytes. All five single-frame cases lose after headers. |
 | 5.8 | [Risk protocol](SCORE.md), [code](score.py), [curves](score/score.json), [check](check_score.py) | The code beats a favorable tree reference at four of six budgets on a constructed 15-site graph. The 24.45% reduction at 16,000 bits is only about 2.64e-12 nats. |
+| 5.9 | [Prospective geometry](GEOMETRY.md), [generator](geometry.py), [certificates](geom/geometry.json), [check](check_geometry.py) | 98/2,700 gateway and 0/300 ordinary geometric layouts improve over the tree optimum. The verifier regenerates the geometry and validates the rational optima. |
+| 5.10 | [Bandwidth design](BANDWIDTH.md), [routing and inference](bandwidth.py), [grids](bw/bandwidth.json), [check](check_bandwidth.py) | Two datasets and two splits each. At equal per-link capacity on SARCOS the packed solution reduces KL from .151706 to .000334 but spends 168 vs 72 total bytes. An equal-total control favors the single tree. |
 
-Use the seven offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
+Use the nine offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
 
 ## Earlier controls · What changes when the requested output changes?
 
@@ -99,6 +101,8 @@ python3 -B check_peak.py
 python3 -B check_relay.py
 python3 -B check_digital.py
 python3 -B check_score.py
+python3 -B check_geometry.py
+python3 -B check_bandwidth.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -113,6 +117,8 @@ cp owner1/inputs.sha256 "$run/"
 while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
 (cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
 ~~~
+
+The [geometric job](geometry.pbs) needs Python, NumPy and SciPy. The [all-active job](bandwidth.pbs) uses both datasets and the same loader as the earlier studies. Its checker also reconstructs the post hoc total-byte comparison from archived validation and test grids. Long-run budgets refer to the largest directed load or the aggregate bytes, depending on the comparison. These runs do not measure physical delay.
 
 To reproduce the peak certificates, also copy `cuts/cuts.json` into the new working directory as `cuts.json`. This external input is checked by the cuts manifest. Use the [peak template](peak.pbs). Numerical LP solutions can have different supports. The offline check accepts any rational feasibility and matching dual certificate for these graphs. The [seven-rank script](cyclic.pbs) requests two hosts with four slots and launches seven workers, using four slots on one host and three on the other. The [fixed-point study](digital.pbs) uses the same SARCOS directory as the budget replay. The [synthetic score study](score.pbs) uses no external data. Its verifier recomputes every price, checks the integer bases, certifies the supporting lines against all 961 width pairs and reconstructs the test curves from the integrated components. The statistical simulations themselves require the original Python scripts.
 

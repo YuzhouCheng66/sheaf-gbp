@@ -6,7 +6,7 @@
 
 [Gaussian Belief Propagation under Communication Budgets](unified/MANUSCRIPT.md) · [Technical supplement](unified/SUPPLEMENT.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Main checks](../experiments/gaussian_routes/check_cycles.py) · [Supplement checks](../experiments/gaussian_routes/check_followups.py)
 
-The main manuscript derives sheaf restrictions from interactive protocols. Section 3 gives the exact amortized load region, the leading bit cost on relay networks and an expected posterior log-loss exponent. Section 5 separates posterior accuracy, application bytes and latency. [Appendices A–C](unified/SUPPLEMENT.md) contain the proofs and risk calculations. [Related models and controls](unified/EXTENSIONS.md) use independent numbering, including the earlier MPI studies in Section 7.10.
+The main manuscript derives sheaf restrictions from interactive protocols. Section 3 gives the exact amortized load region, the leading bit cost on relay networks, the all-active bandwidth law and the associated posterior log-loss exponents. Section 5 separates posterior accuracy, application bytes and latency. [Appendices A–F](unified/SUPPLEMENT.md) contain the proofs and risk calculations. [Related models and controls](unified/EXTENSIONS.md) use independent numbering, including the earlier MPI studies in Section 7.10.
 
 These four studies support the [ongoing research branch](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP). They examine what Gaussian messages predict, which directions reach a receiver and which of those directions the receiver needs. Count shared experiments only once.
 

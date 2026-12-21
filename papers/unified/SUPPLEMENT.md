@@ -122,7 +122,7 @@ From the input $Q_i$ and incident transcript $T_i$, the squared error bound allo
 $$
 H(Q_i\mid T_i,U)=H(Q_i\mid T_i,Q_{-i},U)=O(1).
 $$
-It follows that $H(Z\mid T_i,U)=O(1)$ and $H(Q_{\mathrm{all}}\mid T,U)=O(1)$. The constants are averaged over $U$ and transcripts, as required for conditional entropy. Also $H(T\mid U)=H(Q_{\mathrm{all}}\mid U)+O(1)$ by determinism. Apply the same rectangle argument to the cut $\{i\}\cup N(i)$. Its exterior can simulate the root output and subtract the exterior precision sum. Hence $H(X_i\mid B_i,U)=O(1)$, and conditioning further on $Z$ preserves this bound. In particular $I(T_i;B_i\mid Z,U)\ge H(X_i\mid Z,U)-O(1)$, the overlap used in the relay certificate. The proof of Theorem 4 now works up to additive constants. On a tree the receiving component can simulate an estimate using its own inputs and the transcript entering it. Subtracting its own partial sum and using the same bounded-entropy estimate forces the corresponding cut cost. Fixing all random seeds to an outcome with no larger average loss also gives the expected-loss converse for randomized computations with the same fixed bit budget. $\square$
+It follows that $H(Z\mid T_i,U)=O(1)$ and $H(Q_{\mathrm{all}}\mid T,U)=O(1)$. The constants are averaged over $U$ and transcripts, as required for conditional entropy. Also $H(T\mid U)=H(Q_{\mathrm{all}}\mid U)+O(1)$ by determinism. Apply the same rectangle argument to the cut $\{i\}\cup N(i)$. Its exterior can simulate the root output and subtract the exterior precision sum. Hence $H(X_i\mid B_i,U)=O(1)$, and conditioning further on $Z$ preserves this bound. In particular $I(T_i;B_i\mid Z,U)\ge H(X_i\mid Z,U)-H(X_i\mid B_i,Z,U)-H(X_i\mid T_i,Z,U)\ge L-O(1)$, the overlap used in the relay certificate. The proof of Theorem 4 now works up to additive constants. On a tree the receiving component can simulate an estimate using its own inputs and the transcript entering it. Subtracting its own partial sum and using the same bounded-entropy estimate forces the corresponding cut cost. Fixing all random seeds to an outcome with no larger average loss also gives the expected-loss converse for randomized computations with the same fixed bit budget. $\square$
 
 ## C. Posterior risk at fixed communication
 
@@ -150,3 +150,100 @@ $$
 +v(1-4^{-b})a(\hat M-M)+v4^{-b}a(M).
 $$
 This follows from the Gaussian KL formula after taking the squared mean error expectation. For numerical stability the [implementation](../../experiments/gaussian_routes/score.py) evaluates the covariance term as a sum of $x-\log(1+x)$ over eigenvalues of $L^\top(\hat J-J)L$ for $M=LL^\top$, using a fourth-order expansion for $|x|<10^{-5}$. Direct trace and log determinant checks at four widths agree to absolute tolerance $3\times10^{-14}$. This tolerance alone cannot establish relative accuracy at the smallest losses. The stable expression avoids subtracting the leading constant and linear terms at those scales. The archive contains the integrated components and independent seeds, not raw input matrices.
+
+## D. Symmetric bandwidth and the all-active case
+
+Consider the zero-error finite-field model in [Zhou and Sun, Sections 2–4](https://arxiv.org/pdf/2602.22482). In a network use, node $i$ may send at most $b_{ij}$ field symbols along $i\to j$ as a deterministic function of its input and previous receptions, with unused slots padded. Each node has an independent uniform $L$-symbol vector. Every node must recover the sum, and the rate is $L/N$ over $N$ uses. The following partition converse includes arbitrary nonlinear interaction.
+
+**Proposition 6.** For any partition $\mathcal P$ into $q\ge2$ blocks,
+$$
+L/N\le \frac{\sum_{i,j\text{ in distinct blocks}}b_{ij}}{2(q-1)} .
+$$
+For symmetric bandwidths $b_{ij}=b_{ji}=b_e$ the infimum over partitions is the capacity. In this case it equals the maximum fractional packing of spanning trees with undirected capacities $b_e$. For arbitrary directed networks one may also keep the one-way cut bound.
+
+**Proof.** Contract the blocks and retain only communications across blocks. Fix all but one input in each block at zero. The original problem has zero error on the entire product alphabet, so the contracted protocol solves the sum for independent uniform inputs $W_a$ at the $q$ supernodes. All intra-block messages can be simulated. Let $Z$ be the sum of the $W_a$, $T$ the inter-block transcript, and $T_a$ its restriction to packets incident to block $a$. If two possibilities for $W_a$ yielded the same $T_a$, substituting only that block's input would keep all other blocks' views fixed and change their required sum. Thus $T_a$ determines $W_a$, then $Z$. In field-symbol units $H(T)=qL$, $H(Z)=L$ and $H(T\mid Z)=(q-1)L$. Each packet occurs in exactly two incident lists, so conditioning each term of each list on all preceding packets gives $\sum_a H(T_a\mid Z)\ge 2H(T\mid Z)$. The incoming packets and $W_a$ determine $T_a$. Therefore
+$$
+N\sum_{i,j\text{ in distinct blocks}} b_{ij}
+\ge \sum_a H(T_a\mid W_a)=\sum_a H(T_a\mid Z)\ge 2(q-1)L.
+$$
+For symmetric links the [fractional spanning tree packing theorem](https://kentq.s3.us-east-1.amazonaws.com/raf25.pdf#page=385) gives the minimizing partition value. Route independent coordinates along the allocated trees, using each edge once towards the root and once away. To attain the packed rate, clear denominators with a period of $D$ uses. On each tree allocate fixed slots in each direction for each assigned stream in every period. Advance by one tree level per period with storage, first reducing and then broadcasting. Successive groups occupy different levels of the pipeline, respecting all directed capacities. Filling and draining cost only a bounded number of periods. $\square$
+
+For unit bandwidths this yields $n/2$ on a complete graph, $n/(n-1)$ on a bidirectional cycle, and $2^{d-1}d/(2^d-1)$ on the $d$-dimensional hypercube. Each is edge transitive, so uniform symmetrization of a spanning tree attains the singleton partition bound. A directed cycle gives $n/[2(n-1)]$ by the same singleton bound and pipelining $n$ rotated paths of $n-1$ hops for reduction and $n-1$ further hops for distribution, using $2(n-1)$ slots per arc per period. These match the lower endpoints of the intervals in the cited preprint. For example Section 4 of the linked version gives an interval $[3/2,2]$ for the bidirectional unit triangle. The two-part cut gives two, while the three-part bound and tree packing give exactly $3/2$. This comparison refers to the stated model and version, without claiming priority over all subsequent work. We make no general asymmetric capacity claim.
+
+On a unit directed ring there is also a delay constraint. For a node at directed distance $n-1$ from a given source, the first $n-2$ receptions cannot depend on that source. Fixing every other input, the remaining receptions must distinguish all its $L$ symbols. Combining with the singleton partition gives $N\ge\max\{L+n-2,\lceil2(n-1)L/n\rceil\}$. [Chen, Tu and Yang](https://arxiv.org/abs/2611.21190) give this bound and matching constructions for linear codes. Their upper construction applies here. Our converse covers nonlinear finite-alphabet messages in the same synchronous finite-field problem. This is distinct from an unrestricted real-valued alphabet.
+
+### D.1 From exact symbols to Gaussian predictions
+
+**Proof of Theorem 7.**
+
+Let $S=V$, $d=r+t$ and $\lambda=\min_{\mathcal P}\sum_{e\text{ crossing }\mathcal P} b_e/(|\mathcal P|-1)$ with symmetric positive per-direction bit capacities $b_e$. Normalize time by the maximum ratio of directed load to capacity. For full-dimensional inputs and Gaussian targets as in Corollary 5, the optimal such budget for expected excess log loss $D$ is
+$$
+F_*(D)=\frac{d}{\lambda}\,\frac12\log_2(1/D)+O(1).
+$$
+For uniform moment error $\varepsilon$, replace the last factor by $\log_2(1/\varepsilon)$. This is a load budget, without a deadline for causally ordered transmissions.
+
+For the lower bound take a partition into $q$ blocks, reveal the remainders in the conditioning of Appendix B and additionally condition on all but one representative index tuple per block. For the expected-loss version first restrict the law to the independent box. Do not fix low-probability inputs and assume the same error. Average over all this conditioning. The representative indices remain independent uniform grids. With $a=\frac12\log_2(1/D)$, each representative and their sum have entropy $da+O(1)$ separately. The exterior of each block can simulate an estimate of the sum and subtract the other terms. The rectangle argument yields recovery of its representative from its incident transcript up to $O(1)$ bits. The block itself can estimate the sum, so its incident transcript also recovers the total up to $O(1)$ bits. The proof of Proposition 6 now gives a crossing requirement $2(q-1)da-O(1)$ in bits, proving necessity. The uniform version uses the exact grids of Appendix B.
+
+For sufficiency quantize the $d$ coordinates to $a+O(1)$ bits apiece. A sum over any subset fits in the same leading length since the graph is fixed. Split the binary expansion of each index into digit groups proportional to an optimal fractional tree packing normalized to mass one. Integer rounding and carries cost only $O(1)$ per group. For each group use two passes on its assigned tree, summing digits with sufficient headroom and distributing the result. Recombine locally by place value. The load per direction on link $e$ is at most $b_e da/\lambda+O(1)$. Smooth posterior inversion and the quadratic KL bound prove attainment. The proof needs no finite-field approximation to a Gaussian posterior.
+
+If $S$ is connected but smaller than $V$, the unconditional entropy bound of Appendix B gives total leading coefficient $2(n-1)r+(n+k-2)t$, achieved by a spanning tree whose terminal hull uses $k-1$ edges. In this case digit packing is unnecessary for minimum total cost. The nonuniform peak objective remains different.
+
+## E. Additional digital converses
+
+Consider any graph with $k\ge2$ active sites. Theorem 4's bit-counting step, including the lattice version of Corollary 5, gives a baseline $[2(n-1)r+(n+k-2)t]a$ plus
+$$
+D_*=\sum_v H(T_v\mid Z)-2 H(T\mid Z),
+$$
+up to $O(1)$, with all entropies also conditioned on the remainders for the average-loss case. Here $a$ is $\log_2(1/\varepsilon)$ or $\frac12\log_2(1/D)$ and $L=ta$. This excess is nonnegative by the chain rule. Deleting a subset of packet variables from every list never increases it. Indeed conditioned on the kept list globally, each deleted packet occurs twice locally. Merging rows with disjoint packets also cannot increase it by subadditivity.
+
+Suppose there is no edge between two inactive vertices. Partition the active sites into $g\ge2$ groups, keeping endpoints of every direct active edge together. Let $s_j$ be the number of groups adjacent to inactive vertex $j$ and $s=\max_j s_j$. Then
+$$
+D_*\ \ge\ (g-1)L/(s-1)-O(1).
+$$
+Connectivity implies $s\ge2$.
+
+To prove it delete the active-to-active packets and combine active rows by group. Write $E_{ij}$ for the entire packet cell between group $i$ and relay $j$ in both directions, $Y_j$ for column $j$, and $Y$ for their joint list. In the rest of the proof suppress conditioning on the total and any lattice remainders. Sort columns by increasing $s_j$, breaking ties by increasing minimum adjacent group index. Use
+$$
+h_j=H(Y_j\mid Y_{<j}),\quad b_j=I(Y_j;Y_{<j}),\quad e_{ij}=H(E_{ij}\mid E_{i,<j}),\quad
+d_j=b_j+\sum_i e_{ij}-h_j .
+$$
+As in Theorem 4, $d_j\ge0$ and their sum is at most $D_*$. In each column assign the distinct colors $1,\ldots,s_j$ to its incidences with adjacent groups (including zero-length cells), giving color $s_j$ to the smallest adjacent group. For $c=1,\ldots,s$, form $F_c$ by deleting cells of color $c$. Every $F_c$ determines the group precision sums $X$ up to bounded entropy. Assign each relay to the group whose incidence was deleted, or arbitrarily if none was deleted. All packet boundaries of the resulting groups are retained. Each such boundary recovers its group's precision sum by the substitution or rectangle argument of Appendix B. The deleted direct active edges are all internal. Since $H(X)=(g-1)L+O(1)$ and every cell occurs $s-1$ times, the chain rule conditional on $X$ gives
+$$
+(g-1)L \le \sum_{c=1}^s H(F_c)-(s-1)H(Y)+O(1).
+$$
+
+Expand each $H(F_c)$ by column. If $c>s_j$, all previous columns and the current column are retained in full and the term is $h_j$. If $c=s_j$, each row retained in the current column has retained its entire history. In fact a deleted cell of color $s_j$ in a previous column must have been its minimum row and that minimum cannot exceed the current one. Thus the term is at most the sum of the retained $e_{ij}$. For $c<s_j$ ignore the retained past, and use the entropy of the current subcolumn, at most $b_j$ plus the sum of the retained $e_{ij}$ by data processing. Summing these bounds and subtracting $(s-1)H(Y)$ yields at most
+$$
+\sum_j(s_j-1)d_j\le(s-1)D_*.
+$$
+This proves the bound. The allocation depends on the partition and cannot automatically be used for a different partition.
+
+**Two sharp classes.** Use the connected components of the active subgraph as groups. If $g=1$, no excess is needed. If $g>1$ and $s=2$, each connecting relay can merge at most two components. A tree using $g-1$ such relays is obtained by choosing a spanning tree in the component adjacency graph. Its terminal hull has $k-1+g-1$ edges, meeting the bound. This includes the alternating six-cycle with $k=3$, where a local fractional cover alone would charge only $3/2$ extra instead of two.
+
+If one active component touches every relay, the argument of Theorem 4 on the grouped rows gives the fractional cover $\gamma$ of the other components. For attainment choose one incidence for each adjacent component-relay pair. Within each nonroot component, expand *each* site's digit vector in the component's selected basis, then sum each coefficient along a spanning tree rooted at the endpoint of its own designated outgoing incidence. There are $d$ coefficients per precision index, costing $a+O(1)$ bits per internal tree edge even when they travel in opposite directions. Each relay forwards its combined coefficients to an adjacent site in the root component. There multiply by the corresponding integer columns and combine partial digit vectors with the root component's inputs on one internal spanning tree. The same per-edge bound holds, since only a fixed number of digit vectors with fixed coefficients is added. This pays $(k-g)t$ internally and $(g-1+\gamma)t$ externally in leading coefficients. Global precision broadcast and the two vector passes use spanning trees. For a single tree, contracting the components shows that any terminal hull needs at least $M_1$ relays, attained by the same construction with an integral cover. Thus $K=2(n-1)r+(n+k-2+\gamma)t$ and the tree coefficient replaces $\gamma$ by $M_1$.
+
+### E.1 Chains of passive sites
+
+The following bound applies also when inactive sites are adjacent. Work with the same conditional entropy convention as above. Give physical links a common order, treating each bidirectional transcript as one variable. Partition the links into color classes $C_j$. For every edge require that at least one endpoint has all its earlier incident edges in the same class as that edge. Write $p_j$ for the number of connected components containing terminals after deleting $C_j$. Then
+$$
+D_*\ge \left[\sum_j(p_j-1)-(k-1)\right]L-O(1).
+$$
+Indeed expand each local entropy in edge order. For each edge the selected endpoint term is at least the entropy of the variable given earlier variables of that color. The other endpoint contributes at least the entropy given the full preceding list. Consequently $D_*\ge \sum_j H(T_{C_j})-H(T)$. For the full precision inputs $X$ the conditional entropy $H(X)=(k-1)L+O(1)$. Each $T_{C_j}$ recovers the terminal sums in its $p_j$ components to bounded entropy by the same cut argument. Thus $I(T_{C_j};X)\ge(p_j-1)L-O(1)$. Since $\sum_j H(T_{C_j}\mid X)\ge H(T\mid X)$ the result follows. Private vector traffic has not been deleted.
+
+Start with any connected terminal graph and replace each edge $e$ by its own path of length $\ell_e\ge1$, with inactive interior vertices. Order the terminals. Direct each path from its smaller to its larger terminal for purposes of this construction, and give its edges colors $\ell_e,\ldots,1$ in that order. Process paths by increasing initial terminal, completing each path in sequence. On all but the last edge, the arriving endpoint has no previous incidence. On the last edge, the arriving terminal has seen only color one since its outgoing paths have yet to be processed. On deleting color $j$, terminal connectivity is exactly that of the original edges of length less than $j$. Therefore $\sum_j(p_j-1)$ is the weight of the minimum spanning tree at lengths $\ell$, by Kruskal's algorithm. The minimum terminal hull has that many physical edges. The best tree attains the resulting sharp digital lower bound, even with arbitrary cycles in the unsubdivided graph.
+
+For two active vertices on an arbitrary graph, use the distance layers from one of them. First delete the within-layer packets from the entropy calculation by the monotonicity argument above. Process the remaining edges in increasing order of layer, giving each layer cut its own color. On the retained edges the farther endpoint has seen only its own layer cut so far. The cut transcripts across the first $s$ layers, where $s$ is the terminal distance, all recover the precision of the source. The same entropy calculation with these actual layer boundaries gives $\sum_j(p_j-1)\ge s$ in the bound using the original graph's cuts. A shortest path extended to a tree is optimal.
+
+## F. Measured-signal bandwidth experiment
+
+The [implementation](../../experiments/gaussian_routes/bandwidth.py) uses the [data loader](../../experiments/gaussian_routes/real_data.py) and the rank-three fit of Section 5.3. On [Multiple Features](https://doi.org/10.24432/C5HC70), each of six views is reduced to three principal coordinates using training data. The two splits are a stratified split and held-out digits zero and one. SARCOS uses the official and file-order splits described in Section 5.3. Each site of dimension $a$ has the unit baseline, plus an independent precision $.25I+GG^\top/a$ and its Gaussian information observation. All random numbers use independent validation and test seeds. The exact reference uses the same Gaussian posterior, ignoring communication limits. Reconstruction uses all site coordinates including SARCOS torque. The physical graphs and observation noise are simulated.
+
+For each transmitted source coordinate set a common symmetric range over sites by its largest absolute validation value. Clip before midpoint quantization, using zero for a constant zero-bit field. There are 17 widths per field, hence 289 pairs. Every site needs the same latent posterior. Keep full local factors for the local readout. No fitted or tested precision matrix needed the public unit eigenvalue floor. On the official SARCOS test 33 scalar entries clip, on the stratified Multiple Features test ten clip. We evaluate all budgets using the same grid, minimizing validation KL over the convex envelope as in Appendix C. The optimistic single-tree comparison uses pooled test losses for the same width choices. A cap means a long-run per-frame average on each directed link. It is not an instantaneous rate constraint.
+
+Use $120n$ independent frame slots per block. A fixed tree assigns all slots to that tree. A ring rotates among its $n$ broken-cycle paths. The cycle with next-nearest links uses $2n$ trees obtained by rotating two base trees. The first has one nearest edge and $n-2$ next-nearest edges. The other reverses the counts. The complete graph rotates the $n$ stars. For each schedule all used links occur equally often in the trees. Hence the packing meets the singleton-partition bound on its respective subgraph. The tree masses at unit capacity are $1,n/(n-1),2n/(n-1),n/2$. A topology-aware tree collective supplied with the same schedules ties the proposed routing exactly.
+
+For widths $b,p$ use a fixed alphabet of size
+$$
+H=[1+(n-1)(2^b-1)]^3[1+(n-1)(2^p-1)]^6
+$$
+per frame for every nonconstant directed partial sum. This accommodates all complementary subtrees. It is required in one direction at a leaf of every fixed tree for a common full product alphabet. We charge the same padded width on smaller cuts. Different quantizers and cut-specific packing can alter finite costs. If there are $m$ trees, each direction of each tree carries a separate packet costing $16+\lceil (120n/m)\log_2(H)/8\rceil$ bytes, with no packet for $H=1$. The [offline audit](../../experiments/gaussian_routes/check_bandwidth.py) checks spanning trees, equal loads, exact lengths and envelope optimality. The experiment verifies the integer passes on independent random tensors and extrema. Statistical risks use direct sums of the quantized indices. The study accounts for bytes without timing packet serialization. Block slots describe the schedule and need not be filled by distinct benchmark observations.
