@@ -27,10 +27,13 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.12 | [Bridge design](BRIDGE.md), [two-region GBP](bridge.py), [measurements](bridge/bridge.json), [slope checks](check_bridge.py) | A rank-one bridge needs two cavity coordinates. Only joint routing and compression increase the KL exponent at ranks one and two. Rank three gives a tie in exponents. |
 | 5.13 | [Measured design](FIELD_BRIDGE.md), [regional model](field_bridge.py), [validation grids](field/field_bridge.json), [offline verification](check_field_bridge.py) | Rank two on the official split. At 24 bits the rotating projected policy lowers MSE from .47771 to .45684, mostly due to rotation. |
 | 5.14 | [Post hoc control](RIDGE.md), [code](task_ridge.py), [results](task/task_ridge.json), [checks](check_task_ridge.py) | Task-specific distributed ridge scores .32081 at 188.13 total bits. A trained local readout over rotating projected GBP scores .38154 on the KL-selected schedule. |
+| 5.15 | [Decisions](DECISIONS.md), [Gaussian model](decisions.py), [grids](decisions/decisions.json), [audit](check_decisions.py) | At the 24-bit peak cap rotating stars score .088395 with the full unrotated correction and .078788 with a rank-three canonical view. The model and task differ from 5.13. |
+| 5.16 | [Direction weighting](MENU.md), [updates](menu.py), [curves](menu/menu.json), [checks](check_views.py) | Model regret drops with tangent updates. Official quantized Brier increases slightly. |
+| 5.17 | [Per-link matching](MATCHED.md), [allocations](matched.py), [selections](matched/matched.json), [checks](check_views.py) | At 374.33 bits, tuned native coordinates score .078736 against .078282 for decision-weighted views. The order reverses on the second split. |
 | Appendix H | [Entropy design](ENTROPY.md), [solver](entropy.py), [certificates](entropy/entropy.json), [rational verifier](check_entropy.py) | All 76 networks meet the fractional optimum. The last one improves on a tree. |
 | Appendix G | [Design](HYPERGRAPH.md), [enumeration](clutter.py), [rational certificates](clut/clutter.json), [checker](check_clutter.py) | All 175 classes admit a restricted entropy certificate, with 26 strict fractional improvements. The analytic bound in Appendix G.4 removes the size limitation. |
 
-Use the nine offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
+Use the offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
 
 ## Earlier controls · What changes when the requested output changes?
 
@@ -115,6 +118,8 @@ python3 -B check_bridge.py
 python3 -B check_entropy.py
 python3 -B check_field_bridge.py
 python3 -B check_task_ridge.py
+python3 -B check_decisions.py
+python3 -B check_views.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -137,5 +142,7 @@ The [clutter job](clutter.pbs) uses SciPy for candidate LP solutions and Python 
 The [geometric job](geometry.pbs) needs Python, NumPy and SciPy. The [all-active job](bandwidth.pbs) uses both datasets and the same loader as the earlier studies. Its checker also reconstructs the post hoc total-byte comparison from archived validation and test grids. Long-run budgets refer to the largest directed load or the aggregate bytes, depending on the comparison. These runs do not measure physical delay.
 
 To reproduce the peak certificates, also copy `cuts/cuts.json` into the new working directory as `cuts.json`. This external input is checked by the cuts manifest. Use the [peak template](peak.pbs). Numerical LP solutions can have different supports. The offline check accepts any rational feasibility and matching dual certificate for these graphs. The [seven-rank script](cyclic.pbs) requests two hosts with four slots and launches seven workers, using four slots on one host and three on the other. The [fixed-point study](digital.pbs) uses the same SARCOS directory as the budget replay. The [synthetic score study](score.pbs) uses no external data. Its verifier recomputes every price, checks the integer bases, certifies the supporting lines against all 961 width pairs and reconstructs the test curves from the integrated components. The statistical simulations themselves require the original Python scripts.
+
+For study 5.16 also copy `decisions/decisions.json` into the job directory as `decisions.json`. The menu PBS script checks its exact hash. Studies 5.15 and 5.17 only need the scripts and design listed in their manifests plus the same SARCOS files. All three use one CPU thread. The two test splits reuse data and serve as a sensitivity check.
 
 The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the earlier eight-worker MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.
