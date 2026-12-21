@@ -17,10 +17,14 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.3 | [Budget policy](batch_replay.py), [official test](batch/batch0.json), [file order](batch/batch1.json) | At 32 frames and fixed binary64 precision, coding lowers noisy reconstruction MSE by 1.09% on the official test at the specified breakpoint. A binary32 tree matches its risk to within 1.4e-10 while using less bandwidth. |
 | 5.3 | [Independent implementation](independent.py) and [local posterior checks](independent/independent.json) | Compare directly to inversion of the full 28-coordinate precision on the first 32 test rows under each of 35 eligible sets and both splits. |
 | 5.4 | [MPI controls](SPLIT.md) and [assignment experiment](OWNER.md) | Two physical hosts. These timings concern a separate topology and do not estimate latency of cyclic coding. |
+| 5.5 | [Peak protocol](PEAK.md), [optimizer](peak.py), [exact certificates](peak/peak.json), [check](check_peak.py) | 351 optima. Strict gains on 90/117 graphs versus a single tree, 75 versus dense sharing, six versus sparse sharing. |
+| 5.6 | [Cyclic MPI](relay_mpi.py) · [first](rc1/relay_mpi.json) · [second](rc2/relay_mpi.json) · [third](rc3/relay_mpi.json) · [check](check_relay.py) | Seven workers on two hosts. A coded implementation minimizes peak bytes in 24/24 comparisons. Native Allreduce, free to ignore the graph, wins on latency throughout. |
+| 5.7 | [Fixed-point protocol](DIGITAL.md), [mixed-radix code](digital.py), [results](digital/digital.json), [check](check_digital.py) | Exhaust all 50 spanning trees for the required sums. With 16-bit sources and 32 frames, coding uses 7,121 vs 7,180 bytes. All five single-frame cases lose after headers. |
+| 5.8 | [Risk protocol](SCORE.md), [code](score.py), [curves](score/score.json), [check](check_score.py) | The code beats a favorable tree reference at four of six budgets on a constructed 15-site graph. The 24.45% reduction at 16,000 bits is only about 2.64e-12 nats. |
 
-Check the main results with `python3 -B check_cycles.py` from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
+Use the seven offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
 
-## Supplement · What changes when the requested output changes?
+## Earlier controls · What changes when the requested output changes?
 
 The [triangle control](results/triangle.json) has 4, 3 and 4 independent channels on edges sc, sl and cl. Site s privately changes its precision. Exactly two links are available. Every entry counts actual real coordinates in packets in both directions.
 
@@ -73,7 +77,7 @@ python3 -B run.py
 
 For PBS use the [job template](run.pbs), copy results/inputs.sha256 to the run directory, and pass DATA_ROOT via qsub -v. The original jobs used one CPU at Imperial. Timing fields vary on reruns. The six-view folds include held-out digit classes. SARCOS fold 1 uses file order. These stress splits are sensitivity checks and do not create independent populations.
 
-## Further studies in the technical supplement
+## Further studies in the [archived extensions](../../papers/unified/EXTENSIONS.md)
 
 | Section | Question and code | Results and scope |
 |---|---|---|
@@ -91,6 +95,10 @@ For PBS use the [job template](run.pbs), copy results/inputs.sha256 to the run d
 
 ~~~sh
 python3 -B check_cycles.py
+python3 -B check_peak.py
+python3 -B check_relay.py
+python3 -B check_digital.py
+python3 -B check_score.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -106,4 +114,6 @@ while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
 (cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
 ~~~
 
-The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.
+To reproduce the peak certificates, also copy `cuts/cuts.json` into the new working directory as `cuts.json`. This external input is checked by the cuts manifest. Use the [peak template](peak.pbs). Numerical LP solutions can have different supports. The offline check accepts any rational feasibility and matching dual certificate for these graphs. The [seven-rank script](cyclic.pbs) requests two hosts with four slots and launches seven workers, using four slots on one host and three on the other. The [fixed-point study](digital.pbs) uses the same SARCOS directory as the budget replay. The [synthetic score study](score.pbs) uses no external data. Its verifier recomputes every price, checks the integer bases, certifies the supporting lines against all 961 width pairs and reconstructs the test curves from the integrated components. The statistical simulations themselves require the original Python scripts.
+
+The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the earlier eight-worker MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.

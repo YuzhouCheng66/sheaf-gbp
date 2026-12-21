@@ -6,9 +6,11 @@
 
 ## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
-[When Can Cycles Beat Trees in Gaussian Belief Propagation?](papers/unified/MANUSCRIPT.md) · [Technical supplement](papers/unified/SUPPLEMENT.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Main checks](experiments/gaussian_routes/check_cycles.py) · [Supplement checks](experiments/gaussian_routes/check_followups.py)
+[Gaussian Belief Propagation under Communication Budgets](papers/unified/MANUSCRIPT.md) · [Technical supplement](papers/unified/SUPPLEMENT.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Main checks](experiments/gaussian_routes/check_cycles.py) · [Supplement checks](experiments/gaussian_routes/check_followups.py)
 
-A communication protocol for private Gaussian likelihoods induces a sheaf whose global sections agree at the active sensors. The current draft uses this constraint to characterize the exact amortized cost on any connected unit-cost network. Of 117 certified graph instances, only three constructed layouts benefit from coding over the best tree. Fewer coordinates lower peak load in nine numerical settings. A lower bit depth on the tree can erase the measured prediction gain.
+The manuscript asks when routing Gaussian messages over cycles can improve the accuracy of a posterior under a bit budget. Theorem 2 gives the full amortized region of real-valued link loads. Theorem 4 and Corollary 5 identify the high-accuracy bit cost and expected log-score exponent for a relay family. Across 117 graphs, coding improves peak load over one tree in 90 cases and over optimal sparse tree sharing in six. On a 15-site example the error exponent changes, but the absolute score gain is tiny. A faster native collective in the two-host tests and saturation on SARCOS limit the engineering claim.
+
+[Peak certificates](experiments/gaussian_routes/peak/peak.json) · [Seven-rank MPI](experiments/gaussian_routes/check_relay.py) · [Fixed-point inference](experiments/gaussian_routes/digital/digital.json) · [Log-score curves](experiments/gaussian_routes/score/score.json) · [Earlier controls](papers/unified/EXTENSIONS.md)
 
 Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study in progress on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
 

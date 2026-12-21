@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N gbp_rc
+#PBS -l select=2:ncpus=4:mpiprocs=4:mem=6gb
+#PBS -l place=scatter
+#PBS -l walltime=00:15:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec > job.log 2>&1
+trap 'echo STATUS=$?; date -u' EXIT
+date -u
+module purge
+module load tools/prod
+module load mpi4py/3.1.4-gompi-2023a
+module load SciPy-bundle/2023.07-gfbf-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+sha256sum -c inputs.sha256
+mpiexec -np 7 --hostfile "$PBS_NODEFILE" --bind-to none python3 -Bu relay_mpi.py
+sha256sum *.json >result.sha256

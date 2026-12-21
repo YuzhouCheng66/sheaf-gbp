@@ -4,9 +4,9 @@
 
 ## Paper 2 · 观测和通信预算下的 GBP 与 Sheaf GBP
 
-[统一研究稿 · GBP 什么时候能用环路胜过最优树？](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
+[统一研究稿 · 通信预算下的高斯信念传播](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
 
-主论文第 2–3 节从真实的高斯推断任务推出限制映射必须满足的一致性条件，证明何时有环传输可以严格胜过最优树。第 5 节给出 117 组图证书、消息序列化和 SARCOS 等预算对照。另附技术材料，独立编号，第 7.10 节给出双机 MPI 计时。下表列出四份基础稿。配对论文单独冻结。
+主论文第 3 节从高斯推断所需的充分统计量出发，证明双向链路负载的可达范围，并给出一类中继图上后验误差随比特预算衰减的速率。第 5 节区分了路由、消息编码和数值精度的贡献。117 张图里，90 张比单树降低峰值负载，允许多棵树分摊流量后仍有 6 张能靠编码进一步降低峰值。[数字消息核验](../experiments/gaussian_routes/check_digital.py)和[预测曲线核验](../experiments/gaussian_routes/check_score.py)可离线运行。附录 A–C 给出证明及积分计算。[早期实验与模型扩展](unified/EXTENSIONS.md)独立编号。配对论文单独冻结。
 
 矩匹配的高斯消息能预测什么？给定时间和带宽，哪些信息可以送达？接收方究竟需要哪些坐标？[研究分支](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP)继续发展统一论文。这里保留四份基础稿，重叠实验只计一次。
 

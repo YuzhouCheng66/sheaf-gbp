@@ -1,10 +1,10 @@
-# When Can Cycles Beat Trees in Gaussian Belief Propagation?
+# Gaussian Belief Propagation under Communication Budgets
 
-**Gaussian belief propagation under observation and communication budgets** · Research manuscript · [Technical supplement](SUPPLEMENT.md) · [Experiments](../../experiments/gaussian_routes/README.md)
+**When do cycles improve posterior predictions?** · Research manuscript · [Technical supplement](SUPPLEMENT.md) · [Experiments](../../experiments/gaussian_routes/README.md)
 
 ## Abstract
 
-A sensor can update both its reading and its reliability. If every site needs a posterior mean and covariance, how many numbers must move through the physical network? We derive the optimal tree cost and the optimal amortized cost with arbitrary interaction for a latent Gaussian model with private precision updates. We measure total real coordinates under fixed schedules and locally Lipschitz computation. Our converse converts a protocol into a graph sheaf whose global sections must be constant on the sites with private precision. The minimum total dimension of the required restrictions equals an integer directed cut problem. Its relaxation gives the exact amortized communication cost, attained by reversing a linear multicast and then distributing the result. A tree is optimal exactly when a Steiner tree matches the relaxation. On a family of relay graphs, the one-shot gap is the difference between ordinary and multiple set coverage. Tests separate savings in transmitted coordinates from numerical accuracy, packet overhead and time. A single tree often suffices. The theory predicts when a cyclic protocol is worth considering.
+A sensor network must deliver a posterior mean and covariance to every site. Its communication graph can be rewired independently of the Gaussian factors. We ask when any spanning tree suffices, and what a better message must carry when it does not. For a shared latent Gaussian with private reliability updates we characterize the full amortized region of bidirectional link loads. The converse extracts spanning trees and a graph sheaf from an arbitrary locally Lipschitz interactive protocol. Agreement of the restricted precision potentials gives exactly the bidirected Steiner cut relaxation after amortization. On general two-layer relay networks, a separate entropy argument proves that the same coefficient $K$ controls the optimal excess log score at budget $F$ bits, $\Theta(2^{-2F/K})$, even with nonlinear digital processing. A fractional cover predicts precisely when the exponent improves on every single tree. Tests on 117 graphs separate gains from distributing tree traffic and from coding. On a 15-site network the observed log-error slopes match the prediction. The absolute accuracy gains are small. Fixed-point packet and two-host experiments show how headers, clipping and unrestricted collectives can remove an advantage.
 
 ## 1. What changes when a Gaussian message takes a different route?
 
@@ -14,7 +14,9 @@ Write the nonroot precision contributions in two coordinates as $a,b,c$. One rel
 
 Three operations explain the comparison. Gaussian belief propagation (GBP) eliminates local variables to give additive information vectors and precisions. The physical topology limits where those statistics can move. Linear restriction maps choose the combinations that move along each link. The surprising direction is the converse. Even a protocol that mixes statistics through nonlinear, locally Lipschitz messages must induce enough restrictions to enforce agreement at all active sites.
 
-The result concerns a *communication* graph. Replacing different edges of a statistical Gaussian model would change its posterior. Here all exact methods agree on the target. The predictive effect arises when a budget excludes observations, when quantization loses information, or when a Gaussian approximation misses a nonlinear response. [Supplementary Sections 1–4 and 7](SUPPLEMENT.md) treat these distinctions, including selection of scalar probes and negative controls on measured signals.
+**Why use a communication theorem for a learning problem?** The graph determines a high-accuracy rate for predicting a distribution. If a learner must report a Gaussian posterior for use in future decisions, its excess expected log loss is the KL divergence from that posterior to its report. On the relay graphs below, let $\gamma$ be the least *fractional* number of relays covering all leaves and $M_1$ the least integer number. The single-tree and optimal digital exponents are different precisely when $M_1>\gamma$. This conclusion compares all interactive digital protocols under a fixed budget, including algorithms that never explicitly form a Gaussian message. The statistical assumptions and loss appear in Section 3.5.
+
+Three distinctions matter in using this prediction. The posterior is fixed by the statistical model. The communication links can be chosen to transport its sufficient statistics. The maps on those links can encode combinations that a tree would transmit separately. In a linear Gaussian model with an identical decoder and no communication limit, changing routes alone leaves the predictions unchanged. The [archived extensions](EXTENSIONS.md) cover observation selection, different covariance requests and the effects of approximating a nonlinear model.
 
 ## 2. Statistical model and cost
 
@@ -68,77 +70,110 @@ C_1&\ge 2(n-1)r+(n-1)t+\rho_t,\\
 \lim_{B\to\infty} C_B/B&=2(n-1)r+(n-1+\beta)t.
 \end{aligned}
 $$
-The one-frame lower bound is attained if an optimal integral arc system is acyclic. We make no claim of one-frame attainment for a cyclic arc system. In particular, a tree is optimal even against amortized coding exactly when $s(G,S)=\beta$. If $S$ is connected in the physical network, both equal $k-1$. For one active site each is zero. If $S$ is empty, the precision channel can be omitted entirely.
+The one-frame lower bound is attained if an optimal integral arc system is acyclic. We make no claim of one-frame attainment for a cyclic arc system. In particular, a tree is optimal for unit-cost total traffic even against amortized coding exactly when $s(G,S)=\beta$. If $S$ is connected in the physical network, both equal $k-1$. For one active site each is zero. If $S$ is empty, the precision channel can be omitted entirely.
 
 **Tree formula.** For either direction of an edge let $A$ be the component on the sending side. Fix the opposite inputs. The incoming transcript determines the partial sum on $A$, since the opposite side can simulate all its own actions given that transcript. The open sections give a continuous injection of dimension $r+t\mathbf1_{A\cap S\ne\varnothing}$ into the transcript. Invariance of domain gives this lower bound. Two-pass aggregation transmits exactly these coordinates, omitting cached public terms. Each edge contributes $2r+t$ and charges a second $t$ if both components contain updates. The latter edges form the terminal hull. A minimum Steiner tree extends to a spanning tree without enlarging this hull. The same reasoning multiplies the tree cost by $B$ for independent frames.
 
-### 3.1 Every protocol induces a sheaf
+### 3.1 Why a converse is needed
 
-The following argument derives restrictions from an arbitrary protocol. In particular, no assumption of linear encoders, a designated fusion center, or a collect phase is built into the lower bound.
+A protocol can mix vector and precision, change direction midway and distribute the solve among many nodes. Bounding each phase of a chosen algorithm would leave open whether a joint protocol can be cheaper. [Appendix A](SUPPLEMENT.md#a-from-an-interactive-protocol-to-a-sheaf) proves the following three steps.
 
-**Linearization.** Work in the free coordinates on the sections of Section 2. All composite messages are locally Lipschitz functions of those coordinates and, by Rademacher's theorem, simultaneously differentiable at some interior point. An individual processing map may fail to be differentiable at the corresponding intermediate state. If a displacement direction kills the differentials of the local input and all *earlier* received messages, their variation is $o(|h|)$ at step size $h$. Local Lipschitz continuity makes the current message change by $o(|h|)$ as well. Thus its differential row lies in the span of those earlier local rows. The same argument applies to the recovered output. Taking the corresponding linear combinations in schedule order gives a causal linear protocol with the same cost computing the sum $Y$ on the full tangent space.
+1. **Extract independent transmissions.** Linearize at a common differentiability point of the composite messages. Causality survives even when local maps fail to be differentiable at their intermediate inputs. Restrict message rows to perturbations with zero total. Matroid union extracts $r+t$ spanning trees and a disjoint basis for the endpoint differences of these rows.
+2. **Identify what the basis enforces.** Expanding the target sum in that basis produces restrictions acting on test potentials. A determinant expansion separates $r$ more spanning trees from constraints forcing the precision potentials to agree on $S$. A second determinant argument orients these constraints so that every terminal cut receives at least $t$ copies. Conversely a static linear multicast supplies exactly such constraints. A static certificate alone supplies no causal order.
+3. **Attain the rate.** Reverse a linear multicast to collect the precision sums. Use ordinary trees for both vector passes and the precision broadcast. On a cyclic support, a layered graph and a bounded pipeline overhead give the amortized statement. A one-frame code suffices whenever the scalar dependencies of an optimal multicast are acyclic, including some cases with cycles in the physical graph.
 
-**A dimension budget.** Let $T_i$ be the linear transcript incident to $i$. It determines the site's own input. Otherwise a change of that input preserving the incident transcript could be substituted into another run with the same incident transcript. By induction all other sites would see unchanged messages and give unchanged outputs despite a change in the sum. Thus $T_i$ also determines $Y$, and the global transcript determines all inputs. In linear terms, the global rows span the full input dual, so their restrictions span the dual of any subspace. If $b_i^{\rm in}$ coordinates enter site $i$, its outgoing rows are determined by them and the local input. Writing $V_i$ for the row space of $T_i$ restricted to $\ker Y$ gives
+The proof works on the actual labeled copies of the protocol's transmissions. This gives an edge-by-edge result.
+
+### 3.2 Link prices and peak load
+
+The proof yields a stronger statement than a count of scalars. Charge the sum of both directions on each physical link. Let $P_{\mathrm{ST}}$ be the convex hull of spanning tree incidence vectors, and let $P_{\mathrm{MC}}$ be the undirected projection of the fractional arc system at unit demand. The projection adds opposite capacities. Denote by $\mathcal L$ the closure of per-frame load budgets under which arbitrarily long batches can be served, with unused capacity permitted.
+
+**Theorem 2 (load region).** The exact region and every nonnegative link-price objective are
 $$
-b_i^{\rm in}\ge\mathrm{rank}(T_i)-r-t\mathbf1_{i\in S}
-=r+t+\dim V_i-r-t\mathbf1_{i\in S}.
+\begin{aligned}
+\mathcal L&=(2r+t)P_{\mathrm{ST}}+tP_{\mathrm{MC}}+\mathbb R_{\ge0}^{E},\\
+\min_{\ell\in\mathcal L} w^\top\ell
+&=(2r+t)\,\mathrm{MST}(w)+t\,\beta(w).
+\end{aligned}
 $$
-On the pure-vector subspace $\{X=0,\sum b_i=0\}$ select $h=(n-1)r$ scalar message rows forming a basis of its dual. Inside $\ker Y$ let $K$ be their common kernel. Projection onto precision variables identifies $K$ with $\{\sum_{i\in S}X_i=0\}$. Indeed every such tuple can be completed uniquely by a zero-sum vector tuple annihilating the selected rows. Write $\pi$ for restriction of input functionals to $K$, and $H'_i$ for the restricted incident space. For each $i$, the kernel of $V_i\to H_i^\prime$ contains all the selected rows incident to $i$. They remain independent when restricted to the pure-vector subspace. Thus $\sum_i(\dim V_i-\dim H_i^\prime)\ge 2h$. Hence
+Here $\mathrm{MST}(w)$ is the minimum spanning tree cost, and $\beta(w)$ is the fractional arc optimum at prices $w$. In one frame the weighted lower bound is $(2r+t)\mathrm{MST}(w)+\beta_t(w)$, where $\beta_t(w)$ uses integer capacities. These are bidirectional prices and loads. Direction-specific capacities or timing constraints may give different optima.
+
+**Proof.** For any $B$ the packing and determinant arguments of Appendices A.1–A.2 extract $B(2r+t)$ spanning trees plus a directed cut certificate of demand $Bt$ from distinct actual scalar copies. Dividing by $B$ gives necessity link by link. For sufficiency take a rational feasible pair in the two polyhedra and clear a common denominator $Q$ in the tree weights and arc capacities. Partition the $Q(2r+t)$ trees into $Qr$ for vector collection to the root, $Qr$ for vector distribution and $Qt$ for precision distribution. Different coordinates and different phases may use different trees. Run the time-expanded transposed multicast of Appendix A.3 on the precision portion with demand $Qt$ per group. In $B$ frames padding the last group and flushing the pipeline add at most a constant number of scalar copies per link at fixed $Q$. Taking closures gives sufficiency for real points. Minimizing a linear form yields the weighted equality. $\square$
+
+With positive link capacities $c_e$, the peak normalized load satisfies
 $$
-C_1\ \ge\ 2h+(n-k)t+\sum_i\dim H'_i
+\min_{\ell\in\mathcal L}\max_e \ell_e/c_e
+=\max_{w\ge0,\ c^\top w\le 1}
+\{(2r+t)\,\mathrm{MST}(w)+t\beta(w)\}.
 $$
-when applied to an optimal protocol.
+This is linear programming duality applied to the inequalities $\ell_e\le \alpha c_e$. Tree columns can be priced by minimum spanning trees. The multicast polyhedron admits the polynomial flow formulation above. The formula measures a bandwidth requirement and does not include ordering delays. At unit prices Theorem 1 recovers total traffic. At nonuniform prices a single tree must jointly serve distribution and precision collection, so one cannot replace it automatically by independent minimizing trees.
 
-**Extracting edge restrictions.** Put $D=\bigoplus_i H'_i$ with inclusions $\iota_i$. For every scalar message row $f$ on $uv$, its two copies give a vector $(\iota_u-\iota_v)\pi f$ in the kernel of the addition map $D\to K^*$. Addition is onto by full transcript rank. Select a basis $d_q=(\iota_{u_q}-\iota_{v_q})w_q$ of the span of these difference vectors, $q=1,\ldots,\lambda$. Several selected rows may use the same physical edge. We have
+**How much can coding add to routing?** A strong uncoded baseline splits the first $2r+t$ units over arbitrary spanning trees and the last $t$ over arbitrary Steiner trees connecting $S$. It need not pick the same tree for any two coordinates. Write $s(w)$ for the least Steiner cost. At prices $w$ this baseline has cost $A\,\mathrm{MST}(w)+t s(w)$, where $A=2r+t$. Let $\alpha_{\rm share}$ and $\alpha_{\rm code}$ be the two optimal peak loads. Then
 $$
-\sum_i\dim H'_i\ge (k-1)t+\lambda .
+\sup_{c>0}\frac{\alpha_{\rm share}(c)}{\alpha_{\rm code}(c)}
+=\sup_{w\ge0:\ \mathrm{MST}(w)>0}
+\frac{A\,\mathrm{MST}(w)+t s(w)}{A\,\mathrm{MST}(w)+t\beta(w)}.
 $$
+The peak dual gives the upper bound pointwise. For the reverse direction choose a coded load $\ell$ minimizing cost at $w$ and take $c=\ell+\delta\mathbf1$. The coded peak is at most one, and the shared peak is at least its minimum weighted cost divided by $w^\top c$. Let $\delta\downarrow0$. Weights with zero spanning cost charge neither design. This adapts the [multicast comparison of Agarwal and Charikar](https://doi.org/10.1109/ITW.2004.1405308) to mixed Gaussian messages.
 
-For $i\in S$, let $E_i a$ denote the original input functional $a^\top X_i$. There exist vectors $c_q\in\mathbb R^t$ such that, for every $a$,
+With any valid bidirected cut integrality bound $s(w)\le g\beta(w)$, the maximum fractional saving over this baseline, for total cost or peak, is at most
 $$
-\sum_{i\in S}\iota_i\pi(E_i a)=\sum_{q=1}^{\lambda} d_q\,c_q^\top a. \tag{1}
+\frac{t}{2r+2t}\left(1-\frac1g\right).
 $$
-To prove this, map the original input dual into $D/\mathrm{span}\{d_q\}$ by sending every local input row, including each information-vector coordinate, to the class of its restriction at its home vertex. This is a well-defined linear map because local input spaces form a direct sum and all local coordinates lie in the corresponding transcript spans. By induction a transmitted row has the class of its restriction at the sender, since it is computed from local and previously received rows. The difference relation gives it the same class at the receiver. Consequently any output row at a vertex is represented there as well. In particular the total $\sum_i E_i a$ vanishes on $K$ and its class is zero. Expanding in the basis proves (1), with coefficients linear in $a$.
+Indeed $s(w)\le\mathrm{MST}(w)$. The [bound $g=1.9988$ of Byrka, Grandoni and Traub](https://arxiv.org/abs/2407.19905) already puts this below one quarter. This ceiling does not compare to a fixed tree with an overloaded edge. The count or bandwidth gain need not be large to change the *exponent* of a prediction error under a fixed bit budget.
 
-Give each vertex a potential $z_v\in\mathbb R^t$. In the $v$ component of (1) substitute $a=z_v$, then sum these components in $K^*$. This yields
-$$
-\sum_{i\in S}\pi(E_i z_i)=\sum_q w_q c_q^\top(z_{u_q}-z_{v_q}).
-$$
-If the right side vanishes term by term, the left annihilates every zero-sum precision tuple. Taking opposite values at any two active sites proves $z_i=z_j$ for all $i,j\in S$. The rows $c_q$ therefore define an admissible sheaf. We have $\lambda\ge\rho_t$, which proves the communication lower bound.
-
-### 3.2 Minimum sheaf size equals a directed cut program
-
-**From agreement to cuts.** Form the matrix of an admissible sheaf's coboundary. Retain a maximal independent set of $\ell$ rows. Grounding the potential at $o$ preserves row rank because every constraint is invariant under a common translation. Write $D_0$ for the resulting full-row-rank matrix. Choose $\ell$ independent scalar columns. Some permutation term of the square minor is nonzero. Orient each selected row's edge toward the vertex of its matched column. Repeated rows on a link represent separate arc copies.
-
-Let $U$ omit $o$ and meet $S$. Let $I$ be the rows internal to $U$ and $L$ the span of all columns outside $U$. In $\mathbb R^\ell$, the space $L$ vanishes on $I$. So does the image of the potential equal to $a\in\mathbb R^t$ on $U$ and zero elsewhere. The latter image has dimension $t$ modulo $L$. Otherwise a nonzero $a$ could be canceled by a choice of outside potentials, yielding a global section with zero at $o$ and nonzero value at another active site. Hence $\dim L+t\le \ell-|I|$. At least $|I|+t$ selected columns lie in $U$. Exactly $|I|$ are matched to internal rows, so at least $t$ arcs enter $U$. This same orientation works for all cuts. Thus $\beta_t\le\ell\le\rho_t$ for a minimum sheaf.
-
-**From cuts to agreement.** Consider an integral arc system of cost $\beta_t$. We construct a static sheaf even if the arc system is cyclic. Discard arcs into the root, which are unnecessary. For a hypothetical root value $a\in\mathbb R^t$ associate one scalar $y_e$ with each arc copy. Let arcs out of the root carry linear forms of $a$. At every other vertex impose a linear mixing rule from incoming to outgoing arcs. Collect the equations as
-$$
-y=Fy+Pa .
-$$
-All local coefficients are free on the prescribed incidences. The polynomial $\det(I-F)$ is nonzero at $F=0$. Whenever it is nonzero write $c_e^\top$ for row $e$ of $(I-F)^{-1}P$.
-
-For each terminal $i\ne o$ there are $t$ arc-disjoint paths from $o$ to $i$ by integral max flow. One may route a different input coordinate along each of those paths, with all other coefficients zero. Even if their union has cycles, the *dependence* of these chosen arc variables consists of disjoint chains. The solution is unique and the transfer to the $t$ final arcs has determinant one up to sign. Thus the corresponding determinant numerator is a nonzero polynomial. The product over terminals, multiplied by $\det(I-F)$, is a nonzero polynomial. Over the reals we can choose common coefficients making all these factors nonzero.
-
-Use $c_e^\top$ at both ends of each arc. For any global section $(z_v)$, the common values $y_e=c_e^\top z_{\rm tail}=c_e^\top z_{\rm head}$ satisfy the same local equations with $a=z_o$. Uniqueness gives $y_e=c_e^\top z_o$. The incoming forms span at each required terminal, so $z_i=z_o$. This proves $\rho_t\le\beta_t$. It also proves that the minimum is independent of which active root was used. The static linear system here is a certificate of agreement. Solving simultaneous cyclic equations at zero communication cost would be an invalid protocol.
-
-### 3.3 Causal attainment and the role of repeated inference
-
-If the arc support is acyclic, evaluate the mixing operations in topological order. Each terminal can decode the root input. Transposing this linear computation gives the required reduction. Specifically initialize the adjoint of each decoded copy with that terminal's contribution, reverse the order of operations, and add the transpose of each local map applied to the accumulated adjoints of its outputs. Each arc sends one scalar back along its physical link. The forward input-output matrix stacks identity blocks, so its transpose sums the contributions. Add the root contribution and send the result on a spanning tree. This costs $\beta_t+(n-1)t$ for precision. All sites' information vectors can be summed and distributed separately for $2(n-1)r$ coordinates.
-
-For the amortized converse apply Section 3.1 at widths $Br$ and $Bt$. Since $\beta_{Bt}\ge Bt\beta$, it gives the claimed lower rate. For the upper rate choose a rational optimal fractional solution, scale by a common denominator $D$, and obtain $D\beta$ arcs with terminal mincuts at least $D$. Use $L$ transmission steps on a layered graph, with one copy of each arc from layer $j$ to $j+1$ and free storage at every site. For a fixed terminal, pipeline the $D$ arc-disjoint simple paths starting at each of $L-n+1$ consecutive times. They can deliver at least $D(L-n+1)$ independent scalars to the final layer because each path has length at most $n-1$. Storage edges can carry the total dimension. The preceding acyclic construction gives a **single** linear multicast for all terminals, then its transpose sums their data. For $Bt$ coordinates take $L=\lceil Bt/D\rceil+n-1$ and pad unused coordinates with zeros. The precision reduction costs at most $LD\beta=Bt\beta+O(1)$ at fixed graph and widths. Broadcast and vector traffic are unchanged. This proves Theorem 1. The argument bounds volume, with no guarantee on delay, local numerical conditioning or memory.
-
-### 3.4 Exactly solvable relay networks
+### 3.3 Exactly solvable relay networks
 
 Let a root and $p\ge1$ other active sites use $m$ inactive relays. The root is adjacent to every relay and each remaining active site $i$ has nonempty relay neighborhood $N(i)$. There are no further links. Put
 $$
 M_t=\min\left\{\sum_j d_j:\ d_j\in\mathbb Z_{\ge0},\quad \sum_{j\in N(i)}d_j\ge t\text{ for every nonroot active }i\right\}.
 $$
-**Corollary 2.** Here $\rho_t=\beta_t=pt+M_t$, and the one-frame communication minimum equals $2(n-1)r+(n-1+p)t+M_t$. The best tree replaces $M_t$ by $tM_1$.
+**Corollary 3.** Here $\rho_t=\beta_t=pt+M_t$, and the one-frame communication minimum equals $2(n-1)r+(n-1+p)t+M_t$. The best tree replaces $M_t$ by $tM_1$.
 
 To prove the lower bound, let $d_j$ be the rank of all edge functionals incident to relay $j$ in any admissible sheaf. The nonroot terminal restrictions must each span $\mathbb R^t$, as otherwise that terminal alone could vary. Thus these ranks are feasible. The section space has dimension exactly $t+\sum_j(t-d_j)$. All active potentials agree, and after subtracting this common value each relay may independently choose a vector annihilated by its incident forms. Rank-nullity now charges at least $pt+\sum_jd_j$ constraints. For attainment allocate $d_j$ distinct columns of a full-spark $t$-row matrix to relay $j$, for example Vandermonde columns with distinct real parameters. Each nonroot terminal selects a basis of $t$ neighboring columns and sends its expansion coefficients. Every relay sums matching coefficients and forwards its assigned sums to the root. The root reconstructs the total and broadcasts. Any connected terminal hull contains relays covering all leaves, hence at least $p+1+M_1$ vertices. Connecting each leaf to one chosen covering relay and every chosen relay to the root attains $p+M_1$ edges.
 
 In the example with $p=m$ and exactly one different missing neighbor per leaf, $M_1=2$ and $M_t=t+\lceil t/(m-1)\rceil$. Summing all covering inequalities proves the lower bound. For each complete group of $m-1$ coordinates allocate one column to every relay. Standard basis vectors and the all-ones vector suffice. For $u>0$ residual coordinates allocate one column to each of $u+1$ different relays and use the same construction in dimension $u$. This avoids a large Vandermonde system. It gives a strict gain over every tree when $m\ge3$ and $t\ge2$. With a universal relay, all widths tie. This distinction is structural and can be checked before generating any observations.
+
+**Computational contrast.** The demand-one integer problem is exactly Steiner tree. Reachability from the root gives a terminal tree, and a tree can be oriented outwards. Thus the family of integer problems includes an NP-hard case already here, by ordinary set cover. The fractional problem has the polynomial flow formulation of Section 3. The difference between the integer and fractional **cover terms** can be large. For even $m\ge4$ include one leaf per $m/2$-subset. A cover must use $m/2+1$ relays, but weight $2/m$ on each relay suffices fractionally and summing the inequalities proves optimality. This is a $\Theta(\log p)$ ratio for the cover term only. The common cost of connecting $p$ leaves prevents such a ratio for total traffic.
+
+**An equal-capacity example.** Take [Skutella's Steiner instance](https://www.cs.dartmouth.edu/~deepc/PUBS/CDV-full.pdf#page=25). Index seven leaves and seven relays by nonzero vectors of $\mathbb F_2^3$, joining $i$ and $j$ when $i^\top j=1$ over that field. Link the root to every relay. The cover numbers are three and $7/4$. Any two relay vectors have a nonzero common orthogonal leaf, three independent vectors cover all leaves, and uniform weight $1/4$ attains the fractional counting bound. Each of the 35 links carries $1/4$ in the fractional multicast. With $A=2r+t$ the optimal coded and uncoded time-sharing peaks on unit-capacity links are
+$$
+(14A+35t/4)/35\quad\text{and}\quad(14A+10t)/35 .
+$$
+Total volume divided by 35 gives both lower bounds. For attainment symmetrize under invertible changes of basis with inverse transpose on the opposite side. This is transitive on root edges and separately on leaf edges. An optimal Steiner tree uses three root edges and seven leaf edges. The expected root degree of a spanning tree can be set anywhere from one to seven by mixing two trees, since the graph without the root is connected and every relay is adjacent to the root. Choose expectation $14/5$ in the coded case and $14/5-t/A$ for the uncoded case. The combined loads are then constant across both edge classes. Independent copies sharing only the root preserve both peak formulas.
+
+For $r=15$ the coded peak is 90, strictly below the uncoded $660/7$. It can be attained in **one** inference. Send 30 groups of four precision coordinates using seven columns in general position as in Corollary 3, placing 30 scalars on every link. For the remaining 150 spanning trees, give each link 60 copies. The uniform spanning-tree mixture above crosses every partition into $q$ parts at least $q-1$ times in expectation. Multiplying by 150 gives at least $150(q-1)$ crossing copies. The same matroid union formula used in Appendix A.1 therefore packs 150 integral spanning trees. No claim of a new Steiner instance is needed.
+
+### 3.4 The digital cost of inference
+
+Let $\gamma$ be the fractional optimum of the cover in Section 3.3 with demand one. On these graphs $\beta=p+\gamma$ by applying Corollary 3 at integer multiples of a common denominator. We now consider arbitrary deterministic digital encoders. No continuity is required. For each target accuracy the schedule and all bit lengths are fixed publicly. Count each bit once per recipient. Take compact Gaussian input ranges containing a product of closed coordinate boxes from Section 2 with nonempty interiors.
+
+**Theorem 4 (finite-alphabet inference).** On any relay graph of Section 3.3, the minimum total number of bits needed to recover both posterior moments at every site with uniform error $\varepsilon$ is
+$$
+K\log_2(1/\varepsilon)+O(1),\qquad
+K=2(n-1)r+(n-1+p+\gamma)t .
+$$
+The best single tree replaces $\gamma$ by $M_1$. Even for one scalar precision the optimal digital coefficient uses the *fractional* value. Splitting digits is possible in one inference.
+
+**Key step.** Consider two cuts around a leaf. The first isolates the leaf, the second includes all its neighboring relays. Each boundary transcript must determine the same private precision, even though the relays have their own private vectors. Conditioning on the aggregate, we allocate the resulting duplicate information to nonnegative costs at individual relays. Every leaf sees at least one precision block of these costs across its neighbors. This is a fractional cover. The matching upper bound splits integer indices into digits and uses an integer version of the restriction code. See [Appendix B](SUPPLEMENT.md#b-digital-inference-and-prediction).
+
+### 3.5 The price of predictive accuracy
+
+For the same graph, the coefficient also governs expected log loss. Suppose the distribution of the contributions $(b_i,X_i)$ has compact support and a density bounded below by a positive constant on one product box of full dimension. For local predictions assume the local Gaussian inputs are fixed smooth functions of these coordinates on that box, as on the sections of Section 2. For example one can draw the contributions on those sections with a positive continuous density. For the latent-output version take the contributions themselves as the protocol inputs. We exclude auxiliary private side information about other sites.
+
+Let $\mathsf{P}_i$ be the exact Gaussian posterior and $\widehat{\mathsf{P}}_i$ the reported Gaussian. Define
+$$
+D=\frac1n\sum_i \mathbb E\,\mathrm{KL}(\mathsf{P}_i\Vert\widehat{\mathsf{P}}_i).
+$$
+This is the expected excess negative log score for a draw from the target posterior. It measures fidelity to that posterior, even if the data model is misspecified. Assume compact valid Gaussian input ranges with uniformly positive definite conditional and posterior covariances.
+
+**Corollary 5.** Let $D\downarrow0$. Write $K$ for the coefficient in Theorem 4. The minimum digital communication for loss at most $D$ is
+$$
+R(D)=\frac K2\log_2(1/D)+O(1).
+$$
+The same substitution holds for a single tree with $\gamma$ replaced by $M_1$. Its coefficient is strictly larger exactly when $M_1>\gamma$. At budget $F$ bits the smallest achievable excess score is consequently $\Theta(2^{-2F/K})$. The result concerns the exponent at high accuracy. It need not order two implementations at moderate rates.
+
+For the upper bound, uniformly accurate moments give quadratically small KL. For the lower bound, condition on coordinate remainders modulo $\sqrt D$. Under a uniform law on an interior box, fixing a cut transcript preserves conditional independence across the cut. Average accuracy then recovers the required lattice index up to bounded entropy. The overlap in the proof of Theorem 4 therefore survives with only an additive constant. [Appendix B](SUPPLEMENT.md#b-digital-inference-and-prediction) gives the details. In particular a common coefficient governs real-coordinate batching, individual digital messages and expected log loss on this family.
 
 ## 4. Relationship to earlier results
 
@@ -146,10 +181,13 @@ The role of the sheaf is specific. Vertex potentials in the converse are test ve
 
 [Derivative communication bounds](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TM-102.pdf) and [Gaussian fusion with private sensor information](https://www.mit.edu/~jnt/Papers/J053-94-luo-fusion.pdf) motivate linearization and the specification of a private-input model. [Distributed junction trees](https://ai.stanford.edu/~paskin/pubs/PaskinGuestrinMcFadden2005.pdf) already implement exact distributed inference. [Network coding sheaves](https://www2.math.upenn.edu/~jucurry/papers/sca.pdf#page=130) and [cellular sheaf agreement](https://jakobhansen.org/publications/spectralsheaves.pdf) are established constructions.
 
-The relation between Steiner trees and the bidirected relaxation for [undirected multicast with coding](https://iqua.ece.toronto.edu/papers/zp-transit.pdf) is known. So are [minimum-cost coded multicast](https://sites.rutgers.edu/desmond-lun/wp-content/uploads/sites/884/2022/09/isita2004.pdf) and [linear network reversal for sum networks](https://arxiv.org/abs/0906.0695). These facts inform the **upper** bound. A multicast starts with a known value at one source. Here different sites hold different likelihoods, every site needs the resulting sum, and the protocol can mix its reduction, distribution and vector contributions. A converse for a single designated collecting root would not exclude this interaction. Sections 3.1–3.2 derive the necessary multicast cost from such a protocol. Results on [all-reduce computation rates](https://arxiv.org/abs/2602.22482) and [ring completion times](https://arxiv.org/abs/2611.21190) concern per-link capacity or time. Our objective is the sum of transmitted dimensions.
+The relation between Steiner trees and the bidirected relaxation for [undirected multicast with coding](https://iqua.ece.toronto.edu/papers/zp-transit.pdf) is known. So are [minimum-cost coded multicast](https://sites.rutgers.edu/desmond-lun/wp-content/uploads/sites/884/2022/09/isita2004.pdf) and [linear network reversal for sum networks](https://arxiv.org/abs/0906.0695). [Network computation cut bounds](https://arxiv.org/abs/0912.2820) also relate function recovery to the underlying graph. These facts inform the **upper** bound. A multicast starts with a known value at one source. Here different sites hold different likelihoods, every site needs the resulting sum, and the protocol can mix its reduction, distribution and vector contributions. A converse for a single designated collecting root would not exclude this interaction. Appendices A.1–A.2 derive the necessary multicast cost from such a protocol. Results on [all-reduce computation rates](https://arxiv.org/abs/2602.22482) and [ring completion times](https://arxiv.org/abs/2611.21190) concern per-link capacity or time. Our objectives are symmetric edge loads and their total or maximum under public link prices or capacities.
 
+[Su and El Gamal](https://arxiv.org/abs/0901.4134) developed distributed lossy averaging with a network rate-distortion criterion. [Yang, Grover and Kar](https://arxiv.org/abs/1601.06224) analyze information dissipation in lossy linear computation on trees. Our digital model fixes the graph and dimension and takes the high-accuracy limit for a single posterior. The all-site output is invertible to two sums with different source sets. The extra cost on a relay graph is forced by the overlap between two cut transcripts, including when arbitrarily nonlinear compression is allowed. The exponent does not require an explicit Gaussian implementation by the competing protocols.
 
 ## 5. Evidence and failure modes
+
+The primary statistical comparison in Section 5.8 tests the rate in Corollary 5. Sections 5.1 and 5.5 distinguish the effects of routing and coding on the same physical graphs. Sections 5.2–5.4, 5.6 and 5.7 ask which gains persist after accounting for precision, sampling, time and packet formats. Each follow-up specifies its own comparison. The studies share graphs and data.
 
 ### 5.1 Does a physical graph actually leave room for improvement?
 
@@ -167,7 +205,7 @@ The random generator grows a tree in random order and adds each missing link ind
 
 ### 5.2 Do fewer dimensions mean fewer bytes?
 
-In the [Gaussian packet replay](../../experiments/gaussian_routes/moments/moments.json) all sites must recover latent moments. We generate independent standard normal information vectors, a unit prior and private precision increments $.25I+LL^\top/r$ with independent standard normal entries of $L$. We use 64 measured frames per setting and compare the optimal tree, the coded protocol of Corollary 2 and dense transmission on the same tree. We execute actual serialization and decode every message in a single process. The coded and tree protocols use the same tree for information vectors and broadcast. A packet combines both fields on a directed edge within a phase. We charge a 16-byte header including field lengths and scales.
+In the [Gaussian packet replay](../../experiments/gaussian_routes/moments/moments.json) all sites must recover latent moments. We generate independent standard normal information vectors, a unit prior and private precision increments $.25I+LL^\top/r$ with independent standard normal entries of $L$. We use 64 measured frames per setting and compare the optimal tree, the coded protocol of Corollary 3 and dense transmission on the same tree. We execute actual serialization and decode every message in a single process. The coded and tree protocols use the same tree for information vectors and broadcast. A packet combines both fields on a directed edge within a phase. We charge a 16-byte header including field lengths and scales.
 
 | Relays $m$ | Latent $r$ | Scalars, tree / coded | Total bits, tree / coded | Busiest link in bits, tree / coded |
 |---:|---:|---:|---:|---:|
@@ -181,7 +219,7 @@ In the [Gaussian packet replay](../../experiments/gaussian_routes/moments/moment
 | 7 | 3 | 222 / 217 | 17,792 / 21,952 | 1,408 / 1,088 |
 | 7 | 6 | 651 / 634 | 45,248 / 48,640 | 3,712 / 2,624 |
 
-All binary64 runs match direct inference within $7\times10^{-16}$ in maximum absolute error. The code lowers the scalar total in every row but the serialized bit total in just one. Peak link use, summing both directions, falls in every row. In fact every tree has at least one edge splitting the active sites, forcing $2(r+t)$ coordinates there by Section 3. This proves a peak-load separation under the same per-direction fixed header and scalar format. It does not characterize the best peak among cyclic codes. The median of per-configuration serial CPU medians is 399 µs for tree and 533 µs for coded inference, including packet processing and all local solves. This is a computational cost, not measured network latency.
+All binary64 runs match direct inference within $7\times10^{-16}$ in maximum absolute error. The code lowers the scalar total in every row but the serialized bit total in just one. Peak link use, summing both directions, falls in every row. In fact every tree has at least one edge splitting the active sites, forcing $2(r+t)$ coordinates there by Section 3. This proves a peak-load separation under the same per-direction fixed header and scalar format. These particular implementations need not minimize peak load over long batches. The median of per-configuration serial CPU medians is 399 µs for tree and 533 µs for coded inference, including packet processing and all local solves. This is a computational cost, not measured network latency.
 
 At 8, 12 and 16 bits, symmetric quantization with a transmitted scale for each field and nearest-even rounding gives no total byte wins for the coded implementation. Across these nine instances the medians of per-setting posterior mean RMSEs are .00379, .000264 and .0000149 for the tree and .00361, .000209 and .0000134 for coding. We report errors and costs jointly. Exact rank guarantees no dominance at a specific word length.
 
@@ -212,10 +250,76 @@ The uncapped binary64 tree using all four readings has identical risk to numeric
 
 ### 5.4 Computation and deployment
 
-An earlier [eight-worker MPI study](SUPPLEMENT.md#710-do-smaller-messages-finish-sooner-on-two-physical-hosts) measured two compute hosts and a different, unconstrained topology. Native Allreduce had the fastest communication in all 18 starting configurations. Sharing posterior inversion among workers produced most of the observed end-to-end acceleration. At $r=16$ and 512 frames, routing only active precision contributions reduced the median from 2,020 to 1,882 µs versus a separate dense reduction with the same balanced solves. At $r=4$ and 32 frames it increased the median from 63.7 to 82.6 µs. These figures are for active ranks 3 and 7. This control motivates distinguishing payload from latency. It does not measure a deployed cyclic code.
+An earlier [eight-worker MPI study](EXTENSIONS.md#710-do-smaller-messages-finish-sooner-on-two-physical-hosts) measured two compute hosts and a different, unconstrained topology. Native Allreduce had the fastest communication in all 18 starting configurations. Sharing posterior inversion among workers produced most of the observed end-to-end acceleration. At $r=16$ and 512 frames, routing only active precision contributions reduced the median from 2,020 to 1,882 µs versus a separate dense reduction with the same balanced solves. At $r=4$ and 32 frames it increased the median from 63.7 to 82.6 µs. These figures are for active ranks 3 and 7. This control motivates distinguishing payload from latency. It does not measure a deployed cyclic code.
+
+### 5.5 Which part of peak-load reduction requires coding?
+
+The [peak experiment](../../experiments/gaussian_routes/PEAK.md) reuses the same graphs **after** seeing the fixed-tree results. We set $r=3,t=6$ and unit link capacities. For each graph we solve three minimax programs. Dense tree sharing spreads 18 units of spanning trees. Sparse tree sharing spreads 12 units of spanning trees and six units of Steiner trees independently. Coding uses Theorem 2. The [351 certificates](../../experiments/gaussian_routes/peak/peak.json) include rational primal loads and dual prices. An [offline check](../../experiments/gaussian_routes/check_peak.py) prices all trees by enumerating relay subsets and computing minimum spanning trees at the proposed prices. For coding it also checks all cut constraints and the dual arc inequalities. It verifies exact equality of the primal peak and the dual value. Directly rounding numerical solutions to fractions failed on the first run. We solved the active systems over the rationals and checked every instance again.
+
+| Reference | Coded peak strictly smaller | Median saving over all 117 | Largest |
+|---|---:|---:|---:|
+| Best single tree | 90 | 41.67% | 66.53% |
+| Dense tree sharing | 75 | 10.49% | 33.33% |
+| Sparse tree sharing | 6 | 0 | 3.03% |
+
+A single tree has peak 18. For the seven-site example, successive peaks are $18,12,34/3,11$ including coding. The six strict gains over sparse sharing occur on the three missing-neighbor and three universal-relay graphs. Making one relay universal eliminates the *total* gap while a small *peak* gap survives. On the 36 grids, coding improves over dense sharing in all cases with median saving 14.22%, and ties sparse sharing in every case. Most peak improvement comes from spreading the work and omitting known information. The extra effect of coding is small on this set.
+
+### 5.6 A cyclic posterior computation on two hosts
+
+We [ran the seven-site construction](../../experiments/gaussian_routes/relay_mpi.py) with one MPI rank per site in [three](../../experiments/gaussian_routes/rc1/relay_mpi.json) [separate](../../experiments/gaussian_routes/rc2/relay_mpi.json) [allocations](../../experiments/gaussian_routes/rc3/relay_mpi.json). The root shares a host with either the leaves or the relays. We use $r\in\{3,6,16\}$ and $B\in\{1,64,512,2048\}$, three warm-ups and 25 paired repetitions per setting and allocation in randomized order. The synthetic batch is fixed within a setting. We time the slowest rank after a barrier, reporting the median across allocations of each within-allocation quantile. The restricted methods are a compressed tree, rotation among six trees, within-frame coding, and also across-frame coding when $t$ is odd and $B>1$. Rotation is one feasible schedule. It need not be the minimax tree mixture of Section 5.5.
+
+A coded implementation has the smallest peak application bytes in all 24 configurations, the smallest total bytes in 22 and the smallest cross-host bytes in 11. With posterior solves included, a coded method has the fastest restricted median in five settings and the lowest restricted 95th percentile in six. Counting the within-frame variant alone, it beats the fixed tree on the posterior median in all three allocations in just three configurations. The unconstrained native MPI Allreduce wins **all 24** median and tail comparisons, both with and without the solves. The maximum observed errors relative to direct inference are below $1.6\times10^{-15}$ for means and $2.3\times10^{-16}$ for covariances.
+
+| $r=16$, $B=2048$, root with leaves | Total bytes | Peak logical link bytes | Median including solve, ms |
+|---|---:|---:|---:|
+| Compressed tree | 27,656,384 | 4,980,768 | 23.77 |
+| Rotating trees | 27,656,480 | 4,238,752 | 26.11 |
+| Coded | 26,542,320 | 3,866,656 | 23.56 |
+| Native collective | unobserved | unobserved | 19.91 |
+
+Timing includes packing and reassembly with precompiled plans and ready local parameters. Logical links are enforced in application code. Physical switch traffic and transport headers are unobserved. Repetitions measure timing variability for a fixed batch. They do not support a general speedup claim.
+
+### 5.7 Matching a fixed-point posterior exactly
+
+A lower bit depth was decisive in Section 5.3. Can coding save bytes **after** quantizing the inputs? In a [separate protocol](../../experiments/gaussian_routes/DIGITAL.md) each site quantizes once. Its vector and active precision coordinates are unsigned $b$-bit indices with known scales and offsets. Require the exact two sums on the full product alphabet. This makes the decoded posteriors identical across methods. It is stronger than a test-distribution accuracy requirement.
+
+Let $q=2^b-1$. A tree cut with $k$ sites and $j$ active sites on the sending side has $(1+kq)^3(1+jq)^6$ possible partial sums. For $B$ frames, raise this to power $B$ and round its base-two logarithm up. This is both a lower bound on that directed transcript by simulation and an attainable fixed length by mixed-radix packing. Enumerating all 50 spanning trees gives an exact optimum with byte rounding and one 16-byte application header per used direction. The code uses the three two-coordinate combinations of Section 1 and packs the actual integer intervals including signed coefficients. It returns a full precision sum to a relay. A leaf can subtract its private index from the returned sum modulo $3q+1$ and recover the complementary sum without ambiguity.
+
+| Source bits | Frames | Minimum tree bytes | Coded bytes |
+|---:|---:|---:|---:|
+| 8 | 32 | 3,911 | 3,947 |
+| 12 | 32 | 5,548 | 5,537 |
+| 16 | 1 | 416 | 462 |
+| 16 | 8 | 1,941 | 1,962 |
+| 16 | 32 | 7,180 | 7,121 |
+| 16 | 128 | 28,129 | 27,746 |
+| 24 | 32 | 10,444 | 10,289 |
+
+[All 20 configurations](../../experiments/gaussian_routes/digital/digital.json) save payload bits. Ten save bytes with headers. All five single-frame cases lose on bytes. At the prespecified 16-bit, 32-frame point the saving is **59 bytes (0.82%)**. The reference CPU medians for nine serialization, routing, decoding and verification trials are 5.25 ms on the best tree and 4.90 ms for the code. These include Python big-integer arithmetic. The encoder checks extremal and random inputs and all endpoints. It need not minimize the additive constants in Theorem 4.
+
+For SARCOS the ranges come from validation maxima. Both implementations serialize the first 32 items per layout and width and check every receiver. We evaluate the full test set using the identical integer sums directly. The 16-bit reconstruction MSE is .318408 versus .318405 before quantization. No posterior precision is invalid. The mean latent KL is .000734 at eight bits, .000248 at 16 and still .000248 at 24. Across the 35 layouts 540 vector entries and 160 incremental precision entries clip at the validation bounds. The worst 16-bit example has KL .477. Extra bits cannot recover an out-of-range source value. This fixed-range experiment is outside the no-clipping high-accuracy prediction of Corollary 5.
+
+### 5.8 Does the error exponent predict a finite-budget crossover?
+
+Our [score experiment](../../experiments/gaussian_routes/SCORE.md) uses the 15-site graph of Section 3.3 with a bounded continuous signal law. It tests fidelity to a known posterior. At $r=7,t=28$, the predicted coefficients are $K=833$ for coding and $868$ for a single tree. The implied increases in $-\log_2 D$ per additional kilobit are $2.401$ and $2.304$ respectively. On a control graph connecting each leaf directly to the root, the active sites are connected. Both coefficients become 784. No extra gain over an optimal star is predicted there.
+
+Quantize the independent vector and precision fields by uniform midpoints using a separate width for each field. Compare all $31^2$ choices of zero through 30 bits. The code uses a small integer basis on each four-coordinate group. It pays byte rounding and 16 bytes per used packet over 128 frames. An implementable tree sends complementary sums on the tree built from three covering relays. A second, optimistic reference gives the tree **free headers, fractional lengths, test-average tuning and the best possible cut bound** for each width pair. Both sides can time share across blocks. Designs and validation choices are fixed before test scoring. [Appendix C](SUPPLEMENT.md#c-posterior-risk-at-fixed-communication) derives the reference and the conditional expectation used for integration.
+
+| Bits per frame | Code | Implementable tree | Optimistic tree | Star on control graph |
+|---:|---:|---:|---:|---:|
+| 10,000 | 1.801e−7 | 1.859e−7 | 1.563e−7 | 4.730e−8 |
+| 12,000 | 5.453e−9 | 7.273e−9 | 5.421e−9 | 1.166e−9 |
+| 14,000 | 2.211e−10 | 2.741e−10 | 2.405e−10 | 4.031e−11 |
+| 16,000 | 8.171e−12 | 1.264e−11 | 1.082e−11 | 1.042e−12 |
+| 18,000 | 2.630e−13 | 5.223e−13 | 4.089e−13 | 3.366e−14 |
+| 20,000 | 1.069e−14 | 1.824e−14 | 1.600e−14 | 9.229e−16 |
+
+Entries are [held-out expected latent KL in nats](../../experiments/gaussian_routes/score/score.json). At the prespecified 16,000 bits the code uses 21-bit vectors and can send 16-bit instead of 15-bit precision entries on 70.29% of blocks. The optimistic tree can do so on 45.96%. The code improves over that reference by 24.45% with blockwise reductions of 24.30–24.63% across ten independent test groups. Its absolute reduction is only about $2.64\times10^{-12}$ nats. At 10,000 and 12,000 bits it fails to beat this favorable bound. The endpoint slopes over the displayed range are 2.401 for coding, 2.328 for the implementable tree, 2.322 for the optimistic reference and 2.561 for the star. The star prediction is 2.551. Finite-grid steps need not give monotone relative improvements.
+
+These comparisons isolate a mechanism. A small reduction in required communication can change the exponent of posterior error. The finite comparison concerns exact sums of the specified quantized sources. A tree allowed arbitrary lossy compression is subject to the asymptotic converse of Corollary 5, and need not satisfy this particular finite grid bound. The control changes the physical graph. Where such links are inexpensive, adding them and using a star is preferable in this experiment.
 
 ## 6. Conclusions and limits
 
-For this model, the cost of propagating all posterior moments splits into an information-vector cost, a precision distribution cost and an additional term measured by restrictions enforcing agreement. Equality of the Steiner tree and directed relaxation costs certifies that a single tree suffices. A gap motivates testing coded traffic, first against a matched tree and then against simpler changes in numerical precision. The graph certificate can rule out a gain even before a simulation.
+A useful design sequence is to eliminate the Gaussian factors locally, price the independent information and precision channels, and check the graph before implementing a code. When the active sites are connected, a tree already minimizes total communication at unit prices. When the bottleneck is the busiest link, sharing trees can be enough. On a relay graph, an integer versus fractional cover gap warrants testing whether a better error exponent matters at the accuracy and packet sizes of interest. In our measured-signal study numerical precision and saturation had greater practical consequences than the choice of code.
 
-The result requires full local recovery of the latent moments, independent open precision variation, a fixed public schedule, equal link prices and local Lipschitz continuity. The statistical model permits exact elimination at each site. The argument does not convert arbitrary loopy inference into an exact sum. For general Gaussian blocks with one changing site the [supplement](SUPPLEMENT.md) obtains different charges for different requested moments. General multi-site block models, sharp digital costs with mixed private vectors and precisions, and exact one-frame attainment for arbitrary cyclic orientations remain open.
+The real-coordinate theorem concerns deterministic locally Lipschitz computations with a public schedule. The digital theorem concerns fixed bit lengths and the relay family. The risk result requires full posterior recovery and a full-dimensional density on a box. Auxiliary side information, means alone, degenerate likelihood directions and adaptive scheduling can change the answer. Sharp digital costs on general graphs, exact single-frame scheduling of arbitrary optimal cyclic arc systems, and models with several unrelated latent variables remain open. The experiments do not establish an advantage for unrestricted network hardware, approximate loopy Gaussian inference or general prediction accuracy.
