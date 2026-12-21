@@ -184,7 +184,7 @@ $$
 $$
 Projection of $K$ onto the precision coordinates is an isomorphism onto $\ker [\mathrm{svec}(W_i)]_{i\in S}$. Indeed every precision dependency can be uniquely supplemented by a vector in $L$ to kill the selected rows. In particular $\dim K=|S|-q$.
 
-Take the subgraph of links with some transmitted row nonzero on $K$. Every cut splitting a matroid component has a precision dependency with nonzero partial sum, by the nontrivial intersection of the two spans. Lift that dependency to $K$. If no link of this subgraph crosses the cut, the preceding cut argument forces this partial sum to vanish, a contradiction. Thus a spanning forest of the subgraph has at least $F$ edges. For each forest edge choose one nonzero restricted message row. Its copies with opposite signs at the endpoints give a kernel vector of
+Take the subgraph of links with some transmitted row nonzero on $K$. Every cut splitting a matroid component has a precision dependency with nonzero partial sum, by the nontrivial intersection of the two spans. Lift that dependency to $K$. If no link of this subgraph crosses the cut, the preceding cut argument forces this partial sum to vanish, a contradiction. Thus a spanning forest of the subgraph has at least $F$ edges. To see $F\ge |S|-\kappa(S)$, discard forest components containing no selected site. The remaining connected trees contain at least $|S|$ vertices and number at most $\kappa(S)$, since each matroid component stays together. The edge count is the vertex count minus the number of connected trees. For each forest edge choose one nonzero restricted message row. Its copies with opposite signs at the endpoints give a kernel vector of
 $$
 \bigoplus_i V'_i\longrightarrow K^*,\qquad (v_i)_i\mapsto\sum_i v_i .
 $$
@@ -205,11 +205,11 @@ $$
 \sum_i H(T_i\mid Z)\ge \sum_{i\in A}H(t_i\mid Z)+2H(T\mid Z,t_A)
 =2H(T\mid Z)+\sum_{i\in A}H(t_i\mid Z)-2H(t_A\mid Z).
 $$
-Removing a single nonsingleton element preserves rank. Hence $H(Z\mid t_i)\ge dL_\varepsilon-O(1)$ by the independent-column argument, and $H(t_i\mid Z)\ge L_\varepsilon-O(1)$ by $H(Z)\le dL_\varepsilon+O(1)$. Removing the union $A$ drops rank by exactly $\sum_{D\subseteq A} q_D$. The same argument gives $H(t_A\mid Z)\le (|A|-\sum_{D\subseteq A} q_D)L_\varepsilon+O(1)$. For clarity, even for any subset $A$ of the non-coloops, conditioning on $t_A$ leaves $d-q(S)+q(S\setminus A)$ independent columns available in the remaining vector and precision variables. Thus
+Removing a single nonsingleton element preserves rank. Hence $H(Z\mid t_i)\ge dL_\varepsilon-O(1)$ by the independent-column argument, and $H(t_i\mid Z)\ge L_\varepsilon-O(1)$ by $H(Z)\le dL_\varepsilon+O(1)$. For any subset $A$ containing no coloop, put $\Delta_A=q(S)-q(S\setminus A)$. Fixing $t_A$ restricts the sum to a translate of $\mathbb R^r\oplus L_{S\setminus A}$ of dimension $d-\Delta_A$. A bounded patch of this affine plane meets at most $O(\varepsilon^{-(d-\Delta_A)})$ ambient grid cells, uniformly over the translate. Indeed cover the patch inside the plane by radius-$\varepsilon$ balls, each of which meets at most a fixed number of ambient cells. Hence $H(Z\mid t_A)\le (d-\Delta_A)L_\varepsilon+O(1)$. Combining this **upper** bound and the unconditional **lower** bound on $H(Z)$ from Theorem 5 gives
 $$
-H(t_A\mid Z)=H(t_A)+H(Z\mid t_A)-H(Z)\le (|A|-q(S)+q(S\setminus A))L_\varepsilon+O(1)
+H(t_A\mid Z)=H(t_A)+H(Z\mid t_A)-H(Z)\le (|A|-\Delta_A)L_\varepsilon+O(1).
 $$
-using the cell lower bound on the remaining space. One can therefore use the larger improvement $\max_{A\text{ containing no coloop}}\{2(q(S)-q(S\setminus A))-|A|\}$. The stated component choice is a special case. Subtracting from the tree coefficient component by component gives the stated gap. $\square$
+For the specified union of components $\Delta_A=\sum_{D\subseteq A}q_D$ by the direct sum decomposition. One can therefore use the larger improvement $\max_{A\text{ containing no coloop}}\{2(q(S)-q(S\setminus A))-|A|\}$. The stated component choice is a special case. Subtracting from the tree coefficient component by component gives the stated gap. $\square$
 
 ## 5.2 Nearly parallel measurements and finite bits
 
