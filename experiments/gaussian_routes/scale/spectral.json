@@ -1,0 +1,4335 @@
+{
+  "seed": 63119,
+  "random_draws": 128,
+  "extra_box_corners": 2,
+  "r": 2,
+  "packet_header_bits": 32,
+  "rank_statistic": "sum of precision ranks over directed cuts",
+  "bound_order": [
+    "natural_l2",
+    "mean_l2",
+    "covariance_frobenius"
+  ],
+  "runs": [
+    {
+      "n": 32,
+      "angle": 0.0,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 122,
+        "numpy_default": 122,
+        "1e-14": 122,
+        "1e-10": 122,
+        "1e-07": 122,
+        "0.001": 122
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 5024,
+              "max_natural_error": 0.0015546836678478266,
+              "max_mean_error": 0.0008242256831116464,
+              "max_cov_frobenius_error": 1.917981555765936e-05
+            },
+            "fixed": {
+              "bits": 3920,
+              "bits_with_headers": 5904,
+              "line_bit_hops": 3920,
+              "max_natural_error": 0.0015084780951099162,
+              "max_mean_error": 0.00011813359085769121,
+              "max_cov_frobenius_error": 7.031291094708988e-06
+            },
+            "svd": {
+              "bits": 3920,
+              "bits_with_headers": 5904,
+              "line_bit_hops": 3920,
+              "max_natural_error": 0.001508478095109855,
+              "max_mean_error": 0.00011813359085758175,
+              "max_cov_frobenius_error": 7.031291094708988e-06
+            },
+            "best_frame": {
+              "bits": 3920,
+              "bits_with_headers": 5904,
+              "line_bit_hops": 3920,
+              "max_natural_error": 0.0015084780951099162,
+              "max_mean_error": 0.00011813359085769121,
+              "max_cov_frobenius_error": 7.031291094708988e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 7070,
+              "max_natural_error": 1.569722770657055e-05,
+              "max_mean_error": 8.40099282801486e-06,
+              "max_cov_frobenius_error": 2.004133026107456e-07
+            },
+            "fixed": {
+              "bits": 5546,
+              "bits_with_headers": 7530,
+              "line_bit_hops": 5546,
+              "max_natural_error": 1.563382816644508e-05,
+              "max_mean_error": 1.0467470180378073e-06,
+              "max_cov_frobenius_error": 6.659531212673594e-08
+            },
+            "svd": {
+              "bits": 5546,
+              "bits_with_headers": 7530,
+              "line_bit_hops": 5546,
+              "max_natural_error": 1.5633828166827644e-05,
+              "max_mean_error": 1.0467470180622753e-06,
+              "max_cov_frobenius_error": 6.659531215036376e-08
+            },
+            "best_frame": {
+              "bits": 5546,
+              "bits_with_headers": 7530,
+              "line_bit_hops": 5546,
+              "max_natural_error": 1.563382816644508e-05,
+              "max_mean_error": 1.0467470180378073e-06,
+              "max_cov_frobenius_error": 6.659531212673594e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.0,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 92,
+        "numpy_default": 92,
+        "1e-14": 92,
+        "1e-10": 92,
+        "1e-07": 92,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 14476,
+              "max_natural_error": 0.0013684701161948871,
+              "max_mean_error": 0.000675570428760053,
+              "max_cov_frobenius_error": 1.880685522968994e-05
+            },
+            "fixed": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.0013159316907768257,
+              "max_mean_error": 0.00010972201070470637,
+              "max_cov_frobenius_error": 6.585555485025836e-06
+            },
+            "svd": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.0013159316907768257,
+              "max_mean_error": 0.00010972201070470637,
+              "max_cov_frobenius_error": 6.585555485025836e-06
+            },
+            "best_frame": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.0013159316907768257,
+              "max_mean_error": 0.00010972201070470637,
+              "max_cov_frobenius_error": 6.585555485025836e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 20404,
+              "max_natural_error": 1.4312045581746481e-05,
+              "max_mean_error": 5.296386920178637e-06,
+              "max_cov_frobenius_error": 1.3229006988130458e-07
+            },
+            "fixed": {
+              "bits": 4944,
+              "bits_with_headers": 6928,
+              "line_bit_hops": 13722,
+              "max_natural_error": 1.4492145141370979e-05,
+              "max_mean_error": 1.0968836341042466e-06,
+              "max_cov_frobenius_error": 6.41135381247986e-08
+            },
+            "svd": {
+              "bits": 4944,
+              "bits_with_headers": 6928,
+              "line_bit_hops": 13722,
+              "max_natural_error": 1.4492145141466225e-05,
+              "max_mean_error": 1.0968836341452591e-06,
+              "max_cov_frobenius_error": 6.411353814284089e-08
+            },
+            "best_frame": {
+              "bits": 4944,
+              "bits_with_headers": 6928,
+              "line_bit_hops": 13722,
+              "max_natural_error": 1.4492145141370979e-05,
+              "max_mean_error": 1.0968836341042466e-06,
+              "max_cov_frobenius_error": 6.41135381247986e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.0,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 31,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 93,
+        "numpy_default": 93,
+        "1e-14": 93,
+        "1e-10": 93,
+        "1e-07": 93,
+        "0.001": 93
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4619,
+              "bits_with_headers": 6603,
+              "line_bit_hops": 73904,
+              "max_natural_error": 0.004372640309224283,
+              "max_mean_error": 0.006847475879756112,
+              "max_cov_frobenius_error": 0.00015132894447981025
+            },
+            "fixed": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027883065386843,
+              "max_mean_error": 0.00010924079826067325,
+              "max_cov_frobenius_error": 6.9316108119607185e-06
+            },
+            "svd": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027883065387571,
+              "max_mean_error": 0.00010924079826078765,
+              "max_cov_frobenius_error": 6.9316108119607185e-06
+            },
+            "best_frame": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027883065386843,
+              "max_mean_error": 0.00010924079826067325,
+              "max_cov_frobenius_error": 6.9316108119607185e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6727,
+              "bits_with_headers": 8711,
+              "line_bit_hops": 107632,
+              "max_natural_error": 5.026958729238781e-05,
+              "max_mean_error": 8.027875722455599e-05,
+              "max_cov_frobenius_error": 1.8699720530122846e-06
+            },
+            "fixed": {
+              "bits": 4805,
+              "bits_with_headers": 6789,
+              "line_bit_hops": 76880,
+              "max_natural_error": 1.2230022556418178e-05,
+              "max_mean_error": 8.658625794861615e-07,
+              "max_cov_frobenius_error": 5.653305513477855e-08
+            },
+            "svd": {
+              "bits": 4805,
+              "bits_with_headers": 6789,
+              "line_bit_hops": 76880,
+              "max_natural_error": 1.2230022556819492e-05,
+              "max_mean_error": 8.658625794861615e-07,
+              "max_cov_frobenius_error": 5.653305513477855e-08
+            },
+            "best_frame": {
+              "bits": 4805,
+              "bits_with_headers": 6789,
+              "line_bit_hops": 76880,
+              "max_natural_error": 1.2230022556418178e-05,
+              "max_mean_error": 8.658625794861615e-07,
+              "max_cov_frobenius_error": 5.653305513477855e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.0,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 92,
+        "numpy_default": 92,
+        "1e-14": 92,
+        "1e-10": 92,
+        "1e-07": 92,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 20436,
+              "max_natural_error": 0.002762041284100657,
+              "max_mean_error": 0.0035060592403619952,
+              "max_cov_frobenius_error": 7.810249392763892e-05
+            },
+            "fixed": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.001456888455342638,
+              "max_mean_error": 0.00010379136080357588,
+              "max_cov_frobenius_error": 6.611905761056116e-06
+            },
+            "svd": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.0014568884553426019,
+              "max_mean_error": 0.00010379136080357588,
+              "max_cov_frobenius_error": 6.6119057610425255e-06
+            },
+            "best_frame": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.001456888455342638,
+              "max_mean_error": 0.00010379136080357588,
+              "max_cov_frobenius_error": 6.611905761056116e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 29124,
+              "max_natural_error": 2.911221042314127e-05,
+              "max_mean_error": 4.267889351673979e-05,
+              "max_cov_frobenius_error": 1.0505438713488342e-06
+            },
+            "fixed": {
+              "bits": 4857,
+              "bits_with_headers": 6841,
+              "line_bit_hops": 20246,
+              "max_natural_error": 1.312852154442755e-05,
+              "max_mean_error": 1.0602670088227445e-06,
+              "max_cov_frobenius_error": 5.187786390730097e-08
+            },
+            "svd": {
+              "bits": 4857,
+              "bits_with_headers": 6841,
+              "line_bit_hops": 20246,
+              "max_natural_error": 1.3128521544407673e-05,
+              "max_mean_error": 1.0602670088227445e-06,
+              "max_cov_frobenius_error": 5.187786390730097e-08
+            },
+            "best_frame": {
+              "bits": 4857,
+              "bits_with_headers": 6841,
+              "line_bit_hops": 20246,
+              "max_natural_error": 1.312852154442755e-05,
+              "max_mean_error": 1.0602670088227445e-06,
+              "max_cov_frobenius_error": 5.187786390730097e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.0,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 107,
+        "numpy_default": 107,
+        "1e-14": 107,
+        "1e-10": 107,
+        "1e-07": 107,
+        "0.001": 107
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 41068,
+              "max_natural_error": 0.002562346926746086,
+              "max_mean_error": 0.003444723838904288,
+              "max_cov_frobenius_error": 7.663416066868117e-05
+            },
+            "fixed": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601398843831058,
+              "max_mean_error": 0.00010273241017717867,
+              "max_cov_frobenius_error": 8.143431461188004e-06
+            },
+            "svd": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601398843831058,
+              "max_mean_error": 0.00010273241017717867,
+              "max_cov_frobenius_error": 8.143431461188004e-06
+            },
+            "best_frame": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601398843831058,
+              "max_mean_error": 0.00010273241017717867,
+              "max_cov_frobenius_error": 8.143431461188004e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 59368,
+              "max_natural_error": 3.176609751161012e-05,
+              "max_mean_error": 4.262792337777091e-05,
+              "max_cov_frobenius_error": 1.0480275049171747e-06
+            },
+            "fixed": {
+              "bits": 5150,
+              "bits_with_headers": 7134,
+              "line_bit_hops": 43500,
+              "max_natural_error": 1.3815637379737045e-05,
+              "max_mean_error": 1.0008530939403804e-06,
+              "max_cov_frobenius_error": 6.168807023131196e-08
+            },
+            "svd": {
+              "bits": 5150,
+              "bits_with_headers": 7134,
+              "line_bit_hops": 43500,
+              "max_natural_error": 1.3815637379839772e-05,
+              "max_mean_error": 1.0008530939403804e-06,
+              "max_cov_frobenius_error": 6.168807023131196e-08
+            },
+            "best_frame": {
+              "bits": 5150,
+              "bits_with_headers": 7134,
+              "line_bit_hops": 43500,
+              "max_natural_error": 1.3815637379737045e-05,
+              "max_mean_error": 1.0008530939403804e-06,
+              "max_cov_frobenius_error": 6.168807023131196e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 1e-06,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 180,
+        "1e-10": 180,
+        "1e-07": 180,
+        "0.001": 122
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 5024,
+              "max_natural_error": 0.0015638729930569006,
+              "max_mean_error": 0.0006805842116885778,
+              "max_cov_frobenius_error": 2.0840341231660018e-05
+            },
+            "fixed": {
+              "bits": 3920,
+              "bits_with_headers": 5904,
+              "line_bit_hops": 3920,
+              "max_natural_error": 0.0015084783227330963,
+              "max_mean_error": 0.00011813501456346707,
+              "max_cov_frobenius_error": 7.031343500376557e-06
+            },
+            "svd": {
+              "bits": 3952,
+              "bits_with_headers": 5936,
+              "line_bit_hops": 3952,
+              "max_natural_error": 0.001619567767703665,
+              "max_mean_error": 0.00017606416879310723,
+              "max_cov_frobenius_error": 8.52581446646503e-06
+            },
+            "best_frame": {
+              "bits": 3920,
+              "bits_with_headers": 5904,
+              "line_bit_hops": 3920,
+              "max_natural_error": 0.0015084783227330963,
+              "max_mean_error": 0.00011813501456346707,
+              "max_cov_frobenius_error": 7.031343500376557e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 7070,
+              "max_natural_error": 1.8515316904836104e-05,
+              "max_mean_error": 8.757181167056906e-06,
+              "max_cov_frobenius_error": 2.708315431667581e-07
+            },
+            "fixed": {
+              "bits": 5733,
+              "bits_with_headers": 7717,
+              "line_bit_hops": 5733,
+              "max_natural_error": 1.585098560263146e-05,
+              "max_mean_error": 1.2201346762379489e-05,
+              "max_cov_frobenius_error": 3.8129260036445107e-07
+            },
+            "svd": {
+              "bits": 5632,
+              "bits_with_headers": 7616,
+              "line_bit_hops": 5632,
+              "max_natural_error": 1.623640133614215e-05,
+              "max_mean_error": 1.2779203374636292e-05,
+              "max_cov_frobenius_error": 4.34273096378059e-07
+            },
+            "best_frame": {
+              "bits": 5630,
+              "bits_with_headers": 7614,
+              "line_bit_hops": 5630,
+              "max_natural_error": 1.5066004263072525e-05,
+              "max_mean_error": 1.7455683727888125e-06,
+              "max_cov_frobenius_error": 8.465583860132899e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 1e-06,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 179,
+        "1e-10": 152,
+        "1e-07": 152,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 14476,
+              "max_natural_error": 0.001351792939353099,
+              "max_mean_error": 0.000711608484477012,
+              "max_cov_frobenius_error": 1.8594135309600704e-05
+            },
+            "fixed": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.0013159317193677782,
+              "max_mean_error": 0.00010972333423697518,
+              "max_cov_frobenius_error": 6.585595313079182e-06
+            },
+            "svd": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.001315931691712121,
+              "max_mean_error": 0.00010972168335197666,
+              "max_cov_frobenius_error": 6.585556578907025e-06
+            },
+            "best_frame": {
+              "bits": 3504,
+              "bits_with_headers": 5488,
+              "line_bit_hops": 9708,
+              "max_natural_error": 0.0013159317193677782,
+              "max_mean_error": 0.00010972333423697518,
+              "max_cov_frobenius_error": 6.585595313079182e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 20404,
+              "max_natural_error": 1.877921959121072e-05,
+              "max_mean_error": 5.2187235492695414e-06,
+              "max_cov_frobenius_error": 1.1919394502748917e-07
+            },
+            "fixed": {
+              "bits": 5132,
+              "bits_with_headers": 7116,
+              "line_bit_hops": 14260,
+              "max_natural_error": 1.616883750506088e-05,
+              "max_mean_error": 1.2150102469700287e-05,
+              "max_cov_frobenius_error": 3.79691087683969e-07
+            },
+            "svd": {
+              "bits": 5002,
+              "bits_with_headers": 6986,
+              "line_bit_hops": 13892,
+              "max_natural_error": 1.4507272949080272e-05,
+              "max_mean_error": 1.200952188384664e-06,
+              "max_cov_frobenius_error": 6.438202056174258e-08
+            },
+            "best_frame": {
+              "bits": 5002,
+              "bits_with_headers": 6986,
+              "line_bit_hops": 13892,
+              "max_natural_error": 1.4507272949080272e-05,
+              "max_mean_error": 2.6317431791616763e-06,
+              "max_cov_frobenius_error": 8.224649091142156e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 1e-06,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 31,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 124,
+        "numpy_default": 124,
+        "1e-14": 124,
+        "1e-10": 124,
+        "1e-07": 124,
+        "0.001": 93
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4619,
+              "bits_with_headers": 6603,
+              "line_bit_hops": 73904,
+              "max_natural_error": 0.0037745738138628983,
+              "max_mean_error": 0.006836944059683141,
+              "max_cov_frobenius_error": 0.0001510970165911239
+            },
+            "fixed": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027888496287236,
+              "max_mean_error": 0.00010924169100470207,
+              "max_cov_frobenius_error": 6.931611748552566e-06
+            },
+            "svd": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027883315719794,
+              "max_mean_error": 0.0001092402111564769,
+              "max_cov_frobenius_error": 6.931611195626888e-06
+            },
+            "best_frame": {
+              "bits": 3286,
+              "bits_with_headers": 5270,
+              "line_bit_hops": 52576,
+              "max_natural_error": 0.0014027888496287236,
+              "max_mean_error": 0.00010924169100470207,
+              "max_cov_frobenius_error": 6.931611748552566e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6727,
+              "bits_with_headers": 8711,
+              "line_bit_hops": 107632,
+              "max_natural_error": 3.2977996142921215e-05,
+              "max_mean_error": 5.9400627209618126e-05,
+              "max_cov_frobenius_error": 1.3191284111405878e-06
+            },
+            "fixed": {
+              "bits": 4929,
+              "bits_with_headers": 6913,
+              "line_bit_hops": 78864,
+              "max_natural_error": 1.63131744128373e-05,
+              "max_mean_error": 2.0880823130652953e-05,
+              "max_cov_frobenius_error": 6.525269765169593e-07
+            },
+            "svd": {
+              "bits": 4867,
+              "bits_with_headers": 6851,
+              "line_bit_hops": 77872,
+              "max_natural_error": 1.2260974393837407e-05,
+              "max_mean_error": 1.2025775781854476e-06,
+              "max_cov_frobenius_error": 5.6772191899160015e-08
+            },
+            "best_frame": {
+              "bits": 4867,
+              "bits_with_headers": 6851,
+              "line_bit_hops": 77872,
+              "max_natural_error": 1.63131744128373e-05,
+              "max_mean_error": 2.0880823130652953e-05,
+              "max_cov_frobenius_error": 6.525269765169593e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 1e-06,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 152,
+        "1e-14": 149,
+        "1e-10": 138,
+        "1e-07": 137,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 20436,
+              "max_natural_error": 0.0020524268141427267,
+              "max_mean_error": 0.0036613831618144024,
+              "max_cov_frobenius_error": 8.212958282938554e-05
+            },
+            "fixed": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.001456888948630393,
+              "max_mean_error": 0.00010379065105929128,
+              "max_cov_frobenius_error": 6.611958036967898e-06
+            },
+            "svd": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.001456888455993537,
+              "max_mean_error": 0.00010379117471991353,
+              "max_cov_frobenius_error": 6.6119068596298424e-06
+            },
+            "best_frame": {
+              "bits": 3369,
+              "bits_with_headers": 5353,
+              "line_bit_hops": 14134,
+              "max_natural_error": 0.001456888948630393,
+              "max_mean_error": 0.00010379065105929128,
+              "max_cov_frobenius_error": 6.611958036967898e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 29124,
+              "max_natural_error": 2.055091222761941e-05,
+              "max_mean_error": 2.4472575021001096e-05,
+              "max_cov_frobenius_error": 5.514450839799512e-07
+            },
+            "fixed": {
+              "bits": 5008,
+              "bits_with_headers": 6992,
+              "line_bit_hops": 20952,
+              "max_natural_error": 1.3321275223957584e-05,
+              "max_mean_error": 1.2820841621405915e-05,
+              "max_cov_frobenius_error": 4.0065175298360545e-07
+            },
+            "svd": {
+              "bits": 4919,
+              "bits_with_headers": 6903,
+              "line_bit_hops": 20504,
+              "max_natural_error": 1.315139415728007e-05,
+              "max_mean_error": 1.2025785470096061e-06,
+              "max_cov_frobenius_error": 5.255457503385596e-08
+            },
+            "best_frame": {
+              "bits": 4919,
+              "bits_with_headers": 6903,
+              "line_bit_hops": 20504,
+              "max_natural_error": 1.315139415728007e-05,
+              "max_mean_error": 2.4402804947928562e-06,
+              "max_cov_frobenius_error": 7.626327969983201e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 1e-06,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 153,
+        "1e-14": 153,
+        "1e-10": 153,
+        "1e-07": 150,
+        "0.001": 107
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 41068,
+              "max_natural_error": 0.002077767527533835,
+              "max_mean_error": 0.0036846599946157507,
+              "max_cov_frobenius_error": 8.314424300485365e-05
+            },
+            "fixed": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601419156155927,
+              "max_mean_error": 0.00010272937838387627,
+              "max_cov_frobenius_error": 8.14345525467413e-06
+            },
+            "svd": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601398894992965,
+              "max_mean_error": 0.00010273174118436065,
+              "max_cov_frobenius_error": 8.143431648209141e-06
+            },
+            "best_frame": {
+              "bits": 3559,
+              "bits_with_headers": 5543,
+              "line_bit_hops": 29902,
+              "max_natural_error": 0.0013601419156155927,
+              "max_mean_error": 0.00010272937838387627,
+              "max_cov_frobenius_error": 8.14345525467413e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 59368,
+              "max_natural_error": 1.913923104308902e-05,
+              "max_mean_error": 2.8016719487145654e-05,
+              "max_cov_frobenius_error": 6.262956202965276e-07
+            },
+            "fixed": {
+              "bits": 5299,
+              "bits_with_headers": 7283,
+              "line_bit_hops": 44690,
+              "max_natural_error": 1.4163567369608721e-05,
+              "max_mean_error": 1.3076742515259123e-05,
+              "max_cov_frobenius_error": 4.086487939618318e-07
+            },
+            "svd": {
+              "bits": 5208,
+              "bits_with_headers": 7192,
+              "line_bit_hops": 44036,
+              "max_natural_error": 1.3826099809535629e-05,
+              "max_mean_error": 1.2025785470096061e-06,
+              "max_cov_frobenius_error": 6.188698188310543e-08
+            },
+            "best_frame": {
+              "bits": 5208,
+              "bits_with_headers": 7192,
+              "line_bit_hops": 44036,
+              "max_natural_error": 1.3826099809535629e-05,
+              "max_mean_error": 2.715186688399755e-06,
+              "max_cov_frobenius_error": 8.486263670016166e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.001,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 180,
+        "1e-10": 180,
+        "1e-07": 180,
+        "0.001": 122
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 5024,
+              "max_natural_error": 0.0015615437821642807,
+              "max_mean_error": 0.0006645358564667993,
+              "max_cov_frobenius_error": 2.1790131240743733e-05
+            },
+            "fixed": {
+              "bits": 4296,
+              "bits_with_headers": 6280,
+              "line_bit_hops": 4296,
+              "max_natural_error": 0.0016492867875554794,
+              "max_mean_error": 0.00011806972235672871,
+              "max_cov_frobenius_error": 7.396055747428183e-06
+            },
+            "svd": {
+              "bits": 4172,
+              "bits_with_headers": 6156,
+              "line_bit_hops": 4172,
+              "max_natural_error": 0.0016249137068125798,
+              "max_mean_error": 0.0008213136478287102,
+              "max_cov_frobenius_error": 2.8200513912633844e-05
+            },
+            "best_frame": {
+              "bits": 4172,
+              "bits_with_headers": 6156,
+              "line_bit_hops": 4172,
+              "max_natural_error": 0.0016873777362989427,
+              "max_mean_error": 0.0008787989618914693,
+              "max_cov_frobenius_error": 2.7462467559108417e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 7070,
+              "max_natural_error": 1.734193006837633e-05,
+              "max_mean_error": 5.821754724208058e-06,
+              "max_cov_frobenius_error": 2.7424386844329194e-07
+            },
+            "fixed": {
+              "bits": 6333,
+              "bits_with_headers": 8317,
+              "line_bit_hops": 6333,
+              "max_natural_error": 1.6345341479371994e-05,
+              "max_mean_error": 1.126483060757665e-06,
+              "max_cov_frobenius_error": 8.335828010346052e-08
+            },
+            "svd": {
+              "bits": 6164,
+              "bits_with_headers": 8148,
+              "line_bit_hops": 6164,
+              "max_natural_error": 1.6430853795960544e-05,
+              "max_mean_error": 6.3340301874968926e-06,
+              "max_cov_frobenius_error": 1.624827664899688e-07
+            },
+            "best_frame": {
+              "bits": 6164,
+              "bits_with_headers": 8148,
+              "line_bit_hops": 6164,
+              "max_natural_error": 1.7134673584545667e-05,
+              "max_mean_error": 8.556166795928088e-06,
+              "max_cov_frobenius_error": 2.2846282295083338e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.001,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 180,
+        "1e-10": 180,
+        "1e-07": 152,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 14476,
+              "max_natural_error": 0.0013526341712752966,
+              "max_mean_error": 0.0009064003282950995,
+              "max_cov_frobenius_error": 4.022108629641777e-05
+            },
+            "fixed": {
+              "bits": 3880,
+              "bits_with_headers": 5864,
+              "line_bit_hops": 10784,
+              "max_natural_error": 0.0013914103962342694,
+              "max_mean_error": 0.0001111361217091791,
+              "max_cov_frobenius_error": 8.499045132342021e-06
+            },
+            "svd": {
+              "bits": 3729,
+              "bits_with_headers": 5713,
+              "line_bit_hops": 10374,
+              "max_natural_error": 0.0013952841589973863,
+              "max_mean_error": 0.0006787327644390925,
+              "max_cov_frobenius_error": 1.6289238380635702e-05
+            },
+            "best_frame": {
+              "bits": 3729,
+              "bits_with_headers": 5713,
+              "line_bit_hops": 10374,
+              "max_natural_error": 0.0013952841589973863,
+              "max_mean_error": 0.0006787327644390925,
+              "max_cov_frobenius_error": 1.6289238380635702e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 20404,
+              "max_natural_error": 1.589327801182355e-05,
+              "max_mean_error": 9.755922048776554e-06,
+              "max_cov_frobenius_error": 2.46246081067563e-07
+            },
+            "fixed": {
+              "bits": 5785,
+              "bits_with_headers": 7769,
+              "line_bit_hops": 16268,
+              "max_natural_error": 1.5004021006342574e-05,
+              "max_mean_error": 1.3732883111572391e-05,
+              "max_cov_frobenius_error": 4.2915259723663723e-07
+            },
+            "svd": {
+              "bits": 5550,
+              "bits_with_headers": 7534,
+              "line_bit_hops": 15501,
+              "max_natural_error": 1.4973204177429401e-05,
+              "max_mean_error": 4.128915809963373e-06,
+              "max_cov_frobenius_error": 1.0133235578567074e-07
+            },
+            "best_frame": {
+              "bits": 5550,
+              "bits_with_headers": 7534,
+              "line_bit_hops": 15501,
+              "max_natural_error": 1.4973204177429401e-05,
+              "max_mean_error": 4.128915809963373e-06,
+              "max_cov_frobenius_error": 1.0133235578567074e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.001,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 31,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 124,
+        "numpy_default": 124,
+        "1e-14": 124,
+        "1e-10": 124,
+        "1e-07": 124,
+        "0.001": 93
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4619,
+              "bits_with_headers": 6603,
+              "line_bit_hops": 73904,
+              "max_natural_error": 0.0026778493042941202,
+              "max_mean_error": 0.003434935672251458,
+              "max_cov_frobenius_error": 0.0001071546147176173
+            },
+            "fixed": {
+              "bits": 3589,
+              "bits_with_headers": 5573,
+              "line_bit_hops": 57452,
+              "max_natural_error": 0.0014174578966068896,
+              "max_mean_error": 0.00011228793634841908,
+              "max_cov_frobenius_error": 7.773547770759585e-06
+            },
+            "svd": {
+              "bits": 3441,
+              "bits_with_headers": 5425,
+              "line_bit_hops": 55056,
+              "max_natural_error": 0.001391000385502538,
+              "max_mean_error": 0.0001000623190984429,
+              "max_cov_frobenius_error": 7.348769738692292e-06
+            },
+            "best_frame": {
+              "bits": 3441,
+              "bits_with_headers": 5425,
+              "line_bit_hops": 55056,
+              "max_natural_error": 0.001391000385502538,
+              "max_mean_error": 0.0001000623190984429,
+              "max_cov_frobenius_error": 7.348769738692292e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6727,
+              "bits_with_headers": 8711,
+              "line_bit_hops": 107632,
+              "max_natural_error": 2.0913285797132906e-05,
+              "max_mean_error": 2.7988590818633258e-05,
+              "max_cov_frobenius_error": 8.365339089605788e-07
+            },
+            "fixed": {
+              "bits": 5517,
+              "bits_with_headers": 7501,
+              "line_bit_hops": 88285,
+              "max_natural_error": 1.4473264259269135e-05,
+              "max_mean_error": 8.425553114875326e-06,
+              "max_cov_frobenius_error": 2.6329853483985393e-07
+            },
+            "svd": {
+              "bits": 5146,
+              "bits_with_headers": 7130,
+              "line_bit_hops": 82336,
+              "max_natural_error": 1.2227924487517444e-05,
+              "max_mean_error": 2.5211287126403606e-06,
+              "max_cov_frobenius_error": 6.361858367578962e-08
+            },
+            "best_frame": {
+              "bits": 5146,
+              "bits_with_headers": 7130,
+              "line_bit_hops": 82336,
+              "max_natural_error": 1.2227924487517444e-05,
+              "max_mean_error": 2.5211287126403606e-06,
+              "max_cov_frobenius_error": 6.361858367578962e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.001,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 153,
+        "1e-14": 153,
+        "1e-10": 153,
+        "1e-07": 138,
+        "0.001": 92
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 20436,
+              "max_natural_error": 0.001934892093305039,
+              "max_mean_error": 0.0020874111438014932,
+              "max_cov_frobenius_error": 6.830679303491015e-05
+            },
+            "fixed": {
+              "bits": 3697,
+              "bits_with_headers": 5681,
+              "line_bit_hops": 15580,
+              "max_natural_error": 0.001468097412236737,
+              "max_mean_error": 0.00010940950751745342,
+              "max_cov_frobenius_error": 7.047552788189739e-06
+            },
+            "svd": {
+              "bits": 3556,
+              "bits_with_headers": 5540,
+              "line_bit_hops": 15012,
+              "max_natural_error": 0.0014587153347409155,
+              "max_mean_error": 0.0002789143796906299,
+              "max_cov_frobenius_error": 1.1879530428063459e-05
+            },
+            "best_frame": {
+              "bits": 3556,
+              "bits_with_headers": 5540,
+              "line_bit_hops": 15012,
+              "max_natural_error": 0.0014587153347409155,
+              "max_mean_error": 0.0002789143796906299,
+              "max_cov_frobenius_error": 1.1879530428063459e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 29124,
+              "max_natural_error": 1.522331432292383e-05,
+              "max_mean_error": 1.6577842543827835e-05,
+              "max_cov_frobenius_error": 4.761124101160716e-07
+            },
+            "fixed": {
+              "bits": 5619,
+              "bits_with_headers": 7603,
+              "line_bit_hops": 23660,
+              "max_natural_error": 1.4362695444479723e-05,
+              "max_mean_error": 7.0016730407919655e-06,
+              "max_cov_frobenius_error": 2.1880228252474892e-07
+            },
+            "svd": {
+              "bits": 5324,
+              "bits_with_headers": 7308,
+              "line_bit_hops": 22527,
+              "max_natural_error": 1.3046371921813017e-05,
+              "max_mean_error": 5.251120577854477e-06,
+              "max_cov_frobenius_error": 1.6512894918842705e-07
+            },
+            "best_frame": {
+              "bits": 5324,
+              "bits_with_headers": 7308,
+              "line_bit_hops": 22527,
+              "max_natural_error": 1.3046371921813017e-05,
+              "max_mean_error": 5.251120577854477e-06,
+              "max_cov_frobenius_error": 1.6512894918842705e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.001,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 153,
+        "1e-14": 153,
+        "1e-10": 153,
+        "1e-07": 153,
+        "0.001": 107
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 41068,
+              "max_natural_error": 0.0017729373747670935,
+              "max_mean_error": 0.002425579263773076,
+              "max_cov_frobenius_error": 6.824818795650765e-05
+            },
+            "fixed": {
+              "bits": 3888,
+              "bits_with_headers": 5872,
+              "line_bit_hops": 32667,
+              "max_natural_error": 0.001405064600786964,
+              "max_mean_error": 0.0001020997901213377,
+              "max_cov_frobenius_error": 8.249709952156327e-06
+            },
+            "svd": {
+              "bits": 3736,
+              "bits_with_headers": 5720,
+              "line_bit_hops": 31332,
+              "max_natural_error": 0.0013742658037472141,
+              "max_mean_error": 0.000573651403327539,
+              "max_cov_frobenius_error": 1.6507078313889356e-05
+            },
+            "best_frame": {
+              "bits": 3736,
+              "bits_with_headers": 5720,
+              "line_bit_hops": 31332,
+              "max_natural_error": 0.0013742658037472141,
+              "max_mean_error": 0.000573651403327539,
+              "max_cov_frobenius_error": 1.6507078313889356e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 59368,
+              "max_natural_error": 1.6484660293438636e-05,
+              "max_mean_error": 9.173815267810726e-06,
+              "max_cov_frobenius_error": 5.072799917949529e-07
+            },
+            "fixed": {
+              "bits": 5895,
+              "bits_with_headers": 7879,
+              "line_bit_hops": 49864,
+              "max_natural_error": 1.769362209573689e-05,
+              "max_mean_error": 1.059741527350658e-06,
+              "max_cov_frobenius_error": 1.0495664552984562e-07
+            },
+            "svd": {
+              "bits": 5604,
+              "bits_with_headers": 7588,
+              "line_bit_hops": 46979,
+              "max_natural_error": 1.4919507318725587e-05,
+              "max_mean_error": 1.4537561984201401e-05,
+              "max_cov_frobenius_error": 3.8899196070415046e-07
+            },
+            "best_frame": {
+              "bits": 5604,
+              "bits_with_headers": 7588,
+              "line_bit_hops": 46979,
+              "max_natural_error": 1.4919507318725587e-05,
+              "max_mean_error": 1.4537561984201401e-05,
+              "max_cov_frobenius_error": 3.8899196070415046e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.1,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 180,
+        "1e-10": 180,
+        "1e-07": 180,
+        "0.001": 180
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 5024,
+              "max_natural_error": 0.0017079140555465652,
+              "max_mean_error": 0.001658707879818364,
+              "max_cov_frobenius_error": 5.151386833734265e-05
+            },
+            "fixed": {
+              "bits": 4715,
+              "bits_with_headers": 6699,
+              "line_bit_hops": 4715,
+              "max_natural_error": 0.0015538891506456873,
+              "max_mean_error": 0.00012100204354273825,
+              "max_cov_frobenius_error": 9.132043391826431e-06
+            },
+            "svd": {
+              "bits": 4547,
+              "bits_with_headers": 6531,
+              "line_bit_hops": 4547,
+              "max_natural_error": 0.001636312769557395,
+              "max_mean_error": 0.0014187468510749978,
+              "max_cov_frobenius_error": 3.664458928736592e-05
+            },
+            "best_frame": {
+              "bits": 4547,
+              "bits_with_headers": 6531,
+              "line_bit_hops": 4547,
+              "max_natural_error": 0.0016711688278990351,
+              "max_mean_error": 0.0011949733648094283,
+              "max_cov_frobenius_error": 3.600089228287585e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 7070,
+              "max_natural_error": 1.6643861703621553e-05,
+              "max_mean_error": 1.6937971040875567e-05,
+              "max_cov_frobenius_error": 5.25150984296916e-07
+            },
+            "fixed": {
+              "bits": 6764,
+              "bits_with_headers": 8748,
+              "line_bit_hops": 6764,
+              "max_natural_error": 1.7648878261281546e-05,
+              "max_mean_error": 1.1644253809623753e-06,
+              "max_cov_frobenius_error": 1.33722874782287e-07
+            },
+            "svd": {
+              "bits": 6569,
+              "bits_with_headers": 8553,
+              "line_bit_hops": 6569,
+              "max_natural_error": 1.6484025918329142e-05,
+              "max_mean_error": 4.425323031620731e-06,
+              "max_cov_frobenius_error": 1.446499212155286e-07
+            },
+            "best_frame": {
+              "bits": 6569,
+              "bits_with_headers": 8553,
+              "line_bit_hops": 6569,
+              "max_natural_error": 1.772905920220872e-05,
+              "max_mean_error": 6.725461746110609e-06,
+              "max_cov_frobenius_error": 1.986390689698888e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.1,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 31,
+        "unit_rounds": 31,
+        "two_phase_rounds": 32,
+        "max_degree": 2,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 180,
+        "numpy_default": 180,
+        "1e-14": 180,
+        "1e-10": 180,
+        "1e-07": 180,
+        "0.001": 152
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 5024,
+              "bits_with_headers": 7008,
+              "line_bit_hops": 14476,
+              "max_natural_error": 0.0014452485150941927,
+              "max_mean_error": 0.0013224222675525818,
+              "max_cov_frobenius_error": 3.173709162369731e-05
+            },
+            "fixed": {
+              "bits": 4540,
+              "bits_with_headers": 6524,
+              "line_bit_hops": 12968,
+              "max_natural_error": 0.0015359340994939112,
+              "max_mean_error": 0.00012249349898785288,
+              "max_cov_frobenius_error": 9.595531741276818e-06
+            },
+            "svd": {
+              "bits": 4189,
+              "bits_with_headers": 6173,
+              "line_bit_hops": 11834,
+              "max_natural_error": 0.0015805471769856998,
+              "max_mean_error": 0.0007555246438604257,
+              "max_cov_frobenius_error": 2.177659070637263e-05
+            },
+            "best_frame": {
+              "bits": 4189,
+              "bits_with_headers": 6173,
+              "line_bit_hops": 11834,
+              "max_natural_error": 0.0015805471769856998,
+              "max_mean_error": 0.0007555246438604257,
+              "max_cov_frobenius_error": 2.177659070637263e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 7070,
+              "bits_with_headers": 9054,
+              "line_bit_hops": 20404,
+              "max_natural_error": 1.681376164061015e-05,
+              "max_mean_error": 5.189717879511043e-06,
+              "max_cov_frobenius_error": 2.1017697974403278e-07
+            },
+            "fixed": {
+              "bits": 6603,
+              "bits_with_headers": 8587,
+              "line_bit_hops": 18930,
+              "max_natural_error": 1.62927391101215e-05,
+              "max_mean_error": 1.0797683224459966e-06,
+              "max_cov_frobenius_error": 9.201040946085254e-08
+            },
+            "svd": {
+              "bits": 6211,
+              "bits_with_headers": 8195,
+              "line_bit_hops": 17687,
+              "max_natural_error": 1.453063699028025e-05,
+              "max_mean_error": 9.144754910491838e-06,
+              "max_cov_frobenius_error": 2.30771213463906e-07
+            },
+            "best_frame": {
+              "bits": 6211,
+              "bits_with_headers": 8195,
+              "line_bit_hops": 17687,
+              "max_natural_error": 1.453063699028025e-05,
+              "max_mean_error": 9.144754910491838e-06,
+              "max_cov_frobenius_error": 2.30771213463906e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.1,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 31,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 124,
+        "numpy_default": 124,
+        "1e-14": 124,
+        "1e-10": 124,
+        "1e-07": 124,
+        "0.001": 124
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4619,
+              "bits_with_headers": 6603,
+              "line_bit_hops": 73904,
+              "max_natural_error": 0.0016938718214267504,
+              "max_mean_error": 0.0011171974174290975,
+              "max_cov_frobenius_error": 2.6295586093797753e-05
+            },
+            "fixed": {
+              "bits": 4146,
+              "bits_with_headers": 6130,
+              "line_bit_hops": 66391,
+              "max_natural_error": 0.0015507478005743402,
+              "max_mean_error": 0.00011208456198170657,
+              "max_cov_frobenius_error": 9.969849444200455e-06
+            },
+            "svd": {
+              "bits": 3676,
+              "bits_with_headers": 5660,
+              "line_bit_hops": 58801,
+              "max_natural_error": 0.0013926723460704377,
+              "max_mean_error": 0.00023802831377110634,
+              "max_cov_frobenius_error": 7.1342924846269745e-06
+            },
+            "best_frame": {
+              "bits": 3676,
+              "bits_with_headers": 5660,
+              "line_bit_hops": 58801,
+              "max_natural_error": 0.0013926723460704377,
+              "max_mean_error": 0.00023802831377110634,
+              "max_cov_frobenius_error": 7.1342924846269745e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6727,
+              "bits_with_headers": 8711,
+              "line_bit_hops": 107632,
+              "max_natural_error": 1.7516766221981367e-05,
+              "max_mean_error": 5.842452247616601e-06,
+              "max_cov_frobenius_error": 2.961979543073914e-07
+            },
+            "fixed": {
+              "bits": 6293,
+              "bits_with_headers": 8277,
+              "line_bit_hops": 100739,
+              "max_natural_error": 1.4642651119665653e-05,
+              "max_mean_error": 9.539133233943256e-07,
+              "max_cov_frobenius_error": 9.90610752240665e-08
+            },
+            "svd": {
+              "bits": 5363,
+              "bits_with_headers": 7347,
+              "line_bit_hops": 85808,
+              "max_natural_error": 1.2594807603121996e-05,
+              "max_mean_error": 1.8969752978326339e-06,
+              "max_cov_frobenius_error": 5.7853261850760424e-08
+            },
+            "best_frame": {
+              "bits": 5363,
+              "bits_with_headers": 7347,
+              "line_bit_hops": 85808,
+              "max_natural_error": 1.2594807603121996e-05,
+              "max_mean_error": 1.8969752978326339e-06,
+              "max_cov_frobenius_error": 5.7853261850760424e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.1,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 153,
+        "1e-14": 153,
+        "1e-10": 153,
+        "1e-07": 153,
+        "0.001": 138
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 20436,
+              "max_natural_error": 0.0016872002815917235,
+              "max_mean_error": 0.0014726124561546528,
+              "max_cov_frobenius_error": 3.9666977745453174e-05
+            },
+            "fixed": {
+              "bits": 4307,
+              "bits_with_headers": 6291,
+              "line_bit_hops": 18388,
+              "max_natural_error": 0.001444777219026715,
+              "max_mean_error": 0.0001124904465540577,
+              "max_cov_frobenius_error": 9.052400709366034e-06
+            },
+            "svd": {
+              "bits": 3893,
+              "bits_with_headers": 5877,
+              "line_bit_hops": 16764,
+              "max_natural_error": 0.0014966126225607879,
+              "max_mean_error": 0.0006311116456628529,
+              "max_cov_frobenius_error": 1.827694090614179e-05
+            },
+            "best_frame": {
+              "bits": 3893,
+              "bits_with_headers": 5877,
+              "line_bit_hops": 16764,
+              "max_natural_error": 0.0014966126225607879,
+              "max_mean_error": 0.0006311116456628529,
+              "max_cov_frobenius_error": 1.827694090614179e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 29124,
+              "max_natural_error": 1.580920786490933e-05,
+              "max_mean_error": 1.618947793932767e-05,
+              "max_cov_frobenius_error": 5.08708911955275e-07
+            },
+            "fixed": {
+              "bits": 6417,
+              "bits_with_headers": 8401,
+              "line_bit_hops": 27124,
+              "max_natural_error": 1.5203050955488374e-05,
+              "max_mean_error": 1.213235838462354e-06,
+              "max_cov_frobenius_error": 9.104665526774907e-08
+            },
+            "svd": {
+              "bits": 5759,
+              "bits_with_headers": 7743,
+              "line_bit_hops": 24999,
+              "max_natural_error": 1.465793690472901e-05,
+              "max_mean_error": 5.0177587746996105e-06,
+              "max_cov_frobenius_error": 2.443746927112764e-07
+            },
+            "best_frame": {
+              "bits": 5759,
+              "bits_with_headers": 7743,
+              "line_bit_hops": 24999,
+              "max_natural_error": 1.465793690472901e-05,
+              "max_mean_error": 5.0177587746996105e-06,
+              "max_cov_frobenius_error": 2.443746927112764e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "angle": 0.1,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 9,
+        "unit_rounds": 9,
+        "two_phase_rounds": 10,
+        "max_degree": 3,
+        "directed_packets": 62
+      },
+      "precision_rank_sums": {
+        "analytic": 153,
+        "numpy_default": 153,
+        "1e-14": 153,
+        "1e-10": 153,
+        "1e-07": 153,
+        "0.001": 153
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 0.00014426245016127675,
+          "bounds": [
+            0.01,
+            0.020142218034444506,
+            0.00040080160320641277
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 4783,
+              "bits_with_headers": 6767,
+              "line_bit_hops": 41068,
+              "max_natural_error": 0.0017131556432474547,
+              "max_mean_error": 0.0013759541088149264,
+              "max_cov_frobenius_error": 3.390249787685612e-05
+            },
+            "fixed": {
+              "bits": 4387,
+              "bits_with_headers": 6371,
+              "line_bit_hops": 37281,
+              "max_natural_error": 0.0017275729759125872,
+              "max_mean_error": 0.00012230150181284004,
+              "max_cov_frobenius_error": 1.089965327592708e-05
+            },
+            "svd": {
+              "bits": 4041,
+              "bits_with_headers": 6025,
+              "line_bit_hops": 33696,
+              "max_natural_error": 0.0014832237159373251,
+              "max_mean_error": 0.0008912473807284819,
+              "max_cov_frobenius_error": 2.8590950205931044e-05
+            },
+            "best_frame": {
+              "bits": 4041,
+              "bits_with_headers": 6025,
+              "line_bit_hops": 33696,
+              "max_natural_error": 0.0014832237159373251,
+              "max_mean_error": 0.0008912473807284819,
+              "max_cov_frobenius_error": 2.8590950205931044e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 1.4426245016127676e-06,
+          "bounds": [
+            0.0001,
+            0.00020102335645088518,
+            4.000080001600032e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 6870,
+              "bits_with_headers": 8854,
+              "line_bit_hops": 59368,
+              "max_natural_error": 1.7817955880761563e-05,
+              "max_mean_error": 1.8725710595171268e-05,
+              "max_cov_frobenius_error": 4.2452892014392477e-07
+            },
+            "fixed": {
+              "bits": 6507,
+              "bits_with_headers": 8491,
+              "line_bit_hops": 55916,
+              "max_natural_error": 1.6328317629410272e-05,
+              "max_mean_error": 9.77190580799011e-07,
+              "max_cov_frobenius_error": 1.2619605335657343e-07
+            },
+            "svd": {
+              "bits": 5932,
+              "bits_with_headers": 7916,
+              "line_bit_hops": 49384,
+              "max_natural_error": 1.4165611015192263e-05,
+              "max_mean_error": 4.997726036317267e-06,
+              "max_cov_frobenius_error": 1.162403847858484e-07
+            },
+            "best_frame": {
+              "bits": 5932,
+              "bits_with_headers": 7916,
+              "line_bit_hops": 49384,
+              "max_natural_error": 1.4165611015192263e-05,
+              "max_mean_error": 4.997726036317267e-06,
+              "max_cov_frobenius_error": 1.162403847858484e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.0,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 250,
+        "numpy_default": 250,
+        "1e-14": 250,
+        "1e-10": 250,
+        "1e-07": 250,
+        "0.001": 250
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 11452,
+              "max_natural_error": 0.0011200433528776152,
+              "max_mean_error": 0.0002286313206984322,
+              "max_cov_frobenius_error": 2.8623458815141346e-06
+            },
+            "fixed": {
+              "bits": 8984,
+              "bits_with_headers": 13016,
+              "line_bit_hops": 8984,
+              "max_natural_error": 0.0009655750378433283,
+              "max_mean_error": 3.6680672751524805e-05,
+              "max_cov_frobenius_error": 1.1321854583640977e-06
+            },
+            "svd": {
+              "bits": 8984,
+              "bits_with_headers": 13016,
+              "line_bit_hops": 8984,
+              "max_natural_error": 0.0009655750378434567,
+              "max_mean_error": 3.6680672751524805e-05,
+              "max_cov_frobenius_error": 1.1321854583640977e-06
+            },
+            "best_frame": {
+              "bits": 8984,
+              "bits_with_headers": 13016,
+              "line_bit_hops": 8984,
+              "max_natural_error": 0.0009655750378433283,
+              "max_mean_error": 3.6680672751524805e-05,
+              "max_cov_frobenius_error": 1.1321854583640977e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 15666,
+              "max_natural_error": 1.0121666392574659e-05,
+              "max_mean_error": 3.6888692238495467e-06,
+              "max_cov_frobenius_error": 4.448566387241058e-08
+            },
+            "fixed": {
+              "bits": 12362,
+              "bits_with_headers": 16394,
+              "line_bit_hops": 12362,
+              "max_natural_error": 9.458332817675117e-06,
+              "max_mean_error": 3.6208130194587013e-07,
+              "max_cov_frobenius_error": 1.0837164639959768e-08
+            },
+            "svd": {
+              "bits": 12362,
+              "bits_with_headers": 16394,
+              "line_bit_hops": 12362,
+              "max_natural_error": 9.458332817675117e-06,
+              "max_mean_error": 3.6208130194587013e-07,
+              "max_cov_frobenius_error": 1.0837164639959768e-08
+            },
+            "best_frame": {
+              "bits": 12362,
+              "bits_with_headers": 16394,
+              "line_bit_hops": 12362,
+              "max_natural_error": 9.458332817675117e-06,
+              "max_mean_error": 3.6208130194587013e-07,
+              "max_cov_frobenius_error": 1.0837164639959768e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.0,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 188,
+        "numpy_default": 188,
+        "1e-14": 188,
+        "1e-10": 188,
+        "1e-07": 188,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 33760,
+              "max_natural_error": 0.0011347370219156562,
+              "max_mean_error": 0.00018454987695135818,
+              "max_cov_frobenius_error": 2.281712331478914e-06
+            },
+            "fixed": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463661933182688,
+              "max_mean_error": 3.748359375572312e-05,
+              "max_cov_frobenius_error": 1.0894199578471841e-06
+            },
+            "svd": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463661933181317,
+              "max_mean_error": 3.748359375567482e-05,
+              "max_cov_frobenius_error": 1.0894199578471841e-06
+            },
+            "best_frame": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463661933182688,
+              "max_mean_error": 3.748359375572312e-05,
+              "max_cov_frobenius_error": 1.0894199578471841e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 46200,
+              "max_natural_error": 1.0916724419241218e-05,
+              "max_mean_error": 2.0282408444610212e-06,
+              "max_cov_frobenius_error": 2.7054113253728387e-08
+            },
+            "fixed": {
+              "bits": 10980,
+              "bits_with_headers": 15012,
+              "line_bit_hops": 31046,
+              "max_natural_error": 9.618719620997564e-06,
+              "max_mean_error": 4.5270307737294915e-07,
+              "max_cov_frobenius_error": 1.1655636162273234e-08
+            },
+            "svd": {
+              "bits": 10980,
+              "bits_with_headers": 15012,
+              "line_bit_hops": 31046,
+              "max_natural_error": 9.618719621165744e-06,
+              "max_mean_error": 4.5270307737294915e-07,
+              "max_cov_frobenius_error": 1.1655636162273234e-08
+            },
+            "best_frame": {
+              "bits": 10980,
+              "bits_with_headers": 15012,
+              "line_bit_hops": 31046,
+              "max_natural_error": 9.618719620997564e-06,
+              "max_mean_error": 4.5270307737294915e-07,
+              "max_cov_frobenius_error": 1.1655636162273234e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.0,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 63,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 189,
+        "numpy_default": 189,
+        "1e-14": 189,
+        "1e-10": 189,
+        "1e-07": 189,
+        "0.001": 189
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10332,
+              "bits_with_headers": 14364,
+              "line_bit_hops": 330624,
+              "max_natural_error": 0.0041930562716990935,
+              "max_mean_error": 0.004295480113451967,
+              "max_cov_frobenius_error": 4.7460293251599805e-05
+            },
+            "fixed": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.0011061033963923332,
+              "max_mean_error": 4.2010698740458234e-05,
+              "max_cov_frobenius_error": 1.1850616312574452e-06
+            },
+            "svd": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.0011061033963917228,
+              "max_mean_error": 4.201069874048415e-05,
+              "max_cov_frobenius_error": 1.1850616312574452e-06
+            },
+            "best_frame": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.0011061033963923332,
+              "max_mean_error": 4.2010698740458234e-05,
+              "max_cov_frobenius_error": 1.1850616312574452e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 14616,
+              "bits_with_headers": 18648,
+              "line_bit_hops": 467712,
+              "max_natural_error": 5.030189940267925e-05,
+              "max_mean_error": 5.0351967728331056e-05,
+              "max_cov_frobenius_error": 5.864154836433865e-07
+            },
+            "fixed": {
+              "bits": 10458,
+              "bits_with_headers": 14490,
+              "line_bit_hops": 334656,
+              "max_natural_error": 7.59636637385394e-06,
+              "max_mean_error": 3.43760578458482e-07,
+              "max_cov_frobenius_error": 1.0981602982501315e-08
+            },
+            "svd": {
+              "bits": 10458,
+              "bits_with_headers": 14490,
+              "line_bit_hops": 334656,
+              "max_natural_error": 7.596366373061197e-06,
+              "max_mean_error": 3.43760578458482e-07,
+              "max_cov_frobenius_error": 1.0981602982501315e-08
+            },
+            "best_frame": {
+              "bits": 10458,
+              "bits_with_headers": 14490,
+              "line_bit_hops": 334656,
+              "max_natural_error": 7.59636637385394e-06,
+              "max_mean_error": 3.43760578458482e-07,
+              "max_cov_frobenius_error": 1.0981602982501315e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.0,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 188,
+        "numpy_default": 188,
+        "1e-14": 188,
+        "1e-10": 188,
+        "1e-07": 188,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 56670,
+              "max_natural_error": 0.0023210525966436673,
+              "max_mean_error": 0.0019655617951072923,
+              "max_cov_frobenius_error": 2.2304117769339787e-05
+            },
+            "fixed": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.0010087040468253262,
+              "max_mean_error": 3.8915580802299697e-05,
+              "max_cov_frobenius_error": 1.1130453266103815e-06
+            },
+            "svd": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.0010087040468253542,
+              "max_mean_error": 3.8915580802299697e-05,
+              "max_cov_frobenius_error": 1.1130453266103815e-06
+            },
+            "best_frame": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.0010087040468253262,
+              "max_mean_error": 3.8915580802299697e-05,
+              "max_cov_frobenius_error": 1.1130453266103815e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 78622,
+              "max_natural_error": 2.8113551391404056e-05,
+              "max_mean_error": 2.752362658985154e-05,
+              "max_cov_frobenius_error": 3.2054773088745195e-07
+            },
+            "fixed": {
+              "bits": 10669,
+              "bits_with_headers": 14701,
+              "line_bit_hops": 54840,
+              "max_natural_error": 9.684112600899468e-06,
+              "max_mean_error": 3.564657443699922e-07,
+              "max_cov_frobenius_error": 1.0523054701622295e-08
+            },
+            "svd": {
+              "bits": 10669,
+              "bits_with_headers": 14701,
+              "line_bit_hops": 54840,
+              "max_natural_error": 9.684112600606377e-06,
+              "max_mean_error": 3.5646574432316195e-07,
+              "max_cov_frobenius_error": 1.0523054692751094e-08
+            },
+            "best_frame": {
+              "bits": 10669,
+              "bits_with_headers": 14701,
+              "line_bit_hops": 54840,
+              "max_natural_error": 9.684112600899468e-06,
+              "max_mean_error": 3.564657443699922e-07,
+              "max_cov_frobenius_error": 1.0523054701622295e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.0,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 219,
+        "numpy_default": 219,
+        "1e-14": 219,
+        "1e-10": 219,
+        "1e-07": 219,
+        "0.001": 219
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 175844,
+              "max_natural_error": 0.0025408297018965154,
+              "max_mean_error": 0.0025654316674291193,
+              "max_cov_frobenius_error": 3.136103724912796e-05
+            },
+            "fixed": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.0010058372922613196,
+              "max_mean_error": 4.2794861328460735e-05,
+              "max_cov_frobenius_error": 1.4268563240423627e-06
+            },
+            "svd": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.0010058372922613196,
+              "max_mean_error": 4.2794861328460735e-05,
+              "max_cov_frobenius_error": 1.4268563240423627e-06
+            },
+            "best_frame": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.0010058372922613196,
+              "max_mean_error": 4.2794861328460735e-05,
+              "max_cov_frobenius_error": 1.4268563240423627e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 247780,
+              "max_natural_error": 2.8595745140836207e-05,
+              "max_mean_error": 2.7208407139183374e-05,
+              "max_cov_frobenius_error": 3.171988523243854e-07
+            },
+            "fixed": {
+              "bits": 11305,
+              "bits_with_headers": 15337,
+              "line_bit_hops": 181934,
+              "max_natural_error": 9.310537410823578e-06,
+              "max_mean_error": 4.1754903220603596e-07,
+              "max_cov_frobenius_error": 1.0382282048937387e-08
+            },
+            "svd": {
+              "bits": 11305,
+              "bits_with_headers": 15337,
+              "line_bit_hops": 181934,
+              "max_natural_error": 9.31053741132852e-06,
+              "max_mean_error": 4.1754903220603596e-07,
+              "max_cov_frobenius_error": 1.0382282048937387e-08
+            },
+            "best_frame": {
+              "bits": 11305,
+              "bits_with_headers": 15337,
+              "line_bit_hops": 181934,
+              "max_natural_error": 9.310537410823578e-06,
+              "max_mean_error": 4.1754903220603596e-07,
+              "max_cov_frobenius_error": 1.0382282048937387e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 1e-06,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 372,
+        "1e-10": 372,
+        "1e-07": 371,
+        "0.001": 250
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 11452,
+              "max_natural_error": 0.0010886132483837122,
+              "max_mean_error": 0.0001310053605664512,
+              "max_cov_frobenius_error": 2.2954103103062685e-06
+            },
+            "fixed": {
+              "bits": 8984,
+              "bits_with_headers": 13016,
+              "line_bit_hops": 8984,
+              "max_natural_error": 0.0009655823129483705,
+              "max_mean_error": 3.668678626255776e-05,
+              "max_cov_frobenius_error": 1.132186427069836e-06
+            },
+            "svd": {
+              "bits": 9048,
+              "bits_with_headers": 13080,
+              "line_bit_hops": 9048,
+              "max_natural_error": 0.001102471501983122,
+              "max_mean_error": 4.672059492453768e-05,
+              "max_cov_frobenius_error": 1.6560957206314498e-06
+            },
+            "best_frame": {
+              "bits": 8984,
+              "bits_with_headers": 13016,
+              "line_bit_hops": 8984,
+              "max_natural_error": 0.0009655823129483705,
+              "max_mean_error": 3.668678626255776e-05,
+              "max_cov_frobenius_error": 1.132186427069836e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 15666,
+              "max_natural_error": 1.0952014916542463e-05,
+              "max_mean_error": 5.69557720584948e-06,
+              "max_cov_frobenius_error": 7.555797565486526e-08
+            },
+            "fixed": {
+              "bits": 12970,
+              "bits_with_headers": 17002,
+              "line_bit_hops": 12970,
+              "max_natural_error": 1.734007514627743e-05,
+              "max_mean_error": 1.3700781451721985e-05,
+              "max_cov_frobenius_error": 2.1407500180649003e-07
+            },
+            "svd": {
+              "bits": 12712,
+              "bits_with_headers": 16744,
+              "line_bit_hops": 12712,
+              "max_natural_error": 9.979858336569615e-06,
+              "max_mean_error": 2.03586609382766e-06,
+              "max_cov_frobenius_error": 3.180942488195286e-08
+            },
+            "best_frame": {
+              "bits": 12712,
+              "bits_with_headers": 16744,
+              "line_bit_hops": 12712,
+              "max_natural_error": 9.330075512112741e-06,
+              "max_mean_error": 2.2949026762425367e-06,
+              "max_cov_frobenius_error": 3.585657208687372e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 1e-06,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 365,
+        "1e-10": 312,
+        "1e-07": 310,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 33760,
+              "max_natural_error": 0.0011347202378333848,
+              "max_mean_error": 0.00023507044901544525,
+              "max_cov_frobenius_error": 3.5277972416636643e-06
+            },
+            "fixed": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463688856785797,
+              "max_mean_error": 3.7487828778119106e-05,
+              "max_cov_frobenius_error": 1.089420939138684e-06
+            },
+            "svd": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463661939194689,
+              "max_mean_error": 3.748293006882116e-05,
+              "max_cov_frobenius_error": 1.089419968057442e-06
+            },
+            "best_frame": {
+              "bits": 8004,
+              "bits_with_headers": 12036,
+              "line_bit_hops": 22616,
+              "max_natural_error": 0.0009463688856785797,
+              "max_mean_error": 3.7487828778119106e-05,
+              "max_cov_frobenius_error": 1.089420939138684e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 46200,
+              "max_natural_error": 1.2106354006563046e-05,
+              "max_mean_error": 1.955038094655569e-06,
+              "max_cov_frobenius_error": 3.7463670596230447e-08
+            },
+            "fixed": {
+              "bits": 11587,
+              "bits_with_headers": 15619,
+              "line_bit_hops": 32850,
+              "max_natural_error": 1.732554175757575e-05,
+              "max_mean_error": 1.3689303123745785e-05,
+              "max_cov_frobenius_error": 2.1389557725430894e-07
+            },
+            "svd": {
+              "bits": 11295,
+              "bits_with_headers": 15327,
+              "line_bit_hops": 32030,
+              "max_natural_error": 9.79539606270835e-06,
+              "max_mean_error": 2.0267225355179074e-06,
+              "max_cov_frobenius_error": 3.168727116779514e-08
+            },
+            "best_frame": {
+              "bits": 11295,
+              "bits_with_headers": 15327,
+              "line_bit_hops": 32030,
+              "max_natural_error": 9.79539606270835e-06,
+              "max_mean_error": 2.5286253110556186e-06,
+              "max_cov_frobenius_error": 3.9519289562387076e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 1e-06,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 63,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 252,
+        "numpy_default": 252,
+        "1e-14": 252,
+        "1e-10": 252,
+        "1e-07": 252,
+        "0.001": 189
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10332,
+              "bits_with_headers": 14364,
+              "line_bit_hops": 330624,
+              "max_natural_error": 0.003822253745898755,
+              "max_mean_error": 0.004272594889724399,
+              "max_cov_frobenius_error": 4.7208365869042554e-05
+            },
+            "fixed": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.0011061034181952404,
+              "max_mean_error": 4.200710867927544e-05,
+              "max_cov_frobenius_error": 1.1850617370630725e-06
+            },
+            "svd": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.001106103515527744,
+              "max_mean_error": 4.201019340647051e-05,
+              "max_cov_frobenius_error": 1.1850613948734437e-06
+            },
+            "best_frame": {
+              "bits": 7371,
+              "bits_with_headers": 11403,
+              "line_bit_hops": 235872,
+              "max_natural_error": 0.0011061034181952404,
+              "max_mean_error": 4.200710867927544e-05,
+              "max_cov_frobenius_error": 1.1850617370630725e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 14616,
+              "bits_with_headers": 18648,
+              "line_bit_hops": 467712,
+              "max_natural_error": 2.3033346396562013e-05,
+              "max_mean_error": 2.3816915356755244e-05,
+              "max_cov_frobenius_error": 2.843629176849722e-07
+            },
+            "fixed": {
+              "bits": 10836,
+              "bits_with_headers": 14868,
+              "line_bit_hops": 346752,
+              "max_natural_error": 3.358480997048548e-05,
+              "max_mean_error": 2.6536086489776568e-05,
+              "max_cov_frobenius_error": 4.1462728358928944e-07
+            },
+            "svd": {
+              "bits": 10710,
+              "bits_with_headers": 14742,
+              "line_bit_hops": 342720,
+              "max_natural_error": 7.6009329628220364e-06,
+              "max_mean_error": 3.4333208415465417e-07,
+              "max_cov_frobenius_error": 1.0992905863018994e-08
+            },
+            "best_frame": {
+              "bits": 10710,
+              "bits_with_headers": 14742,
+              "line_bit_hops": 342720,
+              "max_natural_error": 3.358480997048548e-05,
+              "max_mean_error": 2.6536086489776568e-05,
+              "max_cov_frobenius_error": 4.1462728358928944e-07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 1e-06,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 301,
+        "1e-10": 282,
+        "1e-07": 278,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 56670,
+              "max_natural_error": 0.0017890573598811923,
+              "max_mean_error": 0.00193965608188033,
+              "max_cov_frobenius_error": 2.209120012949569e-05
+            },
+            "fixed": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.00100870643378807,
+              "max_mean_error": 3.890670135600147e-05,
+              "max_cov_frobenius_error": 1.1130784214157868e-06
+            },
+            "svd": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.0010087042760913098,
+              "max_mean_error": 3.890989349808236e-05,
+              "max_cov_frobenius_error": 1.1130459776728872e-06
+            },
+            "best_frame": {
+              "bits": 7589,
+              "bits_with_headers": 11621,
+              "line_bit_hops": 39328,
+              "max_natural_error": 0.00100870643378807,
+              "max_mean_error": 3.890670135600147e-05,
+              "max_cov_frobenius_error": 1.1130784214157868e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 78622,
+              "max_natural_error": 1.2322776062950893e-05,
+              "max_mean_error": 9.100081902101616e-06,
+              "max_cov_frobenius_error": 1.5213319292637448e-07
+            },
+            "fixed": {
+              "bits": 11130,
+              "bits_with_headers": 15162,
+              "line_bit_hops": 57602,
+              "max_natural_error": 1.760471406810528e-05,
+              "max_mean_error": 1.390987868447719e-05,
+              "max_cov_frobenius_error": 2.1734214898955264e-07
+            },
+            "svd": {
+              "bits": 10931,
+              "bits_with_headers": 14963,
+              "line_bit_hops": 56330,
+              "max_natural_error": 9.696776265338828e-06,
+              "max_mean_error": 8.898380596316656e-07,
+              "max_cov_frobenius_error": 1.3883886235703167e-08
+            },
+            "best_frame": {
+              "bits": 10931,
+              "bits_with_headers": 14963,
+              "line_bit_hops": 56330,
+              "max_natural_error": 9.687012029987475e-06,
+              "max_mean_error": 8.084718501750309e-07,
+              "max_cov_frobenius_error": 1.2630088319874733e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 1e-06,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 313,
+        "1e-10": 313,
+        "1e-07": 304,
+        "0.001": 219
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 175844,
+              "max_natural_error": 0.0018580281518056083,
+              "max_mean_error": 0.0019982586753615997,
+              "max_cov_frobenius_error": 2.2942949896576424e-05
+            },
+            "fixed": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.001005844806131745,
+              "max_mean_error": 4.2797289152506745e-05,
+              "max_cov_frobenius_error": 1.4268749551735231e-06
+            },
+            "svd": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.0010058371637473621,
+              "max_mean_error": 4.279715260616357e-05,
+              "max_cov_frobenius_error": 1.4268560076424572e-06
+            },
+            "best_frame": {
+              "bits": 8010,
+              "bits_with_headers": 12042,
+              "line_bit_hops": 128460,
+              "max_natural_error": 0.001005844806131745,
+              "max_mean_error": 4.2797289152506745e-05,
+              "max_cov_frobenius_error": 1.4268749551735231e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 247780,
+              "max_natural_error": 1.251455330552684e-05,
+              "max_mean_error": 1.0005826820265676e-05,
+              "max_cov_frobenius_error": 1.5048726645318155e-07
+            },
+            "fixed": {
+              "bits": 11766,
+              "bits_with_headers": 15798,
+              "line_bit_hops": 188892,
+              "max_natural_error": 1.7678371024478806e-05,
+              "max_mean_error": 1.3968076686166971e-05,
+              "max_cov_frobenius_error": 2.1825149412996943e-07
+            },
+            "svd": {
+              "bits": 11562,
+              "bits_with_headers": 15594,
+              "line_bit_hops": 186154,
+              "max_natural_error": 9.310616827381343e-06,
+              "max_mean_error": 1.842560160792705e-06,
+              "max_cov_frobenius_error": 2.8782666026613345e-08
+            },
+            "best_frame": {
+              "bits": 11562,
+              "bits_with_headers": 15594,
+              "line_bit_hops": 186154,
+              "max_natural_error": 9.310616827381343e-06,
+              "max_mean_error": 1.842560160792705e-06,
+              "max_cov_frobenius_error": 2.8782666026613345e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.001,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 372,
+        "1e-10": 372,
+        "1e-07": 372,
+        "0.001": 250
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 11452,
+              "max_natural_error": 0.001096790932625617,
+              "max_mean_error": 0.00047347951035387517,
+              "max_cov_frobenius_error": 6.447535343725428e-06
+            },
+            "fixed": {
+              "bits": 9993,
+              "bits_with_headers": 14025,
+              "line_bit_hops": 9993,
+              "max_natural_error": 0.0010437259633150407,
+              "max_mean_error": 3.7391944889391775e-05,
+              "max_cov_frobenius_error": 1.4440146444509434e-06
+            },
+            "svd": {
+              "bits": 9728,
+              "bits_with_headers": 13760,
+              "line_bit_hops": 9728,
+              "max_natural_error": 0.001229012880560098,
+              "max_mean_error": 0.00029176152061595803,
+              "max_cov_frobenius_error": 4.537680647291447e-06
+            },
+            "best_frame": {
+              "bits": 9728,
+              "bits_with_headers": 13760,
+              "line_bit_hops": 9728,
+              "max_natural_error": 0.0011692474834501046,
+              "max_mean_error": 0.0004021546757723965,
+              "max_cov_frobenius_error": 4.65401042264138e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 15666,
+              "max_natural_error": 1.1239092504681895e-05,
+              "max_mean_error": 4.294587833841074e-06,
+              "max_cov_frobenius_error": 7.835366264857262e-08
+            },
+            "fixed": {
+              "bits": 14212,
+              "bits_with_headers": 18244,
+              "line_bit_hops": 14212,
+              "max_natural_error": 1.0453189533981854e-05,
+              "max_mean_error": 3.7402551889746033e-07,
+              "max_cov_frobenius_error": 1.7452190287671584e-08
+            },
+            "svd": {
+              "bits": 13877,
+              "bits_with_headers": 17909,
+              "line_bit_hops": 13877,
+              "max_natural_error": 1.03508979189405e-05,
+              "max_mean_error": 2.9187631175119347e-06,
+              "max_cov_frobenius_error": 3.892217143551768e-08
+            },
+            "best_frame": {
+              "bits": 13877,
+              "bits_with_headers": 17909,
+              "line_bit_hops": 13877,
+              "max_natural_error": 1.0818076936613446e-05,
+              "max_mean_error": 2.5236707919668116e-06,
+              "max_cov_frobenius_error": 3.447907982789956e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.001,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 372,
+        "1e-10": 372,
+        "1e-07": 312,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 33760,
+              "max_natural_error": 0.0011794495005479726,
+              "max_mean_error": 0.0004638088939336051,
+              "max_cov_frobenius_error": 5.823637095956625e-06
+            },
+            "fixed": {
+              "bits": 9013,
+              "bits_with_headers": 13045,
+              "line_bit_hops": 25578,
+              "max_natural_error": 0.0010260598513541243,
+              "max_mean_error": 3.8175472320422194e-05,
+              "max_cov_frobenius_error": 1.5663473323477222e-06
+            },
+            "svd": {
+              "bits": 8692,
+              "bits_with_headers": 12724,
+              "line_bit_hops": 24700,
+              "max_natural_error": 0.0010184787876275304,
+              "max_mean_error": 0.0002138450316559851,
+              "max_cov_frobenius_error": 3.232620911579033e-06
+            },
+            "best_frame": {
+              "bits": 8692,
+              "bits_with_headers": 12724,
+              "line_bit_hops": 24700,
+              "max_natural_error": 0.0010184787876275304,
+              "max_mean_error": 0.0002138450316559851,
+              "max_cov_frobenius_error": 3.232620911579033e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 46200,
+              "max_natural_error": 1.2181182474595327e-05,
+              "max_mean_error": 7.880239013038125e-06,
+              "max_cov_frobenius_error": 1.5021903589590841e-07
+            },
+            "fixed": {
+              "bits": 13033,
+              "bits_with_headers": 17065,
+              "line_bit_hops": 37394,
+              "max_natural_error": 1.1086464596132828e-05,
+              "max_mean_error": 8.75966493918412e-06,
+              "max_cov_frobenius_error": 1.3686976467475187e-07
+            },
+            "svd": {
+              "bits": 12473,
+              "bits_with_headers": 16505,
+              "line_bit_hops": 35448,
+              "max_natural_error": 1.021325480292403e-05,
+              "max_mean_error": 3.948371932043085e-06,
+              "max_cov_frobenius_error": 5.163820004912967e-08
+            },
+            "best_frame": {
+              "bits": 12473,
+              "bits_with_headers": 16505,
+              "line_bit_hops": 35448,
+              "max_natural_error": 1.021325480292403e-05,
+              "max_mean_error": 3.948371932043085e-06,
+              "max_cov_frobenius_error": 5.163820004912967e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.001,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 63,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 252,
+        "numpy_default": 252,
+        "1e-14": 252,
+        "1e-10": 252,
+        "1e-07": 252,
+        "0.001": 189
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10332,
+              "bits_with_headers": 14364,
+              "line_bit_hops": 330624,
+              "max_natural_error": 0.0027199309847686184,
+              "max_mean_error": 0.002192650236096011,
+              "max_cov_frobenius_error": 3.358657717597419e-05
+            },
+            "fixed": {
+              "bits": 8165,
+              "bits_with_headers": 12197,
+              "line_bit_hops": 261362,
+              "max_natural_error": 0.0011090088051022339,
+              "max_mean_error": 4.263088215599881e-05,
+              "max_cov_frobenius_error": 1.216101042951757e-06
+            },
+            "svd": {
+              "bits": 7812,
+              "bits_with_headers": 11844,
+              "line_bit_hops": 249984,
+              "max_natural_error": 0.001125787260777221,
+              "max_mean_error": 4.211124847852017e-05,
+              "max_cov_frobenius_error": 1.1957276174394476e-06
+            },
+            "best_frame": {
+              "bits": 7812,
+              "bits_with_headers": 11844,
+              "line_bit_hops": 249984,
+              "max_natural_error": 0.001125787260777221,
+              "max_mean_error": 4.211124847852017e-05,
+              "max_cov_frobenius_error": 1.1957276174394476e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 14616,
+              "bits_with_headers": 18648,
+              "line_bit_hops": 467712,
+              "max_natural_error": 1.963039021978342e-05,
+              "max_mean_error": 1.576779804239974e-05,
+              "max_cov_frobenius_error": 2.4235087305131584e-07
+            },
+            "fixed": {
+              "bits": 12095,
+              "bits_with_headers": 16127,
+              "line_bit_hops": 387064,
+              "max_natural_error": 1.3277930068249647e-05,
+              "max_mean_error": 1.0491193056288636e-05,
+              "max_cov_frobenius_error": 1.6392489150450993e-07
+            },
+            "svd": {
+              "bits": 11277,
+              "bits_with_headers": 15309,
+              "line_bit_hops": 360864,
+              "max_natural_error": 7.632704211913705e-06,
+              "max_mean_error": 8.186824942771508e-07,
+              "max_cov_frobenius_error": 1.1165929069675623e-08
+            },
+            "best_frame": {
+              "bits": 11277,
+              "bits_with_headers": 15309,
+              "line_bit_hops": 360864,
+              "max_natural_error": 7.632704211913705e-06,
+              "max_mean_error": 8.186824942771508e-07,
+              "max_cov_frobenius_error": 1.1165929069675623e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.001,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 313,
+        "1e-10": 313,
+        "1e-07": 282,
+        "0.001": 188
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 56670,
+              "max_natural_error": 0.0015563336051362296,
+              "max_mean_error": 0.0014120819820793683,
+              "max_cov_frobenius_error": 1.921641925328073e-05
+            },
+            "fixed": {
+              "bits": 8447,
+              "bits_with_headers": 12479,
+              "line_bit_hops": 44054,
+              "max_natural_error": 0.0010551834443326877,
+              "max_mean_error": 3.989568560913764e-05,
+              "max_cov_frobenius_error": 1.6667525208115395e-06
+            },
+            "svd": {
+              "bits": 8128,
+              "bits_with_headers": 12160,
+              "line_bit_hops": 42544,
+              "max_natural_error": 0.0010250936988671125,
+              "max_mean_error": 0.00017652835195356082,
+              "max_cov_frobenius_error": 2.116642588618656e-06
+            },
+            "best_frame": {
+              "bits": 8128,
+              "bits_with_headers": 12160,
+              "line_bit_hops": 42544,
+              "max_natural_error": 0.0010250936988671125,
+              "max_mean_error": 0.00017652835195356082,
+              "max_cov_frobenius_error": 2.116642588618656e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 78622,
+              "max_natural_error": 1.0705236206859714e-05,
+              "max_mean_error": 6.458509162703798e-06,
+              "max_cov_frobenius_error": 1.144451833869516e-07
+            },
+            "fixed": {
+              "bits": 12457,
+              "bits_with_headers": 16489,
+              "line_bit_hops": 64846,
+              "max_natural_error": 1.0235378096438518e-05,
+              "max_mean_error": 6.294718460826003e-06,
+              "max_cov_frobenius_error": 9.83549759504063e-08
+            },
+            "svd": {
+              "bits": 11783,
+              "bits_with_headers": 15815,
+              "line_bit_hops": 61648,
+              "max_natural_error": 9.770732996469336e-06,
+              "max_mean_error": 1.7050311119411773e-06,
+              "max_cov_frobenius_error": 2.548309173389264e-08
+            },
+            "best_frame": {
+              "bits": 11783,
+              "bits_with_headers": 15815,
+              "line_bit_hops": 61648,
+              "max_natural_error": 9.770732996469336e-06,
+              "max_mean_error": 1.7050311119411773e-06,
+              "max_cov_frobenius_error": 2.548309173389264e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.001,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 313,
+        "1e-10": 313,
+        "1e-07": 313,
+        "0.001": 219
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 175844,
+              "max_natural_error": 0.001231849203521091,
+              "max_mean_error": 0.00017991206862308511,
+              "max_cov_frobenius_error": 7.549108541349559e-06
+            },
+            "fixed": {
+              "bits": 8873,
+              "bits_with_headers": 12905,
+              "line_bit_hops": 142302,
+              "max_natural_error": 0.0010193462599540218,
+              "max_mean_error": 4.225302945760997e-05,
+              "max_cov_frobenius_error": 1.4591767322059048e-06
+            },
+            "svd": {
+              "bits": 8536,
+              "bits_with_headers": 12568,
+              "line_bit_hops": 136448,
+              "max_natural_error": 0.0009461746214778669,
+              "max_mean_error": 0.0004428416339789673,
+              "max_cov_frobenius_error": 6.0410686043947314e-06
+            },
+            "best_frame": {
+              "bits": 8536,
+              "bits_with_headers": 12568,
+              "line_bit_hops": 136448,
+              "max_natural_error": 0.0009461746214778669,
+              "max_mean_error": 0.0004428416339789673,
+              "max_cov_frobenius_error": 6.0410686043947314e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 247780,
+              "max_natural_error": 1.2288855223942904e-05,
+              "max_mean_error": 1.0137925256855392e-05,
+              "max_cov_frobenius_error": 1.517144208175584e-07
+            },
+            "fixed": {
+              "bits": 13023,
+              "bits_with_headers": 17055,
+              "line_bit_hops": 209963,
+              "max_natural_error": 1.0324987909570369e-05,
+              "max_mean_error": 1.6429346551106689e-06,
+              "max_cov_frobenius_error": 2.56708539861042e-08
+            },
+            "svd": {
+              "bits": 12401,
+              "bits_with_headers": 16433,
+              "line_bit_hops": 197852,
+              "max_natural_error": 9.933572288522472e-06,
+              "max_mean_error": 7.18338772026603e-06,
+              "max_cov_frobenius_error": 9.398753284316884e-08
+            },
+            "best_frame": {
+              "bits": 12401,
+              "bits_with_headers": 16433,
+              "line_bit_hops": 197852,
+              "max_natural_error": 9.933572288522472e-06,
+              "max_mean_error": 7.18338772026603e-06,
+              "max_cov_frobenius_error": 9.398753284316884e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.1,
+      "tree": "interleaved_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 372,
+        "1e-10": 372,
+        "1e-07": 372,
+        "0.001": 372
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 11452,
+              "max_natural_error": 0.0010835994298847252,
+              "max_mean_error": 0.00037636023772647756,
+              "max_cov_frobenius_error": 7.275582510182554e-06
+            },
+            "fixed": {
+              "bits": 10845,
+              "bits_with_headers": 14877,
+              "line_bit_hops": 10845,
+              "max_natural_error": 0.0011261907381517283,
+              "max_mean_error": 3.9123151145707215e-05,
+              "max_cov_frobenius_error": 1.7843576723551272e-06
+            },
+            "svd": {
+              "bits": 10553,
+              "bits_with_headers": 14585,
+              "line_bit_hops": 10553,
+              "max_natural_error": 0.0011033470181997062,
+              "max_mean_error": 0.00047016211270498477,
+              "max_cov_frobenius_error": 6.298049618709161e-06
+            },
+            "best_frame": {
+              "bits": 10553,
+              "bits_with_headers": 14585,
+              "line_bit_hops": 10553,
+              "max_natural_error": 0.0010579128987064006,
+              "max_mean_error": 0.0007886300960181376,
+              "max_cov_frobenius_error": 1.0532609185940775e-05
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 15666,
+              "max_natural_error": 1.1249345077668582e-05,
+              "max_mean_error": 4.1307907011879045e-06,
+              "max_cov_frobenius_error": 7.037922517409954e-08
+            },
+            "fixed": {
+              "bits": 15068,
+              "bits_with_headers": 19100,
+              "line_bit_hops": 15068,
+              "max_natural_error": 1.0443524235821504e-05,
+              "max_mean_error": 4.0649657501218034e-07,
+              "max_cov_frobenius_error": 1.8951317701751064e-08
+            },
+            "svd": {
+              "bits": 14717,
+              "bits_with_headers": 18749,
+              "line_bit_hops": 14717,
+              "max_natural_error": 1.1705907205189232e-05,
+              "max_mean_error": 3.3173659002882463e-06,
+              "max_cov_frobenius_error": 5.694738270624137e-08
+            },
+            "best_frame": {
+              "bits": 14717,
+              "bits_with_headers": 18749,
+              "line_bit_hops": 14717,
+              "max_natural_error": 1.2679960916850454e-05,
+              "max_mean_error": 3.3173659002882463e-06,
+              "max_cov_frobenius_error": 5.694738270624137e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.1,
+      "tree": "grouped_path",
+      "topology": {
+        "diameter": 63,
+        "unit_rounds": 63,
+        "two_phase_rounds": 64,
+        "max_degree": 2,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 372,
+        "numpy_default": 372,
+        "1e-14": 372,
+        "1e-10": 372,
+        "1e-07": 372,
+        "0.001": 312
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 11452,
+              "bits_with_headers": 15484,
+              "line_bit_hops": 33760,
+              "max_natural_error": 0.001035455421417733,
+              "max_mean_error": 0.0007463660765422679,
+              "max_cov_frobenius_error": 1.1585356982873839e-05
+            },
+            "fixed": {
+              "bits": 10467,
+              "bits_with_headers": 14499,
+              "line_bit_hops": 30610,
+              "max_natural_error": 0.0011443678346606256,
+              "max_mean_error": 3.731373576440525e-05,
+              "max_cov_frobenius_error": 2.009101261765902e-06
+            },
+            "svd": {
+              "bits": 9782,
+              "bits_with_headers": 13814,
+              "line_bit_hops": 28296,
+              "max_natural_error": 0.0011033622870630995,
+              "max_mean_error": 0.00016511272765480997,
+              "max_cov_frobenius_error": 3.210818242160533e-06
+            },
+            "best_frame": {
+              "bits": 9782,
+              "bits_with_headers": 13814,
+              "line_bit_hops": 28296,
+              "max_natural_error": 0.0011033622870630995,
+              "max_mean_error": 0.00016511272765480997,
+              "max_cov_frobenius_error": 3.210818242160533e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15666,
+              "bits_with_headers": 19698,
+              "line_bit_hops": 46200,
+              "max_natural_error": 1.1844599617565993e-05,
+              "max_mean_error": 3.925702983086184e-06,
+              "max_cov_frobenius_error": 6.095422840541078e-08
+            },
+            "fixed": {
+              "bits": 14694,
+              "bits_with_headers": 18726,
+              "line_bit_hops": 43135,
+              "max_natural_error": 1.1181862069205817e-05,
+              "max_mean_error": 4.506102920893299e-07,
+              "max_cov_frobenius_error": 2.1912852105660724e-08
+            },
+            "svd": {
+              "bits": 13972,
+              "bits_with_headers": 18004,
+              "line_bit_hops": 40688,
+              "max_natural_error": 1.057841551039442e-05,
+              "max_mean_error": 3.0022216740243923e-06,
+              "max_cov_frobenius_error": 4.7602605344061384e-08
+            },
+            "best_frame": {
+              "bits": 13972,
+              "bits_with_headers": 18004,
+              "line_bit_hops": 40688,
+              "max_natural_error": 1.057841551039442e-05,
+              "max_mean_error": 3.0022216740243923e-06,
+              "max_cov_frobenius_error": 4.7602605344061384e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.1,
+      "tree": "star",
+      "topology": {
+        "diameter": 2,
+        "unit_rounds": 2,
+        "two_phase_rounds": 2,
+        "max_degree": 63,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 252,
+        "numpy_default": 252,
+        "1e-14": 252,
+        "1e-10": 252,
+        "1e-07": 252,
+        "0.001": 252
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10332,
+              "bits_with_headers": 14364,
+              "line_bit_hops": 330624,
+              "max_natural_error": 0.0010805287629915795,
+              "max_mean_error": 0.00023171225571456632,
+              "max_cov_frobenius_error": 3.0944557917764815e-06
+            },
+            "fixed": {
+              "bits": 9373,
+              "bits_with_headers": 13405,
+              "line_bit_hops": 300054,
+              "max_natural_error": 0.0010555729724220015,
+              "max_mean_error": 4.5580000779725575e-05,
+              "max_cov_frobenius_error": 1.92484638859758e-06
+            },
+            "svd": {
+              "bits": 8316,
+              "bits_with_headers": 12348,
+              "line_bit_hops": 266112,
+              "max_natural_error": 0.0011077049056607664,
+              "max_mean_error": 5.0543704046690746e-05,
+              "max_cov_frobenius_error": 1.1678440305055627e-06
+            },
+            "best_frame": {
+              "bits": 8316,
+              "bits_with_headers": 12348,
+              "line_bit_hops": 266112,
+              "max_natural_error": 0.0011077049056607664,
+              "max_mean_error": 5.0543704046690746e-05,
+              "max_cov_frobenius_error": 1.1678440305055627e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 14616,
+              "bits_with_headers": 18648,
+              "line_bit_hops": 467712,
+              "max_natural_error": 1.1524903120713683e-05,
+              "max_mean_error": 1.6457800247632906e-06,
+              "max_cov_frobenius_error": 4.784168576338615e-08
+            },
+            "fixed": {
+              "bits": 13741,
+              "bits_with_headers": 17773,
+              "line_bit_hops": 439871,
+              "max_natural_error": 1.0816082604312548e-05,
+              "max_mean_error": 3.0419410870745526e-07,
+              "max_cov_frobenius_error": 1.709929469616965e-08
+            },
+            "svd": {
+              "bits": 11718,
+              "bits_with_headers": 15750,
+              "line_bit_hops": 374976,
+              "max_natural_error": 7.839589837698802e-06,
+              "max_mean_error": 5.512311355045915e-07,
+              "max_cov_frobenius_error": 1.1097244521664327e-08
+            },
+            "best_frame": {
+              "bits": 11718,
+              "bits_with_headers": 15750,
+              "line_bit_hops": 374976,
+              "max_natural_error": 7.839589837698802e-06,
+              "max_mean_error": 5.512311355045915e-07,
+              "max_cov_frobenius_error": 1.1097244521664327e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.1,
+      "tree": "balanced_grouped",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 313,
+        "1e-10": 313,
+        "1e-07": 313,
+        "0.001": 282
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 56670,
+              "max_natural_error": 0.0010245828131820742,
+              "max_mean_error": 0.0007613720821577583,
+              "max_cov_frobenius_error": 8.597524779474395e-06
+            },
+            "fixed": {
+              "bits": 9761,
+              "bits_with_headers": 13793,
+              "line_bit_hops": 51626,
+              "max_natural_error": 0.001166947805714143,
+              "max_mean_error": 4.3982079635703034e-05,
+              "max_cov_frobenius_error": 1.7831774991229135e-06
+            },
+            "svd": {
+              "bits": 8868,
+              "bits_with_headers": 12900,
+              "line_bit_hops": 47504,
+              "max_natural_error": 0.0010939075137508145,
+              "max_mean_error": 0.00022092888204315754,
+              "max_cov_frobenius_error": 3.7746415122677527e-06
+            },
+            "best_frame": {
+              "bits": 8868,
+              "bits_with_headers": 12900,
+              "line_bit_hops": 47504,
+              "max_natural_error": 0.0010939075137508145,
+              "max_mean_error": 0.00022092888204315754,
+              "max_cov_frobenius_error": 3.7746415122677527e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 78622,
+              "max_natural_error": 1.1079465704578325e-05,
+              "max_mean_error": 2.7415643534657575e-06,
+              "max_cov_frobenius_error": 8.517765047221811e-08
+            },
+            "fixed": {
+              "bits": 14110,
+              "bits_with_headers": 18142,
+              "line_bit_hops": 73679,
+              "max_natural_error": 1.0759632165430797e-05,
+              "max_mean_error": 3.689516846820401e-07,
+              "max_cov_frobenius_error": 1.464649110487884e-08
+            },
+            "svd": {
+              "bits": 12705,
+              "bits_with_headers": 16737,
+              "line_bit_hops": 68562,
+              "max_natural_error": 1.000072259363887e-05,
+              "max_mean_error": 3.437826982332675e-06,
+              "max_cov_frobenius_error": 6.569549926972922e-08
+            },
+            "best_frame": {
+              "bits": 12705,
+              "bits_with_headers": 16737,
+              "line_bit_hops": 68562,
+              "max_natural_error": 1.000072259363887e-05,
+              "max_mean_error": 3.437826982332675e-06,
+              "max_cov_frobenius_error": 6.569549926972922e-08
+            }
+          }
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "angle": 0.1,
+      "tree": "balanced_interleaved",
+      "topology": {
+        "diameter": 11,
+        "unit_rounds": 11,
+        "two_phase_rounds": 12,
+        "max_degree": 3,
+        "directed_packets": 126
+      },
+      "precision_rank_sums": {
+        "analytic": 313,
+        "numpy_default": 313,
+        "1e-14": 313,
+        "1e-10": 313,
+        "1e-07": 313,
+        "0.001": 312
+      },
+      "trials": [
+        {
+          "eps": 0.01,
+          "delta": 7.098628499999333e-05,
+          "bounds": [
+            0.01,
+            0.012298809540462008,
+            0.00012359411692003462
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 10718,
+              "bits_with_headers": 14750,
+              "line_bit_hops": 175844,
+              "max_natural_error": 0.0011630731902058248,
+              "max_mean_error": 0.0003954440225724908,
+              "max_cov_frobenius_error": 5.9470760776165465e-06
+            },
+            "fixed": {
+              "bits": 9921,
+              "bits_with_headers": 13953,
+              "line_bit_hops": 161183,
+              "max_natural_error": 0.0010912453256001272,
+              "max_mean_error": 4.1208925438117315e-05,
+              "max_cov_frobenius_error": 1.6799057695887657e-06
+            },
+            "svd": {
+              "bits": 9223,
+              "bits_with_headers": 13255,
+              "line_bit_hops": 146453,
+              "max_natural_error": 0.0009881847514715914,
+              "max_mean_error": 0.0004457127139963117,
+              "max_cov_frobenius_error": 6.4595555193772296e-06
+            },
+            "best_frame": {
+              "bits": 9223,
+              "bits_with_headers": 13255,
+              "line_bit_hops": 146453,
+              "max_natural_error": 0.0009881847514715914,
+              "max_mean_error": 0.0003999535507255261,
+              "max_cov_frobenius_error": 6.4595555193772296e-06
+            }
+          }
+        },
+        {
+          "eps": 0.0001,
+          "delta": 7.098628499999333e-07,
+          "bounds": [
+            0.0001,
+            0.00012285280699647044,
+            1.2345816188081103e-06
+          ],
+          "methods": {
+            "ambient": {
+              "bits": 15021,
+              "bits_with_headers": 19053,
+              "line_bit_hops": 247780,
+              "max_natural_error": 1.0104657022787133e-05,
+              "max_mean_error": 3.2938645944333366e-06,
+              "max_cov_frobenius_error": 6.562457617673081e-08
+            },
+            "fixed": {
+              "bits": 14286,
+              "bits_with_headers": 18318,
+              "line_bit_hops": 234363,
+              "max_natural_error": 1.180698523669648e-05,
+              "max_mean_error": 3.7272004535487776e-07,
+              "max_cov_frobenius_error": 1.602982095070739e-08
+            },
+            "svd": {
+              "bits": 13044,
+              "bits_with_headers": 17076,
+              "line_bit_hops": 206993,
+              "max_natural_error": 9.526063674183568e-06,
+              "max_mean_error": 2.041331637559292e-06,
+              "max_cov_frobenius_error": 3.203570341400149e-08
+            },
+            "best_frame": {
+              "bits": 13044,
+              "bits_with_headers": 17076,
+              "line_bit_hops": 206993,
+              "max_natural_error": 9.526063674183568e-06,
+              "max_mean_error": 2.041331637559292e-06,
+              "max_cov_frobenius_error": 3.203570341400149e-08
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

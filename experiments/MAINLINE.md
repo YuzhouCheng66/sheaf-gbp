@@ -1,5 +1,9 @@
 # Gaussian belief propagation under observation and communication budgets
 
+[Unified research manuscript](../papers/unified/MANUSCRIPT.md) · [Experiment guide](gaussian_routes/README.md) · [Offline checks](gaussian_routes/check_followups.py)
+
+The new studies below the gaussian_routes directory report exact posterior checks, costs of choosing a tree, and two-host MPI timings. The eight historical groups keep their original scope and checksums.
+
 **[Paper 2 foundations and evidence](../papers/README.md)** · [Trees](gbp_trees/) · [Rewiring](graph_rewiring/) · [Sheaf applications](sheaf_robotics/) · [Frozen Paper 1](../papers/safe_pairing/)
 
 [中文导览](MAINLINE.zh-CN.md) · [All eight offline checks](check_mainline.py) · [Checksums](mainline.sha256) · [Earlier two-hop study](relay/README.md) · [Earlier score and audit experiments](README.md)

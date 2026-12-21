@@ -6,6 +6,10 @@
 
 ## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
+[Unified research manuscript](papers/unified/MANUSCRIPT.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Offline checks](experiments/gaussian_routes/check_followups.py)
+
+The current draft studies how the dimension of a Gaussian precision update limits communication, including interaction on networks with cycles. A two-host MPI experiment separates ordinary parallel speedups from the additional benefit of routing private precision updates. Large sparse batches benefit in the tested settings. Small batches can slow down.
+
 Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study in progress on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
 
 | Starting point | PDF | LaTeX | Experiments |

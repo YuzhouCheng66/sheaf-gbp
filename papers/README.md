@@ -4,6 +4,10 @@
 
 ## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
+[Unified research manuscript](unified/MANUSCRIPT.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Offline checks](../experiments/gaussian_routes/check_followups.py)
+
+Sections 2–5 derive the traffic bounds. Sections 7.1–7.5 test the fixed-posterior predictions, Sections 7.6–7.9 cover observation budgets, grids, finite precision and discrete support, and Section 7.10 reports two-host MPI timings. The unified draft is a research manuscript in progress.
+
 These four studies support the [ongoing research branch](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP). They examine what Gaussian messages predict, which directions reach a receiver and which of those directions the receiver needs. Count shared experiments only once.
 
 | Starting point | PDF | LaTeX | Experiments |

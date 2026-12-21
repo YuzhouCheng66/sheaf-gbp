@@ -1,5 +1,9 @@
 # 观测和通信预算下的高斯置信传播
 
+[统一研究稿](../papers/unified/MANUSCRIPT.md) · [实验与复现](gaussian_routes/README.md) · [离线核验](gaussian_routes/check_followups.py)
+
+新增实验放在 gaussian_routes 目录，包含后验核对、重连与消息压缩的独立对照、双机 MPI 计时。原八组实验的校验范围不变。
+
 **[Paper 2 四份基础稿与实验对照](../papers/README.zh-CN.md)** · [树上推断](gbp_trees/) · [重连](graph_rewiring/) · [Sheaf 应用](sheaf_robotics/) · [独立保留的 Paper 1](../papers/safe_pairing/)
 
 [English](MAINLINE.md) · [一键离线核验](check_mainline.py) · [文件清单](mainline.sha256) · [前期双跳检索](relay/README.zh-CN.md) · [相对评分与审计](README.zh-CN.md)

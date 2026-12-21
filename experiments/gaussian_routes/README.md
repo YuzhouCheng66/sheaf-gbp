@@ -1,5 +1,7 @@
 # Routing Gaussian beliefs at matched posterior accuracy
 
+[Paper 2 manuscript](../../papers/unified/MANUSCRIPT.md) · [中文索引](../../papers/README.zh-CN.md) · [Follow-up audit](check_followups.py)
+
 [Prospective design](PLAN.md) · [Cavity implementation](protocol.py) · [Covariance requests](risk.py) · [Tree optimization](optree.py) · [Study outputs](results/)
 
 The precision graph stays fixed. Each tree connects the same sites and carries the messages needed for Gaussian elimination. A site can request just its mean, its marginal variances, or its entire covariance block. Ordinary Gaussian factors implement the same messages as a sheaf with those restrictions. An edge count alone does not specify the payload.
@@ -56,3 +58,37 @@ python3 -B run.py
 ~~~
 
 For PBS use the [job template](run.pbs), copy results/inputs.sha256 to the run directory, and pass DATA_ROOT via qsub -v. The original jobs used one CPU at Imperial. Timing fields vary on reruns. The six-view folds include held-out digit classes. SARCOS fold 1 uses file order. These stress splits are sensitivity checks and do not create independent populations.
+
+## Further studies in the unified manuscript
+
+| Section | Question and code | Results and scope |
+|---|---|---|
+| 7.4 | [Full block updates](MULTI.md) and [latent solver](latent.py) | [Eight splits](multisite/). On sparse update sets, changing the tree saves around 4.5–4.9% over the best fixed compressed tree. All trees tie if all sites update. |
+| 7.5 | [Scalar selection](selection.py), [degree control](degree_control.py) and [probe replay](ports.py) | [Subset and signal results](design/) and [labeled-degree control](scale/degree.json). The second subset run extends the original with a control. It does not add independent samples. |
+| 7.6 | [Joint protocol](JOINT.md) and [implementation](joint.py) | [84 budget cases](joint/). A movable star matches the joint optimum at all four primary breakpoints. Both greedy methods match on all tested signal cases. |
+| 7.7 | [Physical grids](physical.py) | [114 simulations](physical/physical.json). Reuse of public precisions saves 30.02% over full packets in the sparse layouts. Rewiring adds 2.33% over fixed compression. Broadcasting a route for just one frame can cost more than it saves. |
+| 7.8 | [Near-collinear directions](spectral.py) | [320 code settings](scale/spectral.json). Logical packet savings can reverse under physical forwarding. |
+| 7.9 | [Support-aware Gaussian likelihoods](spin_ports.py) | [Two spin problems](spin/spin.json). The quotient saves coordinates. The exact discrete readout accounts for the reduction in squared error. |
+| 7.10 | [MPI protocol](MPI.md) and [code](mpi_gbp.py) | [Job 1](mpi/mpi.json) · [Job 2](mpi2/mpi.json) · [Job 3](mpi3/mpi.json). MPI Allreduce wins all 18 message-stage comparisons by median of medians. |
+| 7.10 | [Balanced solves](SPLIT.md) and [code](split_mpi.py) | [Job 1](split1/split.json) · [Job 2](split2/split.json) · [Job 3](split3/split.json). Compare against ordinary parallel posterior calculation and separate dense reductions. |
+| 7.10 | [Solve assignment](OWNER.md) and [code](owner.py) | [Job 1](owner1/owner.json) · [Job 2](owner2/owner.json) · [Job 3](owner3/owner.json). Direct delivery reaches the precision-leg count in Proposition 8. At 16 dimensions and 512 or 2,048 frames it beats the separate dense median in all 12 sparse allocation comparisons. It loses at 32 frames in all sparse cases. |
+
+### Offline verification and reproduction
+
+~~~sh
+python3 -B verify.py
+python3 -B check_followups.py
+~~~
+
+The checks require Python 3.10 or later and the standard library. They recompute SHA-256 for the original input scripts and output files, check packet counts, numerical error limits and controls, and recalculate MPI medians and 95th percentiles from raw trial times. They do not resubmit jobs.
+
+Each experiment used a clean working directory. To replay a study, copy the files named by its inputs.sha256 from this directory, plus that manifest itself. Use the PBS template named there with the modules configured for your machine. For example, on a compatible PBS system, from this directory:
+
+~~~sh
+run=$(mktemp -d "$PWD/replay.XXXXXXXX")
+cp owner1/inputs.sha256 "$run/"
+while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
+(cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
+~~~
+
+The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.

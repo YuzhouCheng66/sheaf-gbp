@@ -1,0 +1,38 @@
+[
+  {
+    "case": "axis",
+    "sites": 8,
+    "r": 3,
+    "draws": 2048,
+    "seed": 91912,
+    "traffic": {
+      "full": 78,
+      "quotient": 42
+    },
+    "max_moment_error": {
+      "full": 6.938893903907228e-15,
+      "quotient": 6.938893903907228e-15
+    },
+    "bayes_risk": 0.104497482863392,
+    "matched_gaussian_excess": 0.12642319362634052,
+    "se": 0.001748129662666882
+  },
+  {
+    "case": "mixed",
+    "sites": 8,
+    "r": 3,
+    "draws": 2048,
+    "seed": 91912,
+    "traffic": {
+      "full": 96,
+      "quotient": 69
+    },
+    "max_moment_error": {
+      "full": 9.43689570931383e-15,
+      "quotient": 8.548717289613705e-15
+    },
+    "bayes_risk": 0.10632103571438317,
+    "matched_gaussian_excess": 0.1275676026911585,
+    "se": 0.001802582394860166
+  }
+]
