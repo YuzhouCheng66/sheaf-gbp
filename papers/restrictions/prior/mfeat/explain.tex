@@ -1,0 +1,50 @@
+\subsection{When do the views need different directions?}\label{sec:mfeatgap}
+
+\paragraph{A training diagnostic.}
+For a common penalty $\lambda$, write $T=[T_1\ \cdots\ T_5]$ as in
+Section~\ref{sec:mfeat}. Put $q_b(A)=\sum_{\ell\le b}\sigma_\ell(A)^2$,
+padding singular values by zeros. By the reduced-rank solution
+\citep{priorRRR}, the decrease in the optimal penalized training objective
+per destination from $C_b$ to $E_b$ is exactly
+\[
+ G_b=\frac{1}{5}\left(\sum_{j=1}^5 q_b(T_j)-q_b(T)\right)\ge0 .
+\]
+Indeed, $q_b(A)$ is the maximum of $\|PA\|_F^2$ over orthogonal projectors of
+rank at most $b$, by diagonalizing $AA^\top$. A joint maximizer for $T$
+must use one projector for all blocks. Its five shortfalls from their
+individual maxima sum to $5G_b$. Thus $G_b=0$ exactly when a single
+subspace is optimal for every block, allowing ties. A native
+broadcast can send all five directed statistics once. Concatenating five
+rank-$b$ blocks gives rank at most $5b$, so $C_{5b}$ can match any $E_b$
+and may further improve the training objective. Neither ordering forces
+an ordering of test errors.
+
+\paragraph{Does the diagnostic transfer?}
+In a post-hoc check on Multiple Features \citep{priorMfeat}, we fixed $\lambda=0.1$ for both
+fits, the value used in the original numerical checks. Across the six
+sources and five budgets, Pearson correlation between $G_b$ and the
+held-out MSE gap was $0.977$. It was $0.959$ after subtracting source and
+budget main effects, and $0.984$ using only $b\le4$, below every view
+dimension. The middle 95\% of 5,000 stratified image bootstrap correlations
+was $[0.962,0.984]$, conditional on the fits. Each resample used the same
+images across all 30 cells. Averaging each cell over the five unseen-digit
+experiments reduced the correlation to $0.648$. These are descriptive
+associations among dependent measurements.
+
+\paragraph{Sensitivity to the split.}
+Repeating the original validation procedure on 12 further stratified
+splits gave positive gaps on every split. Mean $C_b-E_b$ was $0.0581$
+at $b=2$ and $0.0511$ at $b=4$. The exploratory $C_{b+1}-E_b$ averaged
+$0.0068$ and $0.0273$, with respective ranges $[0.0034,0.0105]$ and
+$[0.0237,0.0301]$. These splits reuse the same corpus.
+
+\paragraph{Why rank one nearly ties under shift.}
+For the original tuned rank-one predictions $e$ and $c$, the MSE gap is
+$2\langle y,e-c\rangle-(\|e\|^2-\|c\|^2)$ averaged over examples and views.
+The two terms were $0.1001-0.0517$ on the stratified test and
+$0.0377-0.0387$ on unseen digits. The extra alignment with the target
+fell just short of the extra prediction energy under shift. To control for
+training composition, we also trained on eight digits per fold with
+120 training and 40 validation examples per digit. The same fitted
+models gave mean gaps of $0.0444$ on the remaining 320 seen-class images
+and $-0.0035$ on the 400 unseen-class images across five folds.

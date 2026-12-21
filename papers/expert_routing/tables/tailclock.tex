@@ -1,0 +1,15 @@
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rlrrrrrr}\toprule
+Batches & Service & Calls & EM (\%) & Credit (\%) & Breaches & Expert (s) & Total (s)\\\midrule
+16 & Full & 128.00 & 94.727 & 0.00 & 0/16 & 0.669 & 0.670\\
+16 & Full + check & 128.00 & 94.727 & 0.00 & 0/16 & 0.671 & 0.832\\
+\midrule
+64 & Full & 128.00 & 93.884 & 0.00 & 0/64 & 0.672 & 0.673\\
+64 & Linear First & 61.52 & 93.689 & 51.00 & 1/64 & 0.323 & 0.485\\
+64 & Linear PI & 60.52 & 93.762 & 48.73 & 4/64 & 0.318 & 0.480\\
+64 & Linear BA & 95.44 & 93.872 & 25.44 & 0/64 & 0.503 & 0.669\\
+64 & Temperature 1 & 90.16 & 93.164 & 27.59 & 3/64 & 0.477 & 0.634\\
+64 & NN First & 64.05 & 93.579 & 45.96 & 4/64 & 0.338 & 0.500\\
+64 & Frozen gap & 84.50 & 93.665 & 31.45 & 3/64 & 0.447 & 0.608\\
+64 & Joint MAP & 61.45 & 93.652 & 51.05 & 1/64 & 0.323 & 0.485\\
+\bottomrule\end{tabular}}

@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,array,longtable,graphicx,xstring,enumitem,fancyhdr,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\pgfplotsset{compat=1.17}
+\definecolor{navy}{HTML}{17354B}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{rust}{HTML}{A5451C}
+\definecolor{stone}{HTML}{496374}
+\usepackage[breaklinks=true,colorlinks=true,allcolors=teal,pdftitle={When Should Agents Share a Key? Evidence Selection with Sheaf GBP}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlist{leftmargin=*,nosep}
+\linespread{1.025}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.68}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{stone}Evidence Selection with Sheaf GBP}
+\fancyhead[R]{\small\color{stone}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\makeatletter\newcommand{\tablerows}[1]{\@@input #1.tex }\makeatother
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{28}\selectfont\bfseries\color{navy}When Should Agents Share a Key?\par}
+\vspace{5pt}
+{\Large Evidence Selection with Sheaf GBP and a Budgeted Expert\par}
+\vspace{9pt}
+{\small Anonymous research manuscript \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+Two passages may answer a question together even when neither ranks
+highly on its own. We study what a retrieval interface must preserve in
+order to find such pairs. We prove a sharp pointwise shortlist bound
+and show that a distributed lookup model with $b$ routing bits and $d$
+additively separable alternatives per candidate has optimal accuracy
+$\Theta(\min\{1,\sqrt{d2^b/n}\})$ on random tables of size $n$.
+Joining on a shared key solves lookup exactly. An ordinary Gaussian
+overlap score can do so too. For general pair scores we give a sharp
+gap condition under which a transformed Gaussian fit preserves joint
+selection. On two disjoint HotpotQA panels, adding directed title and
+body features to a trained pair selector improves paragraph exact match by
+6.77 and 5.92 percentage points. A calibrated cascade matches the
+correct counts of archived Beam Retrieval predictions while requesting
+401 and 400 of 1,536 expert decisions. A separate label-free audit
+on 2,600 questions saves 803 requests including audit costs and changes
+one decision. Moving the question after the evidence reduces the joint selector's answer gain over ten passages from 18.75 to 11.46 points on the second panel. We distinguish expert calls from measured service time,
+and paragraph recovery from the answers of a fixed language model.
+\end{abstract}
+
+\input{paper/intro}
+\input{theory/bridge}
+\input{theory/tilt}
+\input{paper/model}
+\input{paper/results}
+\input{theory/routing}
+\input{paper/deploy}
+\input{paper/answers}
+\input{paper/outlook}
+\clearpage
+\appendix
+\input{theory/rule}
+\input{paper/graph}
+\input{paper/listwise}
+\input{paper/reader}
+\input{paper/context}
+\input{paper/history}
+\input{paper/provenance}
+\bibliographystyle{plainnat}
+\bibliography{theory/bridge,theory/routing,lit/refs,lit/method}
+\end{document}

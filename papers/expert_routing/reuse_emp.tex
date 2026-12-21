@@ -1,0 +1,164 @@
+\clearpage
+\subsection{Paying only for probes that can affect savings}
+\label{sec:partialdata}
+Proposition~\ref{prop:reuse} charges the maximum $\rho P$ for the
+loss on deployment pilots. This can be conservative when the pilots
+are difficult questions far down the static order. We can measure the
+opportunity to skip them without observing the missing answers.
+
+\paragraph{Refined contrast.}
+In the full static order let $U$ count the pilots at or before the first
+marked disagreement, \emph{including that row}. Take $U=P$ if absent.
+For each pilot $i$, the event of being counted depends only on marks
+strictly before $i$. Independently its own mark is absent with
+probability $\rho$. Thus the expected number of skipped pilots is
+$\rho\E U$. Their expected credited contribution is no larger.
+Deleting them cannot decrease the expected contribution of other
+rows. Indeed a row with $r$ preceding errors and bit $e$ contributes
+$\rho^{r+1}$ raw and, if there are at least $q$ errors overall,
+$[\rho^{r+1}-\rho^{q+1-e}]_+$ credited skips. Otherwise its credit
+equals its raw contribution. Deletion can only reduce preceding or
+total errors. This argument is in expectation. At $B=0$, deleting a
+marked error between an unmarked agreement and an unmarked error
+can turn a compliant run into a breach.
+
+For the same $d_i$ as before, comparing deployment with all pilots
+paid against the original static order, this proves
+\[
+ X'_i=X_i+\rho(P-U_i)/N,\quad
+ \E X'_i\le d_i+a,\qquad
+ 0\le X'_i\le D'=\rho(w+c+P)/N .
+\]
+The bound still holds if the clipped term alone is conditionally
+averaged as above. The shift $a$ stays unchanged. Use $D'$ in any
+range-dependent result. The fixed-size race needs no upper range.
+The validation loss is bounded pathwise by the actual number $C_S$
+of extra purchases, since adding these paid answers only corrects
+outputs on a completed run. Thus replace $PT$ by $C_S$ in the
+switch criterion. Its randomness is harmless since we compare it
+to a lower bound on the same coverage event.
+
+\paragraph{Why the race uses a set.}
+At $r=r_T(b)$ a particular order of the observed set has auxiliary
+probability $\prod_{j=1}^T Y_{I_j}/(r+\sum_{k=j}^T Y_{I_k})$.
+Multiplying by $(M)_T$ and averaging over all $T!$ within-set orders
+gives precisely the integral statistic. The ordered statistic is also
+valid at fixed $T$ for uniform order, but can fail the supermartingale
+property. With three independent observations $1,1,Y$, where $Y$
+is equally likely to be 5 or 13, take the remaining sum of means
+as $r$. Given the first index is the first constant row, the statistic
+is $3/11$ and its next conditional mean is $23/77$. Also, simply
+subtracting the observed values from the original sum of means is
+unsafe. With two ones and a fair choice of $.5$ or $1.5$, the
+two-step product $X_{I_1}\,2X_{I_2}/(3-X_{I_1})$ has mean $16/15$.
+
+\clearpage
+\subsection{The first rule can refuse a good change}
+Use the same retained 114,688 questions in a new shuffle, with fresh
+opposite-version assignments in each of 112 batches. Set $B=3$,
+$\alpha=.05$, $P=8$ and the 10\% cap from the census ($w=101$).
+The balance constraint is known. Risks are fitted. The worker states
+are hidden and the mechanism setting them is synthetic. We fixed
+$c=184$, $\kappa=.01a$ and $\delta=.05$ before drawing validation
+indices and masks. Once more, only the assigned version's response
+is needed. The full tables are available to the evaluator.
+
+\paragraph{Initial test.}
+We ran normal static service on 32 uniform batches and added the
+unpaid pilots. All pilots happened to be paid. The decision
+nevertheless charged up to $32\cdot8$ calls and used $X_i$ with
+conditional averaging. The lower bound was $-.195$ points and
+we kept the static policy. On the remaining 80 batches the proposed
+change would have gained 2.79 credit points, reducing expected calls
+from 644.22 to 615.07. This is a missed opportunity. With independent
+redraw the rule also declined, avoiding a loss of 1.76 credit points.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Statistic & Persistent & Redraw & Switches, persistent (\%)\\\midrule
+Direct product with $D$&$-5.46$&$-5.46$&11.91\\
+Race without conditional averaging&$-.17$&$-5.27$&74.22\\
+Race with conditional averaging&$-.20$&$-5.25$&74.41\\
+Equal mixture over four offsets& .11&$-4.51$&n/a\\\bottomrule
+\end{tabular}
+\captionof{table}{Initial split lower bounds in points for the joint
+gain before charging validation. The switch threshold is .3125 points.
+Activation rates use 512 other splits and independent masks. The mixture
+averages the four statistics at $\kappa/a=.01,.1,.5,1$ as a subsequent
+sensitivity check. We did not switch based on it.}
+\end{center}
+No candidate among the first three switched on the redraw repetitions.
+Conditional averaging has little impact in this experiment. Reducing
+variance does not ensure a higher observed lower bound.
+
+\paragraph{Independent arithmetic checks.}
+On one to five rows we enumerated 11,624 settings with all 351,576
+shared mark patterns at $t=1/2$, checking a range of pilot subsets,
+orders, budgets and clipping levels. All 104,616 signed gain tests
+passed. Exact rational calculations checked 416 subsets with 2,368
+observation outcomes on 32 small populations. For a stochastic
+check, at the true remaining mean of $d_i=\E X_i-a$, the one-sided
+test rejected 1, 15 and 36 times in 4,096 draws per setting.
+Here $\E X_i=a$ or alternates between $.5a$ and $1.5a$ with
+symmetric noise $\pm .26a$. The last setting instead has mean $a$
+and values $.05a,1.15a$. These checks exercise the implementation.
+The guarantee follows from the proof.
+
+\clearpage
+\subsection{Validation with observed costs}
+The initial refusal motivated a second study on the same population.
+Before drawing new validation indices or masks, we fixed $T=48$,
+the refined contrast, actual past charge and the same width, clipping
+level, offset and models. The new split does not provide unseen tasks.
+The measurements are independent of the new permutation and use fresh
+coins. We stored decisions before computing the new remainder scores.
+The two trials are alternative evaluations, not cumulative deployment
+on the same requests.
+
+\paragraph{What the decision guaranteed.}
+No extra pilot purchase was required on these 48 batches either.
+The persistent rule selected the new order with a 1.798 point joint
+lower bound. The previous pilot bound also passes on this split
+(1.446 points). Even charging all 384 possible validation calls
+would leave a positive certificate. We also recomputed all four
+partial-validation bounds (two designs, each with persistence and
+redraw) at $\delta=.05/4$. For the two designs the persistent bounds
+are $-.478$ and $1.510$ points, and the redraw bounds are $-5.266$
+and $-4.412$. These give the same decisions. This more stringent
+analysis covers the stated four tests by a union bound since the
+second design is fixed conditional on earlier work before its fresh
+randomization. It does not cover unlimited redesign. The latter
+persistent bound certifies at least 989 net expected calls and
+credited skips saved on this finite population.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Order & Audit & Credit (\%) & Calls & Support EM (\%) & Breach (\%)\\\midrule
+Static & First &34.995&643.04&97.934&5.00\\
+ & Batch PI &35.062&642.42&97.934&5.00\\
+ & BARGAIN-A &17.360&846.02&97.874&.10\\
+Update & First &37.679&615.00&97.930&5.00\\
+ & Batch PI &37.736&614.53&97.930&4.99\\
+ & BARGAIN-A &18.739&832.11&97.869&0\\\bottomrule
+\end{tabular}
+\captionof{table}{The remaining 64 batches under persistence. First and
+Batch PI are integrated exactly, BARGAIN-A uses 16 paired masks per batch.
+The switch bound covers only First.}
+\end{center}
+The update gains 1,758.82 expected credited skips and saves 1,794.60
+expected calls after validation. Both methods paid 3,000 earlier calls
+to fit the same risks. Charging this expense to only the proposed
+method would erase the savings. Under independent redraw we retained
+static. Updating there would have cost 21.16 more calls per batch.
+
+\paragraph{Ablating the charges.}
+In 512 further shuffles at $T=48$ the original two charges, changing
+only the realized fee, changing only the deployment estimate and
+changing both gave switch rates of 60.94, 92.97, 95.70 and 100\%
+under persistence. At $T=32$ these were 71.09, 80.86, 96.68 and
+99.02\%. Every redraw decision retained static. These use the
+original per-test threshold. The joint confidence claim above concerns
+the four main decisions only. More validation reduces the remaining
+horizon, so need not increase the activation rate.
+\IfFileExists{partial_time.tex}{\input{partial_time}}{}
+\clearpage

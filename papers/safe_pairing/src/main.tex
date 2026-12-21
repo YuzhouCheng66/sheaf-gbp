@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{xurl}
+\ifdefined\PublicDraft
+\usepackage[preprint]{icml2027}
+\else
+\usepackage{icml2027}
+\fi
+\definecolor{ink}{HTML}{1B3859}
+\definecolor{lake}{HTML}{006C6B}
+\definecolor{clay}{HTML}{A04128}
+\definecolor{linegray}{HTML}{AABBC8}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=lake}
+\setlength{\emergencystretch}{1.25em}
+\pdfstringdefDisableCommands{\def\\{ }}
+\icmltitlerunning{When Can Every Objective Improve? Exact Safety in Learning to Pair}
+\makeatletter
+\newcommand{\WithheldCorrespondence}{\gdef\icmlcorrespondingauthor@text{details withheld in this draft}}
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{When Can Every Objective Improve?\\Exact Safety in Learning to Pair}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Affiliation withheld}
+\ifdefined\PublicDraft
+\WithheldCorrespondence
+\else
+\icmlcorrespondingauthor{Anonymous Author}{}
+\fi
+\icmlkeywords{Multi-objective learning, bandit feedback, adaptive sampling, model evaluation, statistical decision theory}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Can an evaluator learn which two models to query together without worsening either estimation error or waiting time in expectation?
+For $k$ bounded rewards under linear sampling constraints, we require one learner to protect every objective at every population in a rich, mixture-closed class.
+Strict improvement is possible exactly at populations with independent projected means, starting at round $2k$, when each gain is proportional to their squared volume on a fixed span.
+At full rank, an exactly protected learner approaches the known-law optimum for common gain with worst-case deficit of order $t^{-1/2}$ on well-conditioned families.
+At dependent populations admitting a common improvement, allowing shortfall $\varepsilon$ changes the wait for constant gain from infinite to $\Theta(\log(1/\varepsilon))$.
+With pair feedback on four models, adaptive pilots increase the optimal fourth-round common coefficient by 50\% over independent uniform pilots, yet the resulting mean squared-error reduction on 2,970 overlapping panels is only $2.82\times10^{-7}$.
+\end{abstract}
+
+\input{body}
+\section*{Impact Statement}
+When a service promises improvements on several metrics, aggregate gains can conceal a loss on one of them. Our criteria concern expected performance under repeated sampling. They do not ensure fairness to individual users, questions or demographic groups. Historical timings can differ from deployment behavior, and preserving model exposure does not prevent a user from experiencing a long delay. Deployments should therefore evaluate subgroup performance and tail latency separately. The experiments replay public model outputs and do not release new user data.
+
+\section*{AI Disclosure Statement}
+OpenAI Codex assisted substantially with framing the research question, deriving theorems, designing the experiments, implementing and running analyses, searching the literature, and drafting the manuscript and figures. Claude Code and Gemini assisted with mathematical arguments, counterexamples, and critical review of the research and code. These systems participated in developing the work. Their assessments are not independent human validation. The verification process included separate mathematical critiques, rational checks of feasible policies and their upper bounds, and recomputation of summary tables from cluster records. The benchmark measurements use archived model outputs. No generative model served as a judge in the reported evaluation. Human authors retain responsibility for verifying the claims, proofs, code, data use and citations.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{supplement}
+\ifdefined\PublicDraft
+\input{bridge}
+\fi
+\end{document}

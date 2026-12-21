@@ -1,0 +1,31 @@
+\paragraph{Buying evidence about a group.}
+One observation can change the preferred action on many requests
+when they share a hidden state. Latent bandits update beliefs about
+such a state from observed rewards \citep{groupLatent}. The value
+of information depends on how the subsequent decisions change
+\citep{groupVOI}. Here the disagreement indicators of four paid
+requests inform a single posterior probability of which expert version
+serves their group. Under an equal prior, a pilot with version-specific
+disagreement probabilities $a,b$ has individual BALD score
+$H((a+b)/2)-[H(a)+H(b)]/2$, where $H$ is binary entropy
+\citep{groupBALD}. Taking the four largest individual scores can
+select redundant observations. We also use greedy BatchBALD
+\citep{groupBatchBALD}. Given selected rows $S$, score candidate
+$i$ by $I(Z;Y_i\mid Y_S)$ for the group's version $Z$ and pilot
+bits $Y$. We average over all $2^{|S|}\le 8$ hypothetical histories
+under a conditionally independent Bernoulli model. All four requests
+are selected before any of their bits are revealed.
+
+\paragraph{From testing to routing.}
+The Bhattacharyya affinity $\sqrt{ab}+\sqrt{(1-a)(1-b)}$
+\citep{groupBhatt} multiplies across conditionally independent
+pilots. Its use in bounding binary decision error and selecting
+measurements is classical \citep{groupKailath,groupSensors}.
+Choosing the four smallest affinities minimizes this product under
+a fixed pilot count. The routing question is how much expert work
+the posterior ordering saves after charging for the pilots.
+The comparison with an order that knows the version uses a
+probabilistic model. Even after the pilots, outcomes within a
+group can remain dependent. The fresh audit conditions on the
+resulting order and controls missed disagreements for each fixed
+response vector, including when the version model is misspecified.

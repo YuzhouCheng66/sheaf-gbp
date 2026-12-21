@@ -1,0 +1,27 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+width=.89\linewidth,height=6.1cm, xmin=33,xmax=3700,ymin=45,ymax=81,
+xtick={48,96,240,480,1920},xticklabels={48,96,240,480,1{,}920},
+xlabel={Total bits per base-case tick (log scale)},ylabel={Success across panels (\%)},
+ytick={50,55,60,65,70,75,80},axis lines=left,axis line style=stone,
+tick label style={font=\small},label style={font=\small},ymajorgrids,grid style={stone!16},
+legend style={font=\small,at={(.98,.04)},anchor=south east,draw=none},
+clip=false]
+\addplot[navy,line width=1.2pt,mark=square*,mark size=2.3pt] coordinates {(120,47.66)(240,70.31)(480,75.15)(1920,75.88)};
+\addlegendentry{Rank-reduced tree}
+\addplot[teal,line width=1.3pt,mark=*,mark size=2.7pt] coordinates {(48,70.80)(96,75.44)};
+\addlegendentry{One helper}
+\addplot[only marks,rust,mark=diamond*,mark size=3.3pt] coordinates {(2112,75.88)};
+\addlegendentry{Full tree}
+\node[teal,above,font=\footnotesize] at (axis cs:96,75.8) {8 bits};
+\node[navy,below right,font=\footnotesize] at (axis cs:240,70.31) {4 bits};
+\node[navy,right,font=\footnotesize] at (axis cs:120,47.66) {2 bits};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{The effect of where bits are spent. The eight-bit helper retains
+one aggregate-relevant direction per handle. The four-bit tree covers more
+directions and pays for several partial sums. Lines join the measured
+precision choices in Table~\ref{tab:compact-tree} at fixed gains.}
+\label{fig:transport}
+\end{figure}

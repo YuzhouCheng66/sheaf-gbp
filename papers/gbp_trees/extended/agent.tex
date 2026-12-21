@@ -1,0 +1,250 @@
+\section{What can a few scores reveal about a search tree?}
+\label{ag:section}
+
+Search, dialogue and step verification all produce branches. Whether a
+branch point separates the outcomes below it is an empirical question.
+We study three distinct predictions from a limited number of disclosed
+scores. In a completed search tree we predict other terminal rewards.
+In a conversation we predict the root rating from ratings of replies.
+In a mathematical solution we predict the rating of another continuation
+of the same prefix. Each experiment asks how much of the predictive signal
+survives a particular restriction on the messages.
+
+We use the original data splits and exclude text from all predictions.
+We clip forecasts to $[0,1]$ and report squared error, which gives the
+Brier score for binary events. We first average within each held-out
+tree or problem and then give every unit equal weight. For a method $A$
+and control $B$, define the gain as $L(B)-L(A)$. Intervals use paired
+differences across units, with a two-sided Student critical value at
+$1-0.025/F$ for a family of $F$ contrasts. These approximate simultaneous
+95\% intervals describe test variation conditional on the fits. They
+exclude uncertainty from collecting another training archive.
+
+\subsection{AgentRM WebShop and the value of location}
+\label{ag:shop}
+
+% AgentRM release 92db115e883a9ec8412814da2888e49b9446ba88, trees/webshop.
+% Coverage and structural checks from crown-shopaudit.csv and crown-shopsets.csv.
+We took a deterministic hash sample of 512 of 5,500 training paths and all 200
+test paths from the WebShop trees released with AgentRM \citep{agXia}.
+All files passed checksum and reciprocal parent--child checks. We
+extracted root instructions in all trees and excluded two training trees
+whose normalized instructions appeared in the test set. Before exclusions,
+6,255 of 7,069 leaves had both the end marker and a finite reward in
+$[0,1]$. Every such reward agreed with its recorded backup list to
+$10^{-7}$. Each leaf contributes one observation regardless of visits.
+This checks internal consistency only. A terminal zero may include a
+truncated rollout.
+
+Requiring eight completed leaves left 209 trees for fitting, 52 for
+calibration and 88 for testing. For each of 16 seeded permutations per
+tree, we withheld four targets and revealed the next one, two or four
+scores. The binary task disclosed only indicators of reward at least
+$1-10^{-9}$. The real-valued task disclosed the original rewards.
+Predictors had access to the completed geometry. They received no stored
+internal values, visit counts, actions or search order. Adaptive search
+can still encode outcomes in the geometry itself.
+
+For the binary task we fit a stationary tree with mean $\mu$ and transition
+$P(B_c=1\mid B_p)=(1-\rho)\mu+\rho B_p$. We used half-count smoothing
+for the mean and least squares on leaf-pair products centered at $\mu$,
+giving each tree equal weight. This yielded $\mu=0.1367$ and $\rho=0.825$.
+For path distance $d$, the correlation matrix is $K_{ij}=\rho^{d(i,j)}$.
+For targets $T$ and probes $S$, the Gaussian forecast before clipping is
+\[
+  g_0=\mu\mathbf{1}+K_{TS}K_{SS}^{-1}(X_S-\mu\mathbf{1}).
+\]
+We computed the Gaussian BP mean by this small linear solve. Binary
+sum-product on the same tree gives the conditional mean $b$ under the
+fitted law. We integrated over every binary probe pattern. Maximum
+probability normalization error and residual inner products of $b-g_0$
+with the intercept and each probe were below $10^{-15}$. The one-probe
+forecasts agreed within $10^{-8}$, as any function of a single bit is
+affine. For raw rewards we refit the Gaussian model, obtaining
+$\mu=0.5148$ and $\rho=0.890$.
+
+% crown-shopscore.csv, profile=main, budget=4. Mean loss and utility by method.
+% crown-shoppairs.csv lists all six predeclared differences on this panel.
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{WebShop with four hidden candidates. The prior and geometry-only
+models read zero scores. Other methods read four. Utility is the mean
+reward or success indicator of the highest-scoring candidate, averaging
+over ties. The oracle utilities are 0.7275 and 0.3665.}
+\label{ag:web}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Reward} & \multicolumn{2}{c}{Unit reward}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & Loss & Utility & Brier & Utility\\
+\midrule
+Prior                   & .10127 & .5450 & .13970 & .1665\\
+Geometry-only boosting  & .08099 & .6439 & .12630 & .2817\\
+Probe mean              & .06256 & .5450 & .10906 & .1665\\
+Shrunk mean             & .06006 & .5450 & .10353 & .1665\\
+Nearest leaf            & .07102 & .5783 & .14635 & .1754\\
+Ancestor shrinkage      & .06090 & .5799 & .11151 & .1712\\
+Distance kernel ridge   & .05516 & .5875 & .10051 & .2037\\
+Permuted Gaussian       & .06587 & .5485 & .11272 & .1632\\
+Gaussian                & .05625 & .5859 & .10383 & .2048\\
+Binary BP               & ---    & ---   & .10484 & .2009\\
+Calibrated blend        & ---    & ---   & .10405 & .2030\\
+Boosting with probes    & .03864 & .6630 & .09092 & .2883\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Permuting selected leaf locations while keeping scores fixed impaired
+Gaussian reward prediction (Table~\ref{ag:web}). The ancestor control
+shrinks the average of probes sharing the deepest common ancestor with
+the target toward the training mean. Kernel ridge uses a calibration
+grid of four edge correlations and four ridge penalties.
+In units of $10^{-3}$,
+the gain from correct placement was $9.62\ [3.44,15.80]$ for reward and
+$8.89\ [-1.96,19.75]$ for the event. A depth-five histogram gradient
+booster used geometry, distances, ancestor depths and probe summaries,
+with 20 or 80 iterations selected on calibration trees. Gaussian gains
+against this comparator were $-17.61\ [-25.48,-9.74]$ and
+$-12.91\ [-31.41,5.59]$, respectively. Even geometry alone ranked
+candidates well. The distinction between imputation and selection matters
+because a common shift in all candidate scores can reduce squared error
+while leaving their ordering unchanged.
+
+% crown-shopmodel.csv, means of model_gap_clipped, actual_cross, actual_energy.
+Let $g$ denote the clipped forecast and $h=b-g$. Under the fitted law the
+expected gain of binary BP over $g$ is $E[h^2]$ by conditional expectation.
+Across test geometries this prediction was $0.001009$. Under the observed
+outcomes the corresponding identity is
+\[
+  \widehat L(g)-\widehat L(b)
+  =2\underbrace{\widehat E[(Y-g)h]}_{C}
+   -\underbrace{\widehat E[h^2]}_{H}.
+\]
+We found $C=0.0000147$ and $H=0.001037$. The correction had the predicted
+scale but scarcely aligned with the residual. Binary BP improved on 23
+of 88 trees. Its gain was $-1.01\ [-3.55,1.53]$ in thousandths.
+Using $g+\alpha h$ with $\alpha=C_{\rm cal}/H_{\rm cal}$ clipped to
+$[0,1]$ gave $\alpha=0.475$ and gain $-0.22\ [-1.40,0.96]$. These
+complete the six WebShop contrasts. In an overlapping sample requiring
+only four leaves, two probes and two targets, the 151 test trees gave
+Gaussian and boosted reward losses of .06475 and .05245. Their Brier
+scores were .14395 and .14691. The binary ordering therefore depends on
+the evaluation setting.
+
+\subsection{Two meanings of a star}
+\label{ag:stars}
+
+% OASST1 fdf72ae0827c1cda404aff25b6603abec9e3399b.
+% PRM800K 7ecc794703b2877f63226f2477a49b34f9b25163, phase one.
+% Split overlap from crown-agent.csv. Forecasts and dependence from crown-starmodel.csv.
+In OASST1 \citep{agKopf}, we selected three quality-rated direct replies
+by a fixed hash of message identifiers and predicted the rated root.
+We thresholded all four quality scores at .75. There were 8,222 eligible
+training and 425 validation trees with disjoint tree identifiers.
+The star assumes independent replies with a common success probability
+given the root bit. We estimated each rate from pooled replies with one
+pseudocount per outcome. Averaging empirical sibling covariances equally over
+the three pairs and two root states gave .0218 on training trees, whereas
+the model implies zero. Coarse root ratings may leave shared context
+unobserved. We did not stratify by language.
+
+In PRM800K \citep{agLightman}, we retained the first eligible phase-one
+solution per whitespace-normalized problem and its earliest fully rated
+seven-way branch. This gave 736 training and 78 test problems without
+exact normalized overlap. A nonnegative rating counted as success.
+We averaged exactly over all subsets of $m$ disclosed alternatives and
+all remaining targets, excluding choice and later steps from prediction.
+Here the star fits two latent success rates by smoothed expectation
+maximization. Both archives compare the exact star posterior with its
+moment-matched affine predictor and with estimators fitted directly to
+the count.
+
+For $d$ alternatives with $s$ successes, let $H_{sk}$ be the probability
+of $k$ successes in $m$ uniform draws without replacement. With training
+histogram $n_s$, the finite-population forecast is
+\[
+ q(k)=
+ \frac{\sum_{s=0}^d (n_s+1/2)H_{sk}(s-k)}
+ {(d-m)\sum_{s=0}^d(n_s+1/2)H_{sk}}.
+\]
+This formula needs no independence assumption for the random split.
+It also explains why the direct cell estimate is a strong control.
+Without smoothing the two estimates coincide in occupied cells.
+Uniform pseudocounts over totals are equivalent to drawing a success
+rate uniformly on $[0,1]$ and then drawing $d$ independent bits given
+that rate. Integrating the binomial likelihood makes $k$ uniform and
+gives posterior mean $(k+1)/(m+2)$. Thus the formula adds weight
+$(d+1)/(2(m+1))$ per cell toward this mean. The direct smoother adds
+unit weight toward $1/2$. At $d=7,m=3$ the weights coincide exactly.
+The finite law allows negative pair covariance, but training covariance
+was positive (.0845), removing one motivation for that flexibility.
+
+% crown-star.csv, m=3, n=8222 and 736. Multiply paired differences of
+% the aligned risk vectors by 1000. Use F=5 and 6 and df=424 and 77.
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Three disclosed ratings, full training sets. Brier scores and
+gains in thousandths. Gains compare the indicated reference with the row
+method. The OASST1 family contains five contrasts and the PRM800K family
+six. The PRM800K prior is descriptive.}
+\label{ag:star}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{OASST1}&\multicolumn{2}{c}{PRM800K}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & Brier & Gain [interval] & Brier & Gain [interval]\\
+\midrule
+Prior    &238.14& $4.24\,[-3.47,11.96]$ &235.40& ---\\
+Star     &233.89& reference               &149.56& $.86\,[-6.45,8.18]$\\
+Gaussian &233.91& $.01\,[-.17,.20]$      &149.46& $.77\,[-2.86,4.39]$\\
+Affine   &234.03& $.13\,[-1.05,1.32]$    &148.52& $-.18\,[-3.20,2.84]$\\
+Logistic &234.01& $.11\,[-1.04,1.26]$    &148.18& $-.51\,[-1.88,.86]$\\
+Cell     &234.17& $.28\,[-1.45,2.00]$    &148.74& $.04\,[-.11,.20]$\\
+Beta-binomial & --- & ---                 &148.52& $-.18\,[-3.20,2.84]$\\
+Finite   & --- & ---                      &148.70& reference\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No full-sample contrast in Table~\ref{ag:star} separates the reference
+from its comparator. For training sizes of 64 and 256 we averaged each
+test unit's losses over 32 training draws before forming intervals,
+keeping separate families per size and archive. OASST1 star gains over
+the cell estimate were $7.16\ [5.60,8.72]$ and $1.25\ [.02,2.47]$
+in thousandths. Gains over regularized logistic regression were
+$-.43\ [-1.65,.78]$ and $-.28\ [-1.48,.93]$. Pooling helps against a
+flexible cell estimate here, with similar performance available from
+simple regression. On PRM800K the finite predictor's absolute mean bias
+was .0229 against .0279 for the Gaussian fit. Dropping the first
+alternative gave respective losses .14418 and .14434. Counting only
+positive ratings gave .16544 and .16573. These sensitivity checks share
+the same problems.
+
+\subsection{Costs and scope}
+\label{ag:cost}
+
+% crown-shoptime.csv, main/unit/budget=4. crown-starcost.csv, m=3.
+With four binary probes, the Gaussian weights occupied 128 bytes per
+WebShop mask and the binary posterior table occupied 512. Median
+batched readout times per mask were .059, .043 and 5.76 microseconds
+for Gaussian, binary and boosted prediction, respectively. Setup took
+.011, .480 and .448 seconds for different workloads. Gaussian weights
+covered all splits, binary tables covered calibration and test masks,
+and boosting included both candidate fits. The binary model's shared
+moment fit took another .011 seconds. The timings exclude shared
+input and geometry processing (11.89 seconds), mask generation, feature
+construction and final clipping. Enumeration grows exponentially with
+the probe count.
+
+Every three-report count rule requires two bits to send the count and
+32 bytes for four double-precision predictions. A common array lookup
+took 1.33--1.36 nanoseconds per entry in batches of 2,048. This measures
+throughput after acquiring three ratings. Neither compression nor lookup
+removes their acquisition cost. Across these archives the strongest
+evidence concerns predictive information in observed geometry and the
+cost of estimating sparse cells. Online search quality, comparisons with
+text-aware reward models and savings in new rollouts remain open.

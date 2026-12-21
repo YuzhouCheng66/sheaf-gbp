@@ -1,5 +1,7 @@
 # Sheaf GBP 实验导览
 
+**[论文、PDF、LaTeX 与实验对照表](../papers/README.zh-CN.md)** · [可筛选目录](../papers/catalog.csv)
+
 **[GBP 与 Sheaf GBP 八组主线实验](MAINLINE.zh-CN.md)** · [English](MAINLINE.md) · [离线核验](check_mainline.py)
 
 下文保留前期相对评分、选择性核验和检索研究。

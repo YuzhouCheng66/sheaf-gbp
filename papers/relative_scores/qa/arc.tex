@@ -1,0 +1,86 @@
+\section{Comparing answer candidates with frozen language models}\label{sec:arc}
+
+\subsection{Questions, measurements and costs}
+
+\paragraph{Protocol.}
+On ARC \citep{atlasARC} keep questions with four choices and a key
+among them. We used the 295 qualifying ARC-Challenge validation items
+for calibration, all 1,165 qualifying test items for the main comparison
+and 800 seeded ARC-Easy test examples for transfer. The same randomly
+permuted candidate identifiers are used by all protocols on an item.
+Each prompt contains the question and only the specified options,
+assigned consecutive letters from A. A prompt can omit the correct
+answer. A judge is asked to choose the best displayed alternative.
+We run the frozen Qwen2.5-0.5B-Instruct checkpoint \citep{atlasQwen}
+with its chat template and take the next-token logits of the displayed
+letters in float32. The inference program reads no keys. We perform no
+free-text generation or model fitting. The model could have encountered
+these public datasets during pretraining.
+
+Each item has 24 logical prompts. We query all twelve ordered pairs,
+the four omit-one triples in cyclic order, the same four triples in
+independently shuffled orders and all four cyclic rotations of the
+full list. Duplicate prompts within an item share a cached answer.
+The complete suite is charged separately from the calls an individual
+protocol needs. A four-call cyclic comparison uses adjacent pairs on
+the permuted ring. We score both global reversals separately and
+average their correctness within an item. Each alternative orientation
+is evaluated on its own prompts. Averaging eight logits from both
+directions before deciding is a distinct eight-call protocol.
+
+\paragraph{Packet accounting.}
+A list of size $r$ returns $r-1$ contrasts relative to its last logit.
+We either send float32 or round to a symmetric $b$-bit grid with
+$2^b-1$ values including zero. The bounds are the 99th percentiles of
+absolute calibration contrasts pooled by width. We saturate before
+packing, decode and reconstruct a lift with last entry zero. The
+calibration and schedule are shared in advance. Model input tokens,
+logical calls, packed bits and bytes with independent packet padding
+have different costs. We exclude transport of questions, candidate
+texts and headers. A central judge already holding the logits needs
+no transmission. If only one winner is wanted from a single complete
+list, a two-bit index suffices. The full-list score baseline carries
+more information than that index.
+
+\paragraph{Decision rules.}
+For each canonical ring edge, let $s_e=1$ when the displayed order is
+canonical and $-1$ otherwise. After multiplying the received margin by
+$s_e$, we have the working model $d=Bx+s b+e$ with $B$ the consistently
+directed ring. Ordinary LS uses $B^\dagger d$. Joint LS uses
+\[
+ \widehat b=\frac{\sum_e d_e}{\sum_e s_e},\qquad
+ \widehat x=B^\dagger(d-s\widehat b)
+\]
+when the denominator is nonzero. This follows by telescoping and the
+rank of $B$. All six orientations with two reversed edges are singular
+for the joint fit. The two directed schedules satisfy $B^\top s=0$,
+so joint and ordinary estimates coincide there. The estimate of $b$
+uses the single period. No degree of freedom is left for detecting a
+corrupted observation. In an additional control we estimate a fixed
+$b$ from the mean displayed margin over all ordered validation pairs.
+Voting uses the winner on each displayed pair. Centered averaging
+ranks by $B^\top d$. We resolve exact final ties by the lowest
+permuted label ID.
+
+For larger lists we compare centered LS, raw per-label centered means,
+ordinary Gaussian elimination with one free intercept per list,
+voting, within-list conditional probabilities averaged on their
+supports, CTMC and conditional KL. The latter uses a two-percent
+uniform mixture for numerical stability and a common unit temperature.
+For log loss we separately calibrate a nonnegative inverse temperature
+on validation outputs in $[0,40]$ without changing the accuracy rule.
+For clean fixed-width experiments, supplementary tables give
+calibration and per-rule scores. We never fit a new temperature to
+damaged test data.
+
+\paragraph{Estimand.}
+The prespecified primary comparison is eight-bit directed versus
+alternating ordinary LS on Challenge. All variants of one item are
+averaged before uncertainty calculation. We sample exact question-text
+clusters with replacement 5,000 times, keeping every item of a sampled
+cluster and using the same resamples across methods. Intervals are
+paired pointwise percentile intervals conditional on this checkpoint,
+prompt set and choice permutation. They exclude pretraining, design
+and model selection variation. The secondary tables are descriptive.
+
+\input{qa/results}

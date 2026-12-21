@@ -1,0 +1,202 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ardoin et~al.(2026)Ardoin, Einsele, Bregu, and
+  Wunder]{generalAggregate}
+Thibaud Ardoin, Semira Einsele, Evis Bregu, and Gerhard Wunder.
+\newblock Prompt compression via activation aggregation.
+\newblock arXiv:2607.08399, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.08399}.
+
+\bibitem[Asgharivaskasi and Atanasov(2023)]{generalMap}
+Arash Asgharivaskasi and Nikolay Atanasov.
+\newblock Distributed optimization with consensus constraint for multi-robot
+  semantic octree mapping.
+\newblock In \emph{Workshop on Collaborative Perception and Learning at IEEE
+  ICRA}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2402.08867}.
+
+\bibitem[Du et~al.(2026)Du, Wang, Bai, Cao, Zhu, Cheng, Zheng, Chen, and
+  Ying]{generalInterlat}
+Zhuoyun Du, Runze Wang, Huiyu Bai, Zouying Cao, Xiaoyong Zhu, Yu~Cheng,
+  Bo~Zheng, Wei Chen, and Haochao Ying.
+\newblock Enabling agents to communicate entirely in latent space.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics}, pages 27106--27129, 2026.
+\newblock \doi{10.18653/v1/2026.acl-long.1248}.
+\newblock URL \url{https://aclanthology.org/2026.acl-long.1248/}.
+
+\bibitem[Duin(1998)]{priorMfeat}
+Robert Duin.
+\newblock Multiple features.
+\newblock {UCI} Machine Learning Repository, 1998.
+\newblock URL \url{https://doi.org/10.24432/C5HC70}.
+\newblock Dataset, {CC BY} 4.0.
+
+\bibitem[Franchi et~al.(2019)Franchi, Petitti, and Rizzo]{generalTransport}
+Antonio Franchi, Antonio Petitti, and Alessandro Rizzo.
+\newblock Distributed estimation of state and parameters in multiagent
+  cooperative load manipulation.
+\newblock \emph{IEEE Transactions on Control of Network Systems}, 6\penalty0
+  (2):\penalty0 690--701, 2019.
+\newblock \doi{10.1109/TCNS.2018.2873153}.
+\newblock URL \url{https://doi.org/10.1109/TCNS.2018.2873153}.
+
+\bibitem[Ghandeharioun et~al.(2024)Ghandeharioun, Caciularu, Pearce, Dixon, and
+  Geva]{generalPatch}
+Asma Ghandeharioun, Avi Caciularu, Adam Pearce, Lucas Dixon, and Mor Geva.
+\newblock Patchscopes: A unifying framework for inspecting hidden
+  representations of language models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pages 15466--15490, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/ghandeharioun24a.html}.
+
+\bibitem[Goela and Gastpar(2012)]{generalGoela}
+Naveen Goela and Michael Gastpar.
+\newblock Reduced-dimension linear transform coding of correlated signals in
+  networks.
+\newblock \emph{IEEE Transactions on Signal Processing}, 60\penalty0
+  (6):\penalty0 3174--3187, 2012.
+\newblock \doi{10.1109/TSP.2012.2188716}.
+\newblock URL \url{https://arxiv.org/abs/1202.6299}.
+
+\bibitem[Hansen and Ghrist(2019)]{generalSheaf}
+Jakob Hansen and Robert Ghrist.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 3:\penalty0
+  315--358, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+\newblock URL \url{https://arxiv.org/abs/1808.01513}.
+
+\bibitem[Larsson and Maity(2025)]{generalAdaptive}
+Daniel~T. Larsson and Dipankar Maity.
+\newblock Communication-aware hierarchical map compression of time-varying
+  environments for mobile robots.
+\newblock arXiv:2504.10751, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.10751}.
+
+\bibitem[Lin et~al.(2026)Lin, Liu, Yu, and Zhao]{generalLatComm}
+Huawei Lin, Jinting Liu, Tan Yu, and Weijie Zhao.
+\newblock {LatComm}: Reusable context compression for latent communication
+  between large language models.
+\newblock arXiv:2610.26840, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.26840}.
+
+\bibitem[Loeliger et~al.(2007)Loeliger, Dauwels, Hu, Korl, Ping, and
+  Kschischang]{generalFactor}
+Hans-Andrea Loeliger, Justin Dauwels, Junli Hu, Sascha Korl, Li~Ping, and
+  Frank~R. Kschischang.
+\newblock The factor graph approach to model-based signal processing.
+\newblock \emph{Proceedings of the IEEE}, 95\penalty0 (6):\penalty0 1295--1322,
+  2007.
+\newblock \doi{10.1109/JPROC.2007.896497}.
+\newblock URL
+  \url{https://people.ee.ethz.ch/~loeliger/localpapers/FactorGraphsProcIEEE2007.pdf}.
+
+\bibitem[Mihaylov et~al.(2018)Mihaylov, Clark, Khot, and Sabharwal]{generalOB}
+Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal.
+\newblock Can a suit of armor conduct electricity? a new dataset for open book
+  question answering.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}, pages 2381--2391, 2018.
+\newblock \doi{10.18653/v1/D18-1260}.
+\newblock URL \url{https://aclanthology.org/D18-1260/}.
+
+\bibitem[Mostaani et~al.(2023)Mostaani, Vu, Chatzinotas, and
+  Ottersten]{generalControl}
+Arsham Mostaani, Thang~X. Vu, Symeon Chatzinotas, and Bjorn Ottersten.
+\newblock Task-effective compression of observations for the centralized
+  control of a multi-agent system over bit-budgeted channels.
+\newblock arXiv:2301.01628, 2023.
+\newblock URL \url{https://arxiv.org/abs/2301.01628}.
+
+\bibitem[Mukherjee and Zhu(2011)]{priorRRR}
+Ashin Mukherjee and Ji~Zhu.
+\newblock Reduced rank ridge regression and its kernel extensions.
+\newblock \emph{Statistical Analysis and Data Mining}, 4\penalty0 (6):\penalty0
+  612--622, 2011.
+\newblock \doi{10.1002/sam.10138}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3444519/}.
+
+\bibitem[Orlitsky and Roche(2001)]{generalCompute}
+Alon Orlitsky and James~R. Roche.
+\newblock Coding for computing.
+\newblock \emph{IEEE Transactions on Information Theory}, 47\penalty0
+  (3):\penalty0 903--917, 2001.
+\newblock \doi{10.1109/18.915643}.
+\newblock URL \url{https://doi.org/10.1109/18.915643}.
+
+\bibitem[Patwardhan and Davison(2024)]{generalPat}
+Aalok Patwardhan and Andrew~J. Davison.
+\newblock A distributed multi-robot framework for exploration, information
+  acquisition and consensus.
+\newblock In \emph{IEEE International Conference on Robotics and Automation},
+  pages 12062--12068, 2024.
+\newblock \doi{10.1109/ICRA57147.2024.10610185}.
+\newblock URL \url{https://arxiv.org/abs/2310.01930}.
+
+\bibitem[{Qwen Team}(2024)]{generalQwen}
+{Qwen Team}.
+\newblock {Qwen2.5} technical report.
+\newblock arXiv:2412.15115, 2024.
+\newblock URL \url{https://arxiv.org/abs/2412.15115}.
+
+\bibitem[Ribeiro et~al.(2006)Ribeiro, Giannakis, and Roumeliotis]{generalInnov}
+Alejandro Ribeiro, Georgios~B. Giannakis, and Stergios~I. Roumeliotis.
+\newblock {SOI-KF}: Distributed {Kalman} filtering with low-cost communications
+  using the sign of innovations.
+\newblock \emph{IEEE Transactions on Signal Processing}, 54\penalty0
+  (12):\penalty0 4782--4795, 2006.
+\newblock \doi{10.1109/TSP.2006.882059}.
+\newblock URL
+  \url{https://www-users.cse.umn.edu/~stergios/papers/TSP06-SOI-KF.pdf}.
+
+\bibitem[Shao et~al.(2023)Shao, Mao, and Zhang]{generalTask}
+Jiawei Shao, Yuyi Mao, and Jun Zhang.
+\newblock Task-oriented communication for multidevice cooperative edge
+  inference.
+\newblock \emph{IEEE Transactions on Wireless Communications}, 22\penalty0
+  (1):\penalty0 73--87, 2023.
+\newblock \doi{10.1109/TWC.2022.3191118}.
+\newblock URL \url{https://arxiv.org/abs/2109.00172}.
+
+\bibitem[Shi et~al.(2024)Shi, Han, Lewis, Tsvetkov, Zettlemoyer, and
+  Yih]{generalCAD}
+Weijia Shi, Xiaochuang Han, Mike Lewis, Yulia Tsvetkov, Luke Zettlemoyer, and
+  Wen-tau Yih.
+\newblock Trusting your evidence: Hallucinate less with context-aware decoding.
+\newblock In \emph{Proceedings of NAACL-HLT, Volume 2: Short Papers}, pages
+  783--791, 2024.
+\newblock \doi{10.18653/v1/2024.naacl-short.69}.
+\newblock URL \url{https://aclanthology.org/2024.naacl-short.69/}.
+
+\bibitem[Tao et~al.(2026)Tao, Wang, Liu, and Xu]{generalBench}
+Yicheng Tao, Yitian Wang, Haotian Liu, and Hongteng Xu.
+\newblock {LatentCommBench}: Benchmarking and diagnosing latent communication
+  in multi-agent {LLM} systems.
+\newblock arXiv:2612.03355, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.03355}.
+
+\bibitem[Verginis et~al.(2023)Verginis, Zelazo, and Dimarogonas]{generalWrench}
+Christos~K. Verginis, Daniel Zelazo, and Dimos~V. Dimarogonas.
+\newblock Cooperative manipulation via internal force regulation: A rigidity
+  theory perspective.
+\newblock \emph{IEEE Transactions on Control of Network Systems}, 10\penalty0
+  (3):\penalty0 1222--1233, 2023.
+\newblock \doi{10.1109/TCNS.2022.3181724}.
+\newblock URL \url{https://arxiv.org/abs/1911.01297}.
+
+\bibitem[Welbl et~al.(2017)Welbl, Liu, and Gardner]{generalSciQ}
+Johannes Welbl, Nelson~F. Liu, and Matt Gardner.
+\newblock Crowdsourcing multiple choice science questions.
+\newblock In \emph{Proceedings of the 3rd Workshop on Noisy User-generated
+  Text}, pages 94--106, 2017.
+\newblock \doi{10.18653/v1/W17-4413}.
+\newblock URL \url{https://aclanthology.org/W17-4413/}.
+
+\end{thebibliography}

@@ -1,0 +1,68 @@
+\section{Implementation and checks}\label{app:field-audit}
+\paragraph{Design history.}
+The archived plans describe the sequence of interventions. The
+calendar split and the HotpotQA protocol were specified before pilot
+model results. The science plan was fixed while pilot jobs were
+running, before the internal evaluation. The bounded-innovation
+extension followed inspection of QASC development. The mixture
+and serving analyses are separate diagnostics. None of these are
+externally registered experiments. The four-way benchmark is a
+replication on previously examined data, and both scale panels
+reuse all evaluation cases.
+
+\paragraph{Numerical environment.}
+Inference uses PyTorch 2.1.2 and Transformers 4.48.3 with local
+checkpoints. The smaller-model primary panel uses float32.
+Calendar and QASC use CPUs. The other two evaluations use a single
+L40S per runner with TF32 disabled. Scale replication uses bfloat16
+on L40S. Constrained actions project the last hidden state onto
+the allowed rows of the output matrix in float32. The right padding
+follows the scored position in causal attention. Free responses
+use left padding and greedy autoregressive generation. Template
+strings, dataset revisions, role mappings, weight hashes, payload
+rules and unrounded numerical summaries accompany the code.
+
+\paragraph{Scope.}
+The primary plan concerns equality of choices and the change in
+logical tokens within each task, not superiority over every policy.
+The independent checkers replay recorded decisions, including
+full Gaussian controls, numerical ties and communication counts.
+They cannot establish that a model did not memorize publicly
+available material. The same checkpoints appear in several roles,
+and the same retrieved text may be quoted twice. No independence
+of expert errors or security of a deployed communications network
+is inferred from these experiments. The fault masks assume correct
+attribution of each message and a known communication graph.
+
+\paragraph{Independent checking and model replay.}
+The science checker compares the full solution from a grounded
+normal matrix with a second fit retaining explicit offsets. It
+checks each selected winner and the logged decisions on 52,000
+sender--scenario cases, including repeated nominal worlds.
+The two-directory checker reconstructs its Gaussian maps by
+elimination with rational coefficients and checks vertices at
+observed histories. Calendar trajectories are replayed from the
+initial calendars and every committed action. Only new evidence
+selection uses the additional 640 questions.
+
+For all eight evaluation blocks we also replayed the generators
+using the original staged inputs and the pinned tokenizer. This
+checks the rendered prompt keys and unpadded lengths. Constrained
+calls emit one token. The free-response trace retains the output
+length charged by the engine and the decoded text after removal
+of special tokens and trimming. We check the recorded length
+against decoding limits. Re-encoding the visible text cannot
+independently verify the precise count including a terminal token.
+The offline release checks decisions and per-item aggregates from
+saved data. Recomputing the answer metrics from the original keys
+or repeating the tokenizer audit requires staging the cited data.
+The reproduction guide distinguishes these steps from new model
+inference.
+
+\paragraph{Replication units.}
+The QASC evaluation has 774 normalized question groups, OpenBookQA
+498. The evidence-routing study has 640, with 512 bridge and 128
+comparison examples. A game, rather than a meeting, is the unit of
+the scheduling comparison. The individual model sizes, option
+permutations, prompts and hardware runs are fixed. We report no
+multiple-comparison-adjusted discovery claim across protocols.

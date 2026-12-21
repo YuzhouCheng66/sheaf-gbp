@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \x/\t in {0/1,2.65/2,5.3/3}{
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (a) at (.27,1.23);\coordinate (b) at (1.72,1.23);
+ \coordinate (c) at (1.72,0);\coordinate (d) at (.27,0);
+ \ifnum\t=1 \draw[ink,line width=1.25pt] (a)--(b) (d)--(c);\fi
+ \ifnum\t=2 \draw[lake,line width=1.25pt] (a)--(c) (b)--(d);\fi
+ \ifnum\t=3 \draw[clay,line width=1.25pt] (a)--(d) (b)--(c);\fi
+ \foreach \i/\z in {a/1,b/2,c/3,d/4}{
+  \node[circle,fill=white,draw=ink,inner sep=0pt,minimum size=4.6mm,text=ink] at (\i) {\z};
+ }
+ \node[anchor=north] at (1,-.32) {\ifnum\t=1 $12\mid34$\fi\ifnum\t=2 $13\mid24$\fi\ifnum\t=3 $14\mid23$\fi};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Three ways to pair four models. Choose a matching, then sample one of its two edges uniformly. Each model is queried with probability $1/2$ under \emph{any} distribution over these matchings. Adaptation changes which reports arrive together.}
+\label{fig:match}
+\end{figure}

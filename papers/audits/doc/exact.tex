@@ -1,0 +1,148 @@
+\section{Sharp costs for adaptive recovery}
+\label{sec:exact}
+
+Write $M=\lceil(t+1)K/r\rceil$. The central question is whether one can
+start with $M$ packets, without a universal reference item, and still
+resolve every possible ambiguity with just $t$ pairs. For example,
+with 25 items, five per packet and two faults, fixed recovery requires
+at least 25 packets and 125 item evaluations. We will use 15 initial
+packets and at most two pairs, for 17 packets and 79 evaluations.
+
+\begin{theorem}[Joint converse]\label{thm:converse}
+For $K\ge r\ge2$ and $t\ge1$, every protocol guaranteed to recover
+the full score or even just the unique winner has an execution with
+at least $M+t$ calls and $(t+1)K+2t$ item evaluations. Every clean
+execution with distinct scores already requires at least $M$ calls.
+\end{theorem}
+\begin{proof}
+Use a fixed strictly ordered vector $x$. While all replies are honest,
+an item seen at most $t$ times could be changed arbitrarily, including
+to change the winner. The original transcript can be obtained by
+declaring the packets involving that item faulty. The algorithm cannot
+stop before all items have reached multiplicity $t+1$. Let $h$ be
+the first call achieving this on the clean path. The choice of this
+call is determined before receiving its answer. Some $u$ has appeared
+exactly $t$ times before this call and belongs to it. Replace $x_u$
+alone to get a different unique winner, giving $x'$. Starting with
+call $h$ answer according to $x'$. Through call $h+t-1$ the transcript
+is valid both for $x$ (at most $t$ deviations at the end) and for $x'$
+(at most $t$ earlier deviations). The two answers differ, so another
+query is required. The first $h$ calls already cost at least $M$
+packets and $(t+1)K$ items. The next $t$ cost at least two items each.
+The same argument works for a required top set of any fixed size
+strictly between zero and $K$, by moving $u$ across its boundary.
+\end{proof}
+
+\paragraph{What makes the lower bound attainable?}
+Call an explanation feasible when at most $t$ first-round packets
+disagree with its restrictions. The following conditions keep the
+directions of ambiguity under control even when the set of explanations
+is large. An intersection graph here has \emph{packets} as vertices.
+
+\begin{lemma}[A single unresolved item]\label{lem:list}
+Suppose $K\ge4$, each item occurs in at least $t+1$ initial packets,
+each pair occurs together in at most one packet, and after any
+$\le2t$ packet deletions the remaining nonempty family has connected
+intersection graph. All feasible explanations coincide away from a
+single common item, up to translation. If they are distinct, $t$ new
+two-item calls suffice in one parallel round.
+\end{lemma}
+\begin{proof}
+Take two explanations and delete the union of the packets they fail to
+explain. On each remaining packet their difference is constant.
+Intersections force these constants to agree. Two uncovered items
+would require at least $2(t+1)-1$ deletions, since their incidence
+sets overlap at most once. So the explanations can differ, modulo
+constants, in at most one entry.
+
+Fix one explanation as a base. If two others differed from it on
+distinct items $i,j$, their difference would have the form
+$c e_i-d e_j$ with $cd\ne0$, modulo constants. It cannot be supported
+on a single item $k$ modulo constants. An item outside $\{i,j,k\}$
+fixes the additive constant to zero. Thus every possible discrepancy
+has the same location $u$. There can be more than two values at $u$.
+
+Fix a representative $z$ for the common entries away from $u$. Each
+initial packet $S$ containing $u$ gives a vote $y_S(u)-y_S(v)+z_v$
+for any $v\in S\setminus\{u\}$. Take $t+1$ such votes and $t$ fresh
+pair votes with any other item as reference. At most $t$ of these
+$2t+1$ votes can be wrong. If only a decision is required, we may
+return early whenever all feasible candidates make that decision.
+\end{proof}
+
+\begin{theorem}[Square designs]\label{thm:square}
+Let $q\ge3$ be a prime power, $K=q^2$, $r=q$ and $1\le t\le q$.
+In at most two rounds one can simultaneously attain the optimal adaptive costs
+\[
+ \boxed{\quad m+t=(t+1)q+t\ \text{ calls},\qquad
+ (t+1)q^2+2t\ \text{ item evaluations}.\quad}
+\]
+The result holds for full recovery and each decision in
+Theorem~\ref{thm:converse}. Decoding takes $O((t+1)^2K)$ operations
+given incidence tables. For $2t\le q$ the optimal fixed costs are
+$(2t+1)q$ calls and $(2t+1)q^2$ items.
+\end{theorem}
+\begin{proof}
+Index the items by $\mathbb F_q^2$. Choose $t+1$ distinct directions
+from the lines $y=ax+b$ and $x=b$. Within each direction the $q$
+lines are disjoint and cover the items. Lines of different directions
+meet exactly once. After $2t$ deletions at least two directions
+remain, since eliminating $t$ directions costs $tq>2t$. All surviving
+lines form a connected intersection graph, even if an item is now
+uncovered. Apply Lemma~\ref{lem:list} and the converse.
+For $2t+1$ directions no item can be uncovered, and at least two
+directions survive. This attains the fixed bounds of Section~\ref{sec:model}.
+
+For efficient decoding, each feasible world has a whole direction
+of consistent reports. Try every direction. Choose a reference line
+$R$ in that direction. To align a parallel line $L$ to $R$, every
+transverse line $P$ gives a proposed shift
+\[
+  y_R(b)-y_P(b)+y_P(a)-y_L(a),\qquad
+  a=L\cap P,\quad b=R\cap P .
+\]
+When the direction is consistent more than half of the $tq$
+proposals give the correct shift, since at most $t$ transverse
+packets disagree. Select a strict majority when it exists, assemble
+all lines, then test the result on all $m$ initial packets. Keep
+precisely the candidates with at most $t$ disagreements. This list
+contains every feasible explanation and at most $t+1$ distinct ones.
+For each trial direction, alignment and verification cost $O(mq)$
+using linear-time majority selection. Locating the disputed entry
+and comparing the candidates to the extra replies fits in the same
+bound. With $2t+1$ directions the same procedure gives a unique
+explanation without further queries.
+\end{proof}
+
+\paragraph{Two different roles of overlap.}
+For one fault a useful variant has an item for each edge of a simple
+3-vertex-connected graph, and a packet for each vertex containing its
+incident edges. Its packet graph is the original graph. The lemma
+applies with $t=1$. For the ten documents of HotpotQA we use the
+five stars of the complete graph on five vertices. The costs are five
+or six calls and 20 or 22 item evaluations. One can enumerate the
+five single deletions and solve by propagation or by~\eqref{eq:fit}.
+For one arbitrary fault, an inconsistent transcript can have two
+distinct explanations only when, up to offset, the faulty packet
+looks like changing one item. A general bad vector can be easier to
+correct than a single altered coordinate.
+
+\paragraph{Effect, work and rounds.}
+In the square case the first stage has distance exactly $t+1$,
+as witnessed by a one-item change. A fixed fit of those observations,
+however robust, cannot have the same worst-case accuracy as the
+interactive protocol. Even with additional fixed measurements no
+one-round method using fewer than $(2t+1)q$ packets can give the
+universal guarantee. Conversely a static code meeting the bound can
+batch all work. At prices $c$ per packet, $b$ per item and $d$ per
+round, the worst-case two-round scheme is cheaper than that static
+code exactly when
+\[
+ d<t\{(q-1)c+(q^2-2)b\}.
+\]
+This accounting assumes additive work and a barrier charge. A
+parallel accelerator need not obey this model. At the optimal
+packet budget the converse path also costs at least $(t+1)K-M+t$
+scalar contrasts if every packet transmits $|S|-1$ scalars. The
+square design meets that bound. We make no claim of optimal payload
+under arbitrary compression or with an unbounded packet budget.

@@ -1,0 +1,115 @@
+\section{What is a ranking worth?}
+\label{sec:value}
+A policy can spend its entire risk budget by occasionally skipping
+everything and otherwise querying everything. Raw savings then count
+work avoided on unusable batches. We also measure
+\[
+ V=\mathbb E[c(U)\mathbf1\{Y<q\}],\qquad q=B+1 .
+\]
+This decision criterion values a breach at zero savings. It is suitable,
+for example, for retrospective accounting with a full rebate on breach.
+The router does not observe $Y$ for free. We report actual calls and
+elapsed time separately. If a failure has penalty $D$ beyond the rebate,
+subtract up to $\alpha D$ from our lower guarantees.
+
+For this section put a law on the expert vector conditional on fixed side
+information. The router seed is independent of the vector given this information. The law describes performance. Requirement~\eqref{eq:acContract}
+still applies to every vector, including ones of probability zero.
+Suppose for each $i$, conditional on any realization of $E_{-i}$ of
+positive probability, every item in $\mathcal L_i$ disagrees with $E_i$
+with probability at least $\ell_i$, and one designated item $L_i^0$
+disagrees with probability at most $u_i$. We consider finite alphabets and
+$0\le\ell_i\le u_i\le1$. The bounds may be loose under dependence.
+Introduce the fractional knapsack
+\[
+ F_v(q)=\max\left\{\sum_i c_i x_i:\ 0\le x_i\le 1,\quad\sum_i v_i x_i\le q\right\}.
+\]
+The costs are expert costs avoided. Any extra local work must still be paid.
+
+\begin{theorem}[Rank information suffices for a finite guarantee]\label{thm:value}
+Every adaptive router has $V\le F_\ell(q)$, even without a risk constraint.
+Take the designated predictions in order of increasing $u_i/c_i$ and
+resolve ties by index. For an integer $K\ge 1$ query with constant probability $t\in(0,1)$ until the $K$th observed
+disagreement, then query the rest. Put
+\[
+ \delta=\Pr\{\mathrm{Bin}(q-1+K,t)<K\},\qquad
+ a(t,K)=\frac{1-t}{tq}\mathbb E\min\{\mathrm{Pois}(tq),K\}.
+\]
+The rule is valid when $\delta\le\alpha$, and
+\begin{equation}\label{eq:price}
+ \mathbb E c(U)\ge a(t,K)F_u(q),\qquad
+ V\ge [a(t,K)-\delta]_+ F_u(q).
+\end{equation}
+If $u_i\le \kappa\ell_i$ for all $i$ with $\kappa\ge1$, then
+$F_u(q)\ge F_\ell(q)/\kappa$.
+\end{theorem}
+\begin{proof}
+Condition on the entire seed and terminal query transcript. Every vector
+consistent with the paid answers would produce this transcript by induction.
+Consequently the remaining answers have their original law conditioned on
+the observed answers. The menu decisions are fixed.
+Expose the remaining answers sequentially. The conditional chance of each
+mismatch is at least $\ell_i$ by averaging over the other unexposed answers.
+Using independent uniforms for these successive draws couples $Y$ above
+$S=\sum_{i\in U}Z_i$, with independent $Z_i\sim\mathrm{Bern}(\ell_i)$.
+With $\lambda=\sum_{i\in U}\ell_i$,
+\[
+ \lambda\Pr(S<q)\le\sum_{i\in U}\ell_i\Pr(S-Z_i<q)
+  =\mathbb E[S\mathbf1\{S\le q\}]\le q .
+\]
+Thus $x_i=\Pr(i\in U,Y<q)$ is feasible for $F_\ell$ after averaging
+over the transcript, and its objective is $V$.
+
+For the lower bound, validity follows from Theorem~\ref{thm:acStages}.
+Generate the entire designated disagreement vector in the fixed order,
+using the reverse coupling with independent $\mathrm{Bern}(u_i)$ variables
+dominating actual disagreements coordinatewise. Use common fresh coins
+throughout, drawing even the unused ones. This gives
+\[
+ \Pr(i\in U)\ge s_i=(1-t)\Pr\left\{\sum_{j<i}W_j<K\right\},
+ \qquad W_j\sim\mathrm{Bern}(tu_j)\ \text{independently}.
+\]
+Let $x^*$ be the optimal greedy prefix for $F_u$, including all zero
+weights and at most one fractional row at its end. Put $v_i=x_i^*u_i$.
+For every $i$ with $x_i^*>0$ we have $v_j=u_j$ for all $j<i$.
+Hence $s_i$ there is unchanged if we use independent
+$W'_j\sim\mathrm{Bern}(tv_j)$ in its formula. Only the following
+accounting calculation uses fractional weights.
+
+For a prefix ending at $m$, let $z=\sum_{i\le m}v_i\le q$. Counting
+successes up to the $K$th one yields
+\[
+ \sum_{i\le m}v_i s_i=
+ \frac{1-t}{t}\mathbb E\min\left\{\sum_{i\le m}W'_i,K\right\}
+ \ge \frac{1-t}{t}\mathbb E\min\{\mathrm{Pois}(tz),K\}
+ \ge a(t,K) z.
+\]
+For the first inequality we recall a standard convex-order argument \citep[Lemma 2.3]{acBarman}. Split a Bernoulli variable into two independent
+ones with means $a_1,a_2$ summing to its original mean. Given the rest
+of the sum $r$, the change in expectation of $f(r)=\min(r,K)$ is
+$a_1a_2[f(r+2)-2f(r+1)+f(r)]\le0$. Splitting into arbitrarily many
+equal pieces gives the Poisson limit for this bounded function.
+For the second inequality the capped Poisson expectation as a function
+of its mean $\xi$ has derivative $\Pr(\mathrm{Pois}(\xi)<K)$, hence is
+concave and vanishes at zero.
+
+On the positive weights sum the prefix inequalities by parts with
+nonincreasing multipliers $c_i/u_i$. Zero-weight rows at the front
+have $s_i=1-t\ge a(t,K)$. We obtain
+$\mathbb E c(U)\ge\sum_i x_i^*c_i s_i\ge a(t,K) F_u(q)$.
+For $V$, restrict the sum to the same fractional prefix \emph{before}
+subtracting failed batches. Since $\Pr(i\in U,Y\ge q)\le\delta$,
+the subtraction is at most $\delta\sum_i c_i x_i^*=\delta F_u(q)$.
+Finally dividing a feasible solution of $F_\ell$ by $\kappa$ gives
+a feasible solution for $F_u$.
+\end{proof}
+
+\paragraph{Imperfect rankings.}
+For any supplied order the proof also gives $V\ge\sum_i c_i[s_i-\delta]_+$. For an aggregate version put $d_i=\min_{j\le i}c_j/u_j$ with division
+by zero interpreted as infinity. In the same proof, use the longest
+fractional prefix of mass at most $q$ in the supplied order, keep
+all costs on initial zero weights, and replace later costs by $u_i d_i$.
+These reduced costs are at most $c_i$, so the proof gives the same
+factor for this reduced prefix value. The bound can be vacuous for a
+bad order. The risk bound is unchanged. In the real panels, neither
+envelopes nor their ordering are assumed known.

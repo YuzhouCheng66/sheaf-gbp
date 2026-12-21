@@ -1,0 +1,60 @@
+\clearpage
+\subsection{Partial validation with a fixed audit size}
+\label{sec:fixedmark}
+There is a distinction between the law of the first marked error and
+the weights of the ranking objective. It matters when the audit size
+is fixed. Use a fixed-size first-discovery audit.
+Fix $1\le m\le N$ and a uniform $m$-subset of the original rows. Put
+$g(j)=\binom{N-j}m/\binom Nm$ for $0\le j\le N$, extended by zero
+above $N$. Choose $m$ with $g(q)\le\alpha$ and sample independently across batches. First consider deployment with
+the same sampling design. Pay every pilot, ignore its mark, and
+audit the remaining rows using their original marks. The number of marks among them is hypergeometric. In particular $g$ still describes avoidance of
+any $j$ specified remaining rows.
+
+Let $u_j=g(j-1)-g(j)$ and $v_j=g(j)-g(j+1)$ for $1\le j\le L$.
+Define $v^r_j=v_j$ and $v^c_j=v_j\mathbf1\{j\le q\}$. For a prespecified
+$\lambda\ge0$ set
+\[
+ A=\max_{b\in\{r,c\}}\sum_{j=1}^L
+ \bigl(w[v^b_j-\lambda u_j]_++c[\lambda u_j-v^b_j]_+\bigr).
+\]
+\begin{proposition}
+For the same two residual rankings as in Proposition~\ref{prop:reuse},
+use $T_z$ from the fixed-size marks. For this policy pair, the
+hypothesis of Theorem~\ref{thm:race} holds with
+$0\le X\le\lambda(w+c)/N$ and $\E X\le d+a$, where
+\[
+ X=\lambda\{w+\min(c,T_1-T_0)\}/N,\qquad
+ a=(\lambda w+A+Pg(1))/N .
+\]
+\end{proposition}
+\begin{proof}
+Order 1 can advance each row by at most $w$ relative to order 0,
+so $T_1-T_0\ge-w$. For existing errors the chance of no detection
+through the first $j$ is
+$g(j)$. Therefore the quantile argument still bounds the expected
+clipped difference by $\sum_j u_j\min(c,\Delta_j)$, with zero
+contribution after the last disagreement. In contrast, an agreement
+with $j-1$ preceding errors is skipped with probability $g(j)$.
+Moving this agreement past error $j$ costs $v_j$ in raw skips and $v^c_j$ in credit,
+as follows by subtracting the common failure term $g(q+1)$ up to
+the cutoff if at least $q$ errors exist. Otherwise credit equals raw skips. Thus each residual gain is $\sum_j v_j^b\Delta_j$.
+For $-w\le x$ the quantity
+$\lambda u_j\min(c,x)-v_j^b x$ is maximized at $-w$ or $c$.
+Summing gives $A$. Terms beyond the error count merely enlarge it. Deleting pilots under
+inherited marks costs at most $Pg(1)$ in expectation by the
+per-row formula in Appendix~\ref{sec:partialdata} with $g(k)$
+in place of $\rho^k$. For independent marks $g(j)=\rho^j$,
+$v_j=\rho u_j$. Taking $\lambda=\rho$ recovers
+$A\le c\rho^{q+1}$ and the First bound.
+\end{proof}
+
+If deployment samples a new fixed $m_L$ on the $L$ residual rows,
+replace $g$ there by $g_L$ with $g_L(q)\le\alpha$. Add to $a$ the shift $2L\max_{0\le j\le L+1}|g_L(j)-g(j)|/N$.
+Each remaining row's credit is either its raw contribution or
+a positive part of a difference of two avoidance probabilities.
+Compare the two sampling laws on the proposed order alone. If
+$L<q$, use the raw formula throughout. The joint law of the
+validation marks is unchanged. The correction can be loose.
+Our full-service comparison has no missing answers in
+validation and integrates each design directly.

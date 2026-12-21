@@ -1,0 +1,35 @@
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{Science QA. Accuracy (\%) and mean logical tokens per question. S uses 0.5B and 1.5B. L uses 1.5B and 7B. Single-model controls use the larger checkpoint in the panel. Both QASC columns use the same 800 questions. Both OpenBookQA columns use the same 500 questions.}
+\label{tab:field-science}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{QASC S} & \multicolumn{2}{c}{QASC L} & \multicolumn{2}{c}{OpenBook S} & \multicolumn{2}{c}{OpenBook L} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Protocol & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. \\
+\midrule
+Direct answer & 65.38 & 84 & 80.88 & 84 & 71.80 & 70 & 88.40 & 70 \\
+Pooled facts & 67.00 & 125 & 80.38 & 125 & 72.80 & 112 & 86.80 & 112 \\
+Focused search & 67.88 & 218 & 79.88 & 219 & 73.00 & 192 & 87.80 & 192 \\
+Rotation plurality & 69.25 & 334 & 83.12 & 334 & 73.40 & 280 & 89.40 & 280 \\
+Rotation scores & 72.75 & 334 & 83.00 & 334 & 75.80 & 280 & 90.20 & 280 \\
+\midrule
+Chair & 55.00 & 492 & 80.25 & 492 & 65.80 & 446 & 83.60 & 447 \\
+Discussion vote & 57.50 & 912 & 79.62 & 913 & 58.60 & 854 & 82.80 & 855 \\
+Discussion fit & 69.25 & 912 & 81.88 & 913 & 68.40 & 854 & 86.60 & 855 \\
+Full menus & 66.75 & 844 & 83.88 & 844 & 67.80 & 742 & 88.80 & 742 \\
+No peer & 70.12 & 673 & 81.25 & 673 & 70.20 & 596 & 86.80 & 596 \\
+No search focus & 68.12 & 759 & 81.50 & 759 & 70.20 & 688 & 86.40 & 689 \\
+Third round & 70.38 & 1212 & 82.25 & 1213 & 68.20 & 1107 & 87.20 & 1108 \\
+\midrule
+First scores & 67.62 & 328 & 79.25 & 328 & 70.80 & 290 & 85.20 & 290 \\
+Revised scores & 67.00 & 760 & 82.38 & 761 & 65.40 & 690 & 84.60 & 690 \\
+All eight votes & 62.62 & 760 & 79.50 & 761 & 66.60 & 690 & 85.40 & 690 \\
+Centered sums & 68.38 & 760 & 81.25 & 761 & 69.20 & 690 & 87.00 & 690 \\
+\midrule
+Raw Gaussian & 69.75 & 760 & 82.38 & 761 & 68.80 & 690 & 87.40 & 690 \\
+Full coded GBP & 68.50 & 760 & 81.50 & 761 & 69.20 & 690 & 87.00 & 690 \\
+Selective coded GBP & 68.50 & 613 & 81.50 & 537 & 69.20 & 567 & 87.00 & 470 \\
+\bottomrule
+\end{tabular}
+\end{table}

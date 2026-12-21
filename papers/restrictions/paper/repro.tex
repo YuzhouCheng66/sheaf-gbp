@@ -1,0 +1,13 @@
+\section{Reproducibility and provenance}\label{sec:repro}
+All new protocols use fixed topologies and public parameters except the supervised regressions. The experimental supplement contains the design notes, Python programs, numerical summaries and the source-linked historical ledger. The paper supplies the model, estimator, seeds, counts and selection rules independently of the recorded results. We separate exploratory follow-ups from design choices made before generating new scores.
+
+\begin{itemize}[itemsep=3pt]
+\item The public-layer check uses PyTorch 2.12.0, seed 17 and float64. Each original layout is constructed by the control repository at commit 4a45c66. The three regimes use constant precision, two precision levels or independent diagonal precisions.
+\item In Table~\ref{tab:main} local and independent CPU seeds are 4101 and 8101. Add successive integers in the order of Table~\ref{tab:stress}. The independent batch used Imperial College London's CX3 cluster. The same algorithm was run with new draws on a second architecture. The analytic comparisons and direct Schur update supply separate correctness controls.
+\item The map seeds are 11001 through 11006 in room-count order, then fixture index 0 or 1. The data come from revision e10baec. The model's archived predictions are never used to create the new noisy observations.
+\item The digit data are from Robert Duin's \href{https://doi.org/10.24432/C5HC70}{Multiple Features}, under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. We standardize and partition the descriptors as specified in Section~\ref{sec:mfeat}. The split seed is 17413, shift seeds 17414--17418 and bootstrap seed 17490.
+\item Intervals on simulated data report numerical integration uncertainty. Data-based bootstrap intervals condition on training and selection. All are pointwise. No intervals imply independence across entries in the historical ledger.
+\end{itemize}
+
+\paragraph{Provenance.}
+The archival analysis uses public snapshots of the two linked repositories and identified public datasets. The supplemental programs contain no trained checkpoints. AI tools assisted with derivation, drafting, programming and adversarial review. The algebraic claims are accompanied by proofs and numerical controls. Model-generated critiques are not treated as independent experimental evidence.

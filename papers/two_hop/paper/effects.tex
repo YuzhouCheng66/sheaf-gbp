@@ -1,0 +1,31 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.37cm,y=.45cm]
+\foreach \a in {-5,0,5,10,15}{
+  \draw[stone!18] (\a,.5)--(\a,9.5);
+  \node[below,font=\footnotesize] at (\a,.42) {$\a$};
+}
+\draw[thick,stone!80] (0,.5)--(0,9.5);
+\foreach \y/\name/\m/\l/\r/\c in {
+9/Beam archive/-5.01/-6.32/-3.77/rust,
+8/Gaussian transformed/-.07/-.46/.33/stone,
+7/Incidence only/.46/-.46/1.30/stone,
+6/Linear joint/1.37/.20/2.48/teal,
+5/Coverage only/5.92/4.30/7.49/teal,
+4/PageRank/10.81/8.98/12.63/teal,
+3/Trained document/13.02/11.07/15.04/teal,
+2/Gaussian raw/13.15/11.13/15.17/teal,
+1/Pair base/15.76/13.74/17.77/teal}{
+\node[anchor=east,font=\small] at (-7.2,\y) {\name};
+\draw[\c,thick,|-|] (\l,\y)--(\r,\y);
+\fill[\c] (\m,\y) circle (2.2pt);
+\node[font=\small,anchor=west,text=\c] at (18.5,\y) {$\m$};
+}
+\node[font=\footnotesize,text=stone] at (5.5,-1) {Joint EM minus reference EM (percentage points)};
+\end{tikzpicture}
+\caption{Which comparisons survive on panel B? The bars show paired
+95\% bootstrap intervals. Positive differences favor the joint predictor.
+A temperature-one transform removes the gap to the additive Gaussian
+fit. The specialist Beam archive retains a clear lead.}
+\label{fig:forest}
+\end{figure}

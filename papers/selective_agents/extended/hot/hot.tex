@@ -1,0 +1,97 @@
+\subsection{Private readers on HotpotQA}\label{sec:hot}
+
+HotpotQA provides a question, candidate Wikipedia paragraphs and
+sentence-level evidence annotations \citep{agentHotpot}. We use the
+distractor setting. Each eligible item in the public validation split
+has ten nonempty paragraphs. The internal development and evaluation
+samples are disjoint by normalized question. We shuffle the titles
+within each item before giving five to West (Qwen2.5-0.5B-Instruct)
+and five to East (Qwen2.5-1.5B-Instruct)
+\citep{agentQwen,agentQwen05,agentQwen15}. The roles partition information.
+East and the editor use the same weights in separate contexts.
+
+\paragraph{Opening an article.}
+Each reader chooses a title by the highest permitted letter logit.
+Only then does a tool return the title and at most 300 characters from
+the selected paragraph. It ranks sentences by the count of distinct
+question words they share after removing common words and title words.
+Ties favor earlier sentences. It fills the budget in this ranking,
+clips the last sentence if necessary and displays the fragments in
+source order. The same title always gives the same excerpt on an item.
+Each reader can draft an answer of up to twelve generated tokens.
+The inference process receives no reference answer, supporting sentence
+indices or question type.
+
+\paragraph{Reply and revision.}
+The two readers exchange drafts and excerpts. Each selects a second
+title from its remaining four, with the peer report in view. East
+then sees both drafts and the four excerpts and gives West one reason
+to accept or change its answer, using up to eighteen generated tokens.
+The editor generates a fresh answer of up to twelve tokens.
+The direct control removes the reply and gives the editor the same
+drafts and evidence. This comparison measures the value of adding one
+critique, including its computation. To isolate the effect of the
+exchange on the search itself, we also compare two four-excerpt
+syntheses without drafts or critique at the editor. The readers choose
+their second titles with or without the peer report. Further controls
+include one larger reader with access to all ten titles and a single
+read, two independent drafts scored by the editor, and a flat answer
+generated from the first two excerpts.
+
+\paragraph{An exact stopping test for a separate, restricted decision.}
+Freeze the two private drafts and the flat answer. Merge them under
+the benchmark's answer normalization, dropping empty strings when a
+nonempty candidate exists. Present the resulting $k\le3$ candidates
+in a fixed hash order. A singleton needs no verification under either
+policy. Otherwise let $g\in\mathbb R^k$ be the editor's centered letter
+logits from the first two excerpts. Each reader $a$ checks its draft
+against the flat answer. If they coincide, use the editor's strongest
+other option as the opponent. If the flat answer is absent, anchor
+at the editor's leader. An absent private draft uses the strongest
+nonanchor option. This fixes both pairs before either follow-up.
+
+For a pair with indices $i<j$, let $r_a=e_i-e_j$. The reader selects
+a second title using the first exchange, then scores just these two
+candidates from the new excerpt. Its letter-logit difference $d_a$
+is clipped to $[-2,2]$. The full decision maximizes the coordinates
+of the minimizer of
+\[
+ \|x-g\|_2^2+\tfrac12\sum_a(r_a^\top x-d_a)^2,\qquad
+ \mathbf1^\top x=0 .
+\]
+The factor $1/2$ is the centered two-coordinate metric. With three
+distinct answers the pair maps restrict to different coordinates.
+With two they coincide. A correct candidate in this set is necessary
+for exact match under either policy.
+
+Write $L=I+\tfrac12\sum_a r_ar_a^\top$ and
+$v_a=L^{-1}r_a/2$. For observed checks $J$ set
+$u=L^{-1}g+\sum_{a\in J}v_a d_a$, using the same full $L$ throughout.
+For the current leader $i$ and rival $j$, the smallest possible final
+lead over the box of unseen reports is
+\[
+ u_i-u_j-2\sum_{a\notin J}|v_{ai}-v_{aj}|.
+\]
+Indeed $L$ preserves centered vectors, and each missing term in the
+contrast is linear in one bounded scalar. Taking its adverse endpoint
+attains the bound in the box. Stop when all these leads exceed
+$10^{-8}$ or both checks are complete. Otherwise choose a rival with
+the smallest bound and request the remaining check of largest absolute
+coefficient for this contrast. We also test each fixed reader order.
+This implements the completion criterion of
+Proposition~\ref{prop:field-complete}. The certificate preserves the
+full restricted decision. It gives no guarantee for free generation.
+
+\paragraph{Scoring and accounting.}
+We use HotpotQA answer exact match and token F1. We separately measure
+the fraction of reference titles opened and of reference sentences
+present in full in returned excerpts. These are retrieval diagnostics.
+Opening a title does not establish that the reader used it
+\citep{agentShortcut}. We do not predict the benchmark's supporting-fact
+set. Paired percentile intervals resample normalized questions as
+clusters 10,000 times with seed 53741. Identical model prompts share
+a cached response across policies. We charge every logical call to
+each policy using it, including the cost of generating the flat
+candidate in the restricted comparison. Skipping a check removes both
+its title decision and its pair score. Sequential checks can require
+more rounds than the full parallel reference.

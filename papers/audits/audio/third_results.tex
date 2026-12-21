@@ -1,0 +1,183 @@
+\section{Which acoustic faults benefit from a targeted check?}
+\label{sec:audio-follow}
+
+Two follow-ups use disjoint sets of 300 new recordings each from
+the same six speakers. We read repetitions 5--9 and then 10--14, in
+the training partition of FSDD, with no training on the recordings.
+Each block uses fresh channel parameters and repeats the three acoustic
+conditions. Each design was written down after examining its predecessor.
+These are successive tests of new policies on new clips, with no
+claim of transfer to unseen speakers. The endpoint is again whether
+all 300 pair differences are within two samples, or 0.25\,ms.
+Intervals in this section use 5,000 paired bootstrap draws of clips
+within the six speaker strata and are pointwise. Compare times within
+each block, since the code paths and machine conditions can change.
+
+\subsection{A single displaced coordinate}
+The failure of the six-sample trigger on small shifts suggested
+estimating the displaced coordinate from $M=P(A-B)P$. For an isolated
+row error $h$ at $(a,b)$, with exact measurements elsewhere,
+$M=h(Pe_a)(Pe_b)^\top$. A column error reverses the sign. At $q\ge3$
+the absolute maximum is unique and occurs at the affected item $u$.
+Divide its signed value by $(1-1/q)^2$ to estimate the signed shift.
+There are two corrections. Subtract the estimate at $u$ from the row
+report, or add it to the column report. Their Gaussian fits differ
+only at $u$ up to translation. When the estimate is nonzero, request a
+pair containing $u$ and the item one row and one column ahead modulo
+$q$. Use the fit closest to this reported difference. With zero
+discrepancy, return the original fit. This is the cell rule.
+
+\begin{table}[tb]
+\centering\small
+\caption{Second block at 5\,dB. Percentages give success without a
+fault, with single shifts of 3 or 12 samples, or with opposite
+12-sample shifts on two consecutive entries of one packet.
+Mean time and returned bytes use the 12-sample single shift.}
+\label{tab:audio-second}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & None & 3 & 12 & Opposite & ms & Bytes \\
+\midrule
+Common reference &68.3&0.3&0.0&0.0&2.66&48\\
+Repeated reference, pair check &68.3&68.3&68.3&68.3&5.43&98\\
+Gaussian &73.0&27.3&0.0&0.0&4.11&80\\
+Single deletion &70.0&34.0&34.3&70.0&4.26&80\\
+DeN+MC, one pair &75.3&40.3&41.7&0.0&4.76&80\\
+DeN+MC, four pairs &74.0&34.0&13.3&9.0&4.81&80\\
+Median repair &68.0&31.0&65.0&61.3&5.26&86\\
+Cell midpoint, no check &71.7&38.0&0.0&0.0&4.22&80\\
+Cell, fixed check &71.7&39.0&38.0&0.0&4.54&82\\
+Cell, check at magnitude $\ge2$ &76.7&71.0&72.7&0.0&4.52&82\\
+Cell, Gaussian refit &73.7&52.7&0.0&0.0&4.41&82\\
+Cell, targeted check &75.0&71.7&72.7&0.0&4.51&82\\
+Three classes, Gaussian &77.0&72.7&0.0&0.0&6.48&120\\
+Three classes, trim &81.3&78.3&75.3&75.3&6.65&120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 20\,dB the cell rule passed on all 300 clips at both single
+shifts. At 5\,dB it located the injected cell on 237 and 284 clips
+respectively. With shift 12, its gain over the same decoder checking
+the fixed pair $(0,6)$ was 34.7 percentage points ($[29.3,40.0]$).
+The gain over the repeated anchor with a disputed-pair check was
+4.3 points ($[-0.3,8.7]$). On unaltered clips the cell rule requested
+a pair on every 5\,dB example. A magnitude threshold of two reduced
+this to 86 of 300 and raised the observed success rate to 76.7\%.
+The same threshold reduced success slightly under shift three.
+Two opposite shifts defeated every cell-rule variant at both 20 and
+5\,dB. This motivated a new treatment of the entire packet.
+
+\subsection{The role of deletion and of probe selection}
+On the third block we compare the profile rule of
+Theorem~\ref{thm:district-linear} against a fixed pair $(0,6)$
+with the same conditional deletion fits, ordinary Gaussian
+refitting with the same selected pair, and the best single deletion
+without any probe. We add a ramp with entries $(-8,-4,0,4,8)$ rotated
+to start at the designated channel, with a shared random sign. This
+and the opposite shifts modify multiple coordinates within one packet.
+An injected error in the reported reference can affect every lag.
+The timed implementation precomputes the full and leave-one-out
+operators, then applies the conditional update in
+Eq.~\eqref{eq:district-linear-update}. The separate linear-time
+implementation audits these results. Its running time is excluded
+from the reported service times.
+
+\begin{table}[tb]
+\centering\small
+\caption{Third block at 5\,dB, 300 clips per column. Success rates
+are in percent. $E$ is mean maximum pair error in samples and ms is
+mean in-process service time, both for the opposite shifts. The fixed
+and selected profiles both issue 11 requests and return 82 bytes in
+this setting.}
+\label{tab:audio-third}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Policy & None & 3 & 12 & Opposite & Ramp & $E$ & ms\\
+\midrule
+Repeated anchor &70.3&70.3&70.3&70.3&70.3&2.43&4.25\\
+Gaussian &80.3&27.7&0.0&0.0&0.0&14.48&3.24\\
+Packet Huber &80.3&27.7&0.0&0.0&0.0&5.14&3.93\\
+First ten, trim &74.3&35.0&35.7&76.0&76.0&2.17&3.39\\
+Median repair &70.7&38.3&70.3&68.3&64.3&2.74&4.30\\
+Cell &81.7&78.7&79.7&0.0&0.0&7.79&3.53\\
+Selected pair, Gaussian &80.3&56.7&0.0&0.0&0.0&9.23&3.70\\
+Fixed pair, profile &75.3&39.7&40.7&76.3&76.3&2.15&3.69\\
+Selected pair, profile &78.7&76.0&77.3&75.7&77.7&1.99&3.69\\
+Three classes, Gaussian &86.0&79.7&0.0&0.0&0.0&9.67&5.13\\
+Three classes, trim &88.0&87.0&85.0&85.0&85.0&1.59&5.18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sparse shifts.}
+At 5\,dB, a targeted pair improved the profile success rate over
+the fixed pair by 36.3 points ($[31.0,42.0]$) and 36.7 points
+($[31.3,42.3]$) for the two individual shifts. On the larger shift
+the gain over ordinary Gaussian fusion on identical observations was
+77.3 points ($[72.7,81.7]$). The time difference was $+0.058$\,ms
+($[-0.008,0.126]$). Relative to the ten-packet Gaussian fit the
+targeted profile cost another 0.45\,ms, two bytes and one round.
+The specialized cell rule remained slightly more accurate on both
+single shifts. At 20\,dB, 298 of 300 clips at each shift admitted
+two initial zero-loss deletions. Among all 300, the fixed pair left
+280 final ties and passed on 50.7\%, while the selected pair left
+none and passed on every clip.
+
+\paragraph{Distributed shifts within a packet.}
+With opposite shifts at 5\,dB the targeted profile passed on 75.7\%,
+whereas the cell rule and same-probe Gaussian fit both gave zero.
+However, trimming before any additional check already reached 76.0\%.
+The change relative to a fixed pair was $-0.7$ points
+($[-2.0,0.7]$). The feedback gain is therefore specific to the
+ambiguous cases. For opposite shifts, deletion alone explains most
+of the gain. With a ramp, the targeted profile gained 1.3 points over
+the fixed profile ($[0.3,2.7]$). The selected profile identified
+the damaged packet on 294 of 300 opposite-shift cases and 289 of
+300 ramps, despite passing on only 227 and 233 clips. Errors in the
+other packets still matter.
+
+\paragraph{Trade-offs.}
+The pair-verified anchor is a strong low-cost control. On the
+5\,dB shift of 12, the profile used 52 channel evaluations and
+82 bytes against 62 and 98, saved 0.54\,ms ($[0.47,0.62]$),
+and gained 7.0 points ($[3.0,11.3]$). Three-class trimming used
+75 channel evaluations and 120 bytes, all in one round, and
+gained 7.7 points over the profile ($[4.3,11.3]$), at an additional
+1.58\,ms ($[1.49,1.67]$). On unaltered speech at 5\,dB the
+profile trailed the initial Gaussian fit by 1.7 points
+($[-5.3,2.0]$ for profile minus Gaussian). At $-8$\,dB none of
+the policies in either follow-up passed on any trial. Under the
+third block's opposite shifts, mean maximum errors were 40.01
+for the profile and 34.76 for the initial Gaussian estimate.
+
+\paragraph{Audit and ties.}
+Independent scripts replayed all 50,400 and 49,500 policy rows of
+the two follow-ups from stored lag tables, checking pair errors,
+success flags, acquisition counts, ordering and the third block's
+query IDs. Replay verifies neither the elapsed times nor the waveform
+generator. On the second block the measured cell rule compared
+floating-point residuals. Exact integer comparisons with first-index
+ties and a row correction on equal distances changed 40 score vectors
+on unaltered 5\,dB clips, moving the pass count from 225 to 226.
+The other 11 cell-rule pass counts were unchanged. An additional
+1,200 isolated-error checks covered both packet orientations, all
+positions and nonzero signed shifts through 12.
+
+The third block used first-index ties after rounding profile losses
+and score differences to nine decimal places. A separate solver
+with explicit packet offsets rechecked the conditional fits.
+The profile rule recovered the relative scores for all 2,430
+combinations of one packet and a five-entry error in
+$\{-1,0,1\}^5$ on a fixed exact grid, including 30 pure translations
+and 300 cases with two initial exact explanations. An independent
+integer implementation checked 520 pre- and post-query fits on
+synthetic grids of side 3 through 10, plus packet translations and
+arbitrary sampled replacements. It matched all 9,000 recorded
+probe choices, error diameters and success indicators of the two
+profile policies. Each probed 4,202 times. The selected profile
+had 15 final minimum-loss ties compared with 582 for the fixed
+pair. The smallest positive separation between any two posterior
+losses within a trial was $1/30912$.

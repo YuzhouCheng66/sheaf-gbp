@@ -1,0 +1,190 @@
+\section{Does the saving survive a physical deployment?}
+\label{sec:cpu}
+We move from replay to paired, single-threaded services. The question
+is whether recomputing the paid answers saves time once local
+processing and sorting are charged. The reference here is a more
+expensive in-domain CPU selector. The GPU retrieval comparisons use a
+different model and platform.
+
+\paragraph{Design and isolation.}
+On the same 12,000 training questions as in Section~\ref{sec:adapt}
+we train a compact selector using byte-based lexical features, a
+reduced set of 109 columns and the original sampling and tree budget.
+The 132-column reference uses the original feature extractor.
+Both run a common compiled tree evaluator. On two internal holdouts
+we checked all $98{,}304\times45$ reference scores against
+scikit-learn, obtaining bitwise equality. Optimizing only the local
+implementation would inflate speedups. The expensive work in the
+reference is preparing the examples, including the pair features.
+The two predictors share data and architecture. This case tests
+compression of one service, with no claim of independent errors or
+of reproducing a frontier language model.
+
+We use the eligible, normalized-question deduplicated 2Wiki training
+partition. After the fit and 1,500 calibration items we take consecutive
+disjoint slices in a fixed hash order. The first slice has $N=32{,}768$
+and $B=163$. We subsequently tightened the tolerance after seeing the
+first results, fixing $N=65{,}536$ and $B=65$ on the next slice.
+Both protocols specify the finite grid in Section~\ref{sec:numerical},
+joint logit gap, index ties, $\alpha=.05$ and seed 576003 before
+reading each slice. We report the first-discovery rule as a separate
+comparator. A final slice with a different primary rule is described
+below. These are internal splits. Templates, articles and entities may
+repeat. We report the official development data separately.
+
+\begin{table}[ht]
+\centering\small
+\caption{Observed, uncached services. Full and routed clocks in seconds
+are medians of three paired runs. EM counts are exact. The upper limit
+$B$ counts replacements, including ones that happen to improve EM.
+The final two columns are medians of the p95 active times in ms.}
+\label{tab:clock}
+\begin{tabular}{lrrrrrrrrr}\toprule
+$N$ & $B$ & Calls & $Y$ & Full EM & Route EM & Full s & Route s & Full p95 & Route p95\\\midrule
+32,768&163&8,030&93&32,632&32,626&118.98&58.33&4.69&4.87\\
+65,536&65&20,167&40&65,309&65,313&234.35&132.87&4.62&5.04\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Physical cost.}
+Each paired run uses the same Xeon Platinum 8358 CPU, one thread,
+the same in-memory input and fresh inference for each requested
+answer. Excluded are I/O, loading, compilation, training and 20
+warmups per predictor using calibration questions. The route includes
+local scores, sorting, decisions and paid calls. Two runs start with
+the route and one with the full service. The seed is fixed, so these
+are three clocks for one decision path. Median paired elapsed savings
+are 50.94\% and 43.15\% (ranges 50.93--51.04 and 43.11--44.11).
+For example the second slice spends 60.27 s locally, 72.13 s in
+the expert and .48 s elsewhere in the first run. The larger active
+p95 in Table~\ref{tab:clock} reflects requests that incur both costs.
+Active times exclude waiting for the rest of the batch. An application
+requiring immediate answers may prefer a different strategy.
+
+\paragraph{Fidelity and gold quality.}
+The first slice had only 126 disagreements, fewer than $B$.
+It cannot test protection against a breach. The second had 232.
+Serving just the compact model yields 32,615 and 65,265 correct,
+respectively. On the second slice the expert gains 44 correct over
+that shortcut. With the grid route, paired 95\% intervals for the
+change relative to the full service are $[-.073,.037]$ and
+$[-.012,.024]$ percentage points, respectively, from 5,000
+resamples of named outcomes. Both include zero. These intervals
+describe question variation with the realized decisions held fixed.
+The pathwise bound $Y/N$ gives a different statement. On a future
+draw of the audit seed for this second fixed batch the absolute EM
+change is at most $65/65{,}536$ with probability at least .95.
+
+\begin{table}[ht]
+\centering\small
+\caption{65,536 questions, $B=65$. Conditional expectations given all
+reference outputs. Skip, credit, breach and net active time saved
+are percentages. EM is against the gold pair. Costs use the first
+paired run's per-item clocks, omitting the small controller overhead.
+The final two rows match the grid's expected number of calls by
+mixing adjacent quotas. They have no uniform risk guarantee.}
+\label{tab:strict}
+\begin{tabular}{lrrrrrrr}\toprule
+Rule & Calls & Skip & Credit & $\E Y$ & Breach & EM (\%) & Net\\\midrule
+\tablerows{tables/strict}
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Why the grid leaves savings on the table.}
+On the first slice the grid uses $K=39,t=.2452$ and saves 75.48\%
+of calls in expectation, versus 96.94\% with $K=1$.
+On the second slice the grid uses $K=19,t=.3010$. The first-discovery
+rule needs just $t=.04438$ and can exploit a long prefix of
+agreements. The grid maximizes a lower bound across laws. It does
+not optimize this instance. Table~\ref{tab:strict} also includes
+uniform auditing without replacement, where the rank cutoff is
+Batch PI on the unpaid part of the same table. One variant fixes
+the paid sample at 35\%, the other uses the smallest sample for
+rank three. All paid calibration answers are retained. Under random
+routing we charge the local model only for the rows it serves.
+The uncertified top prefix happens to be perfect on this vector.
+Random routing at the same cost in calls has a breach probability
+above $1-10^{-35}$.
+
+Conditionally on the second slice, the analytic tails for
+first-discovery and the grid are both .05 to displayed precision.
+Across 50,000 independent simulated coin sequences on the relevant
+disagreement positions we observe 2,538 and 2,474 breaches, with
+95\% Clopper--Pearson intervals $[4.89,5.27]$ and $[4.76,5.14]$ in
+percent. They check the probability calculation on one fixed vector.
+They are not additional deployments. At the tighter tolerance on the
+first slice, the grid saves 61.35\% of calls and earns 58.27\% credit.
+At the looser tolerance on the second, even skipping every row would
+be within budget for that vector.
+
+\subsection{Comparing information with the same auditing rule}
+\label{sec:cpuinfo}
+\begin{table}[ht]
+\centering\small
+\caption{Same 65,536 questions, $K=1$. Standalone EM, milliseconds
+and disagreements $d$ precede projected route metrics. Times for
+readouts share the same input and forest evaluation. Each native
+gap uses its own scores. The stable and shared-score rows keep cold
+predictions fixed.}
+\label{tab:strictheads}
+\begin{tabular}{lrrrrrrr}\toprule
+Proposal and order & EM (\%) & ms & $d$ & Skip (\%) & Credit (\%) & Calls & Route EM (\%)\\\midrule
+\tablerows{tables/strictheads}
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:strictheads} gives every readout the audit.
+The raw additive projection loses information. The low-temperature
+projection selects the same pair as joint inference on every question
+in both internal slices. In the second, its ordinary normalized gap
+has a tie of 63,483 questions. Its 89.02\% expected saving ranges
+from 81.66 to 90.13\% across the central 95\% of 500 random
+tie resolutions. Summing mass outside the chosen endpoints gives
+93.49\%, unchanged to two decimals across those permutations.
+The joint margin gives 93.49\% as well. This test of sensitivity was
+specified after observing the original development result and before
+scoring the new slices.
+
+In the second slice all 232 disagreements with the joint proposal
+replace exactly one endpoint, so observed endpoint misses and pair
+errors coincide. On live HotpotQA 29 of 189 disagreements change
+both. Ranking the fixed joint proposal by its model probability of
+an incorrect pair at $T=1$ saves 39.58\% of calls under first
+discovery, compared with 40.42\% by expected endpoint misses.
+These forecasts are derived from the local model and need not be
+calibrated for the expert. The factor-of-two worst case in
+Section~\ref{sec:marginal} is not an empirical separation here.
+
+\subsection{Paying for calibration}
+\label{sec:amort}
+External calibration can greatly reduce online costs under
+exchangeability. For the first batch, with 1,500 independent
+calibration rows, LTT, RCPS and direct Batch PI (BB) from
+Appendix~\ref{sec:rcps} skip 98.65, 98.69 and 99.52\% of the
+incoming batch. Including the calibration calls reduces the last
+figure to 94.95\%. On the tighter second batch, all three procedures
+can determine from sample size alone that no positive rank is
+available with $m=1{,}500$. They can defer everywhere at zero
+overhead. For BB the first feasible calibration size is 3,042.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exploratory reuse of prefixes of the previous 32,768
+questions to calibrate the 65,536-question service. Online calls
+exclude the $m$ calibration calls. Time saved (\%) subtracts local
+and reference work on calibration rows once over $h$ similar batches.
+The $h=10$ column projects cost only. It gives no joint risk guarantee.}
+\label{tab:reuse}
+\begin{tabular}{lrrrrrrr}\toprule
+Method & $m$ & Rank & Calls & $Y$ & $h=1$ & $h=10$ & Online\\\midrule
+\tablerows{tables/reuse}
+\bottomrule\end{tabular}
+\end{table}
+The crossover depends on volume. With 32,768 calibration questions
+BB saves 72.67\% online, compared with 67.42\% for first discovery.
+Under this replay it pulls ahead after 12 batches. With just 3,042
+calibration questions it crosses on the second batch. The threshold
+and performance can vary nonmonotonically with $m$. All calibration
+comparisons use a fresh or earlier disjoint prefix, with no threshold
+tuning on the second slice. Calibration can fail after a change of
+population, even with both models held fixed.

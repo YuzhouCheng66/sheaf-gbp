@@ -1,0 +1,449 @@
+% !TeX program = xelatex
+% Self-contained technical report. Compile twice with XeLaTeX.
+\documentclass[UTF8,a4paper,11pt,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[width=165mm,top=24mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,booktabs,array,enumitem,fancyhdr,ragged2e}
+\usepackage{unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage[table]{xcolor}
+\usepackage{hyperref,bookmark}
+\setmainfont{LibertinusSerif-Regular.otf}[
+ BoldFont=LibertinusSerif-Bold.otf,
+ ItalicFont=LibertinusSerif-Italic.otf,
+ BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{SourceSansPro-Regular.otf}[BoldFont=SourceSansPro-Semibold.otf]
+\definecolor{Ink}{HTML}{182B3B}
+\definecolor{Blue}{HTML}{005E69}
+\definecolor{Muted}{HTML}{435C69}
+\definecolor{Stripe}{HTML}{F1F6F7}
+\definecolor{Pale}{HTML}{B8CED2}
+\hypersetup{unicode,colorlinks=true,linkcolor=Blue,urlcolor=Blue,pdftitle={从问卷到模型评测，少问几次还能预测什么},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{Blue}GBP\quad / \quad MODEL EVALUATION}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}多模型与编程智能体评测}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}TECHNICAL REPORT\quad / \quad 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Blue}\thepage}
+\renewcommand{\headrule}{\color{Pale}\hrule width\headwidth height0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.55em,topsep=3pt,parsep=2pt,itemsep=5pt}
+\setlist[enumerate]{label=\textcolor{Blue}{\bfseries\arabic*.}}
+\setlist[itemize]{label=\textcolor{Blue}{\small\textbullet}}
+\ctexset{
+ section={format=\raggedright\fontsize{15}{20}\selectfont\sffamily\bfseries\color{Blue},beforeskip=8pt,afterskip=4pt},
+ subsection={format=\raggedright\fontsize{12.4}{16}\selectfont\sffamily\bfseries\color{Ink},beforeskip=6pt,afterskip=2pt}}
+\raggedbottom
+\newcommand\subline[1]{{\color{Blue}\sffamily\bfseries\small #1\par}}
+\newcommand\reporttitle[2]{%
+  {\sffamily\bfseries\fontsize{22}{29}\selectfont #1\par}
+  \subline{#2}\vspace{3pt}}
+\newcommand\rowhead[1]{{\sffamily\bfseries\color{Blue}#1}}
+\newcommand\tabletitle[2]{\par\smallskip
+  {\small\sffamily\bfseries\textcolor{Blue}{表 #1}\quad #2\par}\nobreak}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Z}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\begin{document}
+\color{Ink}
+\fontsize{10.5}{16.4}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\reporttitle{从问卷到模型评测，少问几次还能预测什么}{PromptEval MMLU\quad / \quad SWE-bench Verified}
+
+\textbf{结论。} 对有标准答案的多模型评测，固定每科 8 个候选和另 7 个目标，把 24 次查询分到所有候选，每个问 3 个提示模板，再根据各模型答对数预测未查询模型的逐项表现。三批模板上，这个方案都胜过从 70 种四模型组合里按训练数据选一组、每个问 8 次的方案。它也胜过同样输入的总分回归和分组岭回归。最强的自由选格矩阵分解与原问卷模型仍能竞争。编程智能体评测上，2PL 获胜。没有证据支持把此结果推广到无标签在线路由。
+
+\section*{1. 可以迁移的数学对象}
+
+\tabletitle{1}{不同评测场景中的对象、观测和目标}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{29.45mm}Y{24.80mm}Y{32.55mm}Y{34.10mm}Y{34.10mm}@{}}
+\toprule
+\rowhead{场景} & \rowhead{对象} & \rowhead{重复测量} & \rowhead{已知信息} & \rowhead{预测目标} \\
+\midrule
+量表 & 一名受访者 & 同一维度的题目 & 题目分组、正反键、部分答案 & 其余项目的回答 \\
+多模型评测，本次已测 & 有标准答案的一道题 & 同一模型在不同模板上是否答对 & 模型、模板、已查询模型答对与否 & 未查询模型在各模板上的成败 \\
+编程 Agent，本次已测 & 一份有日期的系统提交 & 同仓库的多项修复任务 & 仓库、人工预计修复时长、部分测试结果 & 其他任务是否通过 \\
+工具调用回归测试，待测 & 某版智能体 & 同一工具的不同调用参数和固定测试 & 工具族和自动断言结果 & 未跑的测试失败概率 \\
+模型发布前能力评估，待测 & 一个新检查点 & 同一能力下多个带标准答案的样本 & 能力分类和少量测评 & 其余能力项得分及失败风险 \\
+带可执行验证器的推理，待测 & 一道程序或数学题 & 一个求解器的多次独立采样 & 每次采样的可验证成败 & 其他求解器的成功概率 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+数学问题是用小样本历史完整矩阵，在有限预算下预测新一行的固定目标列。要有可提前给出的分组、同组冗余、跨组信号，以及预测时确实能取得的反馈。若只有模型选择的字母、尚不知道标准答案，就不能把字母当成本实验使用的正确位。如果一次工具调用改变了后续环境，需要另建序列模型。
+
+本次的限制映射把模型 $g$ 的响应向量送到正确数 $c_g$。已知查询位置后还能减去训练均值，形成各组的中心化平均。它保留了“哪个模型答对了几次”。同样答对 12 次，分布在不同模型上的证据可以不同。分组均值之间的相关矩阵由历史数据估计，向共享结构收缩，以减少只有 64 道训练题时的拟合波动。一般的向量高斯因子图也能编码同样的模型。这次直接计算条件均值，并检查压缩和稠密算法的一致性，没有比较迭代消息调度或收敛速度。
+
+\newpage
+
+\section*{2. 试验设计与证据强度}
+
+使用 \href{https://huggingface.co/datasets/PromptEval/PromptEval_MMLU_correctness}{PromptEval MMLU 逐项正确性}。\href{https://arxiv.org/abs/2405.17202}{原工作}关心提示表现分布，本项目改变了预测目标。共 57 个学科、每科 15 个模型、各 100 个模板位置。对每科独立随机分配 8 个候选和 7 个目标，随后固定。每批取 8 个位置，训练用每科 64 道完整题，测试用其余 10,394 道题。对每道测试题始终预测 7\(\times\)8 个目标位。测试对象是问题，目标模型在历史训练中可见。数据来自公开归档，按既有结果模拟查询，未重新调用大模型。
+
+三批使用各学科初始模板随机排列的第 1–8、9–16、17–24 位。已核对按学科互不重叠。题目、训练切分、模型角色保持不变。后两轮依据先前结果设计，只支持本语料内跨模板的稳健性。题目也可能与旧 MMLU 研究重叠。首轮设计、训练预报、后续方案、代码与结果均有本地记录和集群校验。没有外部预注册。
+
+主要指标是逐目标 Brier，即二元成败与预测概率的均方差，越低越好。先在学科内平均，再等权平均 57 科。差值一律取对照减本法，正值有利。各比较组分别用配对双侧 t 区间和 Bonferroni 调整，组内合计名义错误率 5\%。不同组、各轮探索与整项研究没有统一校正。共享模型、提示或团队会造成依赖，这些区间不能外推到新的模型家族。区间跨零表示未分胜负，不代表等效或达到非劣标准。
+
+\subsection*{首轮，先推翻一个猜想}
+
+最初猜想，同一模板在不同模型上的共同影响值得额外传递。在同一张 4\(\times\)8 查询表上，同步模板对比为 0.14854，删除跨模型对比为 \textbf{0.14849}，差 \(-\)0.000054，四项调整区间 [\(-\)0.000103, \(-\)0.000006]。打乱对齐为 0.14861，原单方向同表估计约 0.14857。正确对齐比打乱好，但额外传模板对比不如直接删掉。因而没有把双通道解释带入后续正结论。
+
+\tabletitle{2}{第一批模板的输入设计与损失}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{47.25mm}Z{14.18mm}Z{18.90mm}Y{77.17mm}@{}}
+\toprule
+\rowhead{首轮方法} & \rowhead{调用} & \rowhead{Brier} & \rowhead{说明} \\
+\midrule
+同步模板对比，整组 & 32 & 0.14854 & 胜九个同输入对照及一个零查询先验，独立选表只胜 5/9 \\
+同步模板对比，整组 & 24 & 0.15196 & 只覆盖三个模型 \\
+同步模板对比，均衡 & 32 & 0.14320 & 8\(\times\)4，明显胜 4\(\times\)8 \\
+同步模板对比，自由选格 & 32 & 0.14316 & 胜预设九个对照，与均衡 8\(\times\)4 没分开 \\
+同上，前 24 格 & 24 & 0.14350 & 补充比较，胜九个 32 次对照，仍差于自己的 32 格 \\
+校正矩阵分解，自由选格 & 32 & 0.14524 & 首轮九个对照中最好 \\
+2PL，自由选格 & 32 & 0.15145 & 训练矩选表，非自适应 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+前 24 格相对自由选格矩阵分解的差为 0.001742 [0.000437, 0.003047]。其整体得分 MAE 反而为 0.12120 对 0.12112。该项补充比较既不证明更会选模型，也不证明可以无损删除八次查询。后续模板中，自由选格矩阵分解依旧有竞争力。
+
+\newpage
+
+\subsection*{第二轮，固定查询内容隔离估计器}
+
+将跨模型的模板对比协方差设为零。每个候选模型按固定轮换顺序取三个提示，不根据测试反馈更换。只传八个计数。下表两项主比较都通过，控制的是\textbf{同一组 24 个观测}。
+
+\tabletitle{3}{第二批模板，同一组 24 个观测}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{56.70mm}Z{18.90mm}Z{50.40mm}Z{31.50mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{Brier} & \rowhead{对照减计数法的调整区间} & \rowhead{计数法胜出学科} \\
+\midrule
+收缩的计数读出 & 0.143121 & — & — \\
+单一总分，各目标分别回归 & 0.150148 & [0.005386, 0.008668] & 54/57 \\
+八个模型计数，交叉验证岭回归 & 0.148224 & [0.004023, 0.006185] & 53/57 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+保留同一份计数，换成模型均值上的普通 OAS 协方差收缩，误差为 0.146460，八项调整后的差为 0.003339 [0.002053, 0.004626]。用经验协方差为 0.150485，直接对原始格子做稠密 OAS 为 0.163534。即使池化目标，分组岭也为 0.147863。把模型身份在每道题内打乱为 0.150477，此干预同时改变身份稳定性及模板匹配，只作破坏性诊断。
+
+反过来，同输入原问卷协方差 K 为 0.143178，同步模板版 0.143175，同噪声版 0.143040，和计数法的差都未排除零。原 K 对局部不完整观测一般仍需逐个响应。数据支持保留模型身份并收缩均值相关性，无法确认独立置换或逐模型噪声建模增加精度。给所有方法加相同的目标截距修正后，计数法降到 0.142774，相对两项主对照的方向不变。该修正没有强制不同模型的原截距完全一致。
+
+\tabletitle{4}{第二批模板的查询预算与 Brier 损失}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{19.50mm}Z{18.00mm}Z{19.50mm}Z{21.00mm}Z{19.50mm}Z{21.00mm}Z{31.50mm}@{}}
+\toprule
+\rowhead{每模型模板数} & \rowhead{查询次数} & \rowhead{计数法} & \rowhead{总分回归} & \rowhead{分组岭} & \rowhead{同表 2PL} & \rowhead{自由选格校正 PMF} \\
+\midrule
+1 & 8 & 0.146523 & 0.152211 & 0.151917 & 0.154646 & 0.150625 \\
+2 & 16 & 0.144092 & 0.150819 & 0.149156 & 0.150416 & 0.145789 \\
+3 & 24 & 0.143121 & 0.150148 & 0.148224 & 0.149126 & 0.144379 \\
+4 & 32 & 0.142779 & 0.149811 & 0.147789 & 0.148743 & 0.144402 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+24 次对九种 32 次对照有六项明确优势，自由选格 PMF 的差为 0.001281 [\(-\)0.000699, 0.003262]。同估计器的贪心 24 次为 0.142960，与固定轮换未分开。固定轮换胜过八个模型都问完全相同的三个模板，与随机选格没有可靠分离。以上均没有把调整后的截距结果用于重新判胜。
+
+\newpage
+
+\subsection*{第三轮，覆盖优势能否抵挡强选组和更多训练信息}
+
+先在前两批模板对每科的全部 56 种三模型和 70 种四模型组合做探索性复核，消除按模型文件名取前几个的偏差。第三批事先固定四模型检验，独立运行训练程序保存每个方案的预计风险下降量，再揭示结果。表内同一行均用相同的收缩计数估计器。“训练选组”仅按训练拟合的目标风险下降量最大化，从 70 种组合里选一组。均匀平均取各组合的损失平均，部署时不会真的把它们全部跑一遍。
+
+\tabletitle{5}{覆盖 8 个候选模型与集中查询 4 个模型的比较}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{35.65mm}Z{21.70mm}Z{31.00mm}Z{31.00mm}Z{35.65mm}@{}}
+\toprule
+\rowhead{模板批次} & \rowhead{8\(\times\)3} & \rowhead{4\(\times\)8 均匀平均} & \rowhead{4\(\times\)8 训练选组} & \rowhead{相对训练选组胜出} \\
+\midrule
+第一批，事后复核 & 0.143639 & 0.152894 & 0.148513 & 49/57 \\
+第二批，事后复核 & 0.143121 & 0.152986 & 0.148003 & 49/57 \\
+第三批，事先固定 & \textbf{0.144943} & 0.153954 & 0.148366 & 48/57 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+第三批相对训练选组，Brier 低 0.003423，四项调整区间 [0.001758, 0.005087]，相对降低约 2.31\%。逐学科胜过四模型组合的平均损失 56/57。第二批若允许看完测试答案再选最佳四模型，平均误差反而为 0.142035。这是不可部署的事后参照，说明集中方案仍有潜力。训练选择器只最小化其拟合风险，未证明对所有可能的选组器都占优。
+
+\tabletitle{6}{第三批模板上的对照与统计判断}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{80.00mm}Z{28.80mm}Z{51.20mm}@{}}
+\toprule
+\rowhead{第三批对照} & \rowhead{Brier} & \rowhead{相对 8\(\times\)3 的判断} \\
+\midrule
+同输入总分回归 & 0.151195 & 计数法胜 \\
+同输入单一相关系数先验 & 0.151818 & 计数法胜 \\
+同输入分组岭 & 0.149238 & 计数法胜 \\
+训练时轮换全部模板的岭回归 & 0.149507 & 计数法胜 \\
+轮换全部模板并池化目标的岭回归 & 0.148577 & 计数法胜 \\
+同输入校正 PMF & 0.147774 & 计数法胜 \\
+同输入原 K & 0.145035 & 区间跨零 \\
+自由选格校正 PMF，24 次 & 0.146266 & 区间跨零 \\
+自由选格校正 PMF，32 次 & 0.146054 & 区间跨零 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+增强岭回归使用八种循环轮换，所有训练模板均可用，来自同一道题的八行始终处于同一交叉验证折。它检验了原岭回归只看到三个训练模板的顾虑。表中前两项和两种四模型比较构成四项组，后七项为补充控制组，其中两种增强岭回归是额外诊断。
+
+\subsection*{强制测试反转，没能预测逐科胜负}
+
+对中心化响应使用 $X_{gi}=Z+U_g+\epsilon_{gi}$，分别表示问题共享因素、模型对该题的特有反应和单次模板扰动。方差为 $v,u,e$。模型同质且分量独立时，组内重复的边际信息递减。$8\times3$ 胜 $4\times8$ 的条件是 $u/e>1/12$。前两批每科的训练估计都在阈值上方，无法检验反转。
+
+因此根据这两批的训练范围，事先选定第三批的 $8\times2$ 对 $7\times8$，理论阈值为 2.5。比较每科分散方案与全部八个七模型子集的平均损失。高组 28 科的实际差为 \(-\)0.000124 [\(-\)0.000974, 0.000725]，低组 29 科为 \(-\)0.000537 [\(-\)0.001873, 0.000799]，两组差异也跨零。方差比猜对 29/57 科，完整训练矩阵风险猜对 35/57 科。两者都没可靠胜过始终选固定方案。即使使用未裁剪的随机效应预测器，高低两组的点估计虽按预期变号，区间依旧跨零。
+
+\textbf{结论限于覆盖优势。} 本次不能把方差比用作逐学科选择器。模型同质性、矩估计误差和相近预算方案的实际微小差距都可能影响判断，尚未分清主因。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/ml_agents/results/shift/quest-boundsubjects.csv}{逐学科锁定预测与实测}
+
+\newpage
+
+\section*{3. 编程 Agent，分组有信号，整体输给 2PL}
+
+使用 \href{https://www.swebench.com/verified.html}{SWE-bench Verified} 的 \href{https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified}{500 项元数据} 和\href{https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified}{固定版本的官方公开提交}。180 条候选记录中有 133 份已解决列表和 40 份逐题详情，另 7 份缺少两者，未把它们当作全错。采用公开提交中的二元解决记录，未执行补丁。它们是 173 份提交，可能多次使用同一智能体或基础模型。
+
+在每个仓库内先随机取可分成八件一组的任务，再把人工预计修复时长小于 15 分钟及较长的任务分层轮换入组。用到 464 项，58 组中随机固定 28 组供选择，30 组共 240 项为目标，其中 120 项为 Django。前 64 份提交训练，截至 2025-02-06。后 109 份按记录日期从 2025-02-14 至 2026-02-26 测试，每次查询 64 项。每个团队内先平均，团队标签缺失合并，共 37 个单位。单次时间切分及团队重叠使区间主要适合描述。
+
+\tabletitle{7}{编程智能体表现的逐任务预测与归档费用}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{49.60mm}Z{20.15mm}Z{23.25mm}Z{26.35mm}Z{35.65mm}@{}}
+\toprule
+\rowhead{64 项方案} & \rowhead{Brier} & \rowhead{单份预测 \(\mu\mathrm{s}\)} & \rowhead{拟合权重及截距 B} & \rowhead{可计费样本上的平均归档费用} \\
+\midrule
+按组传通过数和长短对比 & 0.11746 & 10.29 & 32,640 & 24.78 \\
+相同任务，删长短方向 & 0.11854 & 9.72 & 17,280 & 24.78 \\
+相同任务，校正 PMF & 0.11218 & 38.13 & 124,816 & 24.78 \\
+相同任务，2PL & \textbf{0.10643} & 22.33 & 61,000 & 24.78 \\
+各自选组，结构相同的 OAS & 0.11745 & 10.06 & 32,640 & 27.19 \\
+各自选组，稠密 OAS & 0.13887 & 9.94 & 124,800 & 22.57 \\
+2PL 自由选任务 & 0.10719 & 23.00 & 61,000 & 23.89 \\
+随机抽取加总分回归 & 0.12388 & 19.03 & 3,840 & 23.30 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+同输入删除长短方向，Brier 增加 0.001078 [0.000455, 0.001701]。这是本方案内部第二个方向有用的证据。相同输入改成 2PL，Brier 降低 \textbf{0.011034} [0.006119, 0.015950]。二者比较使用完全相同的已观测任务，因此选题无法解释全部差距。将预测目标改为总通过率时，同表 2PL 的 MAE 也更低，0.03597 对 0.05555。若仅关心排序，两者 Spearman 分别约 0.920 和 0.922，排序不能代替概率评估。使用历史通过率 30\%–70\% 的任务加总分回归为 0.12976。该比较借鉴\href{https://arxiv.org/abs/2603.23749}{代理评测子集研究}的思路，本研究衡量的是逐任务概率。
+
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/ml_agents/results/shift/quest-sensitivity.csv}{敏感性分析}显示，滚动用严格较早的 64 份提交更新后，本法和自由 2PL 分别为 0.09483 与 0.08989。随机切分为 0.09743 与 0.09212，去除 Django 目标为 0.13730 与 0.12462。原时间切分里本法总分平均低估约 0.0326，滚动后约 0.0023。滚动更新同时改变了训练集合和校准状态，时间漂移可能有关，现有结果不能确定唯一原因。
+
+全部 40 份带完整费用记录的系统都属 mini-SWE-agent。每份按实际选中的题目加总归档 cost 与 api\_calls，随后等权平均。本法为 24.78 和 2,763 次，自由 2PL 为 23.89 和 2,807 次。同任务读出共用相同采集费用。费用缺失不视作零，这个子集不能代表全体团队。
+
+\newpage
+
+\section*{4. 查询成本和计算开销}
+
+第二批模板，统一看每题 24 次。下表为 CPU 推断中位数，批量时间是 32 道题合计，不包括生成模型回答。缓存只计预测系数和截距，未计固定分组矩阵、索引和临时内存。消息是已知查询表条件下的一种定长二进制编码，未计协议及元数据。
+
+\tabletitle{8}{第二批模板，24 次查询下的读出成本}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{48.80mm}Z{19.82mm}Z{16.77mm}Z{27.45mm}Z{19.82mm}Z{19.82mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{Brier} & \rowhead{响应位} & \rowhead{权重与截距 B} & \rowhead{单题 \(\mu\mathrm{s}\)} & \rowhead{32 题 \(\mu\mathrm{s}\)} \\
+\midrule
+计数读出 & 0.143121 & 16 & 896 & 10.44 & 22.70 \\
+同一高斯模型，稠密读出 & 0.143121 & 24 & 11,200 & 7.64 & 18.57 \\
+按模型计数岭回归 & 0.148224 & 16 & 4,032 & 9.35 & 19.35 \\
+同输入校正 PMF & 0.146310 & 24 & 11,216 & 40.46 & 60.13 \\
+同输入 2PL & 0.149126 & 24 & 16,200 & 25.43 & 54.61 \\
+自由选格校正 PMF & 0.144379 & 24 & 11,216 & 40.39 & 60.02 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+稠密与计数预测使用同一协方差时，所有核查的斜率或截距最大绝对偏差小于 $9\times10^{-12}$。计算实现压缩了权重存储 92\%，对每题的理论响应位减少三分之一，当前 CPU 单次更慢。按模型传计数不意味着网络实际只传 16 位，尤其在多台设备分别发包时。
+
+每批完整训练需要 $64\times15\times8=7,680$ 个带标签成败位每学科，合计 437,760 个。测试的 24 次方案和 32 次方案分别读取 249,456 个和 332,608 个格子。若每格同价、每次都从零开始采集训练数据，含训练的读数比例为 687,216 对 770,368，约少 10.8\%。固定已有训练资料时，测试调用量少 25\%。真实模型的单价、加载、并发和上下文长度可能不同，无法由此推出金额节省。这里实际运行的是归档评测，12 个 PBS 作业共记录 CPU 0.27 小时，按申请核数乘运行时间约 2.82 核时。
+
+\section*{5. 结论与后续检验}
+
+\begin{enumerate}
+\item 在只有少量完整历史数据的条件下，多模型跨模板预测可以把分散查询、模型身份和相关性收缩分开检验，且每项都有简单强基线。
+\item 保留计数充分性的数学证明。普通 GBP 在采用相同高斯模型时可复现结果。稠密 OAS 与结构估计之间的差，不能用来断言某个高斯推断器普遍更差。
+\item 公开反例。同步模板方向在整组比较中略有害，方差比未验证为选择器，编程智能体预测输给 2PL。这里没有证明无标签路由、生成准确率、智能体修复能力或通用 SOTA 的提升。
+\item 独立验证优先换基础模型族、问题和候选角色。若要走向在线应用，优先采用能自动给出成败反馈的工具回归测试，并在收集前确定模型加载费用、不同单价和可容许的误差变化。
+\end{enumerate}
+
+\newpage\section*{附录 A　预算受限的行为预测}\setlength{\parskip}{4pt}
+\section*{A.1　从量表抽取三个可检验的条件}
+
+设一行是一个新对象，例如受访者、一道测试题、一套编程智能体。对象有不可直接观察的状态 $Z$。一次查询返回 $X_g\in\{0,1\}^{m_g}$。我们从候选池选若干组 $O$，为预先固定的其他目标 $Y=(Y_1,\ldots,Y_q)$ 预测逐项成功概率。较少的完整历史行提供监督。在评估开始前已知组、槽位的角色和可以查询的集合。
+
+\begin{enumerate}
+\item \textbf{同组有重复性。} 给定少量相关的状态后，每个组内位置的差异以固定偏置为主。
+\item \textbf{结构可以预先指定。} 哪些位置等价，哪些需要同时在多组中保留对应关系，可以由题键、模型身份、提示格式或任务元数据决定。只因位置数相等而对应没有根据。
+\item \textbf{有跨组预测信号，且学习代价不小。} 若观测与目标本来独立，任何压缩都可以无损，但查询没有价值。若完整训练行很多，结构带来的方差节省可能不及错设代价。
+\end{enumerate}
+
+对每个组指定 $H_g:\mathbb R^{r_g}\to\mathbb R^{m_g}$，限制映射 $\rho_g(x)=H_g^\top x$，观测消息拼成 $T=\rho_O(X_O)$。固定 $O$ 和参数时，普通向量 GBP 也能实现相同的条件均值。Sheaf 提供关于哪些局部坐标应相容的模型约束。训练方差、选择查询和计算时间是三个另外的问题。
+
+\section*{A.2　不要求二值回答服从高斯分布}
+
+以下都条件于独立训练资料及据此确定的题单。设 $Y\perp X_O\mid Z$，第 $j$ 个目标在 $[0,1]$ 内。以真实条件均值定义最优风险 $R^*$，每个目标等权。设参考分布 $Q_{X_O|Z}$ 对 $P$ 的支持给正概率，且 $Q(x|z)=h(x)\exp(\eta(z)^\top T(x)-a(z))$。令
+\[
+D=\mathbb E_{P_Z}\operatorname{KL}(P_{X_O|Z}\|Q_{X_O|Z}).
+\]
+
+KL 用自然对数。则
+\[
+0\le R^*(T)-R^*(X_O)
+=\frac{1}{q}\sum_{j=1}^q\mathbb E[(\mathbb E[Y_j|X_O]-\mathbb E[Y_j|T])^2]
+\le \frac{1}{2}I_P(Z;X_O|T)\le \frac D2 .
+\]
+
+\textbf{证明。} 第一式来自条件期望正交分解。固定 $x$，两个关于 $Y_j$ 的条件分布的均值差绝对值不超过总变差。平方后由 Pinsker 不等式控制为对应 KL 的一半，积分得到 $I_P(Y_j;X_O|T)/2$。给定 $T$ 仍有 $Y_j\perp X_O\mid Z,T$，所以逐项可用数据处理。对参考分布有 $Q(x|T,z)=Q(x|T)$。链式法则给出
+\[
+D=\mathbb E_Z\operatorname{KL}(P_{T|Z}\|Q_{T|Z})+
+I_P(Z;X_O|T)+
+\mathbb E_T\operatorname{KL}(P_{X_O|T}\|Q_{X_O|T}).
+\]
+
+舍弃非负项即可。若潜变量未阻断观测和目标的依赖，右侧额外加 $\sum_j I_P(Y_j;X_O|Z,T)/(2q)$ 仍成立。
+
+\textbf{二元情形。} 给定 $Z$ 后各次回答独立，真实 logit 为 $b_{gi}+\theta_g(Z)+s_{gi}\beta_g(Z)+e_{gi}(Z)$，其中 $s_{gi}$ 是已知角色，$b_{gi}$ 与对象无关。令参考模型删掉 $e$，则 $T_g=(\sum_i X_{gi},\sum_i s_{gi}X_{gi})$ 充分。因为 $\log(1+\exp t)$ 二阶导数至多 $1/4$，每个 Bernoulli KL 至多 $e_{gi}^2/8$，故
+\[
+R^*(T)-R^*(X_O)\le \frac{1}{16}\mathbb E\sum_{g\in O,i}e_{gi}(Z)^2.
+\]
+
+若给定状态后回答仍相关，乘积分布的 KL 中还要加上条件总相关量。这条界可能很松，未从数据估出不可观测的 $e$。它只约束理想预测损失。拟合模型的实际风险差还包括两套估计器各自离条件均值的平方距离之差。计数无损不能推出在 64 个样本里更准。
+
+\newpage
+
+\section*{A.3　哪些角色应当保留}
+
+正反键量表中 $s_i=\pm1$，两项相当于两类题的计数。只有成败标记时，需要区分有没有第二个真实角色。SWE-bench 按人工标注的修复时长区分短和长，不假设它们天然反向。将长题的成功位取反，题键也取反，代回原估计器，第一方向等价于总通过数，第二方向是长短对比。长短题全相同的组只需一个方向。这个解释是关于观测坐标的，不假设“用时长就一定更难”。
+
+多模型共享提示时，真正有意义的是各模型在\textbf{同一个模板}上的联系。令每个模型为一组，有 $d$ 个模板。$P=\mathbf1\mathbf1^\top/d$，$Q=I-P$。假设二阶矩在对所有模型同时重排模板时保持不变。每个模型对的 $d\times d$ 块的所有对角元素相同，非对角元素也相同，因为任一有序异位对都能通过置换映到另一对。于是
+\[
+\Sigma=A\otimes P+B\otimes Q .
+\]
+
+若每个模型内部可\textbf{独立}重排且跨模型协方差不变，则跨模型的块只能是常数矩阵，故 $B$ 在模型之间没有非对角元素。两类对称性给出不同预测。仅有同步置换对称还不足以丢掉对比。
+
+令 $e=\mathbf 1/\sqrt d$，$V$ 是其正交补的标准正交基矩阵。可在星形 sheaf 上把局部限制写成 $x_g\mapsto(e^\top x_g,V^\top x_g)$，中心分别关联均值和同槽位对比。两者都保留时是满维正交变换，节省来自参数共享。协方差与置换对称的联系已有\href{https://arxiv.org/abs/1111.7061}{Shah 与 Chandrasekaran 的工作}，不主张新发现了这个分解。
+
+\textbf{风险等式。} 给定完整观测组 $O$，预测不交的整组 $U$。假设 $A_{OO},B_{OO}$ 正定。记 $W_A=A_{UO}A_{OO}^{-1}$，$W_B=B_{UO}B_{OO}^{-1}$。将观测中心化后按模型为行、模板为列排成矩阵 $X$，最优线性预测为
+\[
+\widehat Y=W_A XP+W_B XQ.
+\]
+
+把 $e,V$ 当成新基，联合协方差分解成一次 $A$ 和 $d-1$ 次 $B$。以上式子来自逐块回归。只传每个模型的正确数会消去后 $d-1$ 个预测。其每目标线性损失为
+\[
+\Delta=\frac{d-1}{d|U|}\operatorname{tr}(B_{UO}B_{OO}^{-1}B_{OU}).
+\]
+
+它为零当且仅当 $B_{UO}=0$。在联合高斯条件下这也给出条件均值风险。真实二元数据上只把它用作未裁剪的二阶基准。同步置换对称不保证潜变量条件独立，附录 A.2 和 A.3 用的是不同假设。
+
+\textbf{有限样本的机制。} 固定均值与标准对比基，若 $n$ 个样本独立同分布且联合高斯，投影到 $d-1$ 条对比轴后得到 $d-1$ 组独立的 $N(0,B)$ 向量。逐轴估计均值后，合并散布矩阵的自由度为 $(n-1)(d-1)$，而每轴单独估计只有 $n-1$。二值数据下轴间可以不相关却不独立。实际实现按完整题目四折调节非对角相关性，未把 7 条对比当作 7 道独立题。
+
+\textbf{工程账。} 15 个模型、8 个模板时，无约束协方差需 7,260 个自由元素，两块各 120，共 240。观察 4 个模型，预测 7 个时，若预存截距，稠密斜率加截距用 $(32\cdot56+56)8=14,784$ 字节。两种矩阵权重加截距用 $(2\cdot4\cdot7+56)8=896$ 字节。包含对比时仍需 32 个回答位。若只传各模型计数则需 16 位。若只观察部分槽位，以上整组逆矩阵公式不适用，实验另外用完整协方差做逐格选择。
+
+\newpage
+
+\section*{A.4　不完整观测也能精确传计数}
+
+现在进一步假设每组内允许独立置换的二阶结构，组均值可以不同，单个位置也允许各有截距。令 $A\succ0$，$B=\mathrm{diag}(b_g)\succ0$，$S=(A-B)/d$。联合协方差可以写作
+\[
+\Sigma=S\otimes\mathbf{1}\mathbf{1}^\top+B\otimes I_d.
+\]
+
+$S$ 本身可能非半正定，不能直接把它当作潜变量协方差。设组 $g$ 内实际观测的位置为 $J_g$，个数为 $m_g$。只保留 $O=\{g:m_g>0\}$，目标组 $U$ 与 $O$ 不交。把每组已观测的数减去相应位置的均值，再取平均，记作 $\bar x_g$。其协方差为
+\[
+L=S_{OO}+\mathrm{diag}(b_g/m_g)=A_{OO}/d+\mathrm{diag}\bigl(b_g(1/m_g-1/d)\bigr)\succ0.
+\]
+
+任何组内和为零的已观测方向都与这些平均值及其他组的目标不相关，因为跨组块为常数，同组块为常数加标量单位阵。因此最优线性预测为
+\[
+\widehat Y_{hi}=\mu_{hi}+[S_{UO}L^{-1}\bar x]_h,\qquad
+G(J)=d\,\mathrm{tr}(S_{UO}L^{-1}S_{OU}).
+\]
+
+$G$ 是相对不观察的总平方风险下降量。除以 $d|U|$ 才是平均量。充分性在预测同组剩余位置时需要重新检查。二进制输入只要发送 $c_g=\sum_{i\in J_g} X_{gi}$，因为 $J_g$ 及相应均值双方已知。24 个输入分到八组各三个，每组正确数取 0 至 3，合计 16 位。权重为 $8\times7$，截距为 $7\times8$，双精度共 896 字节。固定分组、索引和临时缓冲区另计。相同模型逐位计算的 $24\times56+56$ 个双精度数占 11,200 字节。这个比值不等于延迟比。
+
+若有新的观测，已出现的组只改变 $L$ 的一个对角元，新组会增加一行一列。也可从 $S^{(0)}=S$ 出发。每次选择一个尚有空位的组 $g$，总风险增益与更新为
+\[
+\Delta_g=\frac{d\|S^{(t)}_{Ug}\|^2}{b_g+S^{(t)}_{gg}},\qquad
+ S^{(t+1)}=S^{(t)}-\frac{S^{(t)}_{:g}S^{(t)}_{g:}}{b_g+S^{(t)}_{gg}}.
+\]
+
+这是对\textbf{剩余位置协方差}做一次 Schur 消元。分母是下一个观测的条件线性残差方差，严格为正。它给出贪心实现，并不保证贪心全局最优。模型内同组槽位平局，实验预先约定按组轮换模板。
+
+\newpage
+
+\section*{A.5　多问几组和每组多问几次，如何权衡}
+
+以下是可解释的特例，假设比附录 A.4 更强。对中心化后的回答设 $X_{gi}=Z+U_g+\epsilon_{gi}$，各分量相互独立、零均值，方差依次为 $v,u,e>0$。预测目标来自未查询的其他组，也共享 $Z$。给定 $Z$，第 $g$ 组的平均值像一次带有方差 $u+e/m_g$ 噪声的测量。在高斯下对各组均值乘似然可得
+\[
+\mathrm{Var}(Z\mid X_O)=\left(v^{-1}+\sum_g f(m_g)\right)^{-1},\qquad f(m)=\frac{m}{e+mu}.
+\]
+
+每个新目标的风险再加 $u+e$。只用二阶矩时，解线性最小二乘的正规方程同样得到这条最优线性风险公式。它允许把二元指标投影到这个二阶基准上，但不保证估计后再把概率裁到 $[0,1]$ 的风险遵循同一式。重复一次的边际精度
+\[
+f(m+1)-f(m)=\frac{e}{(e+mu)(e+(m+1)u)}
+\]
+
+严格递减。若一组比另一组多两次或更多，移动一次到较少的组能严格提高精度。因此相同单价和总预算下，各组次数尽量均衡最优。这个结论和\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4039551/}{整群抽样中组内相关造成的设计效应}及\href{https://pubmed.ncbi.nlm.nih.gov/17094074/}{组大小不等的相对效率}直接相关。
+
+\begin{itemize}
+\item 比较 $8\times3$ 与 $4\times8$，前者风险更小等价于 $24/(e+3u)>32/(e+8u)$，即 $u/e>1/12$。
+\item 比较 $8\times2$ 与 $7\times8$，同理阈值是 $u/e>5/2$。
+\item $8\times4$ 始终比 $8\times3$ 信息多。能以更少调用胜过某种\textbf{集中}方案，不表示可以无损地删去任意方案的四分之一查询。
+\end{itemize}
+
+令训练样本按列去均值。不同模型的格子对的平均样本协方差给出 $\hat v$，同模型异模板协方差再减去 $\hat v$ 给出 $\hat u$，平均方差减去同模型异模板协方差给出 $\hat e$。这些矩估计只用候选模型。模型能力、依赖关系及成本高度不同时，单一比值可能失灵。附录 A.4 的矩阵风险与这里的标量风险是两个可以分别检验的预报。
+
+若每次调用收费 $c$，启用每个模型还需固定费用 $a$，上述 24 次和 32 次方案的成本分别是 $8a+24c$ 与 $4a+32c$。即使预测更准，前者更便宜也还需要 $a<2c$。单价不同则按实际模型计费。这是一条说明成本边界的代数推论，没有用假报价替换缺失数据。
+
+\medskip\hrule\smallskip
+{\small\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/ml_agents/README.md}{配套实验、数据来源与复现说明}\par}
+\end{document}

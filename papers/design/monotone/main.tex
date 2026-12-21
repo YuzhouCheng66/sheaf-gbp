@@ -1,0 +1,657 @@
+% Standalone research manuscript. Compile twice with pdfLaTeX.
+\pdfminorversion=7
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{inconsolata,microtype,booktabs,array,adjustbox,ragged2e,graphicx,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{xurl}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Slate}{HTML}{466079}
+\definecolor{Pale}{HTML}{EAF2F2}
+\hypersetup{pdftitle={Learning Which Pairs to Query with Monotone Risk Guarantees},colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,bookmarksdepth=2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Slate}Pair selection with monotone risk}
+\fancyhead[R]{\sffamily\small\color{Teal}Research manuscript}
+\fancyfoot[C]{\small\sffamily\color{Slate}\thepage}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{15}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.7}{14.9}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .7pt minus .4pt}
+\setlist{leftmargin=1.5em,nosep,topsep=4pt,itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.055}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\newcommand{\opentable}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\sffamily\small}
+\newcommand{\closetable}{\end{minipage}\par\medskip}
+\newcommand{\mathrow}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \if\relax\detokenize{#2}\relax
+    \begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}%
+  \else
+    \makebox[.90\linewidth][c]{\begin{adjustbox}{max width=.90\linewidth}$\displaystyle #1$\end{adjustbox}}%
+    \makebox[.10\linewidth][r]{\small (#2)}%
+  \fi
+  \end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\small\color{Teal} SEQUENTIAL QUERY DESIGN \hfill\color{Slate} WORKING PAPER\par}
+{\color{Teal}\rule{\linewidth}{1.05pt}}\par\vspace{5pt}
+{\sffamily\bfseries\fontsize{23}{25}\selectfont\color{Ink}\raggedright Learning Which Pairs to Query with Monotone Risk Guarantees\par}
+
+\vspace{7pt}
+{\sffamily\bfseries\color{Teal}Abstract\par}
+{\small An evaluator can afford two reports per item and must estimate the mean of a fixed panel. How much can it learn by changing who is queried together, without changing individual exposure or increasing expected squared error? We show that protection against every iid law forces arithmetic scoring and rules out probing unused pairs. We then give an online update that uses one weighted signless-Laplacian solve per observation. It preserves exposure and makes the expected risk of each successive decision nonincreasing. Its stochastic regret on a support graph with \(n\) vertices is \(O(\sqrt{\kappa T\log(2n)})\), where \(\kappa\) is inverse minimum incumbent edge mass. On dense uniform three-group panels this is within a factor \(O(\sqrt{\log n})\) of a lower bound that does not require protection. The proof combines electrical transfer bounds with an entropy argument for adaptively selected future designs. On three overlapping collections of binary model-evaluation tasks, a schedule with this asymptotic rate reduces mean squared error by 15\%, 29\% and 23\% relative to uniform cross-group sampling. These are empirical gains. The regret bound has large constants at these horizons. A cheaper matching policy learns faster initially. On twelve previously unused columns the projection's mean advantage over matching has an interval crossing zero and it loses on more tasks than it wins. A tuned edge-level UCB control has lower mean error but can violate protection. The online design uses direct linear algebra. We also quantify the cost of approximate Gaussian messages.\par}
+\medskip
+{\color{Pale}\hrule height 1.1pt}
+
+\section{1  A decision with two moving parts}
+
+Consider a service evaluating systems on a stream of items. The reporting target is the average score of twelve models. Asking two per item reduces the number of evaluations by a factor of six. A team may want to preserve each model's share of calls, for example to retain comparable coverage across releases. Yet selecting two models that tend to fail together wastes an opportunity to recover the full panel mean. Can past observations tell us which pairs to draw without sacrificing expected accuracy along the way?
+
+There are two places to intervene. Change how a pair is decoded, or change which pair delivers information. Under demanding but precise protection conditions, the first option disappears. This leaves a statistical design problem on a graph. Vertex exposure is conserved, edge probabilities can change, and the observations used to report an estimate are also the feedback for learning.
+
+Our main result connects the geometry of this graph to an update rule. Differences between samplers are insensitive to any additive endpoint effects. A weighted projection removes those effects from one observed edge at a time. The squared size of the remaining population signal is exactly the expected improvement, up to the step size and a factor of four. The same projection, interpreted as a current on a doubled graph, controls the noise that appears in a regret proof. The number of items enters through a square root even though the optimal design may be on the boundary.
+
+The guarantee is on expected risk under a stationary iid law, with no tolerance. A bad realized run is possible. We compare to fast fixed lists and to learners free of this requirement. Our experiments use existing score tables and do not measure truth against external labels, human preference, or the performance of an interacting team. An application has to value fidelity to its panel for these guarantees to matter.
+
+\section{2  What remains free under exact protection?}
+
+Let \(Y_t\in[0,1]^n\) be iid across items with arbitrary within-item dependence. Reports are potential outcomes unaffected by which pair is queried. Before seeing this item, at each history, sample an unordered pair \(e=ij\) according to \(p\). The unsigned incidence matrix \(A\) has a one at each of the two endpoints of a column. Equal exposure means \(p\ge0,\ Ap=(2/n){\bf1}\). The output \(f_e(x_i,x_j)\in[0,1]\), possibly randomized, must satisfy
+
+\mathrow{\sum_e p_e\,\mathbb E f_e(x_i,x_j)=m(x)=n^{-1}\sum_i x_i
+ \quad\text{for every }x .}{}
+
+The incumbent \(D\) is balanced and uses the arithmetic score \(s_e=(x_i+x_j)/2\). Write \(S=\operatorname{supp}D\). We call a learner safe at \(T\) if its expected cumulative MSE is at most that of \(D\) for \textbf{every} iid law. This definition averages over items and policy randomness. It imposes no confidence level, nonzero tolerance or pathwise guarantee.
+
+Define \(r_e(x)=(x_i-x_j)^2\) and \(\mu=\mathbb E r(Y)\). Expanding the square gives
+
+\mathrow{R_x(p)=\sum_e p_e(s_e-m)^2
+ =n^{-1}\sum_i(x_i-m)^2-\tfrac14 p^\top r(x).}{1}
+
+Thus two paid observations yield both an estimate and bandit feedback. One unit of reward improvement is one quarter unit of MSE reduction. No full mean or counterfactual reward is available to the learner.
+
+\textbf{Theorem 1 (rigidity).} Even safety at one fixed horizon requires arithmetic output and precludes querying outside \(S\) through \(T\), almost surely on every fixed sequence. Whenever \(\mu\) is a sum of vertex potentials on the complete graph, \(\mathbb E\sum_{t\le T}p_t=TD\).
+
+\emph{Proof idea.} Under independent identically distributed coordinates, the cross term between arithmetic and any preserving score departure vanishes. The increase in risk is the mean square of the departure. Finite atomic product laws witness every fixed input history. After this forces arithmetic scoring, small binary correlation perturbations of both signs force cumulative exposures to equal the incumbent at every tie. An absent edge cannot accumulate positive mass and undo it later. Appendix A gives the proof.
+
+This boundary matters. If \(S\) omits a perfect matching, give the two members of each missing pair complementary fair bits, independently across pairs. Every supported edge has mean disagreement \(1/2\) while the missing matching has mean one. Any safe learner loses \(T/8\) in cumulative MSE against that balanced matching. Our positive results therefore use the best supported design as comparator.
+
+\section{3  Reweighting the observation graph after each report pair}
+
+A list of candidate samplers can leave some directions invisible. We work directly in the space of balanced edge probabilities. Restrict \(A,\mu,D\) to the support \(S\), set \(m=|S|\), and take \(x>0\) on the same face. Let
+
+\mathrow{X=\operatorname{diag}(x),\quad L_x=AX^2A^\top,\quad
+ P_x=I-XA^\top L_x^\dagger AX,\quad J_x=XP_xX.}{2}
+
+Thus \(P_x\) is the orthogonal projector onto \(\ker(AX)\). Its action is a least-squares residual. For any vector \(v\),
+
+\mathrow{v^\top J_x v=\|P_xXv\|^2=\min_\theta\sum_{ij\in S}x_{ij}^2(v_{ij}-\theta_i-\theta_j)^2.}{3}
+
+The use of the unsigned incidence matrix is forced by equal exposure. Every balanced design gives the same value to any sum of endpoint effects. In cellular sheaf notation, take scalar spaces, orient an edge, and restrict the endpoints by \(+1,-1\) respectively. The difference of the restrictions is their sum, so the coboundary is \(A^\top\) and \(L_x\) is its weighted normal matrix. The graph encodes observation probabilities. No physical edge needs to be added. The feasible directions are \(\ker A\), and for comparing designs the signal is a class in \(\mathbb R^m/\operatorname{im}A^\top\). The signed restrictions describe this quotient. A constrained least-squares implementation computes exactly the same update.
+
+\textbf{A design test.} For a connected component with \(v\) vertices and \(s\) edges the number of free directions is \(s-v+{\bf1}_{\rm bipartite}\). Indeed a left null vector of \(A\) must change sign across every edge. It has one free coordinate on a bipartite component and vanishes on any odd cycle and hence its component. Positivity makes each kernel direction locally feasible in both signs. In particular, a forest cannot support any adaptation. Under equal exposure a leaf already consumes its neighbor's entire budget, so a feasible positive forest is a matching. On a four-cycle there is one direction, with alternating signs. Its inner product with \(\mu\) is the difference between opposite-edge sums. Thus even a graph with a cycle can have no useful signal.
+
+\textbf{Algorithm 1.} Initialize \(x_1=D\). Fix a nonincreasing deterministic mixing schedule \(0\le\gamma_t<1\) and use
+
+\mathrow{p_t=(1-\gamma_t)x_t+\gamma_tD.}{}
+
+Before seeing item \(t\), choose a baseline \(b_t=A^\top\theta_t\in[0,1]^m\) and step \(\eta_t>0\) from past data. Draw one edge \(e\sim p_t\). Report the arithmetic score. Observe its raw squared difference \(r_e\). Suppressing time subscripts, update
+
+\mathrow{x'_i=x_i\left[1+\eta (P_x)_{ie}\frac{x_e}{p_e}(r_e-b_e)\right] .}{4}
+
+The subscript \(i\) here indexes an edge. For a single column, solve \(L_x z=x_e A_e\) and use \((P_x)_{ie}={\bf1}_{i=e}-x_i A_i^\top z\). This updates every edge using just two reports. The unobserved rewards are never imputed.
+
+For an equivalent optimization description let \(\widehat g={\bf e}_e(r_e-b_e)/p_e\). The change is \(\eta J_x\widehat g\), the unique maximizer over \(Ah=0\) of \(\eta\widehat g^\top h-\|X^{-1}h\|^2/2\). This is an explicit affine scaling step with the Hessian of the logarithmic barrier. Its linearity in feedback will be crucial.
+
+\textbf{Theorem 2 (monotone improvement).} If \(z_i=\eta (P_x)_{ie}(x_e/p_e)(b_e-r_e)<1\) for every possible draw, report and edge index, every update is strictly positive on \(S\) and balanced. Conditional on the pre-draw history \(\mathcal F_t\),
+
+\mathrow{\mathbb E_t[\mu^\top(x_{t+1}-x_t)]
+ =\eta_t\|P_{x_t}X_t\mu\|^2 .}{5}
+
+Hence the actual expected MSE at each round is nonincreasing and no larger than the incumbent's under any iid law. For zero mixing this monotonicity holds conditionally for the population risk of the evolving design. Without that qualification the claim is unconditional. If \(\mu\) is not a sum of endpoint effects on \(S\), every internal step has strictly positive expected improvement.
+
+\emph{Proof.} Each mass is multiplied by \(1-z_i>0\). A sufficient condition is \(\eta_t\|r-b_t\|_\infty <1-\gamma_t\), since entries of \(P_x\) have magnitude at most one and \(x_e/p_e\le1/(1-\gamma)\). For \(b=1/3\), the sharper sufficient condition \(\eta_t<3(1-\gamma_t)\) follows from \(P_{ee}\in[0,1]\) and \(|P_{ie}|\le1/2\) off the diagonal, as detailed in B.6. Also \(AJ_x=0\). The conditional mean of \(\widehat g\) is \(\mu-b_t\), and \(J_x b_t=0\). This proves (5), including strictness by (3). If \(a_t=\mathbb E\mu^\top x_t-\mu^\top D\), then \(a_1=0\) and \(a_t\) is nondecreasing. The actual expected MSE reduction is \((1-\gamma_t)a_t/4\) by (1). This proves the result. \(\square\)
+
+The same proof permits any control whose conditional expected edge values are additive, provided its range still ensures positivity. For example \(r_e-u^2-v^2=-2uv\) for observed scalar reports \(u,v\). Changing the baseline changes the variance of the update and future states, even though (5) at a fixed state is unchanged. Numerical approximation of the solve may break the exact equalities. We audit that error separately.
+
+\subsection{3.1  Learning the entire feasible face}
+
+\textbf{Theorem 3 (iid regret without a logarithmic factor in the horizon).} For a simple support graph let \(\kappa=1/\min_{e\in S}D_e,\ L=\min\{\sqrt n,3\log(2n)\},\ H=\kappa/L\). For known \(T\) set
+
+\mathrow{\eta_t=\min\{1/(4L),\sqrt H/[16(tT)^{1/4}]\},\qquad
+ \gamma_t=L\eta_t .}{6}
+
+Alternatively fix any constant \(c>0\) independently of the data and \(n,T,D\), and set
+
+\mathrow{\eta_t=\min\{a,6/L,c\sqrt H/(tT)^{1/4}\},\qquad
+ \gamma_t=L\eta_t/128.}{6b}
+
+Use \(a=0.9\) for any predictable additive baseline in \([0,1]^m\), or \(a=1.5\) for the constant baseline \(1/3\). Under either deterministic schedule for known \(T\) the conclusions of Theorem 2 hold, and the expected cumulative MSE in excess of the best fixed balanced arithmetic sampler supported on \(S\) is
+
+\mathrow{O\!\left(\min\{T,\sqrt{\kappa L T}\}\right).}{7}
+
+The hidden constant for (6b) depends on \(c\). This is a rate statement with a large constant, uninformative at our empirical horizons. For the larger cap, positivity follows from the one-sided test in Theorem 2 (Appendix B.6). There are no linear programs or enumerations of samplers. A dense implementation needs \(O(n^3+m)\) arithmetic per round. For uniform \(D\), \(\kappa=m\). In particular on a dense uniform support the bound is \(O(n\sqrt{T\log(2n)})\). On every fixed nonrigid graph the order \(\sqrt T\) in the horizon is necessary. We make no claim that the dependence on \(n\) or \(\kappa\) is optimal.
+
+Two issues complicate this result. An update on one edge can change a very small probability elsewhere. A bound using the inverse of the smallest \emph{current} probability can be arbitrarily large. On a double cover of the graph we interpret a projection column as electrical currents. Flow conservation controls their total magnitude, yielding a variance bound that depends on vertices instead. The second issue concerns the comparator. A logarithmic barrier diverges at optimal designs that put zero mass on some edges. We track the reciprocal probabilities, controlling their accumulated noise even when weighted by a future adaptive design. A martingale of conditional predictions of that future design has a finite entropy budget. This leads to a closed bound for the expected ratios of future to past probabilities (Appendix B).
+
+The fixed-sequence result in Appendix C trades a logarithmic factor for removal of the iid assumption on regret. Protection still requires stationarity and fresh items. We evaluate both schedules and also larger fixed steps that preserve monotonicity. We have no regret bound for the latter.
+
+\textbf{Corollary 4 (cost of protection on dense graphs).} On a complete tripartite graph with three even groups of size \(r\ge4\), or on the complete graph with the same \(n=3r\), take uniform \(D\). Even without the protection requirement, every conditionally balanced, pointwise preserving policy with scores in \([0,1]\) suffers at least \(\min(T,n\sqrt T)/576\) expected cumulative MSE regret on some iid law. Theorem 3 thus places the worst-case cost of requiring monotone risk within an \(O(\sqrt{\log(2n)})\) factor of a lower bound for the larger class.
+
+The hard distribution plants disjoint pairs of correlated fair bits. Observing just one endpoint reveals nothing about the partner. Exposure bounds the mass available to search for each hidden partner, with or without protection (Appendix C). This comparison is about worst-case rates. It does not bound the empirical gap between particular policies on a given dataset.
+
+\section{4  Trading flexibility for computation}
+
+\subsection{4.1  A fixed list without an online solve}
+
+A smaller computation budget motivates choosing \(K\) fixed balanced samplers \(q_j\) with mean \(D\) and treating each as an arm. Each arm draws one pair per pull. With \(c_j=q_j^\top\mu\), the information that distinguishes the arms is
+
+\mathrow{W=\operatorname{Var}_{j}(c_j)\le
+ V=\min_\theta \sum_e D_e(\mu_e-a_e^\top\theta)^2 .}{}
+
+Here \(a_e=A_e\), the unsigned incidence column, and the arm is uniform in this variance. The difference \(V-W\) is exactly the average within-arm variance of the fitted residual by total variance. The metric here uses \(D_e\), while the projected learner uses \(x_e^2\) to control relative updates. They remove the same endpoint effects. If all means are equal no allocation within that list helps, even if a design outside it could improve.
+
+\textbf{Theorem 5 (a low-cost design).} For uniform cross-group sampling on three groups of even size \(r\), the largest possible worst-case ratio \(\inf_{V>0}\mathbb E W/V\) over law-independent random lists of balanced samplers averaging \(D\) is \((2r-3)/(3(r-1)^2)\). A partition into \(2r\) perfect matchings followed by independent uniform relabeling within each group attains it. On twelve models only eight arms are needed for the same expected \(W\) as enumerating all 1,728 matchings.
+
+To allocate those arms we use a random priority order and the \href{https://jmlr.csail.mit.edu/papers/volume11/audibert10a/audibert10a.pdf}{MOSS index}. Feed a binary coin of mean \(r_e\) to the selected arm. A common index nondecreasing in each local reward, depending on the arm's own history and fixed parameters, protects the \emph{cumulative} expected risk at deterministic prefixes. Unlike Theorem 2 this need not protect each individual round. After one pull of each arm, the expected MSE gain on the next pull is at least \(KW/[4(K-1)]\). Appendix D proves these statements and explains why more variety can still hurt over longer runs. With the original MOSS bonus one also gets the usual regret bound to the best arm. Scaling the bonus by \(1/4\) keeps prefix protection but does not inherit that cited rate.
+
+\subsection{4.2  Approximate solves}
+
+A different way to reduce computation is to stop Gaussian belief propagation (GBP) early. This can violate exposure. Appendix F describes a correction that preserves monotonicity and quantifies how much one-step gain survives. It requires global operations and proved slow in our tests. We use exact direct solves in the main experiments.
+
+\section{5  Experiments}
+
+\subsection{5.1  What can be learned from two reports?}
+
+We draw iid rows with replacement from public item-level score matrices. Each decision uses only two simultaneous observations of the current row. We integrate squared error over the current row law and the current pair distribution given the realized history. Complete tables are available only for evaluation. Gains are per-item MSE reductions from uniform cross-group sampling, \textbf{multiplied by 1,000}. A negative run means its integrated gain is negative. Expectations in Theorem 2 average over these histories, so the theorem allows negative runs.
+
+\textbf{Protocol.} We explored six controls and five step sizes on 27 \href{https://huggingface.co/datasets/kensho/WILD}{WILD} tasks. Before running the projected updater on the \href{https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure}{second repository}, we fixed an endpoint baseline with step 0.9 and zero mixing. Each vertex tracks the mean observed disagreement over its own queries, with eight pseudo-observations toward the pooled mean. The baseline is the average of the two estimates. The primary comparison uses the existing second panel of twelve columns in three groups of four and its 40 binary tasks. Earlier matching results on those tasks were known. A transfer panel uses twelve different columns from this same repository. It retains 32 binary tasks. The panels overlap in evaluation tasks. There are 64 paired tapes per task and equal weights across tasks. We give descriptive paired 95\% Student intervals across task means. The written protocol is internal and does not establish independent replication or population coverage.
+
+\textbf{Table 1.} Each entry gives mean gain, percentage of negative runs and measured milliseconds per sequence. Mean sequence lengths are 1,194 and 1,225. All rows use two observations per item. Projection and edge assignment use native C++ with the same dense probability log. Matching records chosen arm indices and includes construction. Pilot time covers fitting only. Timings exclude offline risk integration, model inference and scoring.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Policy} & \textbf{Existing 40 tasks} & \textbf{Transfer 32 tasks} \\
+\midrule
+Matching MOSS & 5.760 / 11.45 / 0.252 & 15.741 / 7.08 / 0.193 \\
+Matching MOSS, quarter bonus & 7.598 / 16.33 / 0.229 & 18.224 / 10.01 / 0.182 \\
+\textbf{Projection, fixed endpoint rule} & \textbf{8.534 / 7.38 / 0.998} & \textbf{20.122 / 3.08 / 0.839} \\
+Projection, constant 1/3 & 9.285 / 9.22 / 0.967 & 21.540 / 3.61 / 0.797 \\
+Projection, schedule (6) & 0.359 / 7.89 / 1.014 & 1.140 / 2.44 / 0.839 \\
+Paid pilot then commit & 8.126 / 14.37 / 0.255 & 18.672 / 9.67 / 0.200 \\
+Edge UCB & 5.401 / 7.54 / 6.180 & 15.800 / 3.56 / 4.804 \\
+Edge UCB, quarter bonus & 9.661 / 7.19 / 4.424 & 22.858 / 2.64 / 3.128 \\
+Edge Thompson & 8.942 / 6.48 / 19.244 & 22.222 / 2.15 / 15.334 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+On the 40 tasks, the fixed rule reduces MSE from 57.948 to 49.414. The primary difference from quarter-bonus matching is 0.936 [0.137, 1.736], with 23 wins, three ties and 14 losses. On transfer, the analogous difference is 1.898 [$-$0.245, 4.042], with 12 wins, two ties and 18 losses. A higher mean on transfer conceals a majority of losses. Against standard matching MOSS, the corresponding differences are 2.775 [1.704, 3.846] and 4.381 [2.073, 6.689].
+
+\textbf{Opportunity cost.} Edge UCB and Thompson maximize a sum of edge indices by a new assignment each round and update the queried edge. The projected rule takes about one quarter of the measured time of quarter-bonus UCB, but trails it by 1.127 [0.599, 1.655] and 2.736 [1.525, 3.947]. The latter also has slightly fewer negative runs. We cannot attribute this gap to protection alone. The best fixed sampler given all scores would gain 15.923 and 30.015. There is considerable room for improved learning. No policy saves calls compared with the incumbent. Under additive costs independent of the partner, equal exposure also fixes expected cost. A faster allocation loop may make little difference to online latency if obtaining the reports dominates.
+
+\textbf{Does the fitted baseline matter?} On the two groups of binary tasks, zero baseline with step 0.9 gains 8.120 and 19.594. A single pooled baseline gains 8.504 and 20.126. Thus fitting individual endpoint means has little additional effect. The constant \(1/3\) control uses step 1.5 and attains a better average than the fixed rule, with more negative tapes. Positivity follows directly because a negative increment has relative magnitude at most \(1/2\) for a diagonal entry and \(1/2\) for an off-diagonal one, using \(|P_{ij}|\le1/2\) for \(i\ne j\). This last bound follows from \((P^2)_{ii}=P_{ii}\). The control changes both step and centering. Its mean advantage cannot be assigned to centering alone. The conservative schedule (6) learns slowly on these horizons. We do not transfer the regret guarantee to any fixed-step variant.
+
+\textbf{Signal audit.} At 2,948 recorded states across all panels we recomputed the next expected gain at a common additive baseline of 0.4, summing all possible observed edges using the implemented solves. The largest difference from the independent projection formula (5) divided by four was below \(2\times10^{-18}\). This tests a one-step conditional identity, not monotonicity of every sample path. The largest measured exposure error across the comparison runs was below \(2\times10^{-14}\).
+
+\subsection{5.2  Can a rule covered by the regret theorem learn fast enough?}
+
+After the initial comparison we derived (6b) and chose \(c=8\), \(b=1/3\) for a follow-up. We first reused the same tapes. Then we froze the rule for a fourth panel of twelve previously unused columns in the same repository. Of 48 tables, 38 binary and four fractional tasks qualified. The three groups on this panel are imposed, with no claim of exchangeability. These are transfers across models with overlapping tasks. The later experiment is separate from the earlier primary test.
+
+\textbf{Table 2.} Incumbent MSE and gains are scaled by 1,000. Rows one and two reuse prior tasks and tapes. Only row three tests (6b) on columns held back from these experiments, with the comparison against quarter-bonus matching fixed in advance. The contrast is (6b) minus quarter-bonus matching. W/T/L counts task means, with ties within \(10^{-12}\) in unscaled units. Intervals are descriptive and unadjusted for multiple comparisons.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lr>{\RaggedLeft\arraybackslash}p{39.95pt}rrrr>{\RaggedLeft\arraybackslash}p{79.91pt}r@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{Incumbent} & \textbf{Schedule (6)} & \textbf{(6b), c=8} & \textbf{Fixed 1/3} & \textbf{Matching \textonequarter{}} & \textbf{Edge UCB \textonequarter{}} & \textbf{Contrast [95\%]} & \textbf{W/T/L} \\
+\midrule
+Existing 40 & 57.948 & 0.359 & 8.848 & 9.285 & 7.598 & 9.661 & 1.250 [0.431, 2.069] & 28/3/9 \\
+Transfer 32 & 70.592 & 1.140 & 20.690 & 21.540 & 18.224 & 22.858 & 2.467 [0.204, 4.729] & 19/2/11 \\
+Follow-up 38 & 64.884 & 0.915 & 15.022 & 15.668 & 14.162 & 16.370 & 0.860 [$-$0.626, 2.346] & 17/2/19 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+On the follow-up, (6b) reduces risk from 64.884 to 49.862. It loses on more tasks than it wins against the fast matching control. It has fewer negative runs (5.39\% versus 9.25\%) and costs more allocation time (0.969 versus 0.194 ms per sequence). Quarter-bonus edge UCB has 4.93\% negative runs and takes 3.749 ms. Relative to standard MOSS and standard UCB, the mean gains of (6b) are larger by 3.457 [1.976, 4.938] and 3.521 [2.255, 4.786]. The claim depends on which control and criterion are used.
+
+\begin{center}\includegraphics[width=\linewidth]{Tradeoffs.pdf}\end{center}
+
+\textbf{Figure 1.} Each point aggregates 64 histories per task. Lower and farther right is better. The vertical axis counts losses on individual histories, which the theorem permits.
+
+\textbf{What costs performance?} On the follow-up we crossed two choices at the common baseline \(1/3\). With no mixing, keeping a constant step of 1.5 gives 15.668 and decaying the step gives 15.543. Using (6b)'s mixing sequence with those same two step sequences gives 15.150 and 15.022. In this comparison mixing costs about 0.52 and decay costs about 0.13. These are effects of changing the whole trajectory. None of the other three variants inherits the proof of (7) as stated. The maximum observed relative contraction of any internal mass for (6b) was 0.460, below the analytic bound 0.525.
+
+\textbf{Sensitivity.} At \(c=2,8,16\) the existing panel gives 6.102, 8.848, 8.895 and the transfer panel gives 16.121, 20.690, 20.646. At \(T=1200\), \(c=8\) keeps the larger cap for about 129 rounds, then decays to 0.86. The proof in B.6 uses a constant exceeding four million at this scale. It establishes rate compatibility with practical initial steps, while only the monotonicity guarantee is numerically useful at these horizons.
+
+\begin{center}\includegraphics[width=\linewidth]{Trajectories.pdf}\end{center}
+
+\textbf{Figure 2.} Nonoverlapping time intervals within each task, equally weighted across tasks. Quarter-bonus matching leads (6b) in the first interval on all three panels and trails in the last. On the follow-up the respective gains change from 7.632 versus 5.620 to 15.332 versus 17.224. The curves are empirical averages over different task lengths.
+
+\subsection{5.3  When protection matters and when it does not}
+
+\textbf{A counterexample for stronger empirical controls.} On a four-cycle take two equally likely singleton bit reports 1000 and 0100. With probability \(d>0\) replace the report by 1010. The two matching means differ by \(d\). Even with fair ties, edge Thompson has strictly larger cumulative expected MSE than the incumbent by pull three for \(0<d\le1/400\). Both tested edge UCB scales lose by pull four for \(d=1/64\). Appendix E gives exact probabilities. The Thompson excess at \(d=1/1024\) is only \(1.27\times10^{-7}\). This separates a strict guarantee from average performance. It does not show that protection is worth its cost in deployment.
+
+\textbf{How often does this happen on score tables?} We examined every two-by-two cross-group subpanel of each binary task in Table 2. Each of the 11,880 cases has its own four-model target and empirical iid law. Exact integration gives 44 negative cumulative expected gains through four pulls for fair-tie edge UCB, affecting 23 task-panel combinations. The largest excess MSE is only \(1.68\times10^{-6}\) in unscaled cumulative units. Edge Thompson has no violations through three pulls in this audit. On average through four pulls, quarter-bonus matching gains 0.010028, edge UCB 0.005009 and (6b) 0.004698. This is a short-horizon diagnostic on overlapping subpanels. It establishes neither a large practical benefit of protection nor a violation on the twelve-model tasks.
+
+\textbf{More vertices.} We planted pairs with disagreement 0.7 rather than 0.5. With 2,048 items and 40 paths, the fixed rule reduces cumulative MSE on cycles by 47.08, 45.13, 41.01 and 35.46 at 6, 12, 24 and 48 vertices. These values are in unscaled cumulative units. On dense three-group supports with a nonuniform incumbent, the improvements fall from 67.14 to 43.07, 8.81 and 0.76. Two reports per item become sparse evidence for the many potential partners. The asymptotic result cannot justify a large finite-sample benefit on every graph.
+
+\textbf{Continuous scores.} On the four existing and two transfer tasks with fractional scores, the fixed projected rule gains 0.217 and 0.488 versus 0.093 and 0.161 for standard matching MOSS. The paid pilot gains 0.343 and 0.736. Direct use of real rewards removes the need for a binary coin. Schedule (6b) with \(c=8\) gains 0.252 and 0.629 using raw scores versus 0.241 and 0.504 after Bernoulli conversion of the squared difference. The four fractional follow-up tasks give 0.681 for raw (6b), 0.688 for quarter-bonus matching and 0.837 for the pilot. The samples are too small to infer a general improvement.
+
+\textbf{Solvers.} On 200 graph-state and iteration combinations, truncated Gaussian messages alone produced exposure error up to 0.143. Correction (F1) in Appendix F reduced the maximum to below \(9\times10^{-17}\). At eight iterations the worst retained one-step fraction could be as small as \(1.24\times10^{-5}\). At 256 it exceeded 0.9999999 across the audited states. Median full-operator times were 0.097 ms for direct algebra and 8.889 ms for corrected 256-step GBP. These are separate full-matrix diagnostics. The data study uses the faster direct single-column solve. Our evidence concerns the projection. It provides no speed claim for GBP.
+
+\section{6  Related work and scope}
+
+\href{https://academic.oup.com/biomet/article-abstract/91/4/893/459329}{Balanced sampling} provides a broad setting for fixed inclusion constraints. Here those constraints hold conditionally on the adaptive history and the estimated target is an item-specific population mean. \href{https://proceedings.mlr.press/v48/wu16.html}{Conservative bandits} give baseline-relative performance criteria with a tolerance. We study zero shortfall in expectation for each iid law and retain a separate distinction between prefix and individual-round guarantees.
+
+The update uses classical barrier geometry. \href{https://www.mit.edu/~rakhlin/papers/AbeHazRak08.pdf}{Bandit linear optimization} uses local geometry for exploration. \href{https://proceedings.mlr.press/v75/wei18a/wei18a.pdf}{Wei and Luo} develop log-barrier mirror descent for bandits. \href{https://arxiv.org/abs/2007.10229}{Denisov and Walton} analyze a policy update on the probability simplex. \href{https://proceedings.mlr.press/v134/lattimore21b.html}{Lattimore and collaborators} relate mirror descent and information ratios. Here the linear dependence of a feasible explicit step on feedback gives a conditional risk identity. Equal exposure then controls the particular weighted transfer variance in the reciprocal argument. The proof uses \href{https://arxiv.org/abs/1708.01632}{electrical localization} in its \href{https://arxiv.org/abs/2605.24130}{sharpened form}. Neither the geometry nor localization itself is our claim of novelty.
+
+The central result is a graph-constrained learner that never increases expected risk under the stated iid assumptions and competes against the whole feasible face with a near-matching dense-graph lower bound. The cheaper matching alternative sacrifices directions in exchange for lower computation. Empirically the projected learner closes part of the gap to unconstrained allocation on the same graph. Its guarantee concerns the panel mean. Interdependent interventions, eligibility changes, unknown reports after nonresponse, random stopping and distribution drift require separate treatment.
+
+\clearpage
+
+\section{Technical appendices}
+
+\section{A  Proof of Theorem 1}
+
+Condition on a past history and let \(f_e=s_e+h_e\) be the possibly randomized score. Expectations over scoring coins below are implicit. Pointwise preservation gives \(\sum p_e h_e(x_e)=0\) in conditional mean. At a product law \(Q^{\otimes n}\) write \(Y_i=X_i-\mathbb E_Q X_i\). Then
+
+\mathrow{2\mathbb E\sum_e p_e s_e h_e
+ =\sum_i\mathbb E\left[Y_i\sum_{e\ni i}p_e h_e\right]
+ =\sum_i\mathbb E\left[Y_i\sum_{e}p_e h_e\right]=0 .}{}
+
+The inserted nonincident terms vanish by independence and zero mean. The cross term with \(m\) vanishes by preservation. Population arithmetic risk is identical for all balanced designs here. Thus excess cumulative risk equals the sum of expected squared departures. Each departure on a sampled edge must vanish almost surely.
+
+For any fixed \(n\)-by-\(T\) array let \(Q\) be the empirical distribution of its entries. This entire array has positive probability under independent sampling from \(Q\), so the arithmetic conclusion holds conditional on it, over the policy's coins. Integrating over arrays gives the result for every input law. We assert no pointwise conclusion for unqueried score entries or coin-null histories.
+
+Let \(B(P)=\sum_{t=1}^T\mathbb E_P p_t-TD\). By (1), \(\mu(P)^\top B(P)\ge0\), and \(AB(P)=0\) on the complete graph. For each sufficiently small vector \(u\) on that graph write a binary law on signs \(s_i=2x_i-1\),
+
+\mathrow{P_u(s)=2^{-n}(1-2\sum_{i<j}u_{ij}s_i s_j).}{}
+
+It is a probability law for \(2\|u\|_1\le1\), and sign orthogonality gives \(\mu(P_u)=\tfrac12{\bf1}+u\). When \(\mu(P)\) is a vertex sum, apply the inequality at \((1-\epsilon)P+\epsilon P_{\pm u}\). Divide by \(\epsilon>0\) and take \(\epsilon\downarrow0\). For bounded policies \(B\) on this mixture is polynomial in \(\epsilon\) by expanding the product law of the entire array. Both signs imply \(u^\top B(P)=0\), whence \(B(P)=0\). In particular at \(Q^{\otimes n}\) every excluded edge has zero expected cumulative mass. Nonnegativity and the finite-array argument make exclusion universal. Individual rounds need not equal \(D\) at a tied law.
+
+\section{B  A log-free stochastic bound for the projected policy}
+
+This appendix proves Theorem 3. All ratios are on the original support. The time index \(u\) denotes the instant before the draw. We condition on the history including all choices made before that draw. The iid assumption is used for the conditional mean and monotonicity. The graph can be disconnected.
+
+\subsection{B.1  An electrical transfer bound}
+
+Write \(a_i\) for column \(i\) of \(A\), \(P=P_x\), and fix an edge \(i\). Put \(z=L_x^\dagger a_i\). Since \(x\) is positive, \({\rm im}\,L_x={\rm im}\,A\). Define \(f_e=x_e^2 a_e^\top z\). Then
+
+\mathrow{(x_e/x_i) P_{ie}={\bf1}_{i=e}-f_e,\quad
+ |f_e|\le 2,\qquad\sum_e |f_e|\le2n-1.}{B1}
+
+For the last two statements make a positive and a negative copy of every vertex. Each edge \(jk\) gives undirected edges \(j^+k^-\) and \(k^+j^-\), each of conductance \(x_{jk}^2\). Potentials \((z,-z)\) give divergences \((a_i,-a_i)\). In the positive-to-negative orientation both copies carry \(f_e\). Direct every nonzero current downhill. The resulting acyclic flow has total supply two. It decomposes into source-to-sink paths of length at most \(2n-1\), giving the maximum current bound and, after dividing the total path length weighted by flow by two, the sum bound. This works componentwise even in the presence of a gauge freedom.
+
+In particular, \(x_e|P_{ie}|\le2x_i\), using the projector bound on the diagonal. By Cauchy–Schwarz and the unit norm bound on a row,
+
+\mathrow{\sum_e x_eP_{ie}^2
+ \le x_i\left(1+\sqrt{\sum_e f_e^2}\right)
+ \le (1+2\sqrt n)x_i .}{B2}
+
+This controls the variance without a lower bound on the smallest internal probability.
+
+\subsection{B.2  Reciprocal identity}
+
+Let \(\widehat\ell_u={\bf e}_e(b_{u,e}-r_e)/p_{u,e}\). Its conditional mean is \(b_u-\mu\). Write \(z_i=\eta P_{ie} x_e(b_e-r_e)/p_e\), so \(x'_i=x_i(1-z_i)\). Under (6), \(p_e\ge3x_e/4,\ p_e\ge\eta/H,\ |z_i|\le1/3\). Expansion of the reciprocal gives
+
+\mathrow{\frac{1}{x'_i}-\frac{1}{x_i}=\frac{z_i}{x_i}+\beta_i,\qquad
+ \beta_i=\frac{z_i^2}{x_i(1-z_i)}.}{}
+
+The vector of linear terms equals \(\eta\widehat\ell_u\) modulo \({\rm im}\,A^\top\). By (B1), \(|P_{ie}|\le1\), and \(x_e/p_e\le4/3\),
+
+\mathrow{0\le\beta_i\le4\eta^2/p_e\le4\eta H,\qquad
+ \mathbb E_u\beta_i\le \frac{2\eta^2}{x_i}\sum_e x_eP_{ie}^2 .}{B3}
+
+For every predictable balanced \(q\), Lemma B.1 below gives \(\mathbb E_u[q^\top\beta_u]\le6L\eta_u^2\). The improvement from a square root to a logarithm of the vertex count is an aggregate statement. We never require the stronger bound for a single coordinate.
+
+Define \(S_s=\sum_{u<s}\eta_u,\ M_s=\sum_{u<s}\eta_u(\widehat\ell_u-\mathbb E_u\widehat\ell_u), B_s=\sum_{u<s}\beta_u\). For a vector of potentials \(\lambda_s\) we obtain the pathwise identity
+
+\mathrow{1/x_s=1/D-S_s\mu+M_s+A^\top\lambda_s+B_s .}{B4}
+
+All vector reciprocals are componentwise. No comparison to a log-barrier value at a boundary point is required.
+
+\subsection{B.3  Why equal exposure improves the dimension dependence}
+
+\textbf{Lemma B.1 (weighted transfer).} For any positive balanced \(x\) and balanced \(q\) on the support,
+
+\mathrow{F(q,x)=\sum_i q_i\sum_e(x_e/x_i)P_{ie}^2\le3L .}{}
+
+The first bound \(3\sqrt n\) follows from (B2). To prove the logarithmic alternative, let \(\widetilde H\) be the symmetric cut-space projector on the double cover with conductances \(x_e^2\). Explicitly if \(C\) is its oriented incidence matrix with each column multiplied by the square root of its conductance, \(\widetilde H=C^\top(CC^\top)^\dagger C\). Let \(U\) be the isometry sending an edge to the sum of its two copies divided by \(\sqrt2\). Then \(K=I-P=U^\top\widetilde H U\). Indeed \(CU=\begin{bmatrix}AX\\-AX\end{bmatrix}/\sqrt2\), where the numerator denotes vertical stacking, and on antisymmetric potentials the lifted Laplacian acts as \(L_x\). All these identities extend to the null spaces by taking the inverse on the range.
+
+Let \(\tau_e\) be the sum of the two lifted diagonal leverages for edge \(e\). For lifted edges \(e',i'\), the transfer current along \(e'\) for a unit demand on \(i'\) has magnitude \((x_e/x_i)|\widetilde H_{e'i'}|\). By reciprocity this equals the conductance on \(e'\) times the voltage difference across \(i'\) for unit demand on \(e'\). The maximum principle bounds that difference by the effective resistance across \(e'\), so the product is at most \(\widetilde H_{e'e'}\). Different components give zero transfer. Summing the four entries with factor \(1/2\) gives
+
+\((x_e/x_i)|K_{ei}|\le\tau_e\).
+
+We have \(\tau_e\le2,\ \sum_e\tau_e\le2n\) by rank, and \(q_i\le2/n\) by exposure. Since \(U\) is nonnegative, \(|K|\le U^\top|\widetilde H|U\) entrywise. Use the weighted localization theorem of \href{https://arxiv.org/pdf/2605.24130}{Gurel-Gurevich, Nachmias and Sachdeva, Theorem 1.3} on the \textbf{\(2n\)} vertices, componentwise when necessary. Separating the diagonal gives
+
+\mathrow{F(q,x)\le1+q^\top|K|\tau
+ \le1+\sqrt{2/n}\,2\log(2n)\,2\sqrt n
+ \le 9\log(2n).}{}
+
+Here absolute values of matrices are entrywise. This argument uses the theorem for symmetric transfer matrices and an additional leverage bound to handle the asymmetric ratio. \(\square\)
+
+\subsection{B.4  A future design and its prediction martingale}
+
+Define
+
+\mathrow{R=\max_{1\le s\le t\le T}\mathbb E\sum_i x_{t,i}/x_{s,i}.}{}
+
+It is finite since \(T\) is finite and one step reduces each mass by a factor of at most \(3/2\) in reciprocal terms. For fixed \(t\), write \(v_u=\mathbb E[x_t\mid\mathcal F_u]\) for \(u\le t\). These are balanced probability vectors. With \(\mathcal H\) Shannon entropy, conditioning the cross term in KL gives
+
+\mathrow{\sum_{u<s}\mathbb E\,{\rm KL}(v_{u+1}\Vert v_u)
+ =\mathbb E[\mathcal H(v_1)-\mathcal H(v_s)]\le\log m .}{}
+
+We use the deterministic inequality
+
+\mathrow{(w-v)^\top h\le {\rm KL}(w\Vert v)+\sum_i v_i h_i^2
+ \quad(h_i\le1)}{}
+
+for probability vectors \(w,v\). Jensen applied to \(\sum_i v_i e^{h_i}\), followed by \(e^z\le1+z+z^2\) for \(z\le1\), proves it.
+
+Take \(d_u=\eta_u\widehat\ell_u+\beta_u\) or \(d_u=-\eta_u\widehat\ell_u\). In either case \(d_u/(8H)\) satisfies the range restriction by (B3). Since \(d_u\) is measurable at \(u+1\),
+
+\mathrow{\mathbb E x_t^\top d_u
+ =\mathbb E v_u^\top\mathbb E_u d_u+
+   \mathbb E (v_{u+1}-v_u)^\top d_u .}{}
+
+To bound the second term observe
+
+\mathrow{\mathbb E\sum_i v_{u,i}\widehat\ell_{u,i}^2
+ \le\mathbb E\sum_i v_{u,i}/p_{u,i}\le2R,\qquad
+ \mathbb E v_u^\top\beta_u^{\odot2}\le4\eta_u H\,(6L\eta_u^2).}{}
+
+The first inequality uses one-edge observation. The last uses Lemma B.1 and the deterministic maximum in (B3), with the square taken coordinatewise. Apply the KL inequality to the second term, pay the second moments divided by \(8H\), and subtract the predictable part of the score estimate. Since \(\eta_u\le1/4\), summing gives
+
+\mathrow{\begin{aligned}
+ \mathbb E x_t^\top(M_s+B_s)&\le8H\log m+
+      (12L+R/H)\sum_{u<s}\eta_u^2,\\
+ -\mathbb E x_t^\top M_s&\le8H\log m+
+      [R/(4H)]\sum_{u<s}\eta_u^2 .
+\end{aligned}}{B5}
+
+The second bound holds also at \(t=s\). This controls the dependency between the noise and a later allocation without treating the latter as predictable.
+
+\subsection{B.5  Closing the inequality}
+
+Take (B4) at \(s\) against \(x_t-x_s\). The equality constraints remove the potential. The mean reward term is nonpositive by Theorem 2, since \(S_s\) is deterministic. Drop the nonpositive term \(-x_s^\top B_s\). From (B5),
+
+\mathrow{R\le m+\kappa+16H\log m+(12L+2R/H)\sum_{u=1}^T\eta_u^2.}{}
+
+The squared steps sum to at most \(H/128\) by summing \(u^{-1/2}\). For a simple graph \(\log m=O(L)\) and \(m\le\kappa\). Absorb \(R/64\) on the left to get \(R=O(\kappa)\).
+
+For optimal fixed \(q^*\), now take (B4) against \(x_s-q^*\) and solve for \(S_s\mu^\top(q^*-x_s)\). The reciprocal term on the left of (B4) contributes at most \(m\). The initial term costs at most \(\kappa\). Use the second bound of (B5), \(\mathbb E(q^*)^\top M_s=0\) and \(\mathbb E(q^*)^\top B_s\le6L\sum\eta_u^2\). Thus \(S_s\mathbb E[\mu^\top(q^*-x_s)]\le O(\kappa)\).
+
+When \(T<\kappa L\) use unit reward regret. Otherwise the cap in (6) ends by \(\kappa^2L^2/(256T)\le\kappa L/256\). Charge the first \(\lceil\kappa L\rceil\) rounds trivially. Thereafter \(S_s\ge(s-1)\eta_{s-1}=\sqrt H(s-1)^{3/4}/(16T^{1/4})\). Summation bounds internal regret by \(O(\sqrt{\kappa LT})\). Mixing adds at most \(\sum_t\gamma_t\le O(L\sqrt{HT})\). Divide by four for MSE. This proves Theorem 3.
+
+\subsection{B.6  Larger steps under the same rate}
+
+For (6b) we have \(p_e\ge\eta/(128H)\) and \(p_e\ge(122/128)x_e\). With the general cap, \(z_i\le0.9(128/122)<0.95\). For the larger cap, \(P_{ee}\in[0,1]\) and \(|P_{ie}|\le 1/2\) for \(i\ne e\), since \(\sum_{i\ne e}P_{ie}^2=P_{ee}-P_{ee}^2\). A positive \(z_i\) uses at most \(1/3\) on the diagonal and at most \((1/2)(2/3)\) otherwise, before the multiplier \(\eta x_e/p_e\). Hence \(z_i\le(1.5/3)(128/122)\). Either way \(1/(1-z_i)\le20\). This proves positivity, so the proof of (5) and monotonicity applies, and \(R\) is finite for each finite horizon. The argument uses only bounded unbiased feedback, including a Bernoulli coin of mean \(r_e\).
+
+By (B1) and \(|P_{ie}|\le1\),
+
+\mathrow{\beta_i\le20\eta^2\frac{x_e|P_{ie}|}{x_i}
+                   \frac{x_e|P_{ie}|}{p_e^2}
+       \le50\eta^2/p_e\le6400\eta H.}{}
+
+For any predictable balanced \(q\), Lemma B.1 gives
+
+\(\mathbb E_u q^\top\beta_u\le20(128/122)\eta_u^2 F(q,x_u)\le64 L\eta_u^2\).
+
+Equation (B4) is unchanged.
+
+Write \(C_0=2^{16}(1+c^2)\). In B.4 use \(h=d_u/(C_0 H)\). Its entries are at most one since \(\eta|\widehat\ell_i|\le128H\) and \(\beta_i\le9600H\). The bound \(2R\) still applies to the expected weighted second moment of the score estimate. Also \(\beta_i^2\le9600H\beta_i\). The two inequalities replacing (B5), with \(U_s=\sum_{u<s}\eta_u^2\), are
+
+\mathrow{\begin{aligned}
+ \mathbb E x_t^\top(M_s+B_s)&\le C_0 H\log m+
+ \left[64L+4R/(C_0H)+2(9600)64L/C_0\right] U_s,\\
+ -\mathbb E x_t^\top M_s&\le C_0 H\log m+2R U_s/(C_0H).
+\end{aligned}}{}
+
+Indeed the first bound uses twice the separate second moments, while the second only uses the score estimate. Since \(U_{T+1}\le2c^2 H\), the two terms involving \(R\) together cost at most \(12c^2 R/C_0\). Absorption as in B.5 gives \(R=O_c(\kappa)\). Comparing with a fixed optimizer then gives the same \(O_c(\kappa)\) bound on the gap times \(S_s\).
+
+For \(T\ge\kappa L\) and \(t\ge\kappa L\), \(\sqrt H/(tT)^{1/4}\le1/L\). Since \(n\ge2\) implies \(L>1\), we have \(\eta_t\ge\min(c,0.9)\sqrt H/(tT)^{1/4}\). Use \(S_s\ge(s-1)\eta_{s-1}\) after the initial \(\lceil\kappa L\rceil\) rounds. The same summation and \(\sum\gamma_t=O_c(L\sqrt{HT})\) give (7). For shorter horizons the trivial bound suffices.
+
+\section{C  Two comparisons}
+
+\subsection{C.1  Arbitrary fixed sequences}
+
+With zero mixing, constant step \(\eta\le1/2\) and predictable additive baselines in \([0,1]^m\), consider any fixed sequence and any fixed balanced \(q\). Put \(v=(1-1/T)q+D/T\) and \(\Phi_v(x)=\sum_i(v_i/x_i-1-\log(v_i/x_i))\). The linear term of a step has expectation \(-\eta(v-x)^\top r_t\) since \(X^{-1}(v-x)\in\ker(AX)\). For relative increment \(h_i=(x_i'-x_i)/x_i\), the remainder is
+
+\mathrow{\sum_i \left[\frac{v_i}{x_i}\frac{h_i^2}{1+h_i}+\log(1+h_i)-h_i\right].}{}
+
+By Lemma B.1 its expected value is at most \(6L\eta^2\). Since \(\Phi_v(D)\le\kappa+m\log T\), telescoping gives expected reward regret at most
+
+\(1+(\kappa+m\log T)/\eta+6LT\eta\). Optimizing and using the trivial bound gives \(O(\min\{T,\sqrt{LT(\kappa+m\log T)}\})\). Equation (1) applies on each item individually. This does not imply protection for that sequence.
+
+\subsection{C.2  A lower bound on the same graphs}
+
+Take \(n=3r\), \(r\ge4\) even. In the complete tripartite graph choose a uniform injection of \(r/2\) fixed vertices of the first family into the second family. In each iid item, on each hidden pair generate two fair bits disagreeing with probability \(1/2+\epsilon\). Different blocks and all remaining bits are independent. Other edges have mean disagreement \(1/2\). A perfect matching containing every hidden pair exists by pairing all leftover vertices of the first two families to the third family. Its uniform sampler maximizes the reward. The construction also works on the complete graph.
+
+Even allowing arbitrary preserving scores in \([0,1]\) with conditional equal exposure, the risk on binary inputs is at least arithmetic risk. At any history, all-zero and all-one vectors force their scores by preservation and range. Hence a departure can occur only on unequal bits, whose arithmetic score is \(1/2\). The cross term with the departure vanishes by preservation.
+
+Fix all partner assignments except one. The remaining vertex has \(k=r/2+1\) possible partners. Use the law with that one planted dependence removed as reference 0. Write \(Z_j\) for the cumulative conditional probability on its edge to partner \(j\). Exposure gives \(\sum_j Z_j\le2T/n\) pathwise. The history divergence from reference to alternative \(j\) equals \(d\mathbb E_0 Z_j\), \(d=-\tfrac12\log(1-4\epsilon^2)\le8\epsilon^2/3\) for \(\epsilon\le1/4\), by the chain rule. Only querying that edge distinguishes the two laws. Pinsker applied to \(Z_j/(2T/n)\) and Jensen give
+
+\mathrow{k^{-1}\sum_j\mathbb E_j Z_j\le\frac{2T}{n}
+ \left(k^{-1}+\sqrt{dT/(nk)}\right).}{}
+
+Taking \(\epsilon=\min\{1/4,n/(16\sqrt T)\}\), the bracket is at most \(1/3+1/4<2/3\). Sum over the \(r/2\) planted vertices and divide by four to obtain expected MSE regret at least \(\min(T,n\sqrt T)/576\) for some iid law. This lower bound requires no protection against the incumbent.
+
+On any nonrigid face some edge mass ranges over \([a,b]\) with \(a<b\). Take independent fair bits except for this edge, whose disagreement probability is \(1/2\pm\gamma/\sqrt{T}\), with \(\gamma=1/8\). All other pair laws agree. By Theorem 1 a safe policy scores arithmetically and stays on the face. History relative entropy is at most \(12\gamma^2\) by the same two-point divergence calculation using \(2d\log((1+2d)/(1-2d))\le12d^2\) for \(d\le1/4\). Its realized average of conditional pair probabilities for that edge is in \([a,b]\), with expectations differing by at most \((b-a)\sqrt6\gamma\) by Pinsker. The sum of expected MSE regrets is at least \(\gamma\sqrt T(b-a)(1-\sqrt6\gamma)/4\), proving the lower bound. A singleton face only requires the incumbent.
+
+\subsection{C.3  A second proof of logarithmic dependence}
+
+For readers who prefer a direct argument, a larger constant in the logarithmic branch suffices. The following proof gives \(F(q,x)\le192(1+\log_2 n)\), so (7) also follows with \(L=\min(\sqrt n,64(1+\log_2 n))\). For \(x_e\le x_i\) use the projector row norm, contributing at most one. Split the rest into bands \(B\le x_e/x_i<2B\) for dyadic \(B\ge1\). The square of a compressed off-diagonal entry is at most the sum of squares in its lifted two-by-two block.
+
+On the lifted graph ground a root in each component, then mark each other vertex independently with probability \(1/h\) as an additional ground. Write \(H_S\) for the orthoprojector onto the row space remaining after the grounded rows of \(C\) are dropped. The difference \(\widetilde H-H_S\) is a projection of expected rank at most \(2n/h\), as one root per component costs nothing.
+
+For lifted demand \(i'\), the Dirichlet currents \(I_{e'}\) satisfy \((H_S)_{e'i'}=(x_i/x_e)I_{e'}\) and \(\mathbb E_S\sum_{e'}I_{e'}^2\le4h\). Indeed write a demand as the difference of two unit sources to ground. Each unit current is bounded by one. Its absolute current sum is bounded by the expected length of a loop-erased conductance walk to ground, by the transfer-current identity for the spanning tree on the wired graph and \href{https://www.cs.cmu.edu/~15859n/RelatedWork/RandomTrees-Wilson.pdf}{Wilson's algorithm}, as described in \href{https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf\#page=123}{Lyons and Peres, Chapter 4}. This length is at most the number of distinct ungrounded vertices seen before hitting ground. Generate the walk first, stopping at the mandatory root, then reveal independent marks in order of first visits. The expected number before hitting a mark or root is at most \(h\). Combining the two sources proves the bound.
+
+Split \(\widetilde H=(\widetilde H-H_S)+H_S\) and use twice the sum of squares. The two copies have total weight two and each weight is at most \(2/n\). One band costs at most
+
+\mathrow{4B\left[(2/n)(2n/h)+8h/B^2\right].}{}
+
+For \(B\le n\) use \(h=B\), costing 48 per band. For larger bands use only the roots so the rank term vanishes and \(h\) may be replaced in the second term by \(2n\). This geometric tail costs at most 128. Adding the unit term proves the claim. The short proof in B.3 supplies the stated smaller constant.
+
+\section{D  A fast matching alternative}
+
+In Appendix D only, \(L\) denotes the horizon \(T\) instead of the dimension factor in Theorem 3. Consider a fixed horizon and suppose \(K\le L\). Index the arms by \(i\) and let \(\bar c=K^{-1}\sum_i c_i\). Draw a uniform priority order on the arms once. On each item choose the highest index, breaking ties by this order. Return the arithmetic score for its sampled pair. Feed only an independent Bernoulli draw with success probability \(r_e\) to that arm. For binary reports this is just \(r_e\). For a fixed horizon \(L\) we use the \href{https://jmlr.csail.mit.edu/papers/volume11/audibert10a/audibert10a.pdf}{MOSS index of Audibert and Bubeck} after \(s>0\) pulls,
+
+\mathrow{\widehat c_{i,s}+\sqrt{\max(0,\log(L/(Ks)))/s},}{}
+
+and infinity on an untried arm. The graph and each arm's distribution remain fixed within a run. Report magnitudes and pair identities may be logged for a later restart.
+
+\textbf{Prefix protection.} For every fixed \(t\le L\), the expected cumulative MSE of the fixed-list rule through \(t\) is at most the incumbent's. At \(L\) its expected excess against the best portfolio member is at most \(25\sqrt{KL}/4\) for \(K\le L\). The protection holds more generally for any common index increasing weakly in each of its own past rewards, depending only on the local pull count, its own reward history and fixed parameters.
+
+\emph{Proof.} Pre-generate an independent iid Bernoulli tape of mean \(c_i\) for each arm. Revealing its next entry has the correct conditional law. Fix the priority order. Improve any entries on tape \(i\). The other arms, observed only on occasions when one of them is selected, follow a fixed sequence: their mutual ordering cannot depend on how often \(i\) was pulled. If the improved run's count of \(i\) were about to fall behind, counts of \(i\) would be equal just before this step. The other arms would also be at identical positions. The improved index could not be lower. Hence improving \(i\) raises its count weakly and reduces every other count weakly.
+
+At equal means two arms have equal expected counts by exchangeability. Coupling with common uniform random numbers then gives \(c_i\ge c_j\Rightarrow\mathbb E N_i(t)\ge\mathbb E N_j(t)\). The cumulative expected reward gain is
+
+\mathrow{G_t=\sum_i(c_i-\bar c)\mathbb E N_i(t)
+ =K^{-1}\sum_{i<j}(c_i-c_j)\mathbb E[N_i(t)-N_j(t)]\ge0.}{D1}
+
+The regret bound follows from Theorem 24, Eq. (23), of Audibert and Bubeck applied to these Bernoulli arms and (1). For shorter horizons use the trivial \(L/4\) bound. \(\square\)
+
+Protection is cumulative at deterministic prefixes. A particular next action may be worse, and data-dependent stopping is outside the result. Ties must be treated symmetrically. A shared global time in the index can invalidate the subsequence argument. For continuous scores, equal means alone do not give exchangeability of raw rewards. For a raw-feedback example see D.3.
+
+\textbf{First informed decision.} For \(2\le K<L\), after the initial \(K\) MOSS pulls, let \(S_{-ij}\) be the number of binary successes excluding \(i,j\). Expected reward on pull \(K+1\), in excess of \(\bar c\), equals
+
+\mathrow{\frac1K\sum_{i<j}(c_i-c_j)^2
+       \mathbb E\frac1{1+S_{-ij}} \ \in\
+       \left[\frac{K}{K-1}W,\ KW\right].}{D2}
+
+It is strictly Schur-convex in the vector of means at fixed sum. In particular, keeping the first arm and replacing identical copies of the residual by any balanced decomposition of that same residual weakly improves the first informed pull. Improvement is strict if the new residual means differ. This is a distribution-free result for iid reports. It does not assert the same ranking at the end of a long run.
+
+The priority permutation is independent of the initial success vector. The next arm is uniform among successes, or among all arms when there are none. The difference of the selection probabilities for \(i,j\) is \((c_i-c_j)\mathbb E[1/(1+S_{-ij})]\), giving (D2).
+
+\textbf{Strict ordering.} Fix \(2\le K<L\). Hold all but two means fixed and write \(u=x+y,\ v=xy\) for the varying pair. Condition on the successes among all other arms. Let \(s\) be their number and \(a\) the sum of their means over successes. For \(s\ge1\) the conditional expected selected mean is
+
+\mathrow{(1-u+v)a/s+\{(u-2v)a+u^2-2v-uv\}/(s+1)+v(a+u)/(s+2).}{}
+
+The coefficient of \(v\) is \(2a/[s(s+1)(s+2)]-2/(s+1)-u/[(s+1)(s+2)]<0\) since \(a\le s\). For zero successes replace the first term by \((1-u+v)\bar c\), giving coefficient \(\bar c-2-u/2<0\). Any nontrivial averaging of unequal coordinates at fixed sum raises \(v\) and lowers the gain. The pairwise averaging characterization of majorization gives strict Schur convexity. In particular replacing the last \(K-1\) means by their common average cannot raise the gain. At the endpoints of (D2) we used \(0\le S_{-ij}\le K-2\) and \(\sum_{i<j}(c_i-c_j)^2=K^2 W\).
+
+\subsection{D.1  A reversal even on disjoint perfect matchings}
+
+\textbf{Proposition D.1.} With the same first arm, same number of arms, same incumbent and same horizon, splitting a residual can strictly improve the first informed decision and strictly worsen total MSE. The reversal can persist for all sufficiently long horizons.
+
+Let every item report zero on four vertices \(a_i\) and one on four vertices \(b_i\). Define three disjoint matchings, each sampled uniformly:
+
+\mathrow{\begin{aligned}
+ A_0&=\{a_ib_i:1\le i\le4\},\\
+ B_0&=\{a_1a_2,a_3a_4,b_1b_2,b_3b_4\},\\
+ C_0&=\{a_2a_3,b_2b_3,a_1b_4,a_4b_1\}.
+\end{aligned}}{}
+
+Put \(R=(B_0+C_0)/2\). The repeated list \((A_0,R,R)\) and split list \((A_0,B_0,C_0)\) average to the same uniform design on a cubic graph. Their means are \((1,1/4,1/4)\) and \((1,0,1/2)\). By (D2) the fourth-pull reward gains are \(21/64\) and \(24/64\).
+
+At \(L=9\) the MOSS bonuses are \(b_1=\sqrt{\log 3}>1,\ 0<b_2=\sqrt{\log(3/2)/2}<1/2,\ b_s=0\) thereafter. Each arm has index strictly above one until its second pull and then stays above one for one more pull exactly if both observations succeeded. All these pulls fit in nine rounds. Afterwards only an arm with three successes can tie the optimal arm. For the two residual means \(c,d\), arm \(c\) is pulled a fourth time exactly when its three rewards are successes, the other arm fails at least once in its first two pulls, and \(c\) precedes the optimal arm in the random priority. In this case there is precisely one spare pull. Thus
+
+\mathrow{\mathbb E N_c=2+c^2+\tfrac12c^3(1-d^2).}{}
+
+Summing each gap times its expected count gives cumulative reward regrets \(12717/4096\) and \(101/32\). The split list loses \(211/16384\) in cumulative MSE relative to the repeated one. Both retain their prefix guarantee against the incumbent.
+
+Recompute the index with its own horizon for each \(L\). For either fixed three-arm instance and each suboptimal arm of gap \(\Delta\), \(\mathbb E N_i(L)/\log L\to 1/\Delta^2\). For any fixed \(0<\eta<1\), after \(s\ge(1+\eta)\log L/\Delta^2\) pulls, another selection requires an empirical upward deviation of at least \(\Delta(1-1/\sqrt{1+\eta})\), since the best arm's index is at least one. Summing Hoeffding bounds over local counts proves the upper limit. In particular with probability tending to one the best arm is pulled after its own count reaches \(L/3\), with index one. At that time every other index is at most one. Counts \(s\le(\log L)/2\) have bonus greater than one for large \(L\). From there to \((1-\eta)\log L/\Delta^2\) the bonus exceeds \(\Delta\) by a fixed positive amount for sufficiently large \(L\), by monotonicity and evaluation at the right endpoint. A union bound over those counts on the arm's tape shows probability \(o(1)\) of any sufficient downward deviation. This gives the lower limit by sending \(\eta\) to zero. Consequently the leading reward regret constants multiplying \(\log L\) are \(8/3\) and \(3\). The extra signal creates a closer competitor without improving the best available mean.
+
+\subsection{D.2  Proof of Theorem 5}
+
+\textbf{Construction.} Put \(\ell=r/2\). Name the families A, B and C. Label each vertex in its family by a bit and an element of \(\mathbb Z_\ell\). For bits \(i,j\), put \(k=i\oplus j\) and take the three pairs of bit classes
+
+\mathrow{(A_i,B_j),\quad (A_{1-i},C_k),\quad (B_{1-j},C_{1-k}).}{}
+
+For each shift \(s\in\mathbb Z_\ell\), connect label \(z\) on the left to \(z+s\) on the right in each pair of classes. Each choice gives a perfect matching. The four bit choices cover every cross-family bit-class pair once, so the \(4\ell=2r\) matchings partition all edges.
+
+\textbf{Second moments.} Write \(m=3r^2\) and \(\xi=\mu-A^\top\theta^*\) for the residual at the minimum defining \(V\) in Section 4.1. Under uniform \(D\) the normal equations are \(A\xi=0\). Since \(A\xi=0\), summing within each family shows that the three block totals sum to zero in pairs and hence all vanish. In the two incident blocks of a family, the vectors of row means (orienting the family first) are \(b_g\) and \(-b_g\) for some zero-sum \(b_g\). Subtract row and column means in each block to obtain the doubly centered matrices \(u_{gh}\). Orthogonality gives
+
+\mathrow{V_b=\frac{2}{3r}\sum_g\|b_g\|^2,\qquad
+ V_u=\frac{1}{3r^2}\sum_{g<h}\|u_{gh}\|_F^2,\qquad V=V_b+V_u.}{}
+
+A perfect matching has \(\ell\) edges in each block by counting at each family. Independent relabelings within families act transitively on such matchings. A uniform arm after relabeling is therefore a uniform perfect matching. Equivalently split each family independently into two equally sized labeled subsets for the neighbors, then choose an independent uniform bijection in each block.
+
+Let \(Z\) be the sum of residuals on this matching. Each family's additive term is twice the sum of \(b_g\) on a uniform half-sample, with variance \(r\|b_g\|^2/(r-1)\) by the sampling indicators. A block interaction sum has second moment
+
+\mathrow{\frac{\ell}{r^2}\left(1+\frac{\ell-1}{(r-1)^2}\right)\|u_{gh}\|_F^2 .}{}
+
+Indeed an ordered pair of distinct selected cells is uniform over distinct rows and distinct columns. The sum of products over such ordered pairs is \(\|u_{gh}\|_F^2\) by double centering. Conditional on the split at just one family the interaction on an incident block has mean zero by averaging the other end. Two distinct block interactions are conditionally independent given their shared family's split. These facts and independence of family splits cancel all cross terms. Since a matching's mean minus the incumbent's is \(Z/(3\ell)\), division by \(9\ell^2\) proves
+
+\mathrow{\mathbb E W=\frac{2 V_b}{3(r-1)}+\frac{2r-3}{3(r-1)^2}V_u.}{D3}
+
+Put \(\beta_r=(2r-3)/(3(r-1)^2)\).
+
+There are \(\binom{r}{\ell}^3(\ell !)^{3}\) matchings. The randomized list attains the same expected \(W\) as uniform enumeration with only \(2r\) arms, the least possible to cover the \(2r\) neighbors of any vertex using matchings. For \(r=4\) these sizes are 1,728 and eight. This equality is about a second moment, with no equivalence of bandit learning curves.
+
+\textbf{Upper bound.} Choose any law-independent random portfolio and draw an arm \(q\) according to its weights. Let \(U\) be the space of doubly centered blocks, of dimension \(3(r-1)^2\), and \(P_U\) the Euclidean projector. The vector \(y=3rq/2\) has unit incident totals, entries in \([0,1]\), and each block has total \(r/2\). Let \(W_{\rm rc}\) be the sum of squared row and column totals computed separately within each block. Nonnegativity gives \(W_{\rm rc}\ge2\|y\|^2\). Subtracting row and column projections, adding back block means, gives
+
+\mathrow{\|P_Uy\|^2=\|y\|^2-W_{\rm rc}/r+3/4\le (1-2/r)3r/2+3/4 .}{}
+
+For a \(D\)-orthonormal basis of \(U\), the sum of squared arm responses is \(m\|P_Uq\|^2\le 2r-3\) by this bound. The incumbent response on \(U\) vanishes. Averaging arms and portfolios and dividing by the dimension leaves at least one direction with expected response squared at most \(\beta_r\). A sufficiently small multiple of this direction added to constant \(1/2\) is realized by Appendix A. The ratio is unchanged. Equation (D3) attains the bound since the other coefficient exceeds \(\beta_r\). This trace argument is an instance of maximizing the smallest eigenvalue of a design matrix on a specified subspace.
+
+\subsection{D.3  Boundary cases}
+
+Consider two uniform matchings on four vertices, pairing 12 and 34, or 13 and 24. Let the incumbent be their average. Set \(X=(0,x,0.4,0.4+x)\) with \(x=0.6\) with probability 0.3 and \(x=0.35\) otherwise. Their means are 0.19375 and 0.16. With raw empirical means, the first matching wins the first comparison with probability only 0.3. Thus through the third pull the expected cumulative MSE is strictly worse than the incumbent's. The Bernoulli step lets a single scalar mean order entire feedback laws.
+
+With \(X=(0,1,0,1)\), the same two means become one and zero. For \(L=10^6\), pull three goes to the better arm but pull four goes to the worse one since \(1+\sqrt{\log(250000)/2}<\sqrt{\log(500000)}\). A prefix guarantee does not imply a conditional or round-by-round guarantee. A deterministic priority can fail even at pull one. With two arms the count-crossing proof works also for a common global clock, since matching counts of one arm already aligns both at the same time. We use the static-index proof for larger portfolios.
+
+\section{E  Edge methods can violate protection}
+
+For a four-cycle all balanced designs are mixtures of its two matchings. Maximizing edge scores selects the matching with the larger sum. The only other allowed directed permutations are cycles with value the average of the two. Use a fair matching tie break. Write \(p_{ji}\) for the two disagreement probabilities on matching \(j=A_0,B_0\), \(i=0,1\), and \(a_j\) for their average. Each round observe one uniformly selected edge of the chosen matching. By (1) cumulative expected MSE gain is
+
+\mathrow{\frac{d}{4}(\mathbb E N_A(t)-t/2),\qquad d=a_A-a_B .}{}
+
+For positive perturbations the edge probabilities are \((1,d)\) and \(((1-d)/2,(1-d)/2)\).
+
+\textbf{UCB.} The first two pulls choose each matching once because untried edges dominate. The third compares the observed bits. On the fourth, if the selected matching has no untried edges left it loses. Otherwise both have one untried edge and the difference between the bonuses at counts one and two lies strictly between zero and \(1/2\) at both scales. Thus the third matching choice repeats exactly if the same edge was sampled again, the opponent observed zero and at least one of the two observations on this repeated edge was one. The probability that \(j\) is picked both times is
+
+\mathrow{L_j=\tfrac12(1-a_{-j})\left(a_j+\tfrac12\mathbb E_{i} p_{ji}(1-p_{ji})\right).}{}
+
+Indeed the first bit one wins outright while an initial zero needs both a fair tie and a subsequent success. Hence \(\mathbb E N_A(4)-2=L_A-L_B=-184259/8388608\) at \(d=1/64\).
+
+\textbf{Thompson.} Conditional on choosing \(j\) first and observing bit \(x\) on its edge \(i\), the probability to select \(j\) again is \(w(x)=1/2+7(2x-1)/60\). Define \(f_0=7/40,\ f_1=7/30\). If the next bit is \(y\) on edge \(i\oplus l\) of \(j\), the probability of selecting \(j\) third is \(1/2+f_l(x+y-1)\). If the next bit is on the other matching this probability is \(1/2+f_1(x-y)\).
+
+To obtain these constants, reflect the sampled Beta variables on matching \(j\) by subtracting each from one. The winning probability integrates the four independent densities where their sum is at most two. An edge with \(s\) successes and \(u\) failures has density \((s+u+1)!z^s(1-z)^u/(s!u!)\) before reflection. Expand the product and integrate each monomial over the positive simplex of radius two using \(h^{4+\sum k_i}\prod k_i!/(4+\sum k_i)!\) at radius \(h\). Subtract four caps by shifting one coordinate by one in the density and using \(h=1\). Two caps have null intersection. With one success, two successes on the same edge or two on distinct edges of \(j\), respectively, the probabilities are \(37/60,27/40,11/15\). Reflection and exchangeability give all remaining cases.
+
+Average over uniform \(i\) and \(x\sim{\rm Bernoulli}(p_{ji})\). The third selection probability for \(j\) conditional on its being first, minus one half, is
+
+\mathrow{H_j=\mathbb E_{i,x}\left[
+ \frac{w(x)}{2}\sum_{l=0}^1 f_l(x+p_{j,i\oplus l}-1)
+ +(1-w(x))f_1(x-a_{-j})\right].}{}
+
+Thus the excess expected count of \(A_0\) through three pulls is \(7d/60+(H_A-H_B)/2\). For \(d\ge0\) this simplifies to \(161d/480-49(1-d)^2/57600\), which is negative throughout \(0<d\le1/400\). At zero it equals \(-49/57600\), violating the necessary tie condition in Theorem 1. At \(d=1/1024\) it equals \(-10498747/20132659200\). This proves the stated loss directly. The supplement independently propagates rational state probabilities for all short prefixes. A pilot with deterministic tie priority and a fair-tie pilot are recorded separately. No failure of a fair-tie pilot is needed for the proposition.
+
+\subsection{E.1  Exhaustive subpanel audit}
+
+Use the rows already retained for each twelve-column binary panel. Choose two groups and two models in each in all \(3\binom42^2=108\) ways. Evaluate the four cross-group edges. Let \(a,b\) be the two matching means, \(v_A,v_B\) the population variances of the two probabilities within each matching, and \(d=a-b\). The formulas above give the following cumulative MSE gains over the uniform four-cycle incumbent, in unscaled units:
+
+\mathrow{G_{4}^{\rm UCB}=\tfrac d4(L_A-L_B),\qquad
+ G_{3}^{\rm TS}=\tfrac d{57600}
+ [4487d+343(a^2-b^2)-49(v_A-v_B)] .}{}
+
+The second expression follows by expanding \(H_j\) using the within-matching second moment \(a_j^2+v_j\) and probability product \(a_j^2-v_j\). The signs use integer counts with common denominators. Of 11,880 subpanels, 3,160 have \(d=0\). There are no negative gains for (6b) or quarter-bonus matching at either prefix. Use a fair matching tie break throughout. A deterministic assignment order is a different policy. There are respectively 8, 21 and 15 strict UCB losses in 4,320, 3,456 and 4,104 cases. An example attaining the largest loss is the fourth panel's bAbI subpanel with zero-based columns \((1,2;5,7)\) in the order of the supplied column list. The two pairs of disagreement counts are \((601,134)\) and \((534,193)\) out of 1,000. The affected cases are 44 of 11,880 (0.37\%) across 23 of 110 task-panel combinations. These are properties of the empirical laws, including near ties. No population prevalence can be inferred from the enumeration.
+
+Even relative to the reference loss the violations are small. Write \(x,y,u,v\) for the two matching pairs of disagreement counts in the order \((io,lz,iz,lo)\). By (1) the four-round cumulative incumbent MSE equals \((p_{il}+p_{oz})/4\), where \(p_{ij}\) denotes disagreement probability. The triangle inequality bounds this below by
+
+\mathrow{[\max(|x-v|,|u-y|)+\max(|x-u|,|v-y|)]/(4N).}{}
+
+Dividing the observed excess by this lower bound gives a relative excess below 0.0016\% for all 44 violations.
+
+These calculations use the fourth-pull UCB bonus \(\sqrt{2\log(4)/s}\) or its quarter, so that the difference between counts one and two is less than one half. The Thompson expression shows why a three-pull loss is hard to detect. It requires \(d(v_A-v_B)>0\) and
+
+\(49|v_A-v_B|>[4487+343(a+b)]|d|\).
+
+Because the variances are at most \(1/4\), a necessary condition is \(0<|d|<49/(4\cdot4487)\), met in only 784 cases. Absence of losses in this enumeration does not establish protection.
+
+For two matching arms with quarter bonus and horizon four the first two choices cover both. If those bits differ, the initially successful arm gets both remaining pulls, since its mean after a subsequent failure is still at least \(1/2\) and the opponent's index is below \(1/2\). Two initial successes give one further pull to each. After two failures, choose uniformly and repeat only after success. Hence the three- and four-pull gains are \(d^2/8\) and \(d^2[1+(1-a)(1-b)/2]/4\).
+
+For (6b) at \(T=4,\ c=8,\ b_e=1/3\) the step remains \(1.5\). If \(q\) is the internal mass on the first matching, its sampling mass is \(w=125q/128+3/256\). The kernel of \(AX\) is spanned by \((1/q,1/q,-1/(1-q),-1/(1-q))\) in matching order. The first matching updates \(q\) by adding
+
+\mathrow{\frac{3(r-1/3)}{4w[q^{-2}+(1-q)^{-2}]} .}{}
+
+For the other matching subtract the same expression with \(1-w\) in the denominator. Within each matching the sampled bit has its matching mean. Recursing on both choices and both bits from \(q=1/2\) integrates the population gain \(d(w-1/2)/4\) at each step without sampling histories. The released checker also evaluates the unexpanded Thompson probabilities and the normalized kernel formula.
+
+\section{F  Implementation and evaluation details}
+
+\subsection{F.1  What is lost with approximate Gaussian messages?}
+
+The signless system in (2) can be solved directly or with grounded Gaussian belief propagation (GBP). A truncated solve need not preserve the exact exposure equations. Let \(C=AX\), and suppose a predictable linear approximate solver yields the tentative operator \(R=I-\widetilde U C\). We can repair it with a fixed right inverse on the range:
+
+\mathrow{F=(I-X^{-1} A^\dagger C)R,\qquad
+ \widehat P=FF^\top/\|F\|_2^2.}{F1}
+
+Use zero on a rigid face. The image of \(F\) is in \(\ker C\), and \(F\) fixes that kernel. For the orthogonal projector \(P=P_x\), this gives \(FF^\top=P+(F-P)(F-P)^\top\). Thus
+
+\mathrow{P/(1+\|F-P\|_2^2)\preceq\widehat P\preceq P.}{}
+
+Replacing \(P\) by \(\widehat P\) in (4) preserves positivity, balance and Theorem 2's monotonicity with at least the indicated fraction of the one-step gain. Theorem 3 is for exact solves. The correction as evaluated requires global operations. It gives a finite-iteration guarantee, with no claim of a distributed speedup.
+
+\textbf{Grounded solves.} The off-diagonal entries of \(L_x\) are positive on adjacent vertices, each diagonal is their row sum. On every connected component a left-null vector of the unsigned incidence matrix must alternate signs. Thus there is one gauge direction exactly on bipartite components. For a grounded principal submatrix \(G\), the absolute normalized off-diagonal matrix is similar to the random-walk matrix killed on reaching the grounded vertex. Its spectral radius is below one by connectivity. The grounded system is \href{https://www.jmlr.org/papers/v7/malioutov06a.html}{walk summable}. On bipartite components fix the gauge to zero. For a nonbipartite component with grounded column \(l\), last diagonal \(d\), and right-hand side \((y,b)\), solve \(u=G^{-1}y,\ v=G^{-1}l\), set \(s=(b-l^\top u)/(d-l^\top v)\) and recover \(u-vs,s\). The algorithm only uses the implied means.
+
+With zero-initialized precision and information messages, accumulate the incoming sums except from the destination and add the diagonal and local right-hand side to obtain \(P_{i\setminus j},h_{i\setminus j}\). Send \(-G_{ij}^2/P_{i\setminus j}\) and \(-G_{ij}h_{i\setminus j}/P_{i\setminus j}\) in parallel. The correction diagnostic runs 0, 1, 2, 4, 8, 16, 32, 64, 128 and 256 sweeps on each of 20 graph-state combinations. It includes balanced tripartite graphs on 12 and 24 vertices with uniform, single-matching and random-mixture states. On the latter two types a uniform component keeps full support. We compare all columns to the orthogonal kernel basis from QR. In the main allocation runs we solve directly via a dense factorization. An audit over 96 matrices in each of the original test, transfer and supporting comparison jobs verifies native assignment values against an independent SciPy solver and projection columns against the matrix formula. Algorithmic safety assumes exact arithmetic.
+
+\subsection{F.2  Evaluation protocols}
+
+\textbf{Data and policies.} The pinned repository revision is 312b2fc765628cadbdc6117afee77f76803f2ba1. Keep unique, nonmissing item keys with twelve scores in the unit interval and require at least sixteen rows. The existing panel has AllenAI, Falcon3 and Meta Llama groups. The transfer panel has four Yi, four GPT and a mixed group of three Phi columns and one Mixtral. The latter is an imposed grouping. Of 48 tables, 44 and 34 met the respective filters. The fourth panel uses three imposed groups of four, with Qwen 1.5 110B and Qwen 2.5 0.5B, 14B and 32B in the first, o1-mini, o1, o3-mini and Claude 3.5 Haiku in the second, and DBRX, Jamba Mini, Gemma 2 9B and Llama 3.3 70B in the third. It retains 42 of 48 tables, uses 64 paired tapes per task and averages 1,331 items on the 38 binary tasks. The names, group order and primary comparison were fixed in a written protocol before this run. Complete inclusion and exclusion records and exact model names are provided. We also retain the earlier Qwen, Gemma and Mistral panel with 45 tasks and a further WILD replay. These supporting comparisons use 32 tapes per task. On the nine initially selected tasks the projected endpoint rule gains 6.256 versus 6.504 for quarter-bonus matching. On the other 32 binary tasks the respective gains are 13.315 and 12.958. On WILD they are 5.094 and 4.092. They are dependent experiments and we do not pool them.
+
+For the endpoint policy, with \(s_i\) total observed rewards on incident draws and \(n_i\) their count, the vertex estimate is \((s_i+8c)/(n_i+8)\), where \(c=(1+\sum_{u<t}r_u)/(t+1)\). Average the two vertex estimates to get \(b_e\). The pilot method draws \(\min(1024,\lfloor N/4\rfloor)\) items from the incumbent, pools eight pseudo-observations per edge at the pilot average, then optimizes once. The directed assignment control gives mass \(1/n\) to each selected arc, adding reverse masses for the unordered sampler. This maximizes any symmetric linear edge objective since splitting each balanced mass equally into the two directions and scaling by \(n\) produces a doubly stochastic matrix. UCB gives untried edges priority and then adds \(\sqrt{2\log t/s}\) or one quarter of this to the empirical edge reward at count \(s\). A variant randomizes solver order. Thompson draws independent Beta scores from unit priors, updating the selected edge with a binary coin of mean \(r_e\). All report the arithmetic score. For continuous data the projected method and UCB update with raw reward.
+
+\textbf{Graph stress.} Cycles, complete bipartite and complete tripartite graphs use adjacent planted pairs on an alternating labeling, fair marginal bits and independent planted blocks. We record gaps 0.05 and 0.20 and geometric prefixes through 2,048, 40 tapes each. Tripartite incumbents mix 75\% uniform edges and 25\% a second matching. Cycles and bipartite graphs use a uniform incumbent. Separate four-cycle stress data cover signed gaps \(0,\pm1/256\) and 2,048 tapes per cell through 1,024. Replay samples the exact disagreement distribution on the queried edge only. All states, summary definitions, generated methods and exclusions needed for verification are described in the evidence package.
+
+\end{document}

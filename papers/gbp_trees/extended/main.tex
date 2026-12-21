@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[textwidth=412pt,textheight=640pt,centering,headheight=15pt]{geometry}
+\usepackage{amsmath,mathtools,amssymb,amsthm,booktabs,graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl,fancyhdr}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{16304B}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{rust}{HTML}{AA4B22}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdftitle={What Gaussian Messages Miss on Binary Trees},pdfauthor={}}
+\usepackage{titlesec,tocloft}
+\setlength{\cftbeforesecskip}{2pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\setcounter{tocdepth}{1}
+\setlength\emergencystretch{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}What Gaussian messages miss on binary trees}
+\fancyhead[R]{\small\color{sea}Extended analysis}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}STATISTICAL LEARNING \hfill EXTENDED ANALYSIS}\par
+\vspace{8pt}\hrule height .55pt\vspace{14pt}
+\noindent{\fontsize{25}{28}\selectfont\bfseries\color{ink}
+What Gaussian Messages Miss\\on Binary Trees\par}
+\vspace{9pt}
+\noindent{\large Posterior rank, polynomial correction and the cost of pooling\par}
+\vspace{14pt}
+\noindent{\small Anonymous manuscript \hfill December 2026}\par
+\begin{abstract}
+When binary observations arrive at the leaves of a tree, what additional
+information could improve an optimal affine prediction? We compute
+the exact number of independent nonlinear corrections from the branch
+vertices and fields along chains. Sparse pairs and triples detect all
+of them. On stars with $m$ reports of squared reliability $O(1/m)$ and
+fixed total signal, one aggregate asymptotically matches the optimal
+cubic gain while $o(m^3)$ individual monomials capture vanishing gain.
+For every fixed degree we control the cost of learning the weights
+and prove a linear sample requirement for unknown signs.
+We compress the
+optimal cubic correction to its smallest shared width and bound its
+worst relative error at finite reliability using two coupled copies
+of the reference tree. The full posterior has two scales at high
+noise, yet a fixed linear score can have any singular exponent from
+two to twice the number of leaves plus three. We relate these scales
+to calibration under specified moment-preserving perturbations and
+distinguish the cost of Gaussian inference from the cost of suppressing
+report identities. Numerical checks, phrase annotations, questionnaire
+data and agent traces show where these distinctions affect prediction.
+\end{abstract}
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\input{opening}
+\input{spectrum}
+\input{projection}
+\input{compression}
+\input{sparsecal}
+\input{crossover}
+\input{numerical}
+\input{label}
+\input{inventory}
+\input{sst}
+\input{mismatch}
+\input{agent}
+\input{discussion}
+\appendix
+\input{finite}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{spectrum,compression,projection,inventory,sst,agent}
+\end{document}
+
+
+
+
+

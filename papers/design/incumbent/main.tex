@@ -1,0 +1,530 @@
+% Standalone research manuscript. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{inconsolata,microtype,booktabs,array,adjustbox,ragged2e,graphicx,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{xurl}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Slate}{HTML}{466079}
+\definecolor{Pale}{HTML}{EAF2F2}
+\hypersetup{pdftitle={Learning Better Pairs Without Losing to the Incumbent},colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,bookmarksdepth=2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Slate}Learning relative to an incumbent}
+\fancyhead[R]{\sffamily\small\color{Teal}Research manuscript}
+\fancyfoot[C]{\small\sffamily\color{Slate}\thepage}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{15}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.7}{14.9}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .7pt minus .4pt}
+\setlist{leftmargin=1.5em,nosep,topsep=4pt,itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.055}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\newcommand{\opentable}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\sffamily\small}
+\newcommand{\closetable}{\end{minipage}\par\medskip}
+\newcommand{\mathrow}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \if\relax\detokenize{#2}\relax
+    \begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}%
+  \else
+    \makebox[.90\linewidth][c]{\begin{adjustbox}{max width=.90\linewidth}$\displaystyle #1$\end{adjustbox}}%
+    \makebox[.10\linewidth][r]{\small (#2)}%
+  \fi
+  \end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\small\color{Teal} SEQUENTIAL QUERY DESIGN \hfill\color{Slate} WORKING PAPER\par}
+{\color{Teal}\rule{\linewidth}{1.05pt}}\par\vspace{5pt}
+{\sffamily\bfseries\fontsize{23}{25}\selectfont\color{Ink}\raggedright Learning Better Pairs Without Losing to the Incumbent\par}
+
+\vspace{7pt}
+{\sffamily\bfseries\color{Teal}Abstract\par}
+{\small An evaluation service can afford two reports per item. Can it learn whom to query while preserving equal exposure, the full panel's mean in expectation on every item, and the incumbent sampler's cumulative expected squared error under every iid law? We show that this requirement rules out changing the score or probing unused pairs. Within the remaining graph, write the incumbent as the average of balanced sampling designs. Using these designs as arms of a symmetric index policy gives an exact guarantee at every deterministic prefix. A sequence of such decompositions attains order-optimal \(\sqrt{T}\) regret on every fixed nonrigid graph with polynomially many linear programs. We relate the value of a fixed decomposition to the part of pairwise disagreement that cannot be explained by endpoints. A random partition into perfect matchings maximizes the worst expected fraction retained on complete tripartite graphs with equal even group sizes and a uniform incumbent. On 40 binary model-evaluation tasks, the resulting construction improves on a random permutation decomposition in 28 tasks with the same learner. With the same index, diversifying a repeated residual contributes most of the empirical gain. Matching instead of using random permutations removes a further 1.0\% of baseline error. A finite counterexample shows why initial improvements need not persist. Edge learners on the same support graph without the protection constraint can do better still. The improvement is small for continuous scores. Our guarantee concerns fidelity to a specified panel, and says nothing about its accuracy against ground truth.\par}
+\medskip
+{\color{Pale}\hrule height 1.1pt}
+
+\section{1  The incumbent is a design resource}
+
+Suppose a team can ask only two of twelve models for each evaluation. Every model must receive the same share of calls. An existing scheme samples models from different families. A proposed improvement might be to learn a good matching and gradually switch to it. But what should the system do when this matching is poor on a new workload?
+
+There is a useful choice \emph{before} learning starts. Split the incumbent into eight equally likely schedules. One option keeps the proposed sampling design as the first schedule and fills the other seven with identical copies of the remaining distribution. Another keeps exactly the same first design but distributes the remaining probability mass across seven different schedules. The cost, exposures, initial distribution and first proposal are identical. The second construction makes new differences observable to a bandit. In an exploratory analysis of 702 ordered transfers between language-model benchmarks, this single change more than doubled the average improvement of a fixed learner.
+
+Three questions organize our results. What does exact protection leave free to change? Which changes make useful differences visible? Can we learn the best design when no short list is known? They connect graph rewiring, inference and online learning through a common decision variable, the probability of observing a pair. The mathematical role of the graph is testable independently of the algorithm used to solve its linear equations.
+
+\section{2  What remains free under exact protection?}
+
+Let \(X_t\in[0,1]^n\) be iid across items with arbitrary within-item dependence. Reports are potential outcomes unaffected by which pair is queried. Before seeing this item, at each history, sample an unordered pair \(e=ij\) according to \(p\). The unsigned incidence matrix \(A\) has a one at each of the two endpoints of a column. Equal exposure means \(p\ge0,\ Ap=(2/n){\bf1}\). The output \(f_e(x_i,x_j)\in[0,1]\), possibly randomized, must satisfy
+
+\mathrow{\sum_e p_e\,\mathbb E f_e(x_i,x_j)=m(x)=n^{-1}\sum_i x_i
+ \quad\text{for every }x .}{}
+
+The incumbent \(D\) is balanced and uses the arithmetic score \(b_e=(x_i+x_j)/2\). Write \(S=\operatorname{supp}D\). We call a learner safe at \(T\) if its expected cumulative MSE is at most that of \(D\) for \textbf{every} iid law. This definition averages over items and policy randomness. It imposes no confidence level, nonzero tolerance or pathwise guarantee.
+
+Define \(r_e(x)=(x_i-x_j)^2\) and \(\mu=\mathbb E r(X)\). Expanding the square gives
+
+\mathrow{R_x(p)=\sum_e p_e(b_e-m)^2
+ =n^{-1}\sum_i(x_i-m)^2-\tfrac14 p^\top r(x).}{1}
+
+Thus two paid observations yield both an estimate and bandit feedback. One unit of reward improvement is one quarter unit of MSE reduction. No full mean or counterfactual reward is available to the learner.
+
+\textbf{Theorem 1 (rigidity).} Even safety at one fixed horizon requires arithmetic output and precludes querying through \(T\) outside \(S\), almost surely on every fixed sequence. Whenever \(\mu\) is a sum of vertex potentials on the complete graph, \(\mathbb E\sum_{t\le T}p_t=TD\).
+
+\emph{Proof idea.} Under independent identically distributed coordinates, the cross term between arithmetic and any preserving score departure vanishes. The increase in risk is the mean square of the departure. Finite atomic product laws witness every fixed input history. After this forces arithmetic scoring, small binary correlation perturbations of both signs force cumulative exposures to equal the incumbent at every tie. An absent edge cannot accumulate positive mass and undo it later. Appendix A gives the proof.
+
+This boundary matters. If \(S\) omits a perfect matching, give the two members of each missing pair complementary fair bits, independently across pairs. Every supported edge has mean disagreement \(1/2\) while the missing matching has mean one. Any safe learner loses \(T/8\) in cumulative MSE against that balanced matching. Our positive results therefore use the best supported design as comparator.
+
+\section{3  A safe bandit from an average of designs}
+
+Choose any balanced \(q_1,\ldots,q_K\) satisfying
+
+\mathrow{K^{-1}\sum_{i=1}^K q_i=D .}{2}
+
+Call the list a portfolio. Repetitions are allowed. An arm is a sampler. Pulling one means drawing exactly one pair from that sampler. Its mean reward is \(c_i=q_i^\top\mu\) and the incumbent mean is \(\bar c\).
+
+\textbf{Algorithm 1 (portfolio allocation).} Draw a uniform priority order on the arms once. On each item choose the highest index, breaking ties by this order. Return the arithmetic score for its sampled pair. Feed only an independent Bernoulli draw with success probability \(r_e\) to that arm. For binary reports this is just \(r_e\). For a fixed horizon \(L\) we use the \href{https://jmlr.csail.mit.edu/papers/volume11/audibert10a/audibert10a.pdf}{MOSS index of Audibert and Bubeck} after \(s>0\) pulls,
+
+\mathrow{\widehat c_{i,s}+\sqrt{\max(0,\log(L/(Ks)))/s},}{}
+
+and infinity on an untried arm. The graph and each arm's distribution remain fixed within a run. Report magnitudes and pair identities may be logged for a later restart.
+
+\textbf{Theorem 2 (prefix protection).} For every fixed \(t\le L\), the expected cumulative MSE of Algorithm 1 through \(t\) is at most the incumbent's. At \(L\) its expected excess against the best portfolio member is at most \(25\sqrt{KL}/4\) for \(K\le L\). The protection holds more generally for any common index increasing weakly in each of its own past rewards, depending only on the local pull count, its own reward history and fixed parameters.
+
+\emph{Proof.} Pre-generate an independent iid Bernoulli tape of mean \(c_i\) for each arm. Revealing its next entry has the correct conditional law. Fix the priority order. Improve any entries on tape \(i\). The other arms, observed only on occasions when one of them is selected, follow a fixed sequence: their mutual ordering cannot depend on how often \(i\) was pulled. If the improved run's count of \(i\) were about to fall behind, counts of \(i\) would be equal just before this step. The other arms would also be at identical positions. The improved index could not be lower. Hence improving \(i\) raises its count weakly and reduces every other count weakly.
+
+At equal means two arms have equal expected counts by exchangeability. Coupling with common uniform random numbers then gives \(c_i\ge c_j\Rightarrow\mathbb E N_i(t)\ge\mathbb E N_j(t)\). The cumulative expected reward gain is
+
+\mathrow{G_t=\sum_i(c_i-\bar c)\mathbb E N_i(t)
+ =K^{-1}\sum_{i<j}(c_i-c_j)\mathbb E[N_i(t)-N_j(t)]\ge0.}{3}
+
+The regret bound follows from Theorem 24, Eq. (23), of Audibert and Bubeck applied to these Bernoulli arms and (1). For shorter horizons use the trivial \(L/4\) bound. \(\square\)
+
+Protection is cumulative at deterministic prefixes. A particular next action may be worse, and data-dependent stopping is outside the result. Ties must be treated symmetrically. A shared global time in the index can invalidate the subsequence argument. For continuous scores, equal means alone do not give exchangeability of raw rewards. Appendix B gives counterexamples.
+
+\textbf{A specified challenger.} Given \(q\), its coverage \(a=\min_{q_e>0}D_e/q_e\) determines how much of it fits inside \(D\). For \(0<a<1\), set \(K=\lceil1/a\rceil\), include \(q\) and repeat \((KD-q)/(K-1)\) for the other arms. This achieves worst-case excess \(O(\min(T,\sqrt{T/a}))\). A matching lower bound holds for \(0<a\le1/2\). With an absolute cumulative allowance \(B\le\min(\sqrt T,T/64)\) the joint rate becomes \(\Theta(T/(1+\sqrt{aT}+B))\), including \(a=0\) (Appendix C). The constant in the broadest lower bound is very small. The rate does not forecast a deployment gain.
+
+\section{4  What can a portfolio see?}
+
+Work on \(S\). All feasible displacements lie in \(\ker A\). Remove the component of \(\mu\) that cannot affect these displacements:
+
+\mathrow{\xi=\mu-A^\top\theta,\qquad
+ V=\min_\theta\sum_{ij}D_{ij}(\mu_{ij}-\theta_i-\theta_j)^2
+   =\|\xi\|_D^2 ,}{4}
+
+where \(\theta\) in \(\xi\) is a minimizer. If \(V=0\), Theorem 1 rules out any safe improvement. Otherwise a sufficiently small move along \(\operatorname{diag}(D)\xi\) is feasible and strictly better. Appendix D shows how one observed pair can produce a strictly positive expected gain without knowing \(\mu\).
+
+The incidence signs matter. Using scalar vertex and edge spaces with restriction maps \(+1,-1\), the sheaf difference of the two restricted endpoints is their \textbf{sum}. Its coboundary is \(A^\top\). The normal matrix \(A\operatorname{diag}(D)A^\top\) is the weighted signless Laplacian. It can be solved locally by grounded Gaussian belief propagation (GBP) or centrally by direct algebra. The following identity connects this least-squares problem to the actual bandit:
+
+\mathrow{\underbrace{V}_{\text{available signal}}=
+ \underbrace{\operatorname{Var}_{i\sim{\rm Unif}[K]}(c_i)}_{\text{between designs}}+
+ \underbrace{K^{-1}\sum_i\operatorname{Var}_{e\sim q_i}(\xi_e)}_{\text{within designs}} .}{5}
+
+Indeed all \(q_i\) agree on every vertex sum and \(D^\top\xi=0\). Apply total variance. Only the between-design term, denoted \(W\), separates the arms. A fixed list with \(K-1<\dim\ker A\) has a blind direction with \(V>0,W=0\), realizable by a sufficiently small binary correlation perturbation. No learner confined to that list can then improve its expected reward.
+
+\textbf{Proposition 3 (first informed decision).} For \(2\le K<L\), after the initial \(K\) MOSS pulls, let \(S_{-ij}\) be the number of binary successes excluding \(i,j\). Expected reward on pull \(K+1\), in excess of \(\bar c\), equals
+
+\mathrow{\frac1K\sum_{i<j}(c_i-c_j)^2
+       \mathbb E\frac1{1+S_{-ij}} \ \in\
+       \left[\frac{K}{K-1}W,\ KW\right].}{6}
+
+It is strictly Schur-convex in the vector of means at fixed sum. In particular, keeping the first arm and replacing identical copies of the residual by any balanced decomposition of that same residual weakly improves the first informed pull. Improvement is strict if the new residual means differ. This is a distribution-free result for iid reports. It does not assert the same ranking at the end of a long run.
+
+The priority permutation is independent of the initial success vector. The next arm is uniform among successes, or among all arms when there are none. The difference of the selection probabilities for \(i,j\) is \((c_i-c_j)\mathbb E[1/(1+S_{-ij})]\), giving (6). Appendix D proves the strict ordering and a local expansion at arbitrary deterministic prefixes.
+
+\textbf{When more variety hurts.} With three arms of means \((1,1/4,1/4)\), split the last two into means \(0,1/2\) on the same graph. With horizon nine this raises the fourth-pull reward gain from \(21/64\) to \(24/64\), yet increases cumulative MSE by \(211/16384\). Appendix D.1 constructs disjoint perfect matchings and proves the reversal persists at large horizons. Holding the first arm fixed, splitting cannot lower the best mean. If it raises that mean by a fixed amount, Theorem 2 implies an eventual linear benefit for fixed list size. If it leaves the optimum unchanged, closer competitors can increase learning cost.
+
+\subsection{4.1  A design that needs no historical reports}
+
+On the complete tripartite graph with three families of even size \(r\), let \(D\) be uniform on cross-family edges. Partition the edges into \(K=2r\) perfect matchings. Each arm samples uniformly from its matching. Once, before any report, independently permute the labels in each family. The portfolio still averages to \(D\).
+
+\textbf{Theorem 4 (worst-direction optimality).} The greatest possible value of
+
+\mathrow{\inf_{\mu:V>0}\frac{\mathbb E_{\text{portfolio}} W}{V}}{}
+
+over randomized portfolios of balanced designs averaging \(D\) is
+
+\mathrow{\beta_r=\frac{2r-3}{3(r-1)^2}.}{}
+
+The random matching construction attains it. The upper bound even allows arbitrary numbers of arms and arbitrary fixed mixing weights with the prescribed centroid. For the latter, \(W\) is the weighted variance. The safety algorithm itself uses equal weights.
+
+\emph{Mechanism.} Within each family pair split the residual block into its row and column effects and a doubly centered interaction. Let their total squared norms in the \(D\) metric be \(V_b,V_u\). A uniform matching assigns \(r/2\) members of each group to each of its neighbors. Sampling without replacement and random pairing give
+
+\mathrow{\mathbb E W = \frac{2}{3(r-1)}V_b
+                +\frac{2r-3}{3(r-1)^2}V_u .}{7}
+
+The interaction is the harder direction. A trace bound on that subspace proves optimality (Appendix E). On twelve models even the worst direction retains \(5/27\) of its signal in expectation. Equation (6) turns this into an expected MSE reduction of at least \(K\beta_r V/[4(K-1)]\) on the first informed decision. This is protection against a law fixed before drawing the portfolio. A single realized list can still have blind directions. For twelve models this construction needs eight arms to match the expected \(W\) of enumerating all 1,728 perfect matchings, with proof in Appendix E.
+
+\subsection{4.2  A design using historical reports}
+
+On a regular support, replace each undirected edge by both arcs. Find a maximum-weight allowed permutation using historical estimates of \(\mu\), remove its arcs and repeat on the remaining regular bipartite assignment graph. At every step a perfect bipartite matching exists. Symmetrizing a permutation yields a balanced sampler. The list averages to uniform \(D\). A directed cycle need not be a two-cycle, so its symmetrization can put only \(1/n\) mass on an edge. This construction differs from the perfect matching partition of Theorem 4. It has a useful control: hold its first permutation fixed and replace all remaining arms by their mean. For scarce history we also fit a two-arm list by maximizing estimated reward under \(q\le2D\) and taking \(2D-q\) as the second arm.
+
+\section{5  Learning without a fixed list}
+
+A short list can miss the best supported sampler. Can prefix protection coexist with learning the best point of the entire polytope?
+
+\textbf{Theorem 5 (unknown optimum).} Write \(m=|S|\), \(d=\min_{e\in S}nD_e/2\), and let \(T\) be known. A learner using \(O(m\log(2m)\log(2T))\) linear programs and polynomial additional arithmetic is safe at every deterministic prefix. Its expected cumulative MSE in excess of the best fixed supported arithmetic design is at most
+
+\mathrow{O\!\left(\sqrt{mT\log(2m)/d}\right).}{}
+
+On a fixed graph with positive-dimensional feasible face the worst-case optimal order is \(\Theta_D(\sqrt T)\). A rigid face has zero regret. The dependence on graph size is not claimed optimal.
+
+The learner proceeds in predetermined doubling phases. Start with all supported balanced designs. In each phase choose a central candidate \(q\) so \(\sum_{e:q_e>0}p_e/q_e\le2m\) for every surviving \(p\). Run Algorithm 1 on \(q\) and identical residual designs with \(K=\lceil2/d\rceil\). The crucial observation is
+
+\mathrow{(KD-q)/(K-1)\ \ge\ D/2\ \ge\ (d/2)q .}{}
+
+Every arm therefore supplies evidence for estimating the value of every surviving design. At a phase boundary eliminate designs whose estimated values are too low, using the actual pair probabilities and the observed raw rewards. Restart with the same centroid \(D\). Theorem 2 protects the new phase conditionally on its starting history. Appendix F proves concentration, accounts for mistaken elimination and constructs the center without enumerating vertices.
+
+This construction addresses statistical feasibility. Its confidence widths can delay learning beyond realistic sample sizes. For a small known graph with a useful decomposition we would start with the fixed portfolio.
+
+\section{6  Experiments}
+
+\textbf{Metric and sampling.} Each run uses two reports per item. We integrate the loss of the current pair over its distribution given the sampled history. Primary iid replays draw items with replacement from each empirical table and integrate the current item as well. Shuffled replays consume the table once in random order. Policies see only sampled reports. The complete arrays supply offline diagnostics. Gains throughout are reductions relative to \(D\) in MSE \textbf{times 1,000}. We average tapes within task and then tasks equally. Intervals use paired task differences and a two-sided 95\% Student critical value. These are descriptive intervals. Shared models, related benchmarks and repeated items limit generalization.
+
+\textbf{Data.} We use \href{https://huggingface.co/datasets/kensho/WILD}{WILD} and a separate repository of \href{https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure}{item-level score matrices}. Each panel has three families of four models. The incumbent samples uniformly over the 48 cross-family pairs. The target is the mean recorded score of those twelve models on an item. Scores include different task metrics. Even perfect recovery gives no guarantee of better predictions of ground truth. Running the live service would require the two chosen outcomes to be observable.
+
+\subsection{6.1  Does the graph construction help without any pilot?}
+
+Following a first within-task study and an exploratory historical-transfer analysis, we locked a new panel of twelve columns before evaluating it. These are different columns from the initial panel of that repository on shared benchmarks. The primary group consists of all 40 eligible binary tasks in that panel. Four continuous tasks are separate. No historical data enter the learner. On each of 64 tapes per task and order we draw one random matching partition as in Theorem 4. We compare to eight symmetrized permutations obtained by successively removing assignments scored by fixed independent random edge weights. We also retain one matching and repeat the residual seven times. All use the same \(D\). The prespecified comparison is between the first two constructions with standard MOSS.
+
+\textbf{Table 1.} Mean gain on the 40 binary tasks. Last column is the paired gain of the matching over the permutation construction. Rows share the same portfolios.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Learner} & \textbf{Repeated residual} & \textbf{Permutations} & \textbf{Perfect matchings} & \textbf{Difference} \\
+\midrule
+MOSS & 1.160 & 5.179 & 5.760 & 0.580 \\
+MOSS, quarter bonus & 1.593 & 7.024 & 7.598 & 0.574 \\
+UCB1 & 0.531 & 2.928 & 3.322 & 0.393 \\
+Thompson, Beta(1,1) & 1.251 & 5.503 & 6.131 & 0.627 \\
+Greedy after initialization & 1.022 & 4.512 & 5.238 & 0.726 \\
+Explore then commit & 0.999 & 4.931 & 5.324 & 0.393 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The primary difference is 0.580 [0.285, 0.876], positive on 28 tasks with three ties. Under shuffling the difference is 0.644 [0.295, 0.992]. MOSS and perfect matchings reduce mean error from 57.948 to 52.188. The same construction improves UCB1 by 0.393 [0.201, 0.586] and Thompson sampling by 0.627 [0.323, 0.931]. At fixed matching arms, Thompson sampling also beats MOSS by 0.371 [0.196, 0.546]. The advantage of the portfolio carries across learners. The four continuous tasks yield only 0.093 for matching MOSS versus 0.069 for permutation MOSS. The independent binary feedback coin can discard useful information.
+
+The quarter-bonus variant multiplies the MOSS exploration term by .25. It satisfies the ordering proof of Theorem 2, but we attach the stated MOSS regret guarantee only to the original index. Its higher mean comes with a worse tenth percentile against \(D\), $-$0.467 versus $-$0.019, and 16.3\% versus 11.45\% negative tapes. Neither statistic is controlled by cumulative expected safety. We do not infer prefix safety for eight-arm Thompson sampling or time-dependent UCB1 from this comparison.
+
+Shuffling changes the comparison. Matching MOSS gains 5.700 on average, yet loses to the incumbent on four of 40 task means and 19.3\% of tapes. Its tenth percentile is $-$0.529. The quarter-bonus variant gains 7.677, with 17.5\% negative tapes and tenth percentile $-$0.667. These observations carry no iid safety guarantee. We use standard MOSS as the default when both protection and a proved regret rate matter.
+
+\textbf{A direct mechanism check.} Equation (7) predicts a ratio of mean \(W\) to mean \(V\) of 19.803\% on the 40 binary tasks. On 1,024 fresh decompositions per task we measured 19.776\%. The corresponding mean analytical MSE improvement on the ninth pull was 1.703, versus 0.2395 for the repeated-residual control. These quantities use full-table moments for audit. They do not enter the sampling decisions. A fraction of retained variance is not a proportional reduction in error.
+
+\subsection{6.2  Can we reuse old assignments?}
+
+We transfer proposals between every ordered pair of 27 WILD tasks and, separately, between nine selected score-table tasks. Each source pilot uses at most 1,024 items, two calls each. All policies receiving a learned proposal share its historical data. On a target we make exactly two calls per row with no target pilot. We use 16 tapes per WILD transfer and 64 on the nine-task study. We average sources within each destination. The 702 and 72 directions are highly dependent. These comparisons are exploratory.
+
+\textbf{Table 2.} Historical transfer, iid gains. The first two rows use precisely the same first arm. The distinct arms are successive symmetrized assignments. The final two rows use the same distinct arms with different allocation rules.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Choice} & \textbf{WILD} & \textbf{Nine tasks} \\
+\midrule
+MOSS, repeated residual & 1.320 & 1.814 \\
+MOSS, distinct residuals & 3.160 & 4.875 \\
+MOSS, random permutations & 2.715 & 4.813 \\
+Directly deploy first proposal & 4.337 & 0.976 \\
+Two-arm UCB1 on \(D\) and proposal & 3.038 & 1.904 \\
+UCB1, distinct residuals & 1.721 & 3.168 \\
+Thompson, distinct residuals & 3.393 & 5.160 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Replacing copies by distinct schedules improves mean MOSS gain by 1.840 [1.219, 2.460] on WILD and 3.060 [$-$3.012, 9.132] on the nine tasks. Both contrasts are positive for every destination. The nine-task median is 0.327 and the mean excluding OpenBookQA is 0.431. This sensitivity analysis is post hoc. Learned versus random permutations differ by just 0.062 [$-$0.022, 0.145] there. On WILD that difference is 0.445 [0.279, 0.611], and direct deployment is strongest among the displayed choices. We see support for offering several distinct schedules. The additional value of a historical ranking varies.
+
+\subsection{6.3  What is the cost of a short list?}
+
+After inspecting Table 1, we kept its 64 iid tapes and added unrestricted assignment controls. They use the same graph and exposure constraints. None is given the protection requirement. On each round we maximize a sum of edge indices by directed assignment and symmetrize. Only the sampled edge is updated. Edge UCB uses an untried-edge priority followed by empirical mean plus \(\sqrt{2\log t/s}\) or one quarter that bonus, with \(s\) observations of the edge. Edge Thompson draws independent Beta posteriors using unit pseudocounts and binary feedback. The pilot control pays for \(\min(1024,\lfloor N/4\rfloor)\) rows from \(D\) and freezes the best smoothed empirical assignment. This is a post hoc comparison, including the choice of controls.
+
+\textbf{Table 3.} Mean improvement on the 40 binary tasks. The last column counts runs with negative integrated gain. The two oracle rows use all scores and are unavailable online.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Policy} & \textbf{Gain} & \textbf{Negative runs} \\
+\midrule
+Matching MOSS & 5.760 & 11.45\% \\
+Matching, quarter bonus & 7.598 & 16.33\% \\
+Pilot then commit & 8.126 & 14.37\% \\
+Edge UCB & 5.419 & 9.06\% \\
+Edge UCB, quarter bonus & 9.624 & 7.23\% \\
+Edge Thompson & 8.916 & 6.68\% \\
+Oracle matching arm in the list & 11.855 & — \\
+Oracle supported assignment & 15.923 & — \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Matching MOSS leads ordinary edge UCB by 0.340 [0.026, 0.655] but trails the smaller-bonus edge rule by 3.865 [2.339, 5.391]. Even the one-shot pilot beats matching MOSS on 37 tasks, tying three. On the four continuous tasks the pilot gains 0.343 versus 0.093 for matching MOSS. These gaps measure joint differences in design, feedback sharing and allocation. They do not identify the cost of safety alone.
+
+The oracle comparison gives a sharper attribution. Write the achieved gain as the gain of the best available arm minus the cost of learning within that list. Replacing permutations by matchings increases the first term from 11.086 to 11.855, while the learning cost increases from 5.906 to 6.096. Thus more favorable arms outweigh a slightly \emph{larger} learning cost. For matching MOSS itself, 4.068 of the 10.164 gap to the supported oracle comes from restricting the list and 6.096 from allocation. These are identities for the empirical laws.
+
+\textbf{What does the learner see early?} Through the first 8, 16, 64 and 256 items (truncated to task length), matching MOSS gains 0, 0.430, 1.320 and 2.895. Permutation MOSS gains 0, 0.357, 1.204 and 2.572. Edge Thompson gains 0.533 through the first nine items, 0.898 through 16, 2.940 through 64 and 5.953 through 256. All are prefix averages with the original horizon. This comparison reinforces the distinction between the first informed decision, a prefix average and eventual regret.
+
+\textbf{Can we rebuild the list safely?} We ran an exploratory two-phase policy on these same tapes. Start with matching MOSS for a predetermined fraction of the horizon. Keep only the sampled pairs, their outcomes and the resulting counts \(n_e\) and reward sums \(s_e\). Rebuild an eight-arm list by successive assignments scored by
+
+\mathrow{(s_e-n_e\widehat b_e)/(n_e+\lambda).}{}
+
+One choice uses the pooled reward \(\bar r\) as \(\widehat b_e\) with \(\lambda=2,8\). Another sets \(\lambda=2,\ \widehat b_{ij}=\bar r+\theta_i+\theta_j\) and fits endpoint effects to the observed rewards centered by \(\bar r\) with ridge penalty \(2\|\theta\|^2\). This is an empirical regularized variant of (4), with potentially biased adaptive samples. The protection proof needs no unbiasedness of the ranking. Restart with fresh priorities and the actual remaining horizon. A control restarts with the same first list. Both phases satisfy Theorem 2 conditionally at their starts.
+
+The designated follow-up contrast used a quarter-horizon switch and quarter bonus. The vertex fit gains 7.157 versus 6.840 for unchanged restart, a difference of 0.317 [$-$0.229, 0.863]. It trails pooled shrinkage with eight pseudocounts by 0.312 [0.012, 0.612]. Neither exceeds 7.598 for one uninterrupted matching policy with that bonus. With the standard bonus and a one-eighth switch, the vertex fit gains 6.275 against 5.219 for unchanged restart and 6.256 for pooled shrinkage with eight pseudocounts. The 6.275 result also exceeds the uninterrupted standard index's 5.760 on these same tasks. This switch-time comparison is post hoc. Compared with pooled shrinkage the difference is only 0.019 [$-$0.098, 0.136]. We see no reliable added value of the endpoint fit over scalar shrinkage. The geometry result supports designing the list before sampling. It does not ensure that fitting a richer nuisance model from sparse observations helps.
+
+\subsection{6.4  What does exact protection buy?}
+
+\textbf{Proposition 6.} Even on a four-cycle with the uniform incumbent, both edge Thompson sampling and edge UCB can have strictly worse expected cumulative MSE than the incumbent. Random breaking of matching ties does not eliminate this failure.
+
+Take matchings \(A_0=(12,34)\) and \(B_0=(13,24)\). Start with equal probabilities of reports 1000 and 0100. The two matchings have the same mean disagreement, with edge means \((1,0)\) and \((1/2,1/2)\). Replace a fraction \(\delta\) of the law by 1010 to favor \(A_0\), or by 1100 to favor \(B_0\). The signed mean difference is \(d=\pm\delta\). An exact integration gives a cumulative MSE loss of \(10498747/82463372083200\) at pull three for edge Thompson with \(d=1/1024\). Both UCB bonus scales lose \(184259/2147483648\) by pull four for \(d=1/64\) (Appendix F.1). These small violations distinguish exact protection from strong average performance.
+
+We also simulated 10,240 independent paths per cell with horizon 1,024, fair matching ties for edge policies and fresh items. For \(d=-1/256\) the quarter-bonus edge policy selects the \emph{worse} matching \(59.65\%\) of the time and edge Thompson selects it \(55.09\%\) of the time. Their \textbf{cumulative unscaled} MSE gains are \(-0.09649\pm0.00209\) and \(-0.05092\pm0.00250\) (one Monte Carlo standard error). On the same law matching MOSS gives \(+0.01666\pm0.00162\), its smaller-bonus variant \(+0.01148\pm0.00455\), ordinary edge UCB \(+0.00216\pm0.00047\), and the paid pilot \(+0.02542\pm0.00370\). This is a selected stress cell from the grid \(\delta\in\{0,1/256,1/64,1/16,1/4\}\), both signs. It is neither a worst-case search nor an estimate of how often such failures occur. Even here the largest reported loss is under \(10^{-4}\) per item.
+
+\subsection{6.5  Cost and limits}
+
+All balanced designs use exactly two reports and have the same expected additive call cost. With twelve models this is a sixth of full-panel calls. Equal marginal calls imply no expected token saving over the incumbent under additive, pair-independent costs. On the 40 binary tasks, mean construction time for a matching portfolio was 0.074 ms and allocation took 0.124 ms per sequence with MOSS versus 2.049 ms with Thompson sampling. The new pilot fit cost 0.173 ms. Online edge UCB and Thompson took 34.85 and 48.25 ms per sequence in Python with a compiled assignment solver. The portfolio loop uses compiled C++. It avoids per-item optimization, but we cannot attribute the entire time difference to that choice. These are single-thread CPU measurements on cached data with different implementation costs. They exclude inference, scoring and input preparation. No online latency or billing comparison follows.
+
+An earlier graph diagnostic on 91 panels found maximum absolute disagreement below \(4.9\,10^{-13}\) between grounded GBP and direct linear solves. Median solve times were 8.80 and 0.0116 ms respectively. We favor direct algebra on these tiny graphs. The random matching design needs neither solver at deployment. Its link to (4) is the sharp worst-direction guarantee.
+
+The general elimination bound has poor constants. On a four-cycle with a fixed reward gap .25, its certified center stayed at \(D\) even for 1,048,575 observations. Cumulative MSE regret was 32,768 versus 8.15 for the full two-matching portfolio. This is a practical reason to use the short, graph-specific construction when available.
+
+\section{7  Context and conclusion}
+
+The \href{https://jmlr.csail.mit.edu/papers/volume11/audibert10a/audibert10a.pdf}{MOSS regret bound} is classical. The tape argument is related to the monotonicity and irrelevant-option conditions of \href{https://proceedings.mlr.press/v84/nie18a.html}{Nie et al.} and the adaptive sampling analysis of \href{https://arxiv.org/abs/1905.11397}{Shin et al.}. Bounded-reward randomization and ex-ante improvement have precedents in \href{https://homepage.univie.ac.at/karl.schlag/research/decision/ElevenR.pdf}{Schlag} and \href{https://doi.org/10.1111/j.1468-0262.2004.00495.x}{expedient learning}. \href{https://proceedings.mlr.press/v48/wu16.html}{Conservative bandits} allow fractional shortfall relative to a default. \href{https://papers.neurips.cc/paper/6032-the-pareto-regret-frontier-for-bandits.pdf}{Pareto regret tradeoffs} concern unequal costs of competing with different arms. Our coverage term arises because a baseline action can already reveal some of the challenger. Our elimination proof uses low-variance exploration ideas related to \href{https://proceedings.mlr.press/v32/agarwalb14.html}{Agarwal et al.}.
+
+There is a design problem even before online learning. \href{https://academic.oup.com/biomet/article-abstract/91/4/893/459329}{Deville and Tillé} study balanced survey samples with auxiliary constraints. Here the balance equation is on conditional sampling probabilities. Maximizing the minimum eigenvalue on the residual space is an E-optimality criterion in the tradition of \href{https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2517-6161.1959.tb00338.x}{invariant designs}. We derive its exact value for the specified graph and relate that value to an online decision. It is a criterion for separating arm means, without a claim of Fisher information optimality for the raw observations.
+
+The central contribution is the connection between a protected score, a decomposition with a prescribed mean, and the graph directions a bandit can learn. The fixed design is useful when a suitable decomposition exists. The changing portfolio establishes a rate for more general graphs. The results assume stationary independent reports between items. Adaptive interventions, interacting agents, unknown eligibility and drifting tasks require further analysis.
+
+\clearpage
+
+\section{Technical appendices}
+
+\section{A  Proof of Theorem 1}
+
+Condition on a past history and let \(f_e=b_e+h_e\) be the possibly randomized score. Expectations over scoring coins below are implicit. Pointwise preservation gives \(\sum p_e h_e(x_e)=0\) in conditional mean. At a product law \(Q^{\otimes n}\) write \(Y_i=X_i-\mathbb E_Q X_i\). Then
+
+\mathrow{2\mathbb E\sum_e p_e b_e h_e
+ =\sum_i\mathbb E\left[Y_i\sum_{e\ni i}p_e h_e\right]
+ =\sum_i\mathbb E\left[Y_i\sum_{e}p_e h_e\right]=0 .}{}
+
+The inserted nonincident terms vanish by independence and zero mean. The cross term with \(m\) vanishes by preservation. Population arithmetic risk is identical for all balanced designs here. Thus excess cumulative risk equals the sum of expected squared departures. Each departure on a sampled edge must vanish almost surely.
+
+For any fixed \(n\)-by-\(T\) array let \(Q\) be the empirical distribution of its entries. This entire array has positive probability under independent sampling from \(Q\), so the arithmetic conclusion holds conditional on it, over the policy's coins. Integrating over arrays gives the result for every input law. We assert no pointwise conclusion for unqueried score entries or coin-null histories.
+
+Let \(B(P)=\sum_{t=1}^T\mathbb E_P p_t-TD\). By (1), \(\mu(P)^\top B(P)\ge0\), and \(AB(P)=0\) on the complete graph. For each sufficiently small vector \(u\) on that graph write a binary law on signs \(s_i=2x_i-1\),
+
+\mathrow{P_u(s)=2^{-n}(1-2\sum_{i<j}u_{ij}s_i s_j).}{}
+
+It is a probability law for \(2\|u\|_1\le1\), and sign orthogonality gives \(\mu(P_u)=\tfrac12{\bf1}+u\). When \(\mu(P)\) is a vertex sum, apply the inequality at \((1-\epsilon)P+\epsilon P_{\pm u}\). Divide by \(\epsilon>0\) and take \(\epsilon\downarrow0\). For bounded policies \(B\) on this mixture is polynomial in \(\epsilon\) by expanding the product law of the entire array. Both signs imply \(u^\top B(P)=0\), whence \(B(P)=0\). In particular at \(Q^{\otimes n}\) every excluded edge has zero expected cumulative mass. Nonnegativity and the finite-array argument make exclusion universal. Individual rounds need not equal \(D\) at a tied law.
+
+\section{B  Boundaries of prefix protection}
+
+Consider two uniform matchings on four vertices, pairing 12 and 34, or 13 and 24. Let the incumbent be their average. Set \(X=(0,x,0.4,0.4+x)\) with \(x=0.6\) with probability 0.3 and \(x=0.35\) otherwise. Their means are 0.19375 and 0.16. With raw empirical means, the first matching wins the first comparison with probability only 0.3. Thus through the third pull the expected cumulative MSE is strictly worse than the incumbent's. The Bernoulli step lets a single scalar mean order entire feedback laws.
+
+With \(X=(0,1,0,1)\), the same two means become one and zero. For \(L=10^6\), pull three goes to the better arm but pull four goes to the worse one since \(1+\sqrt{\log(250000)/2}<\sqrt{\log(500000)}\). A prefix guarantee does not imply a conditional or round-by-round guarantee. A deterministic priority can fail even at pull one. With two arms the count-crossing proof works also for a common global clock, since matching counts of one arm already aligns both at the same time. We use the static-index proof for larger portfolios.
+
+\section{C  A joint price for coverage and a nonzero error budget}
+
+\textbf{Theorem C.1.} Suppose that \(T\), a cumulative MSE tolerance \(B\), the reference \(D\) and a balanced challenger \(q\) are known. Let \(a=\min_{q_e>0}D_e/q_e\in[0,1/2]\). Over instances with that coverage, take worst-case expected regret to \(q\), minimized over policies whose expected cumulative excess over \(D\) is at most \(B\) for \emph{every} iid law. For \(0\le B\le\min(\sqrt T,T/64)\) its order is
+
+\mathrow{\Theta\left(\frac{T}{1+\sqrt{aT}+B}\right).}{C1}
+
+The lower bound allows every bounded preserving score. It already holds on four models. This is a worst-case statement over designs of given coverage. A small ratio on one negligible edge need not be costly on a particular instance.
+
+\textbf{Finite-sample lower bound.} Let \(q,b\) be disjoint perfect matchings with equal masses on their edges and \(D=aq+(1-a)b\). In two environments, the blocks of bits paired by \(q\) are independent with fair marginals and disagreement probability \(1/2-d\) or \(1/2+d\), respectively, where \(0<d\le1/4\). Every other pair consists of independent fair bits in both laws.
+
+For binary inputs any admissible score has risk at least that of arithmetic for its design. Indeed at the given history, preservation on the all-zero and all-one vectors and the output range force the values at 00 and 11 for every used edge. The score only sees its pair. Accordingly \(h_e=f_e-b_e\) can differ from zero only at mixed bits where \(b_e=1/2\). The cross term vanishes by preservation. This argument does not claim that a nonzero tolerance forces arithmetic output on all inputs.
+
+Let \(N\) be the number of selections from the first matching. Then \(\mathbb E_-N\le aT+4B/d\) by (1). The relative entropy on each such selection is \(2d\log((1+2d)/(1-2d))\le12d^2\). The history chain rule bounds the total divergence by \(12aTd^2+48Bd\). Thus under the plus law regret against \(q\) is at least
+
+\mathrow{\sup_{0<d\le1/4}\frac{Td}{4}
+ \left[1-a-\frac{4B}{Td}-\sqrt{6aTd^2+24Bd}\right]_+}{C2}
+
+in the worst case, by Pinsker applied to \(N/T\). The supremum runs over alternative laws. In particular this gives a nontrivial quantitative test in some small-budget regimes.
+
+To obtain (C1) even where (C2) becomes vacuous, put \(H_*=1+B+\sqrt{aT}\) and take \(d=\max(16B/T,1/(4H_*))\). Both terms are at most \(1/4\). Then \(\mathbb E_-(1-N/T)\ge1/4\). The history divergence is at most 2,304 since \(aTd^2\le128\) and \(Bd\le16\). Apply data processing to a Bernoulli coin with conditional probability \(1-N/T\). Denote its means by \(p_-,p_+\). Its relative entropy is at least \(p_-\log(1/p_+)-\log 2\). Consequently \(p_+\ge\exp[-4(2304+\log2)]>0\). The plus-law expected regret is at least \(p_+Td/4\), giving the claimed order. The explicit constant from this second argument is extremely small. It proves a rate and is unsuitable for numerical forecasting.
+
+\textbf{Matching upper bound.} Theorem 2 and the reference itself give \(O(T/(1+\sqrt{aT}))\) with zero slack, including \(a=0\) by using \(D\). For \(B\ge1\) a second option pays at most \(B\) and has regret \(O(T/B)\). Use successive two-round blocks, once sampling \(q\) and once \(D\), and accumulate \(S=\sum(r_q-r_D)\). At the first \(S\ge T/B\) deploy \(q\) for the rest. At the first \(S\le-B\) deploy \(D\). If the horizon has one unpaired item and neither barrier was hit, use \(D\).
+
+Let \(\delta=(q-D)^\top\mu\). The increments lie in \([-1,1]\) and have mean \(\delta\). For \(\delta<0\), Wald's identity for the bounded number of blocks bounds expected reward loss against \(D\) during testing by \(B+1\). Hoeffding's lemma makes \(\exp(2|\delta| S)\) a nonnegative supermartingale. The probability of crossing the wrong barrier is at most \(\exp(-2|\delta|T/B)\). Expected additional reward loss is bounded by \(T|\delta|\exp(-2|\delta|T/B)\le B/(2\mathrm e)\). The total MSE excess is at most \((B+1+B/(2\mathrm e))/4\le B\). For \(\delta>0\) the analogous regret against \(q\) is at most \((T/B+2+T/(2\mathrm e B))/4\), allowing for an unpaired item. The other comparisons have nonpositive expected excess by the sign of \(\delta\), and zero drift gives equality. Choose between the two procedures by known parameters, using the zero-slack option for \(B<1\) or \(B\le\sqrt{aT}\). This proves (C1).
+
+The stopping construction exploits independence across items. It has no fixed-order guarantee. The tradeoff against two separate arms has a classical precedent in the Pareto regret frontier. Here overlapping observations provide a second source of information at zero slack. The term \(\sqrt{aT}\) measures this contribution. A fixed fractional allowance can grow linearly in \(T\), well outside (C1).
+
+\section{D  Selecting and observing useful directions}
+
+Put \(H=\operatorname{diag}(D),\ L=AHA^\top,\ J=H-HA^\top L^\dagger AH\), restricted to \(S\). Then \(AJ=0,\ J\mu=H\xi,\ \mu^\top J\mu=V\) by the normal equations, including the singular case. Query once from \(D\) and on an independent second item use
+
+\mathrow{D+\tau J{\bf e}_e\,r_e/D_e .}{D1}
+
+This is balanced and nonnegative for all sufficiently small positive \(\tau\), since \(D\) is strictly positive on the finite support. Its expected MSE reduction on the second item is \(\tau V/4\) by (1). In contrast, the best symmetric two-arm portfolio with known rewards has half-spread
+
+\mathrow{\max_{Ah=0,\ |h|\le D}\mu^\top h
+ =\min_\theta \sum_e D_e|\mu_e-(A^\top\theta)_e|.}{}
+
+Indeed the arms are \(D\pm h\). Dualize the equality and maximize each box coordinate, using strong linear programming duality. The quadratic and absolute residuals describe different decisions.
+
+\textbf{Computing (4).} A left null vector of \(A\) alternates signs and is zero on odd-cycle components. Thus the kernel dimension is the edge count minus the vertex count plus the number of bipartite components. On each connected component, ground vertex \(r\) and write \(L\) in blocks \(G,l,l^\top,d\). The absolute off-diagonal normalized matrix of \(G\) is similar to the random-walk transition matrix killed at \(r\). From every remaining vertex there is positive probability of reaching \(r\) in a bounded number of steps. Its spectral radius is below one. \href{https://www.jmlr.org/papers/v7/malioutov06a.html}{Walk summability} therefore applies on this subproblem. For right-hand side \(y\), solve for \(u=G^{-1}y_{\bar r}\), \(z=G^{-1}l\). On nonbipartite components set \(\theta_r=(y_r-l^\top u)/(d-l^\top z)\). On bipartite components the right-hand side is in the range for our solves. Fix \(\theta_r=0\). In either case \(\theta_{\bar r}=u-z\theta_r\) and \(A^\top\theta\) is unique. A gauge choice need not give the minimum-norm potential.
+
+For reproducibility the cavity precision and information from \(i\) to \(j\) are \(-G_{ij}^2/P_{i\setminus j}\) and \(-G_{ij} h_{i\setminus j}/P_{i\setminus j}\), respectively. Here \(P,h\) add incoming messages except the reverse to the local diagonal and right-hand side. We initialize messages at zero and update in parallel on all required columns. Convergence of means suffices. We do not use loopy marginal variances. For (D1), \(\tau=1/\max_{e,f} A_f^\top L^\dagger A_e\) is a conservative choice by inspection of the coordinates. The archived empirical audit checks both the solve and every column of (D1) at unit reward.
+
+\textbf{Strict ordering in Proposition 3.} Fix \(2\le K<L\). Hold all but two means fixed and write \(u=x+y,\ v=xy\) for the varying pair. Condition on the successes among all other arms. Let \(s\) be their number and \(a\) the sum of their means over successes. For \(s\ge1\) the conditional expected selected mean is
+
+\mathrow{(1-u+v)a/s+\{(u-2v)a+u^2-2v-uv\}/(s+1)+v(a+u)/(s+2).}{}
+
+The coefficient of \(v\) is \(2a/[s(s+1)(s+2)]-2/(s+1)-u/[(s+1)(s+2)]<0\) since \(a\le s\). For zero successes replace the first term by \((1-u+v)\bar c\), giving coefficient \(\bar c-2-u/2<0\). Any nontrivial averaging of unequal coordinates at fixed sum raises \(v\) and lowers the gain. The pairwise averaging characterization of majorization gives strict Schur convexity. In particular replacing the last \(K-1\) means by their common average cannot raise the gain. At the endpoints of (6) we used \(0\le S_{-ij}\le K-2\) and \(\sum_{i<j}(c_i-c_j)^2=K^2 W\).
+
+\textbf{Later prefixes.} For fixed \(K,t\), integrating all length-\(t\) binary tapes gives polynomials in \(c\). Write \(c=\nu{\bf1}+h\) with zero-sum \(h\). At \(\nu{\bf1}\), the derivative matrix of expected counts has common diagonal \(a_t\ge0\) by monotonicity and common off-diagonal \(-a_t/(K-1)\) by symmetry and conservation of total pulls. Thus
+
+\mathrow{G_t(c)=\frac{K a_t}{K-1}\|h\|_2^2+O(\|h\|_2^3).}{}
+
+For independent random signs on supported edges, use Appendix A with perturbation \(\epsilon\) times those signs, \(2m|\epsilon|\le1\). Averaging this polynomial over signs cancels odd terms and gives
+
+\mathrow{\mathbb E G_t=\epsilon^2\frac{K^2a_t(1/2)}{K-1}
+ \left(K^{-1}\sum_i\|q_i\|_2^2-\|D\|_2^2\right)+O(\epsilon^4).}{}
+
+The second moment of each arm is at most \(2/n\) since every edge has that mass cap. Equality requires a uniform perfect matching. This is a local statement at fixed list size, possibly with zero leading coefficient. A nonlocal bound follows by setting \(b=\max_i(c_i-\bar c)\). Centered means lie in \([-(K-1)b,b]\), so \(W\le(K-1)b^2\) by multiplying the two nonnegative distances to these endpoints and averaging. Thus \(G_L\ge L\sqrt{W/(K-1)}-25\sqrt{KL}\) for MOSS with \(K\le L\). The bound can be vacuous.
+
+\subsection{D.1  A reversal even on disjoint perfect matchings}
+
+\textbf{Proposition D.1.} With the same first arm, same number of arms, same incumbent and same horizon, splitting a residual can strictly improve the first informed decision and strictly worsen total MSE. The reversal can persist for all sufficiently long horizons.
+
+Let every item report zero on four vertices \(a_i\) and one on four vertices \(b_i\). Define three disjoint matchings, each sampled uniformly:
+
+\mathrow{\begin{aligned}
+ A_0&=\{a_ib_i:1\le i\le4\},\\
+ B_0&=\{a_1a_2,a_3a_4,b_1b_2,b_3b_4\},\\
+ C_0&=\{a_2a_3,b_2b_3,a_1b_4,a_4b_1\}.
+\end{aligned}}{}
+
+Put \(R=(B_0+C_0)/2\). The repeated list \((A_0,R,R)\) and split list \((A_0,B_0,C_0)\) average to the same uniform design on a cubic graph. Their means are \((1,1/4,1/4)\) and \((1,0,1/2)\). By (6) the fourth-pull reward gains are \(21/64\) and \(24/64\).
+
+At \(L=9\) the MOSS bonuses are \(b_1=\sqrt{\log 3}>1,\ 0<b_2=\sqrt{\log(3/2)/2}<1/2,\ b_s=0\) thereafter. Each arm has index strictly above one until its second pull and then stays above one for one more pull exactly if both observations succeeded. All these pulls fit in nine rounds. Afterwards only an arm with three successes can tie the optimal arm. For the two residual means \(c,d\), arm \(c\) is pulled a fourth time exactly when its three rewards are successes, the other arm fails at least once in its first two pulls, and \(c\) precedes the optimal arm in the random priority. In this case there is precisely one spare pull. Thus
+
+\mathrow{\mathbb E N_c=2+c^2+\tfrac12c^3(1-d^2).}{}
+
+Summing each gap times its expected count gives cumulative reward regrets \(12717/4096\) and \(101/32\). The split list loses \(211/16384\) in cumulative MSE relative to the repeated one. Both retain their prefix guarantee against the incumbent.
+
+Recompute the index with its own horizon for each \(L\). For either fixed three-arm instance and each suboptimal arm of gap \(\Delta\), \(\mathbb E N_i(L)/\log L\to 1/\Delta^2\). For any fixed \(0<\eta<1\), after \(s\ge(1+\eta)\log L/\Delta^2\) pulls, another selection requires an empirical upward deviation of at least \(\Delta(1-1/\sqrt{1+\eta})\), since the best arm's index is at least one. Summing Hoeffding bounds over local counts proves the upper limit. In particular with probability tending to one the best arm is pulled after its own count reaches \(L/3\), with index one. At that time every other index is at most one. Counts \(s\le(\log L)/2\) have bonus greater than one for large \(L\). From there to \((1-\eta)\log L/\Delta^2\) the bonus exceeds \(\Delta\) by a fixed positive amount for sufficiently large \(L\), by monotonicity and evaluation at the right endpoint. A union bound over those counts on the arm's tape shows probability \(o(1)\) of any sufficient downward deviation. This gives the lower limit by sending \(\eta\) to zero. Consequently the leading reward regret constants multiplying \(\log L\) are \(8/3\) and \(3\). The extra signal creates a closer competitor without improving the best available mean.
+
+\section{E  Proof of Theorem 4}
+
+\textbf{Construction.} Put \(\ell=r/2\). Name the families A, B and C. Label each vertex in its family by a bit and an element of \(\mathbb Z_\ell\). For bits \(i,j\), put \(k=i\oplus j\) and take the three pairs of bit classes
+
+\mathrow{(A_i,B_j),\quad (A_{1-i},C_k),\quad (B_{1-j},C_{1-k}).}{}
+
+For each shift \(s\in\mathbb Z_\ell\), connect label \(z\) on the left to \(z+s\) on the right in each pair of classes. Each choice gives a perfect matching. The four bit choices cover every cross-family bit-class pair once, so the \(4\ell=2r\) matchings partition all edges.
+
+\textbf{Second moments.} Write \(m=3r^2\). Since \(A\xi=0\), summing within each family shows that the three block totals sum to zero in pairs and hence all vanish. In the two incident blocks of a family, the vectors of row means (orienting the family first) are \(b_g\) and \(-b_g\) for some zero-sum \(b_g\). Subtract row and column means in each block to obtain the doubly centered matrices \(u_{gh}\). Orthogonality gives
+
+\mathrow{V_b=\frac{2}{3r}\sum_g\|b_g\|^2,\qquad
+ V_u=\frac{1}{3r^2}\sum_{g<h}\|u_{gh}\|_F^2,\qquad V=V_b+V_u.}{}
+
+A perfect matching has \(\ell\) edges in each block by counting at each family. Independent relabelings within families act transitively on such matchings. A uniform arm after relabeling is therefore a uniform perfect matching. Equivalently split each family independently into two equally sized labeled subsets for the neighbors, then choose an independent uniform bijection in each block.
+
+Let \(Z\) be the sum of residuals on this matching. Each family's additive term is twice the sum of \(b_g\) on a uniform half-sample, with variance \(r\|b_g\|^2/(r-1)\) by the sampling indicators. A block interaction sum has second moment
+
+\mathrow{\frac{\ell}{r^2}\left(1+\frac{\ell-1}{(r-1)^2}\right)\|u_{gh}\|_F^2 .}{}
+
+Indeed an ordered pair of distinct selected cells is uniform over distinct rows and distinct columns. The sum of products over such ordered pairs is \(\|u_{gh}\|_F^2\) by double centering. Conditional on the split at just one family the interaction on an incident block has mean zero by averaging the other end. Two distinct block interactions are conditionally independent given their shared family's split. These facts and independence of family splits cancel all cross terms. Since a matching's mean minus the incumbent's is \(Z/(3\ell)\), division by \(9\ell^2\) proves (7).
+
+There are \(\binom{r}{\ell}^3(\ell !)^{3}\) matchings. The randomized list attains the same expected \(W\) as uniform enumeration with only \(2r\) arms, the least possible to cover the \(2r\) neighbors of any vertex using matchings. For \(r=4\) these sizes are 1,728 and eight. This equality is about a second moment, with no equivalence of bandit learning curves.
+
+\textbf{Upper bound.} Choose any law-independent random portfolio and draw an arm \(q\) according to its weights. Let \(U\) be the space of doubly centered blocks, of dimension \(3(r-1)^2\), and \(P_U\) the Euclidean projector. The vector \(y=3rq/2\) has unit incident totals, entries in \([0,1]\), and each block has total \(r/2\). Let \(B\) be the sum of squared row and column totals computed separately within each block. Nonnegativity gives \(B\ge2\|y\|^2\). Subtracting row and column projections, adding back block means, gives
+
+\mathrow{\|P_Uy\|^2=\|y\|^2-B/r+3/4\le (1-2/r)3r/2+3/4 .}{}
+
+For a \(D\)-orthonormal basis of \(U\), the sum of squared arm responses is \(m\|P_Uq\|^2\le 2r-3\) by this bound. The incumbent response on \(U\) vanishes. Averaging arms and portfolios and dividing by the dimension leaves at least one direction with expected response squared at most \(\beta_r\). A sufficiently small multiple of this direction added to constant \(1/2\) is realized by Appendix A. The ratio is unchanged. Equation (7) attains the bound since the other coefficient exceeds \(\beta_r\). This trace argument is an instance of maximizing the smallest eigenvalue of a design matrix on a specified subspace.
+
+\section{F  Proof of Theorem 5}
+
+Write \(\mathcal C_0\) for the supported polytope. Use phases \(j=0,1,\dots,\lfloor\log_2 T\rfloor\) starting at item \(2^j\) with lengths \(L_j=\min(2^j,T-2^j+1)\). Each new feasible set is the preceding one intersected with a half-space. In each phase compute a central design \(q\) of the current set \(\mathcal C_j\) as follows.
+
+\textbf{Center.} Find the maximum of every coordinate by linear programming. Average the maximizers for the \(h\le m\) coordinates with positive maxima. The initial point is positive on all these coordinates and within \(h\log h\) of the maximum of \(\sum_e\log q_e\), using only live coordinates. While \(\max_{p\in\mathcal C_j}\sum_e p_e/q_e>2h\), move a fraction \(1/(2h)\) toward a linear maximizer. For \(h\ge2\) the log potential increases by at least
+
+\mathrow{h\log(1-1/(2h))+\log(1+2h/(2h-1))\ge \log(9/8).}{}
+
+Factor out the common shrinkage and bound the product of one plus nonnegative increments below by one plus their sum. For \(h=1\) no step is needed. Thus \(O(m\log(2m))\) linear programs suffice per phase, with polynomial additional work in a real arithmetic oracle model. We make no exact bit-complexity claim.
+
+\textbf{Gathering evidence.} Set \(K=\lceil2/d\rceil\). Every \(q_e\le2/n\) gives \(D_e\ge d q_e\). Use the list in Section 5 when \(K\le L_j\), else simply sample \(D\) without constructing the list. In either case, given the past and current arm, its distribution \(p_t\) covers \(q\) by at least \(d/2\). Phase safety holds at every fixed prefix conditional on the starting history. The conditional expected reward deficit relative to the center is at most \(O(\sqrt{L_j/d})\) even for the short phases, by Theorem 2 or the trivial length bound.
+
+With \(e_t\) the sampled pair and \(r_t\) its raw reward, estimate each live mean by clipping \(L_j^{-1}\sum_t {\bf1}\{e_t=e\}r_t/p_{t,e}\) to \([0,1]\). Before clipping, each summand has conditional mean \(\mu_e\), conditional variance at most \(2/(d q_e)\) and absolute centered value at most that same bound. Set \(\delta_j=(2^j/T)^2,\ x_j=\log(2m/\delta_j)\). The two-sided martingale Bernstein inequality and a union bound give simultaneously, with conditional probability at least \(1-\delta_j\),
+
+\mathrow{|\widehat\mu_e-\mu_e|\le
+ \min\left(1,2\sqrt{x_j/(d L_j q_e)}+2x_j/(d L_j q_e)\right)
+ \le4\sqrt{x_j/(d L_j q_e)}.}{}
+
+By Cauchy–Schwarz, \(\sum p_e/\sqrt{q_e}\le\sqrt{\sum p_e/q_e}\) for any surviving \(p\). Hence all surviving values have error at most \(\epsilon_j=4\sqrt{2m x_j/(dL_j)}\). Retain designs within \(2\epsilon_j\) of the largest estimated value in the current set, using one more linear program. This set is nonempty even when estimation fails.
+
+\textbf{Regret accounting.} Up to the first failed estimate the optimal supported design survives and every next center has gap at most \(4\epsilon_j\). If the first failure occurs in phase \(j\), all later centers remain in \(\mathcal C_j\), hence their gaps are at most \(4\epsilon_{j-1}\), with \(\epsilon_{-1}=1\). This applies to centers only. For losses relative to centers take unconditional expectations of the phase bounds conditional on the phase start, without conditioning on successful estimation. Total reward regret is bounded up to constants by
+
+\mathrow{\sum_j\sqrt{L_j/d}+1+
+ \sum_{j:\,2^{j+1}\le T} L_{j+1}\epsilon_j
+ +T\sum_j\delta_j\epsilon_{j-1}.}{}
+
+In the last two sums the relevant earlier lengths are untruncated. Substituting \(k=\lfloor\log_2 T\rfloor-j\) bounds the terms for \(j\ge1\) by a common constant times \(\sqrt{mT/d}\,(2^{-k/2}+2^{-3k/2})\sqrt{\log(2m)+k+1}\). The initial terms satisfy the same total order. Summing and dividing by four proves the upper bound.
+
+\textbf{Lower bound.} On any nonrigid face some edge mass ranges over \([a,b]\) with \(a<b\). Take independent fair bits except for this edge, whose disagreement probability is \(1/2\pm\gamma/\sqrt{T}\), with \(\gamma=1/8\). All other pair laws agree. By Theorem 1 a safe policy scores arithmetically and stays on the face. History relative entropy is at most \(12\gamma^2\) by Appendix C. Its realized average of conditional pair probabilities for that edge is in \([a,b]\), with expectations differing by at most \((b-a)\sqrt6\gamma\) by Pinsker. The sum of expected MSE regrets is at least \(\gamma\sqrt T(b-a)(1-\sqrt6\gamma)/4\), proving the lower bound. A singleton face only requires the incumbent.
+
+\subsection{F.1  Proof of Proposition 6}
+
+For a four-cycle all balanced designs are mixtures of its two matchings. Maximizing edge scores selects the matching with the larger sum. The only other allowed directed permutations are cycles with value the average of the two. Use a fair matching tie break. Write \(p_{ji}\) for the two disagreement probabilities on matching \(j=A_0,B_0\), \(i=0,1\), and \(a_j\) for their average. Each round observe one uniformly selected edge of the chosen matching. By (1) cumulative expected MSE gain is
+
+\mathrow{\frac{d}{4}(\mathbb E N_A(t)-t/2),\qquad d=a_A-a_B .}{}
+
+For positive perturbations the edge probabilities are \((1,d)\) and \(((1-d)/2,(1-d)/2)\).
+
+\textbf{UCB.} The first two pulls choose each matching once because untried edges dominate. The third compares the observed bits. On the fourth, if the selected matching has no untried edges left it loses. Otherwise both have one untried edge and the difference between the bonuses at counts one and two lies strictly between zero and \(1/2\) at both scales. Thus the third matching choice repeats exactly if the same edge was sampled again, the opponent observed zero and at least one of the two observations on this repeated edge was one. The probability that \(j\) is picked both times is
+
+\mathrow{L_j=\tfrac12(1-a_{-j})\left(a_j+\tfrac12\mathbb E_{i} p_{ji}(1-p_{ji})\right).}{}
+
+Indeed the first bit one wins outright while an initial zero needs both a fair tie and a subsequent success. Hence \(\mathbb E N_A(4)-2=L_A-L_B=-184259/8388608\) at \(d=1/64\).
+
+\textbf{Thompson.} Conditional on choosing \(j\) first and observing bit \(x\) on its edge \(i\), the probability to select \(j\) again is \(w(x)=1/2+7(2x-1)/60\). Define \(f_0=7/40,\ f_1=7/30\). If the next bit is \(y\) on edge \(i\oplus l\) of \(j\), the probability of selecting \(j\) third is \(1/2+f_l(x+y-1)\). If the next bit is on the other matching this probability is \(1/2+f_1(x-y)\).
+
+To obtain these constants, reflect the sampled Beta variables on matching \(j\) by subtracting each from one. The winning probability integrates the four independent densities where their sum is at most two. An edge with \(s\) successes and \(u\) failures has density \((s+u+1)!z^s(1-z)^u/(s!u!)\) before reflection. Expand the product and integrate each monomial over the positive simplex of radius two using \(h^{4+\sum k_i}\prod k_i!/(4+\sum k_i)!\) at radius \(h\). Subtract four caps by shifting one coordinate by one in the density and using \(h=1\). Two caps have null intersection. With one success, two successes on the same edge or two on distinct edges of \(j\), respectively, the probabilities are \(37/60,27/40,11/15\). Reflection and exchangeability give all remaining cases.
+
+Average over uniform \(i\) and \(x\sim{\rm Bernoulli}(p_{ji})\). The third selection probability for \(j\) conditional on its being first, minus one half, is
+
+\mathrow{H_j=\mathbb E_{i,x}\left[
+ \frac{w(x)}{2}\sum_{l=0}^1 f_l(x+p_{j,i\oplus l}-1)
+ +(1-w(x))f_1(x-a_{-j})\right].}{}
+
+Thus the excess expected count of \(A_0\) through three pulls is \(7d/60+(H_A-H_B)/2\). For \(d\ge0\) this simplifies to \(161d/480-49(1-d)^2/57600\), which is negative throughout \(0<d\le1/400\). At zero it equals \(-49/57600\), violating the necessary tie condition in Theorem 1. At \(d=1/1024\) it equals \(-10498747/20132659200\). This proves the stated loss directly. The supplement independently propagates rational state probabilities for all short prefixes. A pilot with deterministic tie priority and a fair-tie pilot are recorded separately. No failure of a fair-tie pilot is needed for the proposition.
+
+\section{G  Evaluation chronology and additional comparisons}
+
+1. The first panel used four Qwen, four Gemma and four Mistral columns of the \href{https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores}{public score repository}. We selected nine tasks by name before reading outcomes for comparisons. They are bAbI, Civil Comments, Data Imputation, Entity Matching, Legal Support, LSAT, OpenBookQA, RAFT and Wiki Fact. WILD was development data. The historical comparisons in Table 2 followed this first experiment.
+
+2. Within each task we spent \(H=\min(1024,\lfloor N/4\rfloor)\) items sampling from \(D\), shrinking each edge average with eight pooled pseudo-observations. We maximized these scores under \(q\le2D\), set \(b=2D-q\), and compared MOSS with the earlier reciprocal update on the very same endpoints. At \(p=wq+(1-w)b,\ w_0=1/2\), the latter adds \(\min(.5,1/\sqrt{N-H})w^2(1-w)r_e(q_e-b_e)/p_e\) to \(w\). We charge the pilot in the denominator. Across 128 tapes per task the primary iid contrast was +0.659 [$-$0.663, 1.982], positive on eight of nine. It is inconclusive. On 32 additional binary tasks with 48 tapes it was +1.774 [0.935, 2.614], 26 wins and two ties. On four continuous tasks it was +0.026 [$-$0.051, 0.103]. Full comparisons including conservative controls and raw feedback appear in the result tables. Allowing extra calls or future scores would change the protocol.
+
+3. For Table 1 we changed all twelve columns to four each from AllenAI, Falcon3 and Meta Llama. For each table we kept only unique nonmissing item keys with twelve valid scores in the unit interval. Four of 48 tables had fewer than 16 qualifying rows. The bundled retention log records exclusions. The comparison plan was fixed internally before scoring these columns, without formal registration. Some model series also occur in WILD. The same task repository and shared model families limit external inference.
+
+4. On the first \(\min(100,N)\) items of the full-horizon policies the mean iid gains on 40 tasks were 1.758, 1.581 and 0.240 for matching, permutation and repeated MOSS. Matching with quarter bonus gained 4.117 and matching Thompson gained 2.576. The initial tapes captured 19.310\% versus 16.991\% of aggregate signal for matchings and permutations. The larger independent Monte Carlo check of (7) in Section 6.1 isolates decomposition randomness on these same fixed arrays. Spectral checks for \(r=2,4,6,8\) and primal-dual checks of 576 capped designs accompany the replay.
+
+5. Each tape estimates a conditional expected loss along the actions actually sampled. A negative tape need not correspond to a higher observed squared error in that realization. The runtime measurements cover the recorded loops. Neither model training nor live calls were performed. All tasks and controls are retained. The two initial launches that stopped at a control's argument mismatch are recorded separately from the corrected jobs. No new seeds were selected in the correction.
+
+\end{document}

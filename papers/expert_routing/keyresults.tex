@@ -1,0 +1,169 @@
+\clearpage
+\section{What survives outside the model?}
+\paragraph{A natural group with real disagreements.}
+Take 2,600 HotpotQA and 2,600 2WikiMultiHopQA questions, their
+original source labels and one fixed Hotpot-trained pair selector.
+Run the same Beam Retriever on both sources. Disagreements rise
+from 189 to 777, and the expert itself is weaker on 2Wiki than the
+proposal. We reproduce its decisions, with $\alpha=.05$, $B=26$.
+The source tells us which requests might drift together. It does
+not tell us the size of the drift.
+
+Use 32 random paid rows per source to update a distribution over
+source-specific logistic curves relating the top-two score gap
+to disagreement. Remove them and use the predictive risk for
+ordering. This extends the binary model to 45 possible calibration
+curves. We compare the resulting order with and without a cap on
+advancement, set at 5\% of the remaining length. The cap limits
+loss when updating in the wrong direction. The baseline uses a
+single global gap. An informed operator might instead put the
+training source first. We repeat the test with archived answers
+on these questions and 1,247 MuSiQue requests, keeping $B/N$
+near $.005$. These are retrospective tests with real source labels.
+\begin{center}
+\small
+\captionof{table}{Source shifts. Mean of 256 pilot draws with the
+audit integrated. Credit and support exact match (EM) are percentages.
+Seconds add measured local and paid retrieval time. The archive has
+no service clocks. All pilots are charged.}
+\begin{tabular}{lrrrrrrr}\toprule
+&\multicolumn{4}{c}{Live, 5,200}&\multicolumn{3}{c}{Archive, 6,447}\\
+Order & Credit & Calls & EM & s & Credit & Calls & EM\\\midrule
+Global gap &4.03&4,961&86.84&1,092&29.96&4,346&95.79\\
+Hotpot first &23.66&3,872&86.68&853&20.52&5,023&95.73\\
+Pilot rate &23.44&3,885&86.68&855&23.51&4,821&95.68\\
+Fitted logistic &22.22&3,955&86.73&871&33.31&4,126&95.74\\
+Posterior &22.69&3,928&86.72&865&33.18&4,134&95.72\\
+Posterior, cap &10.76&4,599&86.84&1,013&34.54&4,041&95.74\\
+Shuffled groups &3.17&5,011&86.84&1,102&25.21&4,663&95.76\\
+\bottomrule\end{tabular}
+\end{center}
+
+\paragraph{When is buying evidence worth it?}
+On the live pair the informed static order already wins. Sorting
+whole sources by observed pilot error is enough to recover most
+of the gain. But this strategy deteriorates on the archive, where
+both Hotpot and 2Wiki contain useful early rows. The capped order
+gains 4.58 points over the global gap there (paired Monte Carlo
+standard error .19). Shuffling source membership hurts on both.
+Batch PI with the same capped update earns 10.77 and 34.56\%.
+BARGAIN-A earns 8.33 and 30.82\%. These comparisons test ranking
+information. A good static prior can be cheaper than learning.
+
+\paragraph{Can a switch pay for validation?}
+On a separate controlled assignment of two opposite worker versions
+we froze a fitted rule, $P=8$, $w=101$, $B=3$ and 112 batches of
+1,024 reused questions. An initial 32-batch test refused a profitable
+change. In a follow-up, we counted pilots still eligible for release
+when bounding their cost and charged actual extra validation calls.
+All pilots in 48 newly randomized validation batches were already
+paid. On the remaining 64, credit rose from 34.995 to 37.679\%,
+support EM went from 97.934 to 97.930\%, and expected calls fell
+from 643.04 to 615.00 per batch. Even correcting for four decisions
+gives a 95\% lower bound of 989 net expected calls saved. Independent
+redraw led to refusal. Both share 3,000 prior calls.
+Including validation saves 1,748 actual calls and 3.57 seconds
+$[-.41,7.55]$ (Appendix~\ref{sec:partialdata}).
+
+\clearpage
+\section{Separating the signal from the audit}
+To manipulate persistence separately from source difficulty, we
+assign requests at random to 32 workers. Half run a 2Wiki retriever
+and half a Hotpot retriever with the same architecture. We have
+both actual responses per question. The assignment and absent
+version tag are synthetic. The local predictor is a compact 2Wiki
+model. On 1,500 prior questions we buy both answers and learn two
+disagreement scores. Compare their static average with the posterior
+after buying four rows per worker maximizing $b_i(1-a_i)$. This
+follow-up replaced a weak count-based heuristic. All panels had
+been used previously. We set $B=\lfloor N/1000\rfloor$ and
+$\alpha=.05$.
+\begin{center}
+\small
+\captionof{table}{Controlled version changes. Credited savings (\%)
+before and after updating. First discovery and PI integrate the
+audit for 512 allocations. BA uses one mask each for the first 128.
+Calls and support EM (\%) refer to first discovery.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrr}\toprule
+&\multicolumn{2}{c}{First}&\multicolumn{2}{c}{PI}&\multicolumn{2}{c}{BA}&\multicolumn{2}{c}{Updated}\\
+$N$&Static&Update&Static&Update&Static&Update&Calls&EM\\\midrule
+21,015&48.97&60.67&48.97&60.68&43.80&56.99&7,445&97.96\\
+65,536&55.60&70.34&55.61&70.34&50.81&70.79&16,555&98.19\\
+9,825&31.49&38.88&31.49&38.88&26.08&30.91&5,735&94.76\\
+\bottomrule\end{tabular}
+\end{center}
+BA buys 2,620 more answers on the largest panel in paired draws,
+with an uncertain credit advantage of $.41\pm.71$ points.
+BatchBALD, individual BALD, small affinity and the product score
+differ by less than .1 point there. The benefit is shared by
+several acquisition rules.
+
+\paragraph{Can we predict a loss?}
+We interpolate the two retrievers' logits at weight $\lambda$ on
+the second model. We estimate the 16-pair decomposition on one
+21,015-question panel and directly evaluate it on disjoint questions
+of the same size. This uses a costly historical table of both
+potential answers. With equal decisions, asymmetric risk fits alone
+can lose 1.35 points on the first panel.
+
+\begin{center}
+\small
+\captionof{table}{Credit change in points. Predicted change adds
+the blind and information terms estimated on the first panel.
+The last column is the observed change on the other panel.}
+\begin{tabular}{rrrrrr}\toprule
+$\lambda$ & Signal $S$ (\%) & Blind & Information & Predicted & Observed\\\midrule
+.7&87.3&$-3.29$&.95&$-2.34$&$-5.13$\\
+.8&96.8&$-11.23$&7.53&$-3.70$&$-5.01$\\
+.9&99.7&$-27.12$&28.46&1.34&$-3.94$\\
+1&100&$-25.09$&38.66&13.57&10.60\\
+\bottomrule\end{tabular}
+\end{center}
+At .8 the signal does useful work but cannot pay for the changed
+order. At .9 the forecast gets the sign wrong. Over 18 settings and
+five signal probabilities, mean absolute error is 1.34 points
+versus 1.78 for a line between endpoints and 3.37 for no change. At full signal alone it is
+1.30 versus 1.63. Appendix~\ref{sec:swaptest} reports the controls.
+\clearpage
+\section{Two prospective studies of service changes}
+On two disjoint HotpotQA training holdouts, we froze each study
+before collecting responses and locked decisions before acquiring
+the remaining answers. We count expert requests and measure CPU
+time separately.
+
+\paragraph{Should an existing router change its order?}
+On 57,344 questions in batches of 512, $B=3$, we reused 48 static
+batches and spent no extra calls on validation. Both proposed changes
+were declined at joint 95\% confidence. Applying our two-version
+update to natural question types with a single expert was harmful.
+Its lower bound was $-1.85$ credit points. On the 64 remaining
+batches it would have lost one point and bought 5.35 extra answers
+per batch. A fitted risk order replacing the local gap had a
+positive .998 point bound, enough to cover 327 calls. Its 1,500
+training answers were already spent. In hindsight it would have saved
+1,666 expected calls before that fee, reducing time by .101 s per
+batch relative to gap yet costing .108 s more than full service
+(Appendix~\ref{sec:fresh}).
+
+\paragraph{Should a full service start routing?}
+A stronger sender reweights
+45 pair probabilities and transmits ten document marginals. A
+log-linear correction had outperformed five neural fits in expected
+credit on the now exposed first panel (Appendix~\ref{sec:neuraldata}).
+We trained anew on 500 paid answers, then took 80 batches of 128.
+Here $B=6$, a looser tolerance. We validated on 16 full-service
+batches. The same test uses exact credit with zero shift against
+full service. We also test the ranking against random order with
+identical local answers. The four bounds for First and PI against
+both references hold jointly at 95\%. First was primary throughout.
+\input{mainlast}
+
+\paragraph{What transfers?}
+Ordinary GBP can use exactly the same learned coefficients.
+The gain depends on what the sender keeps and how the service ranks
+its uncertainty. The test covers expected calls and credit on a
+finite remainder. It does not certify speed, answer quality or
+performance on a different population. With a Qwen reader on 2,600
+other questions a projected 35.68\% saving in retrieval shrinks to
+5.07\% overall. Reader tokens barely change. The full path matters.

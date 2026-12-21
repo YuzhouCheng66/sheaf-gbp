@@ -1,0 +1,569 @@
+% Standalone research manuscript. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{inconsolata,microtype,booktabs,array,adjustbox,ragged2e,graphicx,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{xurl}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Slate}{HTML}{466079}
+\definecolor{Pale}{HTML}{EAF2F2}
+\hypersetup{pdftitle={Which Prediction Errors Can Be Repaired from Partial Messages?},colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,bookmarksdepth=2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Slate}Correction from partial messages}
+\fancyhead[R]{\sffamily\small\color{Teal}Research manuscript}
+\fancyfoot[C]{\small\sffamily\color{Slate}\thepage}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{15}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.7}{14.9}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .7pt minus .4pt}
+\setlist{leftmargin=1.5em,nosep,topsep=4pt,itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.055}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\newcommand{\opentable}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\sffamily\small}
+\newcommand{\closetable}{\end{minipage}\par\medskip}
+\newcommand{\mathrow}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \if\relax\detokenize{#2}\relax
+    \begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}%
+  \else
+    \makebox[.90\linewidth][c]{\begin{adjustbox}{max width=.90\linewidth}$\displaystyle #1$\end{adjustbox}}%
+    \makebox[.10\linewidth][r]{\small (#2)}%
+  \fi
+  \end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\small\color{Teal} OBSERVATION AND COMMUNICATION \hfill\color{Slate} WORKING PAPER\par}
+{\color{Teal}\rule{\linewidth}{1.05pt}}\par\vspace{5pt}
+{\sffamily\bfseries\fontsize{23}{25}\selectfont\color{Ink}\raggedright Which Prediction Errors Can Be Repaired from Partial Messages?\par}
+
+\vspace{7pt}
+{\sffamily\bfseries\color{Teal}Abstract\par}
+{\small A receiver predicts from whichever parts of a message arrive. Can it improve its prediction after labels disappear, even if the whole message never arrives? We characterize exactly the changes whose squared-loss differences remain identifiable for arbitrary target means. They preserve the mean prediction over possible receipts at each complete input. A graph of overlapping receipts turns this constraint into local exchanges and gives an observable formula for the optimal gain. We characterize when a graph spans all such changes. For three pairwise observations of three bits we give a sharp, correlation-dependent guarantee for the best tree. An arbitrary tree can lose the entire gain. The same space yields control variates for estimating the correction. With nested messages it gives an online update with bounded cumulative expected excess over an existing supervised decoder. On 44 electricity panel-months, score projection beats the raw estimator in 39, and expectation maximization (EM) gives better mean loss. Unrestricted transfer using EM saves .03610 on average against .01529 for the preserving EM fit, at the price of sensitivity to changes in the response. On traffic data, adapting a two-packet supervised predictor reduces error in 334 of 334 fits, reducing mean loss by 0.14\%. These are simulated receipt patterns on recorded data. The value of the graph lies in what can be inferred and preserved, with computation and statistical estimation placing separate limits on the benefit.\par}
+\medskip
+{\color{Pale}\hrule height 1.1pt}
+
+\section{1. Three decisions about one prediction}
+
+Suppose three instruments report bits \(X_1,X_2,X_3\). The receiver sees one of the pairs \(12,23,31\) with equal probability. It has three predictors learned on labeled source data. After deployment it sees the surviving pair, never the third bit and never the response. If the predictions on \(12\) and \(23\) disagree systematically when averaged over their respective private bits at the same \(X_2\), should it trust one of them?
+
+There is a different option. Add a function of \(X_2\) to one prediction and subtract it from the other. For every complete input, the average prediction stays fixed. The unknown response then cancels from the change in mean squared loss. The two tables can be reconciled on their shared bit without deciding which one is closer to the truth. A second exchange involving \(31\) can disturb the first. This makes the graph of allowable exchanges a statistical design choice.
+
+Three decisions recur in systems that make predictions from limited messages.
+
+1. \textbf{What must cross a cut?} A task may require only a few coordinates of a large observation. Local linear maps can transmit those coordinates. If the required dimension exceeds capacity, the intervention must change the message or its route.
+
+2. \textbf{Which receipts can be reconciled?} Different masks reveal different coordinates. On the resulting overlap graph, shared coordinates support exchanges that leave the target-dependent term in risk fixed. Rewiring this graph changes the set of corrections.
+
+3. \textbf{How should we compute and learn them?} Gaussian belief propagation (GBP) solves the quadratic problem on trees. On small measured systems its runtime is close to compiled Cholesky. The triangle requires an extra separator. With nested receipts, contrasts also give a streaming algorithm. Statistical gains depend on the estimated message law and the quality of the starting predictor.
+
+The physical communication graph and the overlap graph have different vertices and different costs. We connect them by an exact risk identity. Our central question is what the receiver can still do \textbf{after} the first decision has been made.
+
+\section{2. A decomposition of the loss}
+
+Let \(X\) denote the complete input, \(Y\in\mathbb R^p\) a square-integrable response and \(W\) the encoded word. A mask \(I=i\) reveals \(W_{A_i}\) with known probability \(\lambda_i>0\), independent of the input and label. An available history can be included in every observation and in \(X\). All risk statements use squared Euclidean loss. Define
+
+\mathrow{\mu_X=\mathbb E[Y\mid X],\qquad \nu_i=\mathbb E[Y\mid W_{A_i}],\qquad
+ (Ta)(w)=\sum_i\lambda_i a_i(w_{A_i}).}{}
+
+Assume deterministic encoding or include the encoder randomness in \(X\). Write \(\|\cdot\|_\lambda\) for the receipt-weighted root mean square norm. Let \(P_{\mathcal G}\) project onto the space of exchanges allowed by a chosen graph, and \(P_0\) onto the entire pointwise kernel of \(T\). For any correction \(d\) in the graph space,
+
+\mathrow{\begin{aligned}
+ \mathcal L(a+d)-\mathcal L(\mu_X)
+ ={}&\mathbb E\|\mu_X-\nu_I\|^2\\
+ &+\|(1-P_0)(a-\nu)\|_\lambda^2\\
+ &+\|(P_0-P_{\mathcal G})a\|_\lambda^2\\
+ &+\|d+P_{\mathcal G}a\|_\lambda^2 .
+\end{aligned}}{1}
+
+The terms measure information lost before receipt, error outside the identifiable changes, the price of restricting the graph, and distance to the optimum on that graph. All refer to fixed rules and a single law. With deterministic restrictions to a support we take the image of the pointwise space modulo null cells. Orthogonal projection first onto the available information and then onto the two nested spaces proves (1), since \(\langle\nu,d\rangle_\lambda=\mathbb E\langle Y,Td\rangle=0\) on the kernel. An empirical optimum over a whole stream is a fixed comparator. A time-varying rule can outperform it.
+
+\textbf{Identifiability.} At fixed \(W,Y\), the change in conditional loss averaged over \(I\) equals the change in mean squared prediction norm minus \(2\langle Y,Td\rangle\). It is therefore observable from individual receipts whenever \(Td=0\). Conversely, if \(Td\ne0\) on a possible word, changing the conditional mean there can reverse the comparison without changing any observed inputs. This proves necessity for uniform identification over unrestricted laws. It also shows why width-by-width protection against every possible target would leave only the unchanged rule.
+
+The interface sets the first term. For example, the dimension required to deliver a linear statistic on a physical tree is the rank of its submatrix below each cut. Rewiring can change that rank, and a sufficient scalar can sometimes replace a force vector. Appendix C applies this test to routing and robotics. We now hold the interface fixed and study what survives at the receiver.
+
+\section{3. How much can a tree recover?}
+
+Give each mask a vertex and each allowed exchange \(e:i\to j\) an edge. The restriction of a vertex table to the edge is its conditional expectation given \(S_e=A_i\cap A_j\). The graph sheaf coboundary and its weighted adjoint are
+
+\mathrow{(Ba)_e=\mathbb E[a_i-a_j\mid W_{S_e}],\qquad
+ (B^*z)_i=\lambda_i^{-1}\sum_{e\ni i}\sigma_{ie} z_e(W_{S_e}),}{}
+
+with opposite signs at the two ends. The edge inner product sums the mean inner products over edges. Every exchange \(B^*z\) lies in the kernel. The graph changes the allowed exchanges. The word law determines their value.
+
+\textbf{Theorem 1 (observable gain and completeness).} For a fixed graph the optimal correction and its exact risk saving are
+
+\mathrow{d^*=-B^*(BB^*)^\dagger Ba,\qquad
+ G_{\mathcal G}=\langle Ba,(BB^*)^\dagger Ba\rangle.}{2}
+
+Only single-mask distributions are needed. For finite nontrivial alphabets on the full product the graph spans the whole pointwise kernel if and only if, for every coordinate subset \(S\) including the empty set, the vertices containing \(S\) form a connected induced graph whenever present.
+
+Indeed \(B^*z\) minimizes risk when it cancels the projection of \(a\) onto the exchange space. Cross terms in the normal equations couple overlaps observed together at the same vertex. Expanding tables in a product basis reduces the kernel at each interaction to a zero sum over its containing masks. Edges span these sums precisely under connectivity. Appendix A counts the missing dimensions. For a tree this condition reduces to running intersection. For masks \(12,23,31\) every tree omits one bit-specific exchange.
+
+\textbf{Theorem 2 (sharp tree retention).} Consider three equally likely pair masks of three nonconstant binary variables. Let \(R\) be the deployment correlation matrix of the three shared bits, \(\delta=3-\lambda_{\max}(R)>0\), and \(G\) the gain of the complete overlap graph. Then
+
+\mathrow{\max_{\text{trees }\mathcal T}G_{\mathcal T}\ \ge\
+ \frac{4\delta}{6+3\delta}G.}{3}
+
+Equality is attainable at every \(0<\delta\le2\) by exact source conditional means, a bounded deterministic response and a change of input law alone. Independence gives two thirds. Strong correlation can leave every tree with an arbitrarily small fraction. For our equicorrelated sign laws the absolute price of choosing the best tree is at most \(5B^2\delta/4\) whenever all predictions have norm at most \(B\). Thus the fraction can be small even when the absolute difference is small.
+
+\emph{Proof sketch.} Orient the triangle cyclically. Write the conditional discrepancies as \(b_i+c_i U_i\) on standardized bits. Constants have the same saving on every spanning tree. The centered Gram is \(3M=3(3I-R)\). With \(A=M^{-1}\) and \(z=Ac\), deleting edge \(i\) costs \(\|z_i\|^2/(3A_{ii})\) by a Schur complement. Averaging deletion costs with probabilities proportional to \(A_{ii}\) and using \(G\ge\delta\|z\|_F^2/3\) bounds the fractional loss by \(1/(\delta\operatorname{tr}A)\) when \(G>0\). The other two eigenvalues of \(M\) sum to \(6-\delta\). Thus \(\operatorname{tr}A\ge 1/\delta+4/(6-\delta)\). Appendix A constructs equality and a case where a preselected tree loses all the gain. \(\square\)
+
+\section{4. From a population formula to a predictor}
+
+\textbf{Unordered masks.} Given a scalar basis \(Q\) of the kernel, let \(q_u^\top\) be its row at received cell \(u\). A correction \(q_u^\top\Theta\) has half-gradient \(v_u=q_ua_u^\top\) at zero for the observable energy. A noisy estimate of that gradient can make a receiver worse. Project each component of \(v\) onto the same kernel in source cell probabilities, and subtract that projection before averaging. Any kernel function has mean zero for every deployment law with the stated mask lottery. With fixed tables and the same known exogenous mask probabilities, this gives minimum covariance in the positive semidefinite order at a full-support reference law among single-receipt scores unbiased for every word law. This use of the kernel is an instance of \href{https://doi.org/10.1080/01621459.1994.10476818}{missing-data augmentation}. The ordering need not hold after shift. We also fit the word distribution by expectation maximization (EM) and use its implied mask frequencies in (2) with a ridge penalty. All methods can use the same graph.
+
+\textbf{Ordered masks.} Suppose the receiver sees a prefix of random length \(K\). For each \(j<m\), add \(f_j\) to prediction \(j\) and subtract \(\lambda_j f_j/s_{j+1}\) from all longer predictions, where \(s_j=\Pr(K\ge j)\). Each \(f_j\) depends only on the history and prefix \(j\). These orthogonal contrasts span the kernel. On receipt of \(K>j\), the receiver observes the regression target
+
+\mathrow{Z_j=(s_{j+1}/s_j)(a_K-a_j).}{}
+
+The reduction in prediction risk is the reduction in squared regression error from starting at zero, weighted by \(c_j=\lambda_j s_j/s_{j+1}\) and averaged conditionally on receipt beyond \(j\). The receiver predicts before updating.
+
+At each depth we mix six online regressors with a zero correction of prior mass \(1/4\). The remaining mass is uniform. If targets and regressors are bounded in norm by \(R_j\), exponential weighting at rate \(1/(8R_j^2)\) gives cumulative expected excess over the starting predictor at most
+
+\mathrow{8\log(4)\sum_{j<m} c_j R_j^2/s_{j+1}}{}
+
+per uninterrupted run. This follows by exp-concavity and sampling of longer receipts. We take \(R_j\) from the maximum possible discrepancy of the fixed tables. All six regressors are convex averages of zero and past regression targets, so no clipping is needed. The bound permits negative outcomes and can be loose. Appendix B gives details. Neither the predictor nor the updates require deployment labels.
+
+\textbf{GBP implementation.} On a tree the exchange objective factors into local quadratics, so block GBP solves it exactly. For recorded data we penalize the induced vertex correction, giving precision \(X^\top(\operatorname{diag}z+I)X\) for the edge-to-correction matrix \(X\). Only the synthetic chain uses an independent unit prior on edge potentials. Each edge function is one vector variable. Arbitrary scalar subdivisions can reintroduce cycles. A dense nullspace solve and GBP agree when their quadratic objectives agree. We compare direct projection with block elimination on the same electricity problems and test scaling on a chain with the same kind of overlap factors. The streaming rule uses contrasts.
+
+\section{5. Experiments}
+
+We separate three quantities. The \textbf{available gain} is a retrospective calculation using the evaluation distribution of receipts. \textbf{Achieved gain} is the reduction in squared loss after fitting from earlier observations. \textbf{Cost} includes preprocessing, messages, receiver state and measured solve time when applicable. All packet losses are simulated on recorded inputs. None of the experiments measures the cost of collecting the original observations.
+
+\subsection{5.1 Can an incomplete receiver learn the correction?}
+
+Six country loads are thresholded and encoded into three bits using training data. Each arrival reveals two uniformly sampled bits. We first fit a supervised table for each pair. For each contiguous test segment we estimate corrections from the first half without labels, freeze them and score the second half, integrating over the final mask. The source span is 2015–18. After developing on March–June data for six countries we fixed a comparison across 11 different months and four panels of six countries in \href{https://data.open-power-system-data.org/time_series/2020-10-06}{Open Power System Data}. All 44 met the coverage rule. A further eight cases use January and February 2019. Each case averages 32 paired calibration streams. We weight panel-months equally. Months share instruments, weather and training data.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{171.43pt}>{\RaggedRight\arraybackslash}p{84.52pt}>{\RaggedRight\arraybackslash}p{84.52pt}>{\RaggedRight\arraybackslash}p{84.52pt}@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Estimator} & \textbf{Mean saving, 44} & \textbf{Improved cases} & \textbf{Mean saving, extra 8} \\
+\midrule
+Raw score, complete graph & .011056 & 28 & .004532 \\
+Projected score, complete graph & .012613 & 34 & .007506 \\
+EM, five steps, complete graph & .015319 & 36 & .009141 \\
+EM, 50 steps, complete graph & .015288 & 36 & .009027 \\
+EM, 50 steps, tree chosen on calibration & .015080 & 36 & .008967 \\
+Unrestricted source conditional means with EM & .036096 & 36 & .068733 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+All figures are changes from the same supervised loss (.556770 and .847779). The specified score comparison favored projection in 39 of 44 and all eight further cases. Its median paired improvement was .003113 in the first set. One panel had negative mean improvement despite winning eight months out of eleven. A second advantage is much smaller. Holding the EM fit and correction penalty fixed, all edges beat a calibration-selected tree in 27 of 44 cases, by .000208 on average. Removal can improve finite-sample performance. Formula (3) describes \textbf{population capacity}, without a guarantee that estimates order the same way.
+
+\textbf{The strongest baseline changes the conclusion.} EM estimates the distribution of three-bit words from their pairwise receipts. It can supply weights for the graph projection, or average a supervised prediction for the full word given the observed pair. The latter assumes that the source relationship transfers and depends on the completion of the unobserved three-way interaction. It delivered the lowest average loss in the table. The preserving methods have a different benefit. For fixed words and exogenous masks, their gain is invariant to every change in the response law. We quantified the trade-off using the same calibration streams.
+
+Let \(b\) be the difference of the plug-in and the preserving prediction averaged over masks and calibration replicates, at each word and segment. Let \(D\) be the observed loss advantage of the plug-in. If responses can shift by RMS \(\rho\), the smallest advantage is \(D-2\rho\|b\|\), attained by shifting along \(-b\). The signed crossover \(D/(2\|b\|)\) had median .100 across the 44 cases. At magnitude .25 in that direction per case, the plug-in's mean saving changed from .036096 to $-$.006759. The preserving rule kept .015288. In the extra eight cases the plug-in still led at .25 (.019580 versus .009027). A soft penalty on changing the average can outperform both at intermediate shifts. These are retrospective sensitivity analyses. The realized advantage and the right penalty cannot be inferred from receipts alone.
+
+\textbf{Comparisons on unmodified data.} We repeated this comparison without modifying responses across the other domains. Traffic favors the plug-in (.002578 saved versus .001118 for preservation), as do wearable transfer (.003646 versus .000843) and the temporal robot split (.043660 versus .021111). Both hurt on the official robot split and in 2019 load. On the latter, preservation lost .009173 and the plug-in lost .018642. Cancellation gives no guarantee against poor estimation. With archived judgments, the plug-in loses .000646 and the preserving predictor is close to unchanged (+.000003). Penalizing the change of average by a factor of ten saves .000309 and helps 25 of 29 tasks after averaging splits. Adding 1,000 source pseudo-observations makes even the unpenalized plug-in beneficial (+.000085). We highlighted penalty ten after seeing the results. It still hurts on the official robot split and 2019 load. Sparse cells and estimation error can explain a reversal without any change in the target relationship. These comparisons leave open how to choose a penalty without labels.
+
+\subsection{5.2 Can a supervised model still benefit from its stream?}
+
+Here the three bits arrive as a uniformly truncated prefix. We start with a table trained on the previous \textbf{received} packet and current prefix. The predictor sees no test labels. We fixed the streaming comparison on two panels before examining its outcomes. Evaluation averages over the current width and samples 12 histories. Resets occur at gaps. The loss is standardized MSE for load and squared error on the activity indicator for wearables. The estimates below are equal-weight means within each row. Distinct rows are on different scales.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{Fits} & \textbf{Starting loss} & \textbf{With contrasts} & \textbf{Improved} & \textbf{Full-message imitation} \\
+\midrule
+Electricity, March–June 2020 & 1 & .585168 & .579978 & 1 & .562099 \\
+HARTH to HAR70+ & 18 & .028382 & .028354 & 17 & .028348 \\
+Electricity, March–June 2019 & 1 & .446801 & .444716 & 1 & .440125 \\
+Traffic & 334 & .312975 & .310298 & 334 & .309811 \\
+Other sensors & 30 & .756773 & .751275 & 30 & .722115 \\
+Robot, temporal & 7 & .473638 & .463368 & 7 & .478654 \\
+Model judgments & 580 & .127863 & .127726 & 425 & .128153 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Imitation moves short predictions toward observed full-width outputs. It frequently wins. As an additional correction on top of imitation, contrasts improve traffic from .309811 to .308531 but worsen the wearable mean from .0283485 to .0283516. With a stronger two-packet supervised table, traffic improves from .296376 to .295966. For judgments an affine predictor improves from .118221 to .118202. The 580 fits are 20 splits of 29 tasks. No reduction in calls to language models is implied.
+
+For 2020 electricity, width-one loss drops from .63683 to .59360. Widths two and three worsen by .01497 and .01270. In the wearable panel mean losses fall at every width, by at most .000043. Savings on sampled widths were .00565 for electricity and .000030 for wearables, with 16 of 18 people improving in the latter. A separate experiment sampled previous and current widths independently for each transition, so adjacent transitions no longer shared the same width draw. Permuting these intact pairs reduced the traffic saving from .002855 to .000297. It changed the wearable saving by less than .000001. The change in traffic saving between the intact sequence and this control also reflects the new sampling protocol. Across the 44 electricity months a recorded Slovak load of 2,170,811 heavily affects the two-packet comparison. The raw mean changes from 126.400863 to 126.400127. Clipping evaluation labels alone at eight training standard deviations gives .488279 to .487543. Identical savings follow from cancellation. The mask experiment above scores only second halves and is unaffected by this label check.
+
+\subsection{5.3 Computing the correction}
+
+For 988 recorded fits, the triangle formula agreed with direct least squares within \(10^{-12}\), and the complete graph agreed with the full pointwise nullspace. This checks the algebra. On traffic, using only a first-half sample to learn the projection for the second half turned the positive retrospective opportunity (.002270) into a loss increase of .000690. The projected score instead saved .000883 on average, with positive gain in just 119 fits and median saving $-$.000255. This distinction between available and achieved gain is central to interpreting (1).
+
+On each of 52 recorded electricity cases we fitted the three trees by exact block GBP. For the triangle we retained one extra contrast and eliminated it last. With identical prepared counts and correction penalty, this compiled solver and compiled Cholesky agreed with direct projection to within \(6\times10^{-15}\). The complete-graph fit averaged .608 $\mu$s against .659 $\mu$s for Cholesky and 2.463 $\mu$s for batched NumPy. The improvement over matched compiled code is small compared with estimating the counts.
+
+For a chain of 16,384 overlapping pair masks, block GBP required .390 ms per prepared solve versus 1.706 ms for SciPy's banded solver and 22.403 ms for sparse direct solution. The maximum coordinate difference from sparse direct solution was below \(2\times 10^{-15}\) over the size sweep. With three masks, GBP took 7.56 $\mu$s and banded solution 4.28 $\mu$s. The banded and block algorithms both scale linearly here. This is a single-CPU implementation comparison excluding assembly. On traffic, the streaming correction used .156 $\mu$s per transition against .0046 for table lookup and .0093 for imitation. Its measured state was 58,512 bytes plus tables. It saves no transmitted bits relative to either baseline.
+
+\section{6. Scope and related work}
+
+Reparameterization through local exchanges is familiar from \href{https://arxiv.org/abs/2009.11631}{graphical models} and \href{https://cmp.felk.cvut.cz/~werner/papers/Werner-PAMI-2015.pdf}{local consistency}. The combinatorics are related to \href{https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-jacm83a.pdf}{join trees} and \href{https://arxiv.org/abs/1904.09017}{interaction decompositions}. Projection also underlies \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3998729/}{efficient augmentation in missing-data estimation}. The risk question is close to \href{https://proceedings.mlr.press/v30/Bartok13.html}{partial monitoring}. Here each example yields one randomly selected prediction, and its target may remain missing forever. We quantify exactly the value of restricting exchanges, including a sharp tree guarantee, and use the same space to remove noise in the estimating equation.
+
+Our results require known exogenous receipt probabilities. If an agent chooses which evidence to reveal using hidden information, this cancellation can fail. The tree guarantee concerns three binary overlaps, while the completeness result holds for general finite masks. Results on physical graph shortcuts, acquisition and robot control establish different parts of the design problem. None establishes uniform superiority over learned message passing. A practical ordering follows from (1). First test whether the required statistic reaches the receiver. Next measure how much an overlap graph can recover. Finally compare the cost and estimation error of that recovery with simply trusting a stronger source model.
+
+\clearpage
+
+\section{Technical appendices}
+
+\section{A. Proofs for arbitrary observation patterns}
+
+\subsection{A.1 Identifiability and overlap operators}
+
+Write \(\mathcal W=\prod_{j=1}^m\mathcal X_j\) for a finite Cartesian product. Work at a fixed history and suppress it. The deployment distribution of \(W\) is \(P\). A mask \(i\) reveals \(W_{A_i}\) with fixed exogenous probability \(\lambda_i>0\). Repeated masks with different indices are allowed. The receiver knows the index, and \(a_i(W_{A_i})\) is a known vector table. Give vertex tables inner product \(\sum_i\lambda_i\mathbb E_P\langle a_i,d_i\rangle\). A correction \(d\) changes expected loss by
+
+\mathrow{D(d)=2\langle a,d\rangle_\lambda+\|d\|_\lambda^2-
+ 2\mathbb E_P\langle\mu(W),(Td)(W)\rangle,\qquad
+ (Td)(w)=\sum_i\lambda_i d_i(w_{A_i}),}{}
+
+where \(\mu=\mathbb E[Y\mid W]\). The first two terms are expectations over single receipts. If \(Td\ne0\) on positive mass, choosing conditional means \(\pm t Td\) for any finite \(t>0\) changes the answer without changing any receipt. Thus \(Td=0\) almost surely is necessary and sufficient for identification against unrestricted means \emph{at specified support}. Requiring the identity at every word gives the guarantee for every law. This is a statement about the loss difference. Absolute error and risk comparisons involving other messages may still depend on labels.
+
+Give each edge \(e:i\to j\) the space of tables on \(S_e=A_i\cap A_j\), including constants for empty overlap. Use the sum of unweighted edge \(L^2(P)\) inner products. Define
+
+\mathrow{(Ba)_e=\mathbb E_P[a_i-a_j\mid W_{S_e}],\qquad
+ (B^*z)_i=\lambda_i^{-1}\sum_{e\ni i}\sigma_{ie}z_e(W_{S_e}),}{}
+
+with outgoing sign \(+1\) and incoming sign \(-1\). Conditioning proves adjointness. Every term of \(TB^*z\) cancels pointwise. For restricted support one may work in the quotient by null cells for projection, then extend the edge functions to all cells to retain pointwise cancellation. The incidence map \(B\) is the graph sheaf coboundary with conditional expectation as the restriction from a vertex to a common observation. Its adjoint uses pullback with a sign and weight. The underlying coordinate overlaps are fixed while the orthogonal projections depend on the law.
+
+Minimizing \(\|a+B^*z\|_\lambda^2\) yields \(BB^*z=-Ba\). The minimum-norm potential gives \(d^*=-B^*(BB^*)^\dagger Ba\). The dagger acts in the indicated inner product spaces. Other solutions give the same correction modulo null cells. Orthogonality gives the exact saving
+
+\mathrow{G_{\mathcal G}=\|d^*\|_\lambda^2=\langle Ba,(BB^*)^\dagger Ba\rangle.}{}
+
+Every moment required is a single-mask marginal. Each cross term in the normal equations couples two overlaps incident on the same vertex, so that vertex observes their union. An equivalent implementation uses the weighted quadratic form directly in cell indicators and avoids inverting empirical conditional probabilities. There is no requirement that a complete packet ever arrive. If the tables are true conditional means on the deployment law, tower conditioning gives \(Ba=0\).
+
+\subsection{A.2 Which graphs span all corrections?}
+
+On the full product, equip each alphabet with a positive reference law. Split each coordinate function space into constants and reference-mean-zero functions. Tensor expansion splits every mask table into components indexed by subsets \(S\subseteq A_i\), with dimension \(d_S=\prod_{j\in S}(|\mathcal X_j|-1)\), empty product one. The reference product is only a choice of basis. The actual symbols can be dependent.
+
+For a fixed \(S\), let \(I_S=\{i:S\subseteq A_i\}\). Ignore empty \(I_S\). The constraint is one weighted zero sum over \(I_S\) for each coefficient of this component. After multiplying vertex rows by \(\lambda_i\), edge contributions are exactly incidence columns on the induced graph on \(I_S\). Their span consists of vectors summing to zero on each connected component, as follows by sending each imbalance along a spanning tree toward its root. If the number of components is \(k_S\), the codimension of the attainable subspace inside the full kernel, for \(p\) outputs, is
+
+\mathrow{p\sum_{S:I_S\ne\varnothing}(k_S-1)d_S .}{}
+
+This is a dimension count, not a lower bound on lost prediction accuracy. For nontrivial alphabets it vanishes precisely when all the indicated graphs are connected. On a tree, the singleton condition suffices because nonempty intersections of connected subtrees are connected. This is the running-intersection property. A proper subset of words can admit extra corrections valid only on that support. The pointwise product-space result does not characterize those extras.
+
+\subsection{A.3 The uniform triangle}
+
+Label each edge by the single shared bit and orient the three edges in a cycle. Each vertex sees the two incident bits. With nonconstant bits let \(U_e\) denote a centered, unit-variance coding of its bit and \(R=\mathbb E UU^\top\). Write \((Ba)_e=b_e+c_e U_e\), collecting vector coefficients in rows. The constant block of \(BB^*\) is \(3(3I-\mathbf1\mathbf1^\top)\). Since \(\sum b_e=0\), its saving is \(\|b\|_F^2/9\). For distinct incident edges, \(\mathbb E[U_f\mid U_e]=R_{ef}U_e\). The centered block is \(3M\), \(M=3I-R\), so
+
+\mathrow{G=\|b\|_F^2/9+\operatorname{tr}(c^\top M^\dagger c)/3 .}{}
+
+Deterministic bits contribute only constants. After deleting \(i\), the constants still span the same contrasts. For the centered part retain the principal block on the remaining indices \(J\). When \(M\) is positive definite, completing the square in coordinate \(i\) gives
+
+\mathrow{G-G_{-i}=
+ \frac{\|c_i-M_{iJ}M_{JJ}^{-1}c_J\|^2}
+ {3(M_{ii}-M_{iJ}M_{JJ}^{-1}M_{Ji})}.}{}
+
+An arbitrary tree can forfeit the whole gain even under independence. Take independent signs \(X,Y,Z\), label \(X(Y-Z)\), training means \(0,u,u\), \(0<|u|<1\), and fair deployment signs. The tables are \(X(Y-u), X(u-Z),0\) on \(XY,XZ,YZ\). Only the edge sharing \(X\) has a discrepancy. Removing it loses all \(2u^2/3\). The next result asks what one can guarantee by choosing the tree.
+
+\subsection{A.4 Sharp retention by the best tree}
+
+Consider the uniform triangle with nonconstant binary overlaps. Let \(G\) be the population saving of the complete graph, \(G_{-i}\) that after deleting edge \(i\), and \(\delta=3-\lambda_{\max}(R)>0\). Then
+
+\mathrow{\max_i G_{-i}\ \ge\ \frac{4\delta}{6+3\delta}\,G .}{}
+
+This is sharp at each \(0<\delta\le2\), even for a bounded, unchanged response and exact conditional means learned under a different input law. Independent bits give \(2/3\). Strong dependence can make \textbf{every} tree retain arbitrarily little of the available saving.
+
+\emph{Proof.} Put \(M=3I-R\), \(A=M^{-1}\), \(z=Ac\). The Schur complement formula gives
+
+\mathrow{G-G_{-i}=\frac{\|z_i\|^2}{3A_{ii}},\qquad
+ G=\frac{\|b\|^2}{9}+\frac{\operatorname{tr}(z^\top Mz)}3
+ \ \ge\ \frac{\delta\|z\|_F^2}{3}.}{}
+
+Average the deletion costs with weights \(A_{ii}/\operatorname{tr}A\). The smallest cost is at most \(\|z\|_F^2/(3\operatorname{tr}A)\). One eigenvalue of \(M\) is \(\delta\) and the others sum to \(6-\delta\), so \(\operatorname{tr}A\ge 1/\delta+4/(6-\delta)\). Substitution gives the claim. Random deletion with these weights achieves the same lower bound in expectation using only overlap correlations.
+
+\emph{Sharpness.} Relabel cyclically so mask \(i\) receives signs \(U_{i-1},U_i\) and edge \(i\) points from \(i\) to \(i+1\). With probability \(r=1-\delta/2\), deployment draws one fair sign for all three coordinates. Otherwise it draws three independent fair signs. Thus \(M\mathbf1=\delta\mathbf1\), and both other eigenvalues equal \(2+r\).
+
+For \(0<r<1\), take \(L=\sqrt{(2+r)/3}\), \(p=r/L<1\). The training signs are independent with means \((p,p,0)\). Under both laws set \(Y=(U_1-U_2)(U_3+L)\), so \(|Y|\le4\). The supervised training tables are
+
+\mathrow{a_1=(U_1-p)(U_3+L),\quad
+ a_2=(U_1-U_2)L,\quad
+ a_3=(p-U_2)(U_3+L).}{}
+
+Their deployment means vanish since \(pL=r\). Taking \(c_i=\mathbb E[U_i(a_i-a_{i+1})]\) gives \(c_1=c_2=r(L-p)\), \(c_3=2(p-rL)\), all equal to \(2p(1-r)/3>0\). At \(r=0\) take \(L=0,\ p=1/4\) and training means \((p,p,-2p)\). Only the middle formula changes to \(a_2=-2p(U_1-U_2)\), giving \(b=0\) and each \(c_i=2p\). In both cases \(z\) lies in the minimum eigenspace and the deletion costs coincide, attaining equality throughout. The bound concerns a fraction. For this bounded family \(G=2p^2(1-r)/9\) when \(r>0\), which itself vanishes as \(r\) approaches one. \(\square\)
+
+\textbf{Absolute scale.} For this equicorrelated sign law and any tables bounded in Euclidean norm by \(B\), \(\|\sum_i c_i\|=\|\sum_i\mathbb E[(U_i-U_{i-1})a_i]\|\le 3B(1-r)\). The gain along the all-ones eigendirection is therefore at most \(B^2\delta/4\). The remaining discrepancy components can have appreciable energy, but a small eigenvalue alone is insufficient to predict a large absolute gain.
+
+In particular, the price of the best tree is \(O(B^2\delta)\) throughout this sign family. To see this, project \(z\) onto the span of \(\mathbf 1\) in its edge index and the orthogonal complement. The first squared norm is at most \(3B^2/4\) by the displayed bound on the sum. Each \(\|c_i\|\le 2B\), so the second squared norm is at most \(12B^2/(2+r)^2\le 3B^2\). The weighted deletion bound then gives \(G-\max_i G_{-i}\le\|z\|_F^2/(3\operatorname{tr}A)\le5B^2\delta/4\). This concerns the loss from deleting an edge. For general bounded tables the total gain need not vanish, for example if the mask means remain different.
+
+\section{B. Learning and computation}
+
+\subsection{B.1 Using the same subspace twice}
+
+Index a received cell by \(u=(i,w_{A_i})\). Let \(Q\) contain a Euclidean orthonormal basis of the full pointwise kernel on scalar tables. Each row is \(q_u^\top\). For multiple outputs the correction is \(Q\Theta\). Given a vector of cell counts \(z\), the ordinary ridge estimate solves
+
+\mathrow{[Q^\top\operatorname{diag}(z)Q+I]\widehat\Theta
+ =-\sum_u z_u q_u a_u^\top.}{}
+
+Define the matrix-valued table \(v_u=q_ua_u^\top\), representing half the gradient at zero, and let \(D_0\) be diagonal with source cell probabilities. Form
+
+\mathrow{h=Q(Q^\top D_0Q)^\dagger Q^\top D_0 v,\qquad \widetilde v=v-h ,}{}
+
+with trailing dimensions flattened. Replace only the right-hand score \(v\) by \(\widetilde v\). The regularized variant adds \(1000 Q^\top D_0 Q\) to the system. A zero source score is appropriate for source conditional means. For fitted tables the actual normal equations can be checked on the empirical source.
+
+\textbf{Proposition.} Conditional on the reference law and the fixed tables, \(\widetilde v\) is unbiased for the same score under any deployment word law with the specified mask probabilities. Among functions of one received cell unbiased for the score for every word law, it minimizes covariance at the reference law in the positive semidefinite order.
+
+\emph{Proof.} Apply the unbiasedness requirement to each point mass on words. The admissible differences from \(v\) are precisely the componentwise kernel. All such differences have zero mean under the reference law. Projection orthogonality makes the residual uncorrelated with every kernel difference, including cross components. Any rival is the residual plus such a difference, so its covariance is larger by a positive semidefinite matrix. Randomization independent given the receipt cannot improve on its conditional mean. Singular reference laws can give nonunique extensions at null cells. This proof also applies to any restricted correction basis in the score if the variance projection uses the \textbf{full} kernel. In our tree ablations both operations use the tree space, which guarantees unbiasedness but only optimizes within that smaller control class. \(\square\)
+
+For iid samples with full source cell support and positive Gram \(H_0=Q^\top D_0Q\), take a sequence of laws converging to that calibrated source with optimal coefficients \(\Theta_n=O(n^{-1/2})\). With fixed tables and penalties, subtract the population equations, divide by sample size, and multiply by \(\sqrt n\). The centered empirical Gram fluctuations times \(\Theta_n\) are \(o_p(1)\) at this scale. The leading term is the centered sample score multiplied by \(-H_0^{-1}\) and scaled by \(\sqrt n\). Thus its asymptotic covariance inherits the ordering. This statement concerns coefficient estimation near calibration. Neither temporal dependence, finite-sample performance nor arbitrary shifts are covered. The score can remain unbiased while the fitted correction harms prediction.
+
+\subsection{B.2 Nested widths}
+
+Condition on the observed history and current word. Put \(s_j=\sum_{k\ge j}\lambda_k\). Define \(L_j f\) to equal zero at widths below \(j\), \(f\) at \(j\), and \(-\lambda_j f/s_{j+1}\) above \(j\), with \(f\) evaluated at prefix \(j\) and the same history. These contrasts have zero weighted sum and squared norm \(c_j\|f\|^2\), \(c_j=\lambda_j s_j/s_{j+1}\). Earlier contrasts are constant over the nonzero part of later ones. This proves pointwise orthogonality. Successively matching widths \(1\) through \(m-1\) determines all \(f_j\), with the last width forced by the constraint.
+
+For \(K>j\) put \(Z_j=s_{j+1}(a_K-a_j)/s_j\). Direct expansion gives conditional expected excess
+
+\mathrow{\sum_{j<m}c_j\,\mathbb E[
+ \|f_j-Z_j\|^2-\|Z_j\|^2\mid H,W,K>j].}{}
+
+Averaging over missing suffixes gives the optimum fixed contrast \(\mathbb E[Z_j\mid H,W_{\le j}, K>j]\). Its squared norm averaged and weighted by \(c_j\) is the saving from that depth. The sum is the fixed comparator in the experiments. When the supervised tables are the conditional means under the evaluation law all these contrast means vanish. Integrated empirical diagnostics average across both the previous and current draws. They permit no other history or time variation.
+
+Suppose \(\|Z_j\|,\|f_j^i\|\le R_j\) and each candidate uses only the past and the available prefix. The Hessian of \(\exp(-\eta\|f-Z\|^2)\) has sign determined by \(2\eta(f-Z)(f-Z)^\top-I\), which is negative semidefinite on the ball for \(\eta\le1/(8R_j^2)\). Jensen's inequality for the mixture and telescoping the weight normalizers bound regret to expert \(i\) on all arrivals with \(K>j\) by \(8R_j^2\log(1/\pi_i)\). Taking expectations and applying the excess identity multiplies that bound by \(c_j/s_{j+1}\). For the zero expert with mass \(1/4\),
+
+\mathrow{\mathbb E\sum_t(\ell_t^{\rm mix}-\ell_t^a)
+ \le 8\log 4\sum_{j<m}c_j R_j^2/s_{j+1}.}{}
+
+This bound restarts at each segment. It uses no stationarity and compares to the same baseline state on the same observed histories. It does not ensure improvement, protect individual widths, or compare action-dependent future trajectories. Unknown or endogenous widths invalidate the conversion. For the separate fixed, binary, prefix-only regret problem see Appendix L in the supporting studies.
+
+\subsection{B.3 Block GBP}
+
+Put a Gaussian prior with identity precision on each vector of edge table entries and use a Gaussian likelihood for the pseudo-observation \(-a_i\) at a received cell with mean \((B^*z)_i\). One vector variable per edge touches the factors at its two ends. For a mask tree the resulting incidence graph is a tree. Eliminating a subtree sends the Schur complement of its internal variables and the corresponding information vector to the parent separator. This follows by completing the square. Reverse substitution recovers all posterior means. The variables here are vectors of overlap functions. Splitting them into scalars can create loops. A potential prior and a penalty on the correction are different choices.
+
+On the path, mask \(i\) sees neighboring bits \((l,r)\). Absorb the common mask weight in the variables, and take the prediction \(a_i(l,r)+z_{i-1}(l)-z_i(r)\) with absent terms zero and unit prior in these coordinates. Independent Poisson(8) cell multiplicities and independent uniform \([-1,1]\) predictions give a positive definite block tridiagonal system with blocks of size two. The forward pass sends a symmetric precision and linear term, and the backward pass recovers the means. This is a direct tree solve. The adjacent equations need six stored scalars per interior edge in the benchmark's accounting convention. Increasing overlap sizes can cause exponential growth in the number of states. On a cycle, using the pseudoinverse or a regularized least-squares solve avoids any convergence assumption for loopy GBP.
+
+\section{C. Interventions, protocols and additional evidence}
+
+\subsection{C.1 The part a receiver cannot restore}
+
+For a tree required to deliver a linear statistic \(LX\) exactly, the minimum number of real coordinates on an edge above sources \(S\) is \(\operatorname{rank}L_{:,S}\). The contribution must factor through that edge. Conversely each subtree can send its contribution in an orthonormal basis of the corresponding column space. The restriction from a parent basis to a child basis is \(U_c^\top U_p\). Its adjoint embeds child information. Gaussian information vectors and precisions add in the shared coordinates. This is the role of sheaf structure in the upstream problem. Ordinary vector GBP with the same factors produces the same answer.
+
+This distinction predicts a reversal. A scalar bridge separating 16 independent sources from their requested permutation has linear MSE at least \(15/16\) for unit variance coordinates. In the supporting studies, task-matched shortcuts reduced MSE from .94960 to .00297, compared with .93921 for FoSR and .93881 for greedy resistance reduction with GBP. For a shared sum the original graph was already exact, and the modified tree incurred .79094. A calibrated linear MPNN can also solve the matched task. In robot simulation, sending one residual moment instead of a force vector enabled 96 instead of 480 logical bits and one instead of eight rounds under specified geometry. The success difference was 0.29 percentage points with interval [$-$0.64, 1.22]. This illustrates a change in the sufficient statistic. The supporting studies also separate the cost of choosing a single upstream design in advance from the cost of ordering a digital message, including a sharp Gaussian guarantee in its stated channel class.
+
+\subsection{C.2 Primary studies}
+
+The primary comparisons in the local experiment plan were the change from a supervised one-packet prediction to that same prediction plus a fixed set of contrasts on 2020 load and HAR70+. The protocol was fixed before examining these contrast scores. The data sources and related models were familiar from previous work, except for the new electricity release. This was an internal plan without independent registration. All other panels, controls, topology tests and response changes are secondary. No archive is an independent benchmark just because it occurs in more than one study.
+
+\textbf{Electricity.} The \href{https://data.open-power-system-data.org/time_series/2020-10-06}{OPSD time series release} supplies hourly national load. Inputs are indicators above or equal to each national training median. Targets are the six loads three hours later, standardized using training targets and divided by \(\sqrt6\). We used DE FR IT ES NL BE, 34,999 training origins in 2015–18, and March through June in 2019 and 2020. We cut at missing hours, keep runs of at least five hours and never form a target across a gap. There are 2,924 and 2,917 adjacent evaluation transitions.
+
+\textbf{Activity.} Source HARTH splits contain 16 training and six validation people. Transfer uses 18 HAR70+ people. We compute standard deviations along six channels in nonoverlapping one-second windows on prepared records. Retain windows entirely in shared activities 1–8 and score activity 1–5 versus 6–8 by majority, breaking ties toward active. This uses labels to define the benchmark population. For each axis a threshold maximizes the training reduction in scalar squared loss. The validation subject S006 uses the recorded alternative frame rate. Excluding S006 gives a validation saving of .00000551 instead of .00000485. The transfer population has 44,603 transitions across 220 runs. The participant median saving is .0000122, range $-$.00000116 to .000204. The standard error from the dispersion of the 18 participant means is .0000114, conditional on one training fit.
+
+\textbf{Encoding.} On both panels we enumerate 15 pairings and seven nonconstant Boolean maps up to complementation at each of three relays, giving 5,145 candidates. Exact nested recoding optimizes the equally weighted training objective for the collector. Each source fit is frozen before scoring. Pair-mask evaluations reuse the same ordered bits. We do not retune the encoder for a different receipt model. The source conditional table averages training targets by previous received endpoint and current prefix, enumerating previous widths uniformly. Empty cells back off to the current prefix then the training mean. A regularized control uses five pseudo-observations at the current-only mean. The two-packet control uses five at the one-packet estimate, with fallback to that estimate at the start. An affine control uses the prefix bits, zero-padded previous bits, two previous-length indicators and an intercept, with unit ridge except on the intercept.
+
+\textbf{Online learning.} For each prefix the three local learners use a mean with one zero pseudo-observation and exponential updates with rates .02 and .2. Three more pool across previous endpoints. Mixture weights are shared within depth, updated after prediction only when the current arrival extends beyond that depth. The comparison with local weights uses a different set for each previous endpoint and current prefix. The starting predictors are fixed except in the imitation add-on. Imitation leaves the complete prediction alone and estimates the difference between full and short outputs on complete receipts by an exponential update of .2. For the moving baseline, we bound differences by the diameter of the table entries of the current prefix and its descendants. The residual regressors for the two-packet control use the most recent endpoint. Parameter sharing changes the regression class, while the comparison to zero is still valid.
+
+In 2020 load the fixed-history available gain is .003441, smaller than the .005190 achieved by a time-varying decoder. The per-step excess bound, including resets, is .011008. On HAR70+ the corresponding opportunity and bound are .0000515 and .019194. The size of the bound is a limitation. On load, the individual local .2 expert has loss .579050 against the mixture's .579978. A local mixture has .580408. On wearable transfer these are .028374 and .028354 versus .028354. We selected no expert after evaluating the data. The 2020 Monte Carlo standard error for the conditional improvement using 12 streams is .000064. It reflects simulated width noise only.
+
+\subsection{C.3 Non-nested masks and held months}
+
+The complete three-bit space has eight words. A receipt is a pair index and a pair value. Let \(T\) be the eight by twelve matrix with entries \(1/3\) for each possible cell of a word, zero otherwise. Its scalar nullspace has dimension five. The three spanning trees each support four dimensions. Write \(A\) for the 12-row supervised table, \(Q\) for an orthonormal basis in the tested graph, \(z\) for calibration counts. The raw estimator minimizes
+
+\mathrow{\sum_u z_u\|A_u+(Q\Theta)_u\|^2+\|\Theta\|_F^2.}{}
+
+The tree choice maximizes the calibration energy reduction less this penalty among the three trees. Oracle checks use unpenalized empirical projection and are explicitly separated from learned forecasts.
+
+For the EM comparison use a word law \(q\) initialized with source frequencies smoothed by one uniform pseudo-observation. A calibration segment of length \(n\) has 12-cell count vector \(z\). Iterate
+
+\mathrow{q_w^+=\frac{q_w\sum_u T_{wu}z_u/(q^\top T)_u + Lp_w}{n+L},}{}
+
+where \(p\) is the source word frequency and \(L=0\) or 1000. The main EM fit uses 50 steps and \(L=0\). Feed the implied counts \((n+L)T^\top q\) to the same quadratic problem. For the unrestricted plug-in, use the conditional expectation under \(q\) of the supervised full-word mean \(\tau\). Missing source words receive the training mean, and negligible implied cell counts fall back to the fixed pair prediction. Pair marginals need not determine the three-way interaction. The plug-in therefore relies both on transfer of full-word conditional means and on a completion of the word law.
+
+The held-month comparison uses July–December 2019 and January, February, July, August and September 2020 on the original panel and three more. The new panels are DK NO SE FI EE LV, AT CH CZ PL HU SK, and PT SI HR LT RO BG. Each panel is encoded independently. All 44 had at least 336 valid origins. The last eight tests add January and February 2019 for the four panels. Reset at every run. The mask experiment uses the first floor-half for estimation and scores the remaining origins. The prefix experiment instead scores every eligible transition, so the two losses have different denominators.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Held panel} & \textbf{Raw} & \textbf{Projected} & \textbf{EM, 50} & \textbf{Projected beats raw} \\
+\midrule
+DE FR IT ES NL BE & .009916 & .008080 & .015266 & 8/11 \\
+DK NO SE FI EE LV & .030951 & .032773 & .034593 & 10/11 \\
+AT CH CZ PL HU SK & $-$.000692 & .001860 & .003276 & 10/11 \\
+PT SI HR LT RO BG & .004049 & .007739 & .008018 & 11/11 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Averaging the 44 paired Monte Carlo standard errors gives .000989. This describes precision per case. It is not the uncertainty of geographic transfer. With 1,000 source pseudo-observations the raw, projected and EM savings become .006569, .006891 and .003894. The load anomalies in the 44 cases are one value above eight training standard deviations in July 2020 for the first panel and seven across February and August for the third. The most extreme raw value is 2,170,811 in SK. We make no claim about the underlying cause. Keeping all original observations, labels, features and training in the primary comparison is accompanied by a sensitivity analysis that clips only the labels used for scoring. The bank on two-packet predictions improved 37/44 and 6/8, with respective mean savings .000736 and .000415.
+
+\subsection{C.4 Sensitivity and the cost of trusting a teacher}
+
+The diagnostic allows a perturbation to the evaluation response mean shared across the 32 calibration draws, conditional on segment and word. Write \(b=T\mathbb E_{\rm draws}[r_{\rm plug}-r_{\rm keep}]\), with norm over scored origins. The loss difference changes by \(2\langle b,\Delta\mu\rangle\) in the direction of plug-in advantage. The least favorable vector of norm \(\rho\) is \(-\rho b/\|b\|\) for nonzero \(b\). The reported attack uses this same vector for every comparator within the case. It is an offline diagnostic. No adversarial label is used to choose a predictor. For the soft alternatives minimize
+
+\mathrow{(n+L)\mathbb E_{q,I}\|r_I-\tau(W)\|^2+
+ \|r-A\|_F^2+\gamma(n+L)\mathbb E_q\|T(r-A)\|^2}{}
+
+with \(L=0\). The zero-penalty solution still has the unit correction ridge. At infinite penalty and full support the solution is the preserving EM fit. The separate population analysis in Part D removes this finite-sample ridge.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Mean saving on 44} & \textbf{Observed} & \textbf{Half targets} & \textbf{Zero targets} & \textbf{Directed .10} & \textbf{Directed .25} \\
+\midrule
+Plug-in & .036096 & .014075 & $-$.007947 & .018954 & $-$.006759 \\
+Ridge only & .036286 & .014704 & $-$.006878 & .020039 & $-$.004331 \\
+Penalty 1 & .029719 & .019779 & .009839 & .020503 & .006679 \\
+Penalty 10 & .019722 & .018336 & .016949 & .017588 & .014387 \\
+Penalty 100 & .016642 & .016684 & .016725 & .016193 & .015520 \\
+Preserving & .015288 & .015288 & .015288 & .015288 & .015288 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Half and zero refer to multiplying the standardized response by .5 and zero, respectively. None of these response changes is a natural deployment. A modest intermediate penalty can be favorable, but the preferred penalty depends on the shift. At directed magnitude .10 the plug-in still wins in 22 of 44 cases and six of the extra eight.
+
+\subsection{C.5 Interpretation of computation and replication}
+
+The main unit is a prediction fit. The 988 fits consist of 334 traffic, 30 other sensors, 580 archived judgment splits, 14 robot target/split combinations, four transformer station pairs, two initial national-load periods, six activity validation people and 18 transfer people. Robot and judgment inputs here use the three individual bits ranked by training gain. The source encoder for these controls differs from the joint design in the earlier studies. Each archived ordering is an experimental stream, with no claim that an arbitrary row order represents deployment time. Filenames, seeds and per-fit means are available in the evidence tables.
+
+The stream timer tiles the longest available segment by an integer factor near 4,000 total packets for short sequences. It alternates the three compiled kernels in random order, drops the first of seven repetitions and takes the median. Training, data loading and encoding are excluded. On held-month calibration, a paired raw and projected fit took 23.0 $\mu$s per sample stream and the batched EM fit took 43.0 $\mu$s on average with 50 steps. These figures time mask estimation and correction from existing counts, excluding preparation of the fixed source projection. They are not per-packet latency. The large path comparison takes the median of seven groups on a single CPU thread with one prepared system per size. Small systems use repeated calls. The in-memory path data structure stores a two-vector and a two-by-two transfer matrix per edge. None of these measurements is a claim about end-to-end network or language-model latency.
+
+\subsection{C.6 Direct solver comparison and natural responses}
+
+The electricity solver reconstructs a tree correction from the two signed indicator columns on each retained edge. Each binary edge table has dimension two. On the triangle the six columns have one redundant constant flow. Dropping one column from the final edge fixes the gauge. For the resulting matrix \(X\), the precision is \(X^\top(\operatorname{diag}z+I)X\) and the information vector is \(-X^\top\operatorname{diag}(z)A\). This keeps the penalty on the correction in every parameterization. The tree sends a two-coordinate block message across the central factor. On the triangle we keep the scalar contrast as a separator, eliminate two blocks and back-substitute. The latter is exact elimination with a larger separator, without a loopy convergence claim. Cholesky uses the identical matrix and compiled interface. The independent NumPy fit uses the orthonormal basis. Timers include matrix assembly from given counts, solve and application, with batches of 32 times the number of segments, randomized order, nine groups of eight calls each, and median time divided by batch size. Three tree choices averaged .449, .444 and .449 $\mu$s for blocks and .513, .512 and .512 for Cholesky. These small differences are hardware- and code-dependent.
+
+A follow-up applied EM to 988 previously examined configurations. The 12 repeated first-half mask draws match those of the earlier raw estimator. The denominators are the scored second halves, unlike the full-period retrospective optima. Positive values in the following table are reductions versus the unmodified supervised pair predictor.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr>{\RaggedLeft\arraybackslash}p{41.93pt}@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{Fits} & \textbf{Frozen loss} & \textbf{Preserving} & \textbf{Selected tree} & \textbf{Plug-in} & \textbf{Penalty 1} & \textbf{Penalty 10} & \textbf{Plug-in with 1,000 prior counts} \\
+\midrule
+Traffic & 334 & .424990 & .001118 & .001098 & .002578 & .002444 & .001536 & .002927 \\
+Other sensors & 30 & .739702 & .005258 & .004836 & .049191 & .030984 & .011567 & .027801 \\
+Judgments & 580 & .117238 & .000003 & $-$.000020 & $-$.000646 & .000173 & .000309 & .000085 \\
+Robot official & 7 & .595761 & $-$.005161 & $-$.005138 & $-$.009021 & $-$.007061 & $-$.005517 & $-$.003773 \\
+Robot temporal & 7 & .513032 & .021111 & .020756 & .043660 & .039008 & .026819 & .034773 \\
+ETTh within site & 2 & .666276 & .026627 & .026158 & .042421 & .037549 & .029501 & .032422 \\
+ETTh across sites & 2 & 19.820266 & .130747 & .130735 & 1.375557 & .795903 & .258484 & 1.079935 \\
+HAR70+ & 18 & .045905 & .000843 & .000848 & .003646 & .003144 & .001497 & .000430 \\
+HARTH validation & 6 & .020506 & .000191 & .000193 & .000881 & .001221 & .000569 & .000598 \\
+Load 2019 & 1 & .471827 & $-$.009173 & $-$.009303 & $-$.018642 & $-$.010637 & $-$.009010 & $-$.002857 \\
+Load 2020 & 1 & .548576 & .009078 & .008900 & .032931 & .023431 & .012742 & .017382 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+On judgments, the penalty-ten task median is .000281 and the dispersion-based standard error over 29 task averages is .000058. Task averages share model predictions. There is no correction for trying multiple penalties. Penalty ten with 1,000 source counts saves .000054 on average. The gains do not settle whether learning a stronger fusion rule from raw logits would be preferable. All candidate judges had already been acquired.
+
+\section{D. Sensitivity to the reliability of a supervised predictor}
+
+This section asks how much the receiver could gain if it were willing to trust a supervised predictor up to a specified error. The radius used below is an additional assumption for a sensitivity analysis. Neither the label-free cancellation identity nor the primary online method requires it.
+
+\subsection{A conditional-mean uncertainty set}
+
+Let \(Q\) be the deployment law of the history \(H\) available before receipt and the complete word \(W\). The target \(Y\in\mathbb R^p\) has finite second moment. Given \((H,W,Y)\), the current width \(K\in\{1,\ldots,m\}\) has fixed probabilities \(\lambda_k>0\) summing to one. Put \(\mathcal F_k=\sigma(H,W_{\le k})\), \(\mathcal Z=L^2(\mathcal F_m,Q;\mathbb R^p)\), and \(\mathcal U=\bigoplus_{k=1}^m L^2(\mathcal F_k,Q;\mathbb R^p)\). Write \(\|\cdot\|\) for the norm of \(\mathcal Z\) and \(\|u\|_\lambda^2=\sum_k\lambda_k\|u_k\|^2\) on \(\mathcal U\). All equalities of random variables are up to \(Q\)-null sets.
+
+Take any fixed supervised baseline \(a\in\mathcal U\), including one that already uses the previous packet. A teacher \(\tau\in\mathcal Z\) predicts from the complete word and the same history. For instance, \(\tau=a_m\). Suppose the unknown deployment mean \(\mu=\mathbb E[Y\mid H,W]\) satisfies \(\|\mu-\tau\|\le\rho\). This bounds the root mean square error of the teacher \textbf{relative to the conditional mean}. It permits arbitrary conditional noise with finite second moment. The ball allows all vector-valued conditional means satisfying the bound. Restricting the range of possible labels could give a smaller uncertainty set.
+
+Write \(P_j\) for projection onto \(\mathcal F_j\), \(P_0=0\) by convention, \(\Delta_j=P_j-P_{j-1}\), \(s_j=\sum_{k\ge j}\lambda_k\), and \(Tu=\sum_k\lambda_k u_k\). The maps \(T:\mathcal U\to\mathcal Z\) and \(T^*:\mathcal Z\to\mathcal U\) satisfy \((T^*v)_k=P_kv\). By nesting,
+
+\mathrow{M=TT^*=\sum_k\lambda_kP_k=\sum_{j=1}^m s_j\Delta_j,\qquad
+ M^{-1}=\sum_{j=1}^m s_j^{-1}\Delta_j .}{}
+
+In particular \(M\succeq\lambda_m I\). A correction \(d\in\mathcal U\) changes the prediction at width \(k\) to \(a_k+d_k\). Its excess over the baseline is
+
+\mathrow{D(d,\mu)=\mathbb E[\|Y-a_K-d_K\|_2^2-\|Y-a_K\|_2^2]
+ =\|d\|_\lambda^2-2\langle T^*\mu-a,d\rangle_\lambda .}{}
+
+Only the mean enters this expression. The worst excess over the ball is therefore
+
+\mathrow{\sup_{\|\mu-\tau\|\le\rho}D(d,\mu)
+ =\|d\|_\lambda^2-2\langle T^*\tau-a,d\rangle_\lambda+2\rho\|Td\|.}{R1}
+
+When \(Td\ne0\) the supremum is attained at \(\tau-\rho Td/\|Td\|\). Otherwise every mean attains it.
+
+\subsection{The exact frontier}
+
+\textbf{Proposition.} Set \(b=Ta\), \(h=M\tau-b\), and \(\rho_*=\|M^{-1}h\|\). For \(0\le\rho<\rho_*\), choose the unique finite \(\gamma\ge0\) satisfying
+
+\mathrow{\sum_j\frac{\gamma^2\|\Delta_j h\|^2}{(1+\gamma s_j)^2}=\rho^2.}{R2}
+
+For \(\rho\ge\rho_*\) put \(\gamma=\infty\). The unique minimizer of (R1) is \(d^\star=r^\gamma-a\), where
+
+\mathrow{r_k^\gamma=
+ \sum_{j\le k}\frac{\Delta_j\tau+\gamma\Delta_j b}{1+\gamma s_j},
+ \qquad
+ r_k^\infty=\sum_{j\le k}\frac{\Delta_j b}{s_j}.}{R3}
+
+The exact worst-case \textbf{saving} over the baseline is \(\|d^\star\|_\lambda^2\). At zero radius the solution is \(T^*\tau\). Once the radius reaches \(\rho_*\) the optimal rule preserves \(b\) at every word and history. If \(h=0\), both endpoints coincide for all radii, including zero.
+
+\emph{Proof.} For finite \(\gamma\) let \(v=\gamma(I+\gamma M)^{-1}h\). For \(\gamma=\infty\) let \(v=M^{-1}h\). When \(h\ne0\) the squared norm of the finite expression increases continuously and strictly from zero to \(\rho_*^2\), proving the claim about (R2). The mean \(\mu^\star=\tau-v\) is feasible in both regimes. Projecting it onto the prefixes gives (R3), since \(\Delta_j h=s_j\Delta_j\tau-\Delta_j b\).
+
+For this mean, \(d^\star=T^*\mu^\star-a\) uniquely minimizes \(D(d,\mu^\star)\), with value \(-\|d^\star\|_\lambda^2\). Moreover \(Td^\star=h-Mv\). At finite \(\gamma\), \(v=\gamma Td^\star\) and \(\|v\|=\rho\), so \(\mu^\star\) attains the worst excess in (R1) at \(d^\star\). At infinite \(\gamma\), \(Td^\star=0\), and the same conclusion follows. This proves optimality, uniqueness and the stated saving. \(\square\)
+
+The gain at radius \(\rho\) also has the expression
+
+\mathrow{\|r^\gamma-a\|_\lambda^2=
+ \|r^\infty-a\|_\lambda^2+
+ \sum_j\frac{\|\Delta_jh\|^2}{s_j(1+\gamma s_j)^2},}{R4}
+
+with vanishing sum at infinity. Indeed \(r^\infty-a\in\ker T\), while \(r^\gamma-r^\infty\in\operatorname{ran}T^*\). Their squared norms add. Orthogonality of distinct innovations gives the sum. The second term quantifies the incremental value of trusting the teacher. Each depth has a different shrinkage factor. A single interpolation weight between the two endpoints generally does not implement this frontier.
+
+\textbf{Example.} Let two widths be equiprobable, the first symbol constant, and the second a sign \(X\) with deployment mean \(q>0\). Take \(a=(0,X)\) and \(\tau=X\). The first entry would be calibrated on a training source with a fair sign and \(Y=X\). On the new law \(\rho_*=q/2\). With \(u=\min(\rho,q/2)\), the robust predictions are \((q-u,X-u)\). For large radii this saves \(q^2/4\) on average for every target law. If \(Y=X\), the full-width error increases by \(u^2\).
+
+\subsection{If every width must be protected}
+
+A different criterion minimizes the worst excess at each width separately. Put \(g_k=P_k\tau-a_k\). An optimal correction at width \(k\) is
+
+\mathrow{d_k^{\rm sep}=
+ \begin{cases}
+ (1-\rho/\|g_k\|)g_k,&\|g_k\|>\rho,\\
+ 0,&\|g_k\|\le\rho.
+ \end{cases}}{}
+
+Its worst excess at that width is \(-\|d_k^{\rm sep}\|^2\). To see this, apply (R1) to the single decision at width \(k\). The penalty is \(2\rho\|d_k\|\), since the adversary may choose a shift measurable at that prefix. Minimizing along \(g_k\) yields the formula, with the zero vector optimal when \(g_k=0\). The same ball gives all these upper bounds simultaneously, although its worst means can differ by width. If \(\tau=a_m\), the complete prediction is unchanged. Without any finite restriction on \(\rho\), only zero corrections can guarantee nonpositive excess at every width against all means.
+
+\subsection{What can be evaluated or learned online?}
+
+Equations (R2)–(R4) are population statements for a specified \(Q\). Prefix averages of \(\tau\) and \(b\) suffice to evaluate (R3) at a fixed \(\gamma\). With tables or a tree of cached conditional means, a received prefix of length \(k\) costs \(O(kp)\) arithmetic. The exogenous draw makes complete arrivals a sample of the joint law of the observed history and complete word. Substituting empirical moments introduces estimation error, especially at rare prefixes. A radius chosen from test labels would invalidate a deployment comparison.
+
+For an alternative that does not require knowing \(Q\), fix \(0<\gamma<\infty\). On round \(t\) let the conditional width law given the past, history, current word and label be the same \(\lambda\). Let \(\mu_t\) be the conditional mean given the past, history and complete word. A finite bank of \(n\) predictable prefix rules supplies corrections \(d_t^i\), including the zero correction. The teacher must be computable at full receipt. Every prediction at a shorter width must be computable without its missing suffix. Define
+
+\mathrow{f_t(d)=\sum_k\lambda_k\big(\|a_{tk}+d_k-\tau_t\|_2^2-\|a_{tk}-\tau_t\|_2^2\big)
+       +\gamma\|Td\|_2^2 .}{}
+
+For the population problem, the minimizer of \(\mathbb E f_t\) at fixed law is (R3) for this \(\gamma\), since its first-order equation is \((I+\gamma T^*T)d=T^*\tau-a\). At prediction time average the candidate corrections using the current weights, initialized uniformly. After a full receipt multiply weight \(i\) by \(\exp[-\eta f_t(d_t^i)]\) and renormalize. Otherwise do not update. All coefficients use the same observed history.
+
+\textbf{Corollary.} Suppose the Euclidean norm of the concatenated vector
+
+\mathrow{z_t(d)=\big((\sqrt{\lambda_k}(a_{tk}+d_k-\tau_t))_{k=1}^m,\sqrt{\gamma}\,Td\big)}{}
+
+is bounded by a known \(L>0\) for every candidate. With \(0<\eta\le1/(2L^2)\), the expected cumulative excess of the mixture over the baseline through \(N\) rounds is at most
+
+\mathrow{\min_{1\le i\le n}\mathbb E\sum_{t=1}^N f_t(d_t^i)
+ +\frac{\log n}{\eta\lambda_m}
+ +\frac1\gamma\sum_{t=1}^N\mathbb E\|\mu_t-\tau_t\|_2^2 .}{R5}
+
+If every vector is zero the surrogate comparison is trivial. The comparator in (R5) is a fixed bank member applied to the same realized histories, and the comparison to that member is in surrogate loss.
+
+\emph{Proof.} On the ball of radius \(L\), \(z\mapsto\exp(-\eta\|z\|_2^2)\) is concave by its Hessian. The map \(d\mapsto z_t(d)\) is affine, and \(f_t\) differs from its squared norm by a candidate-independent constant. Jensen's inequality and telescoping the weight normalizers give surrogate regret at most \((\log n)/\eta\) on full arrivals. Conditional on the past, history and word, each such loss difference is sampled with probability \(\lambda_m\). Taking expectations therefore gives the second term in (R5). For the current mixture, the conditional true excess minus \(f_t(d)\) equals \(2\langle\tau_t-\mu_t,Td\rangle-\gamma\|Td\|_2^2\), at most \(\|\mu_t-\tau_t\|_2^2/\gamma\) by completing the square. Summing proves (R5). \(\square\)
+
+The last term in (R5) cannot in general be estimated from packets alone. Two deployments can have identical word and history laws but different conditional target means. To assess the sensitivity model, fix the teacher, candidate rules and radii before evaluation. On a separate labeled diagnostic sample check the gap between the teacher and empirical conditional means alongside the achieved losses at each width. The empirical gap includes finite-cell noise. The exact finite-law identities can also be checked by setting the conditional means to the least favorable \(\mu^\star\) in the proof. These diagnostics distinguish sensitivity to the assumed radius from error in estimating the word law.
+
+The final term in (R5) can be linear in the horizon. Taking a large penalty also increases the norm bound for nonpreserving candidates. This corollary cannot replace the zero-expert guarantee by simply sending the penalty to infinity.
+
+The accompanying research archive contains the earlier supporting studies and their original section numbering.
+
+\end{document}

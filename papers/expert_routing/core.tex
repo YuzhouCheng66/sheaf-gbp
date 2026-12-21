@@ -1,0 +1,144 @@
+\thispagestyle{empty}
+\begin{center}
+{\fontsize{22}{25}\selectfont\bfseries\color{navy}The Value of a Ranking in Audited Expert Routing\par}
+\vspace{5pt}
+{\small Anonymous research manuscript \quad $\cdot$ \quad December 2026}
+\end{center}
+\begin{abstract}
+How much is a better ranking worth when a service must audit its
+own decisions? We bound missed disagreements for every fixed batch
+and credit savings only on compliant runs. We derive the exact price
+of misordering two requests. For two known disagreement patterns,
+we solve the ordering problem for first-discovery audits and factor
+the value of a signal into the value of a perfect label and a
+weighted statistical distance. For fitted policies we reuse paid
+answers to bound improvements in expected credit and calls on
+unseen batches in the same population. With two retriever versions
+assigned to groups, partial validation certifies 989 additional
+expected skips. On natural question types the rule blocks a harmful
+transfer and declines a useful ranking that cannot certify its setup
+cost. In a second prospective test on HotpotQA, holding a trained
+sender fixed and changing its ranking reduces expected calls from
+80.76 to 59.83 per 128 questions. Including training and validation,
+service time falls 15.4\% relative to full retrieval at a cost of
+.16 percentage points of expected deployment support accuracy.
+Fixed-size auditing benefits equally. Tightening the disagreement
+budget can erase the time advantage.
+\end{abstract}
+
+\section{Which information is worth buying?}
+Suppose an agent proposes two documents for each question. It can
+purchase a trusted retriever's choice before sending a pair to a
+reader. A familiar compromise is to sort questions by confidence,
+inspect a sample, and pay for difficult cases. Three questions remain.
+Which parts of a ranking matter? What is lost if the sender transmits
+a score per document but suppresses which documents work together?
+When should we pay for an answer to learn about other requests?
+
+The last question changes how a service can use its first calls.
+Suppose workers run different versions of a retriever, and a worker's
+version is hidden. A difficult question on which both versions often
+disagree with the local prediction is a poor test of which version
+is running. A question on which the two versions behave differently
+can change the priority of every request sharing that worker.
+We study this use of a paid response separately from its contribution
+to a statistical guarantee.
+
+\paragraph{Relation to previous work.}
+BARGAIN-A \citep{bargain} already controls accuracy against a
+paid oracle on a fixed table. A uniform split also makes a one-sided
+Batch PI threshold \citep{batchPI} applicable within that table.
+Our rank-one audit has nearly the same expected savings as the latter.
+We characterize what these rules can achieve given different
+information, and when paying to change their order helps. The analysis
+connects active learning \citep{groupBALD,groupBatchBALD}, the value
+of information \citep{groupVOI}, and structured local representations
+to a common measure of useful work. The extended analysis gives
+full proofs, protocols and comparisons, including negative results.
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=.49cm,font=\small]
+\node[anchor=east] at (0,1){State 0};
+\node[anchor=east] at (0,0){State 1};
+\foreach \j/\x/\y in {1/0/0,2/0/0,3/0/1,4/0/1,5/0/1,6/1/0,7/1/0,8/1/0,9/1/1}{
+\foreach \i/\k in {1/\x,0/\y}{
+\ifnum\k=0 \def\shadecol{teal}\else\def\shadecol{rust}\fi
+\node[rounded corners=1pt,fill=\shadecol!14,text=\shadecol,minimum width=4.8mm,minimum height=4mm,inner sep=0pt] at (\j,\i){\k};}}
+\node[anchor=west,align=left] at (10,.55){A signal can reverse the two middle blocks.\\The ends are equally useful in either state.};
+\end{tikzpicture}
+\captionof{figure}{A zero denotes agreement and a one denotes disagreement. Two possible tables share the best first and last rows, but disagree on the rest.}
+\end{center}
+\clearpage
+\section{A guarantee that does not rely on a score}
+Let $E_i$ be a potential expert answer and $c_i>0$ its price. The
+router knows the costs and a local answer for each of $N$ rows.
+On a paid row it returns $E_i$. Otherwise it uses the local answer.
+Let $U$ be the unpaid set and $D_i$ indicate disagreement. We require
+\[
+ \Pr\{Y>B\mid E\}\le\alpha\quad\text{for every }E,\qquad
+ Y=\sum_{i\in U}D_i,\qquad q=B+1 .
+\]
+Free information is fixed when varying $E$. The probability is over
+the router's randomness. An expert that reacts to the current audit
+coin violates this formulation. On a compliant run any fixed average
+loss in $[0,1]$ changes by at most $B/N$ relative to the expert.
+Even an inaccurate expert can be reproduced faithfully.
+
+\paragraph{What earns credit?}
+Let $c(U)=\sum_{i\in U}c_i$. We measure $V=\mathbb E[c(U)
+\mathbf1\{Y<q\}]$. An invalid output earns no savings. For instance,
+a strategy that releases every answer with probability $\alpha$ and
+buys everything otherwise has zero credit on a table with $q$ errors.
+This utility is suited to a full rebate on breach. Actual invoices
+count every paid row on every run. We therefore also report raw skips,
+local processing, task scores, calibration and measured service time.
+
+\paragraph{A reusable audit.}
+Buy any diagnostic rows first and remove them. Order the remaining
+questions before drawing new independent coins. Pay with probability
+$t$ until seeing $K$ paid disagreements, then pay for all subsequent
+rows. All fees include the initial purchases. For every fixed table
+and initial transcript the probability of a breach is bounded by
+\[
+ \delta(t,K)=\Pr\{\mathrm{Bin}(B+K,t)<K\}.
+\]
+Indeed among the first $B+K$ disagreements either at least $K$ are
+paid by the coins or at least $B+1$ are missed. Extend the disagreement
+stream if necessary. This proves validity for any score, including
+one learned from the diagnostic rows. For $K=1$ we use the smallest
+valid $t=1-\alpha^{1/q}$ and call the rule first discovery.
+With $a$ uniform probes without replacement, replace the binomial
+tail by $\Pr\{\mathrm{Hypergeom}(N,B+K,a)<K\}$ on a residual table
+of size $N\ge B+K$. This yields our within-table Batch PI comparison.
+
+\paragraph{What ranking errors cost.}
+Take unit costs and let $A$ proposals agree and $d$ disagree.
+Let $H_j$ count agreements before the $j$th disagreement,
+$\rho=1-t$, and $h_j=t\Pr\{\mathrm{Bin}(j-1,t)=K-1\}$. Then
+\[
+ V_{\rm best}-V=\rho\sum_{j=1}^{\min(d,B+K)}h_j(A-H_j).
+\]
+Moving an agreement across disagreement $j$ matters if this is
+the $K$th paid disagreement and the run can still earn credit.
+The precise calculation is in Proposition~\ref{prop:inv}. AUC weights
+all inversions equally. Putting just $q$ errors ahead of all the
+agreements can leave AUC arbitrarily close to one while destroying
+almost all credit for first discovery.
+
+
+\paragraph{How far can ranking alone take us?}
+For independent expert responses with known risks $p_i$, the
+fractional knapsack $F=\max\{c^\top x:p^\top x\le q,\ 0\le x\le1\}$
+bounds the best valid policy $\mathrm{OPT}$. The worst relative
+shortfall against $F$ is $\Theta_\alpha(q^{-1/3})$ as $q$ grows.
+Given only costs, proposals and the order of $p_i/c_i$, the minimax
+shortfall against $\mathrm{OPT}$ becomes
+$\Theta_\alpha((\log q/q)^{1/3})$. A conservative audit with
+$K$ chosen from $q,\alpha$ attains the latter rate. A converse
+uses the information in the paid transcript (Theorem~\ref{thm:acConverse},
+$0<\alpha<1/2$). These are worst-case statements. A restricted
+two-law computation gives only .49\% loss at $q=14$
+(Appendix~\ref{sec:worlds}).
+\input{valuecore}
+\clearpage
+\input{decision}

@@ -1,0 +1,51 @@
+\paragraph{Accelerator check.}
+We repeated the 48-query experiment on a single NVIDIA L40S,
+using one process and the same interleaving and wave batching as the
+CPU study. The 960 executions include both clean and damaged cases.
+Mean clean times were 33.30\,ms for Direct, 66.29 for GBP, 66.64
+for Audit and 99.65 for Static. With a spike, Audit saved 27.53\,ms
+against Static ($[26.83,28.27]$) and 13.19 against Anchor
+($[12.51,13.90]$), while adding 5.83\,ms over GBP ($[5.54,6.13]$).
+The Audit minus Matched difference was $-0.025$\,ms
+($[-0.373,0.304]$). As on CPU, the most consequential choice
+was how many candidate evaluations the service had to perform.
+
+\begin{figure}[ht]
+\centering
+\begingroup
+\newcommand{\timemark}[2]{\makebox[105pt][l]{\textcolor{#1}{\rule{#2pt}{6.7pt}}}}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Policy & L40S time & ms & Items & Recovered & nDCG@10\\
+\midrule
+Direct &\timemark{stone}{33.43}&33.43&25&0/48&.4640\\
+GBP &\timemark{stone}{66.25}&66.25&50&0/48&.3886\\
+Trim &\timemark{stone}{66.69}&66.69&50&45/48&.6685\\
+Absolute &\timemark{stone}{70.89}&70.89&51&48/48&.6838\\
+\textbf{Audit} &\timemark{teal}{72.08}&\textbf{72.08}&52&48/48&.6838\\
+Matched GBP &\timemark{navy}{72.11}&72.11&52&48/48&.6838\\
+Anchor &\timemark{navy}{85.27}&85.27&62&48/48&.6838\\
+Static &\timemark{navy}{99.62}&99.62&75&48/48&.6838\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{Warm MiniLM time with one injected spike. Bars start
+at zero. The two absolute interfaces are Direct and Absolute.
+Recovery counts full relative vectors, including candidates
+outside the ranking metric.}
+\label{fig:gpu}
+\end{figure}
+
+\paragraph{Numerical ties change the apparent baseline.}
+A trace check found identical clean integer vectors on both machines
+for this subset. All acquisition sets matched. Across all methods
+and conditions only four query outputs differed beyond a common
+offset and $10^{-5}$ code units. All four were Trim under a spike.
+For each of the 48 spikes the observed prefix admits exactly two
+zero-residual fits. Both implementations always returned one of those
+fits and selected the clean one 47 times on CPU and 45 times in
+the GPU run. Thus the clean recovery difference is compatible with
+numerical tie selection. The CPU and GPU runs also used different
+host environments. It would be unwarranted to attribute the effect
+to an accelerator changing the ranker.

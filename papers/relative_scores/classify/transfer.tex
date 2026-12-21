@@ -1,0 +1,105 @@
+\subsection{External validation on Kuzushiji-MNIST}\label{sec:kmnist}
+
+We fixed the comparison before scoring Kuzushiji-MNIST
+(KMNIST) \cite{atlasKM}. We reused the eight label assignments and
+both covers, this time with new images and newly trained specialists.
+We held out 500 of the 6,000 training images per class for clean
+calibration and kept the 10,000 official test images. We used the
+clothing preprocessing, fitted each specialist on its own 27,500
+examples and recalibrated on this corpus. All 160 fits converged.
+The transfer concerns the fusion rule. It still needs labeled
+in-domain training and development data.
+
+The primary comparison was $L_g$ against $C_g$ on the weak cover
+with a one-slot index shift, including accuracy and fusion time.
+We fixed $C_-$ as a second control. We evaluated each possible
+fault location once per image, giving the expectation under a
+uniformly located fault with a fresh decision per image. This
+experiment does not test persistent faults that could be diagnosed
+by pooling evidence over a batch.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Cover & Fault & Vote & CTMC & $C_g$ & $C_-$ & $L_g$ & $L_-$ & KL gate & Hybrid\\
+\midrule
+Cyclic & None  & 72.34 & 72.63 & 72.63 & 72.39 & 72.61 & 72.33 & 72.63 & 72.78\\
+       & Scale & 72.34 & 71.75 & 71.75 & 72.14 & 72.53 & 72.54 & 72.13 & 72.67\\
+       & Index & 71.60 & 71.51 & 71.51 & 72.37 & 72.42 & 72.51 & 72.45 & 72.58\\
+Weak   & None  & 69.39 & 71.74 & 71.74 & 71.47 & 71.71 & 71.30 & 71.79 & 71.87\\
+       & Scale & 69.39 & 70.61 & 70.61 & 71.06 & 71.63 & 71.64 & 70.96 & 71.70\\
+       & Index & 65.60 & 68.89 & 68.90 & 71.28 & 71.55 & 71.62 & 69.88 & 71.62\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Entries are top-one accuracies in percent using 320 bits per image
+across all links, or 30 bits for native vote. In the primary setting $L_g$ was more accurate
+and faster than both $C_g$ and $C_-$ on all eight assignments. Gains
+were $2.658$ and $0.271$ percentage points, respectively. Paired 95\%
+intervals over rosters were $[2.373,2.944]$ and $[0.144,0.397]$.
+Intervals over images were $[2.534,2.783]$ and $[0.248,0.293]$.
+
+\paragraph{Fusion cost.}
+With the same single-thread batch protocol, median times for
+$L_g,C_g,C_-$ and plain CTMC were $5.66$, $7.47$, $9.86$ and
+$4.33\,\mu$s per image, respectively. Common packet processing took
+$0.89\,\mu$s. The mean paired time differences of roster medians
+for $L_g$ against $C_g$ and $C_-$ were
+$-1.51$ $[-1.73,-1.28]$ and $-4.17$ $[-4.59,-3.75]\,\mu$s.
+Plain CTMC was faster on every roster. Unconditional LS deletion
+and the LS-screened KL hybrid each beat $L_g$ in accuracy on seven
+rosters, by $0.062$ and $0.069$ points on average. Their median
+times were $5.66$ and $106.31\,\mu$s. Under clean weak-cover inputs,
+$L_g$ lost $0.031$ points to plain CTMC and gained $0.411$ over
+unconditional LS deletion.
+
+\paragraph{When to delete and which chart to delete.}
+Before gating, $L$ and $C$ identified the shifted chart in $98.82\%$
+and $96.79\%$ of the primary cases. They triggered in $93.34\%$ and
+$5.07\%$, compared with $4.80\%$ and $3.23\%$ on clean images.
+Among triggered omissions the respective precisions were
+$746422/746700$ and $40526/40539$, both above $99.96\%$.
+The 800,000 cases share images and fitted specialists.
+
+Holding the CTMC suspect fixed and switching to the LS trigger raised
+overall accuracy from $68.8961\%$ to $71.2269\%$. With this trigger fixed,
+switching to the LS suspect raised it to $71.5545\%$. For this
+order of substitution, the $2.6584$ points split into $2.3308$ for
+when to act and $0.3276$ for which chart to remove. The latter gain
+was positive on every roster. Deleting a uniformly random chart
+whenever the LS gate fired gave $68.2034\%$ after exact averaging over
+all ten choices. Deleting the known faulty chart instead gave
+$71.5549\%$, only three additional correct decisions in aggregate.
+Always deleting that known chart gave $71.6353\%$. These last two
+diagnostics require the injected fault identity. Neither gives a
+general upper bound on classification accuracy.
+
+\paragraph{Variation across images and assignments.}
+As a sensitivity check we resampled the image and roster indices
+independently with replacement, retaining the paired methods and
+all ten fault locations within each sampled cell. The table gives
+weak-cover index gains in percentage points with percentile intervals
+from 5,000 crossed bootstrap draws per dataset.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Dataset & $L_g-C_g$ (95\%) & $L_g-C_-$ (95\%)\\
+\midrule
+Digits  & $3.016\ [1.892,4.331]$ & $0.690\ [0.438,0.975]$\\
+Fashion & $3.509\ [2.233,4.919]$ & $0.764\ [0.376,1.156]$\\
+KMNIST  & $2.658\ [2.400,2.930]$ & $0.271\ [0.167,0.371]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+These are pointwise summaries with only eight assignments and fixed
+training and calibration samples. On KMNIST the class-specific gains
+against $C_g$ ranged from $1.02$ to $4.86$ points. Against $C_-$ they
+ranged from $-0.08$ to $0.74$, with a loss on label 2. On clothing
+four classes lost to $C_-$ despite the positive mean. The study leaves
+open how often faults occur in deployment and whether these gates
+would help under a different distribution of errors.

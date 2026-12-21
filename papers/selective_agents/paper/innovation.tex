@@ -1,0 +1,91 @@
+\subsection{Bounding the revision instead of the initial report}
+\label{sec:innov}
+A numerical bound on an unqueried logit need not apply to logits
+we have already read. Keep the initial centered score $p_a$ in
+floating point. For a potential centered revision $q_a$, let
+\[
+ d_a=\operatorname{clip}(q_a-p_a,-c,c),\quad
+ \widetilde q_a=p_a+P_{S_a}d_a,\qquad
+ x_0=\sum_a W_ap_a,\qquad W_a=L^\dagger w_aR_a^\top.
+\]
+Clipping is coordinatewise after subtracting the two chart means.
+Adding constants to either raw score cannot change the result. An
+equal-weight fit of the two reports per expert gives
+\[
+       s=x_0+\tfrac12\sum_a W_a d_a .
+\]
+Thus a missing revision costs at most
+$c\|W_a^\top(e_i-e_j)\|_1/2$ in a particular contrast.
+The following observation explains why centering the inputs before
+clipping need not reduce this radius.
+
+\begin{lemma}[Projected clipping]\label{lem:field-range}
+For a menu of size $m$, write $P$ for its centering matrix and
+$H_m=\mathbf1^\perp$. With $c>0$ and coordinatewise clipping,
+\[
+ P\operatorname{clip}_{[-c,c]}(H_m)
+ =P[-c,c]^m
+ =\{u\in H_m:\max u-\min u\le 2c\}.
+\]
+\end{lemma}
+\begin{proof}
+The inclusions from left to right follow from clipping and invariance
+of range under translation. For the reverse inclusion, take $u$ in
+the last set. If it already lies in the cube, use $u$ as the input.
+If $\max u>c$, translate every entry by $c-\max u$ to get a vector
+in the cube with negative sum. Add the missing mass to a coordinate
+equal to $c$. This restores zero sum without changing the clipped
+output. Centering that output returns $u$. Apply the same argument
+to $-u$ if $\min u<-c$.
+\end{proof}
+For independent, unrestricted real centered revisions on fixed
+charts, $W_a\mathbf1=0$ now gives the exact support for each rival.
+With the appropriate tie rule this yields a necessary and sufficient
+test at a fixed history. The same argument applies to preserving an
+unordered top set by checking each member against every outsider.
+This does not optimize query order. Finite vocabularies, shared
+histories or a prescribed model can restrict attainable replies.
+In those cases we use the test only as a sufficient condition.
+One may
+request an expert and all its prerequisite tool actions as a unit.
+The test remains valid when one action reveals several possible
+future calls, provided all missing responses are still bounded
+and on the same frozen histories.
+
+\paragraph{Cost and approximation are separate.}
+For each pair $v=e_i-e_j$ the change from the unclipped two-round
+score $s_{\rm raw}$ obeys
+\[
+ |v^\top(s-s_{\rm raw})|
+ \le \tfrac12\sum_{a,k}|(W_a^\top v)_k|
+           \big(|q_{ak}-p_{ak}|-c\big)_+ .
+\]
+Indeed the residual of scalar clipping has exactly the indicated
+magnitude. This is an after-the-fact bound since it uses every
+revision. It explains a possible source of disagreement with raw
+GBP. Only agreement with the specified clipped rule is guaranteed
+online. As $c$ tends to zero the scores approach their first-round
+values. A unique initial winner then persists for sufficiently
+small $c$. Thus reporting savings without the corresponding accuracy
+and a first-round control would be misleading.
+
+\paragraph{An instructive separation.}
+Consider binary comparisons with successive reported margins
+$m_1,m_2$. The dense raw margin is $(m_1+m_2)/2$. In units with a
+unit bound on the correction, the bounded margin is
+$m_1+\operatorname{clip}((m_2-m_1)/2,-1,1)$. Let the true label
+be equally likely to have sign $Y=\pm1$. Independently draw an easy
+state with probability $1-p$ and a difficult state with probability
+$p$, with $0<p<1$. In the easy state the first margin is $2Y$.
+The additional signal is $-4Y$ with probability $r>0$ and zero
+otherwise. In the difficult state the initial margin is $-Y/2$ and
+the extra signal is $Y$. An unweighted, unbounded Gaussian fit of
+the two margins uses two reports and errs with probability
+$(1-p)r$. The bounded margin is $Y$ in the easy state and $Y/4$
+in the difficult state. Stopping on a certified first margin
+uses $1+p$ reports on average and never errs.
+Both statements follow by checking the signs of the sums.
+This distribution illustrates what the bounded rule can achieve
+against a specific misspecified fit. A Gaussian controller given
+the same clipping and stopping decisions matches it. Nor does
+this example predict the distribution of LM errors.

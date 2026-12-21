@@ -1,0 +1,40 @@
+\subsection{Serving time with uncoupled inference}\label{sec:field-latency}
+
+We separately measure service time on the first 64 QASC questions in
+the fixed evaluation order. This diagnostic uses no answer labels.
+One L40S hosts both checkpoints with BF16 inference. We compare the
+adaptive policy at $B=1$, matched ordinary Gaussian BP with four searches
+and all four reviews, and two single-model controls. The larger model
+either answers once or scores four rotations of the full option list.
+The latter decision sums the raw centered scores after reversing the
+permutations. The matched Gaussian policy eliminates the eight scalar
+offsets and uses a precomputed linear map. It stops after two waves,
+before any additional retrieval.
+
+We warm each policy on one development question and then a development
+batch of eight. The model weights and search index remain resident.
+Every measured invocation starts with an empty prompt cache. The
+wall clock runs between CUDA synchronizations and includes prompt
+construction, tokenization, retrieval where applicable, forward passes,
+coordination and the final decision. Each wave completes before the
+next begins. We exclude startup, network transport and queueing.
+For a batch we measure completion of its last answer.
+
+Each question runs alone and in a fixed group of eight. We alternate
+which regime comes first across groups. In each regime we run four
+paired repeats per request or batch. The four arm orders are the
+cyclic shifts of the indices $(0,1,3,2)$ modulo four, with rotating
+starting shift. Each arm occupies each position once and every ordered
+pair of different arms is adjacent once within the four orders. Tail
+quantiles use all timed invocations. For paired mean differences we
+first average repeats within each request or batch and resample these
+units 5,000 times. There are only eight distinct batches. The resulting
+percentile intervals describe this workload on one device.
+
+Different batching can change numerical responses to the same prompt.
+We record changes in prompts, raw logits, coded reports and decisions
+across independent executions. Outside the timer we also rerun the
+adaptive policy with only the matched Gaussian replies available.
+Every request must find its recorded reply and each final answer must
+agree with the matched decision. This second check tests the stopping
+guarantee under the shared responses assumed by the theory.

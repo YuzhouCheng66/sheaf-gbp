@@ -1,0 +1,137 @@
+\subsection{When endpoint probabilities are reliable}
+\label{sec:marginal}
+The previous obstruction allows expert decisions to vary without
+changing the summaries. What if the summaries have probabilistic
+meaning? Suppose the expert draws an unordered pair with probabilities
+proportional to $\exp(z_{ij}/T)$. The exponential Gaussian channel
+recovers each document's inclusion probability exactly by dividing its
+row sum by the total \emph{edge} weight, half the sum of all row sums.
+The argument below requires only correct inclusion probabilities.
+Label dependence can matter differently for componentwise loss and
+subset loss \citep{acLabel}. We ask how much that distinction costs
+when an agent can buy an answer. The role of unknown dependence is
+related to correlation-robust stochastic optimization \citep{acCorrelation}.
+Our comparator can adaptively query realized labels and must satisfy
+the same per-vector guarantee.
+
+Suppose every answer has size $k$ from $n>k$ items, with $k\ge1$.
+All $k$-sets are allowed guesses. Write the inclusion probabilities
+in descending order $a_1\ge\cdots\ge a_n$, so $\sum_j a_j=k$.
+Ties are resolved by index. Put $A=\{1,\ldots,k\}$ and
+\[
+ L=\max(1-a_k,a_{k+1}),\qquad
+ U^+=\sum_{j>k}a_j,\qquad U^0=\min(1,U^+),\qquad r=\min(k,n-k).
+\]
+Here $U^0$ denotes a probability bound for one question, distinct from
+the set of unqueried questions $U$.
+
+\begin{lemma}[Feasible mismatch probabilities]\label{lem:interval}
+Every fixed guess has error at least $L$. The possible errors of $A$
+over all joint laws with the given marginals form exactly
+$[L,U^0]$. Moreover $U^0\le rL$.
+\end{lemma}
+\begin{proof}
+A guess includes an item of probability at most $a_k$ and omits one
+of probability at least $a_{k+1}$. A mistake by $A$ includes some
+item outside $A$. Its probability is at most the expected number
+of these items, which equals $\sum_{j\le k}(1-a_j)$ and is at most
+both $k(1-a_k)$ and $(n-k)a_{k+1}$.
+
+For sufficiency fix $p\in[L,U^0]$. If $p=0$, the marginals force $A$.
+Otherwise assign probability $1-p$ to $A$. Conditional on failing to
+equal $A$, the required inclusion probabilities are
+\[
+ x_j=\begin{cases}(a_j-1+p)/p&j\le k,\\a_j/p&j>k.\end{cases}
+\]
+They satisfy $0\le x_j\le1$, $\sum_jx_j=k$ and
+$\sum_{j\le k}x_j\le k-1$. All vertices of this polytope are integral.
+Two fractional coordinates in the same block allow a small opposite
+perturbation. If exactly one in each block is fractional, the last
+constraint is slack, so the same perturbation is possible. A lone
+fractional coordinate cannot sum with integers to $k$. Decomposing
+$x$ into vertices now gives a law on $k$-sets other than $A$.
+\end{proof}
+
+\begin{theorem}[Exact asymptotic price of marginal information]
+\label{thm:marginals}
+Fix $n,k$ and $0<\alpha<1/2$. Each instance $I$ has $N\ge q$
+independent expert responses with arbitrary laws on $k$-sets and
+positive query costs. Let $\mathrm{OPT}_I$ denote optimal credited
+savings with all laws known, subject to \eqref{eq:acContract}.
+Routers $R$ receive all costs and inclusion probabilities and can
+adapt to every paid answer. Among valid routers,
+\[
+ \lim_{q\to\infty}\ \sup_R\ \inf_I
+ \frac{V_I(R)}{\mathrm{OPT}_I}=\frac1{\min(k,n-k)}.
+\]
+The adverse examples have unit costs and identical inclusion
+probabilities across questions.
+\end{theorem}
+\begin{proof}
+Choose the top $k$ on each row and sort by $U_i^0/c_i$.
+Theorem~\ref{thm:value} with $\ell_i=L_i$ and $u_i=U_i^0$ and the
+rank-only prescription in Theorem~\ref{thm:acConverse} give a ratio
+of at least $(1-o(1))/r$ uniformly over $I$.
+
+For the converse let $b=1/(4r)$. Each row has $k-r$ certain
+items, $r$ high items of marginal $1-b$, $r$ low items of marginal
+$b$ and all remaining marginals zero. In an easy row return the top
+set with probability $1-b$ and otherwise replace all high items by
+all low ones. In a hard row return the top set with probability
+$1-rb$ and otherwise exchange a uniformly random high item for a
+uniformly random low one. This gives the same marginals in both laws.
+The top set is modal in each.
+
+Fix $0<\theta<1$ and $N=\lceil q/(\theta b)\rceil$. To test any
+single marginal router draw each row type independently, easy with
+probability $\theta$, and then draw the responses. The router sees the
+same inputs for all type vectors $\tau$. After mixing, the responses
+are independent and every guess misses with probability at least
+$\bar p=b(\theta+(1-\theta)r)$. Thus
+$\mathbb E_\tau V_{I_\tau}(R)\le q/\bar p$ by
+Theorem~\ref{thm:value}, even with paid feedback.
+
+A router with the full laws has matching envelopes $b$ on easy
+rows and $rb$ on hard ones. For $r=1$ the laws coincide and the
+upper bound on the ratio is automatic. For $r>1$, let $G$ count
+easy rows. The fractional knapsack can assign $\min(G,q/b)$ units
+to these rows. Applying Theorem~\ref{thm:value} to the whole instance
+shows $\mathrm{OPT}_{I_\tau}\ge(1-o(1))\min(G,q/b)$.
+Since $G\sim\mathrm{Bin}(N,\theta)$,
+$\mathbb E(q/b-G)_+\le\sqrt{q/b+1}$. Therefore
+$\mathbb E_\tau\mathrm{OPT}_{I_\tau}\ge (1-o(1))q/b$.
+For some fixed type vector the ratio is no larger than the ratio of
+these expectations. Let $q$ grow and then let $\theta$ decrease to zero.
+\end{proof}
+
+For retrieval of two paragraphs from ten or twenty, the constant is
+$1/2$. The examples can share the same most probable pair. The loss
+is then entirely in deciding \emph{which} answers to verify.
+This is an information limit even for adaptive audits. It assumes accurate
+marginal probabilities and does not apply to arbitrary normalized logits.
+
+\paragraph{Stable implementation.}
+If a pair head supplies weights $w_e=\exp(z_e/T)$ and $W=\sum_e w_e$,
+compute the missed mass of the chosen pair $A$ by
+\[
+ U^+=\frac{\sum_e |e\setminus A|\,w_e}{W}
+ =\sum_{j\in A}\frac{\sum_{e:j\notin e}w_e}{W}.
+\]
+The second form uses a complementary sum per vertex. A sender can
+retain their logarithms with the log total, using log-sum-exp.
+In exact arithmetic those quantities contain the same information as
+the normalized endpoint sums and total. In floating point, subtracting
+two nearly equal numbers can erase the ordering. The extra work to
+avoid this effect is charged separately.
+
+\paragraph{Extra bits on finite votes.}
+If the expert draws uniformly from $M$ proposed sets and the
+receiver already knows all endpoint counts, the exact disagreement
+probability of the top-$k$ set requires at most
+$\lceil\log_2(1+M-\lceil M/r\rceil)\rceil$ more bits, and this
+is tight. For $r=2$ and $M=4$, the optimal limiting fractions of
+fixed-answer routing value with zero, one and two extra bits are
+$1/2,3/4,1$. Theorems~\ref{thm:ballotvalue} and~\ref{thm:private}
+give the general tradeoff, even with independent private randomness
+at each sender. Section~\ref{sec:onebit} tests the underlying
+information loss on actual votes.

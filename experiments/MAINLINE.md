@@ -1,5 +1,9 @@
 # Gaussian belief propagation under observation and communication budgets
 
+**[Papers, PDFs, editable LaTeX and matched experiments](../papers/README.md)** · [Catalogue](../papers/catalog.csv)
+
+[Trees](../papers/gbp_trees/README.md) · [Spectrum](../papers/spectrum/README.md) · [Short forms](../papers/short_forms/README.md) · [ML and agents](../papers/ml_agents/README.md) · [Graph rewiring](../papers/graph_rewiring/README.md) · [Robotics](../papers/sheaf_robotics/README.md) · [Pairing](../papers/safe_pairing/README.md)
+
 [中文导览](MAINLINE.zh-CN.md) · [All eight offline checks](check_mainline.py) · [Checksums](mainline.sha256) · [Earlier two-hop study](relay/README.md) · [Earlier score and audit experiments](README.md)
 
 **Which observations should we buy, which routes can carry them, and what does each receiver need?** These studies separate the three decisions. Ordinary Gaussian belief propagation (GBP) is a baseline for inference. Rewiring changes connectivity. Sheaf restriction maps choose the coordinates that an edge compares or transmits. Matched Gaussian factors can give the same estimate in both implementations.

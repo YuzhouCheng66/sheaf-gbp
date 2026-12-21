@@ -1,0 +1,134 @@
+\subsection{Where a shortlist loses answers}
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{HotpotQA, 320 questions per panel. EM and token F1 in percent.
+Costs include title choices, drafts and final answers where applicable.
+The bottom five policies are restricted to the initial answer list.}
+\label{tab:field-hot}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{0.5B and 1.5B}&\multicolumn{3}{c}{1.5B and 7B}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & EM & F1 & Tokens & EM & F1 & Tokens\\
+\midrule
+One reader, ten titles&24.38&34.30&280&34.38&45.88&279\\
+One reader, five titles&20.00&29.65&241&28.44&39.50&240\\
+Choose a draft&21.25&30.64&547&28.44&40.52&545\\
+Two excerpts&20.00&28.29&418&38.44&47.69&417\\
+Independent second lookup&22.19&30.28&1,210&45.00&54.45&1,206\\
+Peer-guided lookup&22.19&30.55&1,391&44.06&52.39&1,386\\
+Also show both drafts&19.06&27.12&1,405&37.19&46.78&1,400\\
+Also add a critique&17.50&24.33&1,829&29.69&36.24&1,822\\
+\midrule
+Editor score alone&20.62&29.43&907&33.75&43.55&887\\
+Full verification&19.38&28.43&1,671&32.50&43.16&1,592\\
+Selective verification&19.38&28.43&1,242&32.50&43.16&960\\
+West first&19.38&28.43&1,270&32.50&43.16&968\\
+East first&19.38&28.43&1,242&32.50&43.16&968\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exchange and verification.}
+A critique changed mean EM by $-1.56$ points on the smaller panel
+($[-5.31,1.88]$) and by $-7.50$ on the larger one
+($[-11.25,-3.75]$), costing an additional 424 and 421 tokens
+respectively. Giving readers access to each other's drafts and
+excerpts for the second lookup changed EM by $0.00$ and $-0.94$
+points relative to independent second lookups. In the larger panel
+the frequency of opening all reference titles fell from 64.38\% to
+59.69\%. This tests specific exchange prompts, with no implication
+that all forms of critique are harmful.
+
+The selective verifier matched all 320 full answers in both panels.
+It saved 25.65\% of tokens on the smaller panel (95\% interval
+$[23.51,27.72]$) and 39.66\% on the larger one
+($[38.10,41.12]$). The full policy already skips singleton lists.
+Among 296 and 274 nonsingletons, respectively, the initial score
+was decisive before any new check on 114 and 229 questions.
+A fixed order was competitive. The stopping criterion has a much
+larger effect than choosing which reader to ask first.
+
+\paragraph{A ceiling separate from verification.}
+Even selecting the best exact match with access to the key could
+reach only 30.63\% and 44.06\% from these lists. The larger panel's
+four independent excerpts already reached 45.00\% with a freely
+generated answer. Full verification trailed even the two-excerpt
+answer by 5.94 points on this panel ($[-9.69,-2.50]$).
+An initial editorial error can leave the correct answer unavailable
+or cause the wrong candidate to survive. The certificate preserves
+either mistake. This motivated a new experiment in which the
+certified object is an evidence set.
+
+\section{Choosing evidence before generating an answer}\label{sec:route}
+\input{route/eval}
+
+\paragraph{Changing the decision space.}
+Each reader chooses one title from five. Preserve both excerpts
+and leave four unopened titles per reader. Identify these eight
+remaining documents by directory order. Let $U_0,U_1$ partition
+them into two groups. Give each group its original letter logits
+restricted to those four titles. Put
+$P=\operatorname{diag}(P_4,P_4)$, where $P_4$ is the $4\times 4$
+centering operator, and let $z$ be the resulting two centered vectors
+stacked together. Observing $Px=z$ leaves the relative offset of
+the directories unknown. Treating their two leaders as equally
+relevant would resolve that ambiguity by assumption.
+
+To measure the offset, each reader sees its other four titles and
+the neighbor's highest remaining title, in a fixed shuffled order.
+The two menus share two titles. Both readers can see the first
+two excerpts. Write $R_a$ for selection and centering on these
+five-title menus, $y_a$ for the resulting centered logits, and
+$d_a=\operatorname{clip}(y_a-R_a z,-2,2)$. With $P_5$ defined
+analogously, use
+\[
+ \min_{x\in\mathbf1^\perp}
+     \|Px-z\|^2+
+     \sum_{a=0}^1\|R_a x-(R_a z+P_5d_a)\|^2 .
+\]
+The normal matrix $L=P+\sum_a R_a^\top R_a$ has rank seven.
+Indeed, a null vector is constant on each private group, and a
+mixed menu connects both constants. Consequently
+\[
+      x=z+\sum_a L^\dagger R_a^\top d_a .
+\]
+This choice of clipping uses the canonical zero-mean representatives
+within directories. The fitted offsets are inferred by the mixed
+reports. Without clipping the representative cancels from the
+revision terms. As a sensitivity check we replace $P$ by $I$
+and anchor the initial values to the corresponding first choices.
+This also changes the clipping centers.
+
+\paragraph{An unordered set must be preserved.}
+Choose two more documents. For the current top two $A$, check the
+twelve margins $i\in A,j\notin A$ by
+Proposition~\ref{prop:field-complete} using the box bound for
+the missing innovations. If unresolved, acquire the review with
+greatest influence on the weakest contrast. Fall back to the full
+fit on ambiguity. This test does not need a fixed order between
+the two selected titles. Sort the four excerpts including the two
+first choices by their original shuffled document IDs. This fixes
+the editor's input whenever the selected set is fixed. The larger
+checkpoint then generates an unrestricted short answer. With a
+common decoding tape the two policies must agree even if the
+editor's response bears no simple relation to its inputs.
+
+\paragraph{Controls.}
+Both top-two-per-directory retrieval and ranking relative to the
+two first choices reuse the initial two calls. A single coordinator
+can instead rank all ten titles at once. We compare against opening
+every article and against lexical selection by the count of
+non-stopword title matches to the question, divided by the square
+root of the title's distinct word count with denominator at least
+one. A second lexical policy keeps the two first choices, adds
+term matches to the two initial excerpts and gives question matches
+double weight. Other ablations use separate four-title menus,
+omit the partner's excerpt while keeping the shared title,
+average centered scores by title, or change the clipping cap.
+A reordered control reuses the independent four documents in the
+new editor template to expose sensitivity to formatting and order.
+All methods use fixed inference weights. We compare communication
+policies as well as access regimes. Reading all titles or documents
+at one coordinator may be unavailable under a strict private-view
+constraint.

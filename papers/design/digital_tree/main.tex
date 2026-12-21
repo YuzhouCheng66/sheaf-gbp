@@ -1,0 +1,779 @@
+% Standalone research manuscript. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{inconsolata,microtype,booktabs,array,adjustbox,ragged2e,graphicx,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{xurl}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Slate}{HTML}{466079}
+\definecolor{Pale}{HTML}{EAF2F2}
+\hypersetup{pdftitle={What Should a Tree Remember? Gaussian Message Design for an Unknown Output Width},colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,bookmarksdepth=2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Slate}Quantized tree messages}
+\fancyhead[R]{\sffamily\small\color{Teal}Research manuscript}
+\fancyfoot[C]{\small\sffamily\color{Slate}\thepage}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{15}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.7}{14.9}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .7pt minus .4pt}
+\setlist{leftmargin=1.5em,nosep,topsep=4pt,itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.055}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\newcommand{\opentable}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\sffamily\small}
+\newcommand{\closetable}{\end{minipage}\par\medskip}
+\newcommand{\mathrow}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \if\relax\detokenize{#2}\relax
+    \begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}%
+  \else
+    \makebox[.90\linewidth][c]{\begin{adjustbox}{max width=.90\linewidth}$\displaystyle #1$\end{adjustbox}}%
+    \makebox[.10\linewidth][r]{\small (#2)}%
+  \fi
+  \end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\small\color{Teal} OBSERVATION AND COMMUNICATION \hfill\color{Slate} WORKING PAPER\par}
+{\color{Teal}\rule{\linewidth}{1.05pt}}\par\vspace{5pt}
+{\sffamily\bfseries\fontsize{23}{25}\selectfont\color{Ink}\raggedright What Should a Tree Remember? Gaussian Message Design for an Unknown Output Width\par}
+
+\vspace{7pt}
+{\sffamily\bfseries\color{Teal}Abstract\par}
+{\small Distributed sensors must commit to messages before knowing how many symbols the receiver can use. How much accuracy does that uncertainty cost? For repeated Gaussian views with independent isotropic noise, we characterize all saturated precision spectra attainable through a tree with scalar linear leaf messages. We construct Gaussian belief propagation updates whose ordered output preserves at least 69.48\% of the variance reduction of a width-informed redesign, sharp in the worst case. For nonlinear digital links, we reduce single-packet design to at most \(q-1\) principal coordinates for \(q\) output symbols. A uniform weak-signal approximation then reduces the cost of unknown width to a noise-only sum estimation problem on the same tree. Two equal one-bit sensors retain 97.83\% of the width-informed digital gain in this limit. In an eight-sensor two-bit model, we prove a reversal between repeated and orthogonal measurements as signal strength increases. Across 270 real-linear trees the simultaneous design retains 95.37\% on average. In a 45-code digital menu the choice of benchmark changes which code should be sent.\par}
+\medskip
+{\color{Pale}\hrule height 1.1pt}
+
+\section{1. The decision before inference}
+
+Suppose eight devices measure a common state. Four relays have one outgoing channel each. A collector must commit to an ordered summary before it knows how many entries will arrive. If the measurements are weak, repeating one direction can make the first entry useful. If each observation is highly informative, repetition can waste almost every link. How should the devices choose their measurements, and can a different wiring change the answer?
+
+We use \textbf{reduction in squared prediction error} as a common unit. For centered target \(Y\), a transcript \(M\) and a prediction \(a(M)\), define
+
+\mathrow{g(a)=\mathbb E[2Y^\top a-\|a\|^2],\qquad
+ g(M)=\mathbb E\|\mathbb E[Y\mid M]\|^2.}{}
+
+Completing the square shows \(g(M)=\sup_a g(a)\). If a relay replaces \(M\) by a function \(N\), then
+
+\mathrow{g(M)-g(N)=\mathbb E\|\mathbb E[Y\mid M]-\mathbb E[Y\mid N]\|^2.}{}
+
+With other messages \(H\) at the receiver this identity applies to \((M,H)\) and \((N,H)\). A locally good summary can duplicate the evidence in \(H\). This elementary distinction motivates a comparison of measurement, topology and inference under the \textbf{same downstream loss}.
+
+Let \(\mathcal P\) be the admissible designs, each specifying measurements, routes, local maps and one stream. Write \(g_k(\pi)\) for the gain from its first \(k\) entries. For positive coordinate optima define
+
+\mathrow{\mathcal V(\mathcal P)=\{(g_1(\pi),\ldots,g_m(\pi)):\pi\in\mathcal P\},
+ \qquad \rho(\mathcal P)=\sup_{v\in\mathcal V(\mathcal P)}
+ \min_k\frac{v_k}{\sup_{u\in\mathcal V(\mathcal P)}u_k}.}{}
+
+For full protocol classes a width-\(k\) design can be extended by constant symbols. The coordinate optima therefore allow width-specific redesign. Theorems A and D compute this same quantity in different message classes. Convexifying the region corresponds to a public random choice before the width is known. This formulation separates changes to the inference implementation from interventions that change which gain vectors are attainable.
+
+For a fixed linear target \(AX\) of stacked observations, an edge with descendant index set \(S_e\) must carry at least \(\mathrm{rank}(A_{:,S_e})\) real coordinates for exact linear delivery on all inputs. The map factors through the edge. Conversely, each subtree can transmit its contribution in a basis for that column space. Child spaces lie inside the parent space. This already separates three operations.
+
+\begin{itemize}
+\item \textbf{Choose the statistic.} Multiple tasks sharing one packet require stacking their maps. A task indication before measurement allows different stacks.
+\item \textbf{Choose the routes.} Regrouping inputs changes the blocks cut by the edges. Removing edges to make a tree can leave a bottleneck intact.
+\item \textbf{Combine the evidence.} With Gaussian likelihoods, information vectors add. A sheaf records which coordinates can be transferred. Given identical factors, a conventional vector GBP solver gives identical estimates.
+\end{itemize}
+
+The rank test decides exact delivery of a fixed map. Our question is how to \textbf{choose} a map when a single collection must serve several downstream widths. We solve a real model, then ask how its prediction changes when every link carries only a few symbols. The digital protocol uses conditional means and finite tables. It need not be Gaussian message passing. We distinguish two denominators throughout. A real-linear redesign measures performance relative to a rank budget. A digital redesign isolates the price of unknown width under the same alphabet constraints. The latter is exact in one weak-signal model. At positive signal we measure it within finite libraries. We use sensor prediction, graph rewiring and agent evaluation to test how far the assumptions travel.
+
+\section{2. Real links admit an exact design rule}
+
+Let \(Y\sim N(0,K)\), \(K\succ0\) in dimension \(d\), and let
+
+\mathrow{X_i=\sqrt{\tau_i}Y+\epsilon_i,\qquad
+ \epsilon_i\stackrel{\rm iid}{\sim}N(0,I),\quad \epsilon_i\perp Y,\quad B=\sum_i\tau_i .}{}
+
+All qualities are positive. One upward pass takes place on a rooted tree with one real number per leaf and arbitrary positive integer link capacities \(b_e\) internally. The collector can deliver the first \(k\) coordinates of a single linear stream. The width is exogenous. The benchmark \(C_k\) redesigns \textbf{every} map knowing \(k\), with identical upstream resources. The results extend to matched second moments for affine encoders and decoders. A real coordinate is a rank constraint, with no claim about bits.
+
+\textbf{Theorem A (precision and prefix design).} Give leaf \(i\) the list \((\tau_i)\). At a merge sort the concatenated child lists into \(w\), and take \(r=\min(d,b_e,|w|)\), using \(d\) at the collector. Replace \(w\) by the slopes of the least concave majorant through the prefix constraints
+
+\mathrow{(0,0),\quad (j,\sum_{i\le j}w_i)\quad(1\le j<r),\quad(r,\sum_i w_i).}{}
+
+Write \(w^*\) for the final list, \(r\) for its length, and \(\lambda_j\) for the descending eigenvalues of \(K\). Let \(\mathcal S\) consist of decreasing nonnegative length-\(r\) vectors with total \(B\) whose leading sums dominate those of \(w^*\). Then
+
+\mathrow{G_k(x)=\sum_{j=1}^k\frac{\lambda_j^2x_j}{1+\lambda_j x_j},\quad
+ C_k=\max_{x\in\mathcal S}G_k(x),\quad
+ \max_{x\in\mathcal S}\min_{1\le k\le r}\frac{G_k(x)}{C_k}\ \ge\ \alpha,
+ \qquad \sqrt\alpha\,\operatorname{atanh}\sqrt\alpha=1 .}{}
+
+The max-min is exact and \(\alpha=0.694816538\ldots\) is the best uniform constant over all such instances. For \(k>r\) use \(C_r\). The guarantee is a fraction of \textbf{gain over the constant predictor}, not a multiplicative bound on MSE.
+
+\textbf{Construction and proof outline.} Each linear message has precision \(J=A^\top R^\dagger A\) for its signal map \(A\) and noise covariance \(R\). Projecting whitened child observations implies \(J_e\preceq\sum_c J_c\). Project the child measurement subspaces into the range of \(J_e\). A projector onto an image dominates the compression of the original projector, so the sum still dominates \(J_e\). Dimensions below cannot increase. Recursing yields a dominating family of nested spaces with precisions \(\sum_{i\in S_e}\tau_iP_i\), where \(P_i\) are leaf line projectors after saturation.
+
+In orthonormal bases \(U_e\), transmit \(m_i=\sqrt{\tau_i}U_i^\top X_i\) and
+
+\mathrow{m_e=\sum_c (U_c^\top U_e)^\top m_c.}{}
+
+The restrictions from a parent to a child space are \(U_c^\top U_e\), with identity on the child side of the corresponding edge. Their adjoints perform the upward merge. The root in ambient coordinates has posterior mean \((K^{-1}+\sum_i\tau_iP_i)^{-1}m_{\rm root}\). The sheaf lets us design and store these compatible spaces. Fixed precisions can be cached.
+
+Schur–Horn applied to concatenated child eigen-columns gives the leading-sum constraints. Conversely, split an admissible parent matrix into columns of the prescribed squared lengths, group them back by child, and repeat. The rank cap gives the endpoint of the majorant. Aligning the largest precisions with the largest prior variances minimizes posterior trace simultaneously for each prefix. The sharp constant follows by supporting the achievable gain region with nonnegative width weights and bounding the loss against individually optimized widths. Supplement A gives the full argument and a matching sequence.
+
+\textbf{Why wiring matters.} Four equally reliable sensors with two scalar relays give \(w^*=(3,1)\) or \((2,2)\) according to their assignment. For \(K=I_2\) both give \(C_1=4/5\). The second wiring improves \(C_2\) from \(1.25\) to \(4/3\). The graph changes which experiments exist before any inference takes place.
+
+\section{3. A finite alphabet changes the experiment}
+
+Allow arbitrary measurable leaf and relay functions on the same Gaussian inputs, subject to fixed edge alphabets and no feedback. The final packet has at most \(q\ge2\) values. Let \(D_q\) be the supremum gain for one such packet. A progressive stream delivers \(k=1,\ldots,m\) symbols from this alphabet. Write \(R_q\) for the best worst-prefix ratio to the width-informed \textbf{real-linear} \(C_k\). This normalization makes the two experiments comparable in units of gain. A nonlinear packet might beat the rank-limited reference. The ratio need not be at most one.
+
+\subsection{3.1 One packet needs only a few coordinates}
+
+\textbf{Theorem B (input reduction).} For any positive definite \(K\), the value \(D_q\) is unchanged if every sensor sees only the first \(r_q=\min(d,q-1)\) principal coordinates. All internal alphabet constraints are preserved. Moreover,
+
+\mathrow{D_q/C_m\le R_q\le D_q/C_1 .}{}
+
+The first bound follows by using the first estimate at every width. The first prefix gives the second. The coordinate reduction concerns a single packet. A length-\(k\) prefix has up to \(q^k\) values.
+
+\textbf{Proof.} Write \(Y=K^{1/2}Z\), \(Z\) standard normal. For any fixed protocol let \(U\) be an orthonormal basis for the span of the centroids \(\mathbb E[Z\mid M=j]\) of positive-probability outputs. Centering gives \(s=\dim U\le r_q\). Zero gain needs no construction. In the expected payoff \(g(a)\) we may first replace \(Y\) by \(K^{1/2}UU^\top Z\), because the omitted term has zero conditional mean given \(M\).
+
+Now freeze the independent unused latent coordinates, all sensor noise orthogonal to \(\mathrm{range}(K^{1/2}U)\), and any protocol coins at a common realization with at least the average \textbf{reduced} payoff. Each leaf has its own encoder and adds its prescribed constant shifts locally. A common realization allows different constants at different leaves. The remaining experiment is \(s\)-dimensional with unit noise and prior eigenvalues \(\mu_j\) of \(U^\top K U\). The target and predictions may be rotated into its basis, dropping prediction components outside the range.
+
+By interlacing \(\mu_j\le\lambda_j\). Starting from the first \(s\) true modes, attenuate each observation by \(\sqrt{\mu_j/\lambda_j}\) and restore unit noise with an independent Gaussian of variance \(1-\mu_j/\lambda_j\). This simulates the reduced joint law of standardized latent coordinates and outputs. Refitting the decoder for the stronger target changes the centroid gain from \(\sum_j\mu_j\mathbb E[\mathbb E(Z_j\mid M)^2]\) to the same sum weighted by \(\lambda_j\). Freeze the new coins by averaging with this decoder fixed. Ignored target modes have zero predicted component. This preserves the protocol tree and proves the assertion by taking suprema. \(\square\)
+
+The cap applies to inputs even when several restricted nodes intervene between sensor and decoder. A dimension bound on final centroids alone would leave open whether producing the partition requires all original coordinates.
+
+\subsection{3.2 Which signal survives very weak observations?}
+
+Set \(K=tI\), \(r=r_q\) for this subsection, and \(W=B^{-1/2}\sum_i\sqrt{\tau_i}\epsilon_i\). Consider the \textbf{same tree operating on noise alone}. Define
+
+\mathrow{J_*=\sup_{\pi}\mathbb E_0\|\mathbb E_0[W\mid M_\pi]\|^2 .}{}
+
+This number depends on the tree, all link alphabets, qualities and \(r\). It measures how well the network can encode a weighted sum of independent noises.
+
+\textbf{Theorem C (uniform limit and finite-signal converse).} For all \(t>0\),
+
+\mathrow{\frac{D_q}{Bt^2}\le\frac{J_*}{1+BtJ_*/r},
+ \qquad R_q=J_*+O_q(Bt)\quad (Bt\to0).}{}
+
+The error bound holds over the whole encoder class, even for changing partitions with vanishing cell probabilities.
+
+\textbf{Proof.} Theorem B reduces the first packet to \(r\) dimensions. The same reduction applies at zero signal by projecting the target \(W\) onto its conditional centroid span in expectation and then freezing all independent perpendicular sensor noises. Define \(z=\mathbb E[W\mid M]\), \(H=\mathbb E[zz^\top]\), \(A=\mathbb E[W\mid M,Y]\). Regression on the sufficient observation \(S=\sqrt B Y+W\) gives
+
+\(\mathbb E[Y\mid M]=t\sqrt B z\) and \(H\preceq I/(1+Bt)\). Thus \(g(M)=Bt^2\mathrm{tr}(H)\).
+
+Condition on \(Y\). Translating the leaf inputs by these fixed shifts defines a permitted noise-only protocol. Consequently \(\mathrm{tr}\,\mathbb E[AA^\top]\le J_*\). We have \(\mathbb E[AY^\top]=0\), \(\mathbb E[Az^\top]=H\) and \(\mathbb E[zY^\top]=t\sqrt B H\). Project \(A\) linearly onto \(z-\sqrt B HY\), whose covariance is \(H(I-BtH)\). Using the pseudoinverse on its support gives
+
+\mathrow{\mathbb E[AA^\top]\succeq H(I-BtH)^{-1}.}{}
+
+Convexity of \(h/(1-Bth)\) on the eigenvalue range proves the first claim.
+
+For the lower side put \(v=1+Bt\), \(J_v(\pi)=\mathbb E\|\mathbb E[S\mid M]\|^2\) with \(S\sim N(0,vI_r)\). The kernel \(M\mid S\) of a fixed protocol does not depend on \(v\), since all orthogonal sensor contrasts are independent standard noises. Thus \(D_q/(Bt^2)=\sup_\pi J_v(\pi)/v^2\). With \(a=\mathbb E[S\mid M]\), differentiating the finite sum of squared cell moments divided by cell masses gives
+
+\mathrow{J'_v=\mathbb E\left[(2S^\top a-\|a\|^2)
+                  \frac{\|S\|^2-rv}{2v^2}\right],\qquad
+ |J'_v|\le 3r\sqrt{(r+2)/2}.}{}
+
+Null cells stay null under equivalent Gaussian laws. Locally, Gaussian moments dominate the derivative integrands. Jensen's fourth-moment inequality and Cauchy–Schwarz give the displayed bound independently of cell masses. Take the supremum after integrating from 1 to \(v\). Since \(C_1=Bt^2/v\) and \(C_m\le Bt^2\), Theorem B gives the uniform limit. \(\square\)
+
+This suggests a concrete design. At the null, independent children have product probabilities. Their conditional contributions to \(W\) add. A relay coarsens this sum into its allowed symbols and keeps conditional centroids. The local loss is the within-cell variance of the summed scores. A downstream code may prefer different cells. We use the local rule as a heuristic and compute the downstream loss explicitly.
+
+\subsection{3.3 Paying for an unknown width in bits}
+
+The real benchmark measures how much gain is left after quantization. To isolate \textbf{width uncertainty itself}, redesign the digital network at each width, keeping its alphabets unchanged. Denote its optimal gain by \(D^{(k)}\), and define
+
+\mathrow{\eta(t)=\sup_\pi\min_{k\le m}g(M_{\pi,1:k})/D^{(k)} .}{}
+
+Public coins, if allowed, are visible to the decoder and independent of the width and measurements. Evaluate gains averaged over the coins at each width. Define \(J_k(\pi)\) by the noise-only score of Theorem C at prefix \(k\) and \(J_k^*=\sup_\pi J_k(\pi)\).
+
+\textbf{Theorem D (matched digital price).} For a fixed tree, positive qualities, fixed dimension and alphabets of size at least two,
+
+\mathrow{\eta(t)=\sup_\pi\min_{k\le m}J_k(\pi)/J_k^*+O_d(Bt).}{}
+
+For two equal sensors of quality one, each sending a single bit to a collector that streams one or two bits, the limiting fraction in \textbf{every dimension} is
+
+\mathrow{\boxed{\displaystyle
+ \eta(0^+)=\frac{f(p_0)}{f(1/2)}=0.97829339\ldots,\qquad
+ p_0=\frac{A_*}{2 f(1/2)-A_*}=0.59698696\ldots,}}{}
+
+where \(z=\Phi^{-1}(p)\), \(\Phi,\phi\) are the standard normal cdf and density,
+
+\(f(p)=\phi(z)^2/[p(1-p)]\), \(A(p)=2\phi(z)^2/(1-p^2)\) and \(A_*=\max_p A(p)\). The value holds both with and without public randomization. A limiting optimal code thresholds the same projection at both leaves with bit-one probability \(p_0\) under pure noise. It transmits the AND first, then distinguishes zero from one positive vote when the AND is zero.
+
+\textbf{Proof.} Apply the derivative bound of Theorem C in the original dimension \(d\) to each fixed prefix. Uniformly, \(g(M_{\pi,1:k})/(Bt^2)=J_k(\pi)+O_d(Bt)\). This remains true after averaging over public seeds. A single sign can be forwarded along a path, so every \(J_k^*\) is positive. The uniform estimate passes through the two suprema and finite minimum. The asymptotic constant may depend on \(d\) and \(1/\min_k J_k^*\). This argument does not freeze unused coordinates across several competing losses.
+
+At zero signal let the two leaf events have probabilities \(p,q\). The score is the conditional expectation of \((\epsilon_1+\epsilon_2)/\sqrt2\). Revealing both bits gives at most \([f(p)+f(q)]/2\) by Gaussian half-space rearrangement and independence. Thus \(J_2^*=f(1/2)=2/\pi\). Indeed \(1/f(\Phi(z))\) equals the integral of \(\exp(z(u-v)-(u^2+v^2)/2)\) over \(u,v>0\). It is even and strictly log-convex in \(z\).
+
+The four conditional centroids form a parallelogram. Reassigning to the nearer of two prediction vectors can only improve the first bit. Such an affine split with a consistent tie rule selects a row, a column, or one corner up to complementation. The two diagonals have the same midpoint, precluding a strict separation of one diagonal from the other. Constant outputs have zero gain. A row or column gives at most \(1/\pi\). After relabeling the leaf events a corner is their intersection. Write \(h(p)=\phi(z)/p\). The first gain is bounded by
+
+\mathrow{\frac{pq[h(p)+h(q)]^2}{2(1-pq)}\le A(\sqrt{pq}).}{}
+
+The first inequality is the triangle bound on the two conditional centroids. The second uses concavity of \(h\) in \(\log p\), since its second derivative is \(-\mathrm{Var}(N\mid N\le z)/h(p)\) for standard normal \(N\). Equality at \(p=q\) is achieved by identical, aligned half-spaces. The mixed tuples 01 and 10 have equal conditional means, so a second bit recovers the full score. This proves \(J_1^*=A_*\). Moreover \(A=2fp/(1+p)\) is strictly log-concave in \(z\) since \(\log p\) is concave there and \(s\mapsto s-\log(1+e^s)\) is increasing and concave.
+
+For \(p,q\in[.25,.75]\) both bounds are attained or improved by replacing the pair by \(s=\max(1/2,\sqrt{pq})\) twice. For the first bound \(A\) increases up to \(1/2\). For the second use Jensen, \(s\le(p+q)/2\) when \(s>1/2\), and monotonicity of \(f\) above \(1/2\). To check concavity write \(L(z)=z+\phi(z)/\Phi(z)\). Then
+
+\mathrow{p(1-p)f''(p)/2=(1-p)L(z)^2+pL(-z)^2-1 .}{}
+
+The derivative of \(L\) is the positive truncated variance. For \(1/2\le p\le.75\) the weighted sum is at most \((1.10^2+.80^2)/2<1\). Use symmetry for the other half.
+
+On \([.5,.75]\) both \(a=A/A_*\) and \(b=f/f(.5)\) are concave, since \(f\) is decreasing and \(u=2p/(1+p)\) increasing and concave. Indeed \((uf)^{\prime\prime}=u^{\prime\prime}f+2u^\prime f^\prime+uf^{\prime\prime}<0\). They cross at \(p_0\). For \(w=-p_0(1+p_0)f'(p_0)/f(p_0)=.44092\ldots\), \(wa+(1-w)b\) is stationary there, hence bounded above by \(b(p_0)\). The row and column cases are dominated at \(p=.5\). For either probability outside the interval the same weighted fraction is bounded by \(w+(1-w)[1+f(.25)/f(.5)]/2<.967<b(p_0)\). Degenerate probabilities follow by continuity. The supporting line bounds public mixtures as well. Revealing private coins to the decoder can only improve each gain, so private randomization cannot evade this bound. The displayed code attains both ratios simultaneously. \(\square\)
+
+For clarity, loose numerical inequalities suffice here. Log-concavity and the value and log tangent of \(A(\Phi(z))\) at \(z=.44\), with derivative signs at .4 and .5, give \(.475<A_*<.477\), so \(.59<p_0<.60\), \(0<w<.56\), \(b(.60)>.976\) and \(f(.25)/f(.5)<.847\). In particular \(w=p_0(1+p_0)[2z_0/\phi(z_0)-(2p_0-1)/(p_0(1-p_0))]<.96(1.32-.74)<.56\), with \(z_0=\Phi^{-1}(p_0)\). These bounds follow, for example, by integrating the alternating series for \(e^{-x^2/2}\) through degree 16 on \([0,.68]\) with the next term bounding the error. More digits are reported only to reproduce the computation.
+
+This example isolates a cost of uncertainty that survives even when two real scalar projections in the weak-signal limit could concentrate on the same direction with vanishing relative loss. What changes in a digital link is the optimal threshold, even when the axis stays fixed.
+
+\subsection{3.4 A provable reversal with two-bit links}
+
+Consider eight unit-quality sensors, \(d\ge4\), four relays of two sensors each and a four-valued symbol on each link. For \(k=1,\ldots,4\), Theorem A gives \(C_k=8t^2/(1+8t/k)\). Compare two measurement classes. \textbf{Concentrated} sensors all see one common scalar projection. \textbf{Spread} sensors see one of four orthogonal axes, one axis per relay pair. Within either class all nonlinear encoders and decoders are allowed.
+
+\textbf{Theorem E.} At \(0<t\le .025\) a concentrated protocol has worst-prefix ratio at least .4746, whereas every spread protocol has ratio below .4629. At \(t\ge2\) a spread protocol reaches at least .4509, whereas every concentrated protocol is below .2942.
+
+\textbf{Proof.} First, a standard Gaussian vector quantized to four values has centroid gain below 1.62. A cell of mass \(p\) has centroid norm bounded by \(\phi(\Phi^{-1}p)/p\), by taking a half-space in its mean direction. This rearrangement works also for randomized cells. Let \(g(p)=\phi(z)^2/p\), \(z=\Phi^{-1}p\), where \(\Phi,\phi\) are the standard normal cdf and density. Then
+
+\mathrow{g''(p)=2\big[(z+\phi(z)/p)^2-1\big]/p .}{}
+
+The positive function \(z+\phi(z)/\Phi(z)\) has derivative equal to the variance of a standard normal truncated above at \(z\). At zero it is less than one. Hence \(g\) is concave up to \(1/2\). Its tangent at \(1/4\) has positive slope and also dominates for \(p>1/2\) where \(g\) decreases. Summing yields \(16\phi(\Phi^{-1}(.25))^2<1.62\).
+
+Give the spread collector every unquantized scalar. The posterior mean is Gaussian with variance \(2t^2/(1+2t)\) on four axes. The first-symbol bound divided by \(C_1\) is therefore at most \(1.62(1+8t)/[4(1+2t)]\). This also gives a test for any fixed unit directions: replace \(2t^2/(1+2t)\) by \(x_1t^2/(1+x_1t)\), where \(x_1\) is the largest eigenvalue of the sum of their projectors.
+
+For a concentrated construction each sensor sends a sign, each relay its positive count. The collector sends the majority sign \(Q\), using zero on ties. Retain the same calibrated scalar prediction at every width. Given the scalar latent value \(x\), write \(p=\Phi(x)\). Randomly deleting one voter preserves the expected majority sign. Thus \(f(x)=\mathbb E[Q\mid x]\) equals the seven-voter expectation and \(f'(x)=280\phi(x)[p(1-p)]^3\). Integration by parts gives \(\mathbb E[xQ]=t\mathbb E f'(x)\). Using \(p(1-p)\ge1/4-x^2/(2\pi)\), the tangent bound on the exponential and the probability of a tie gives
+
+\mathrow{\mathbb E f'\ge4.375\phi(0)[1-(1/2+6/\pi)t],\qquad
+ \mathbb E Q^2\le1-\frac{70}{256}(1-8t/\pi).}{}
+
+For example, apply \((1-u)^j\ge1-ju\) to the positive part, using the trivial zero lower bound when the right side is negative. The gain of the optimal linear scaling is \((t\mathbb E f')^2/\mathbb E Q^2\). Dividing by \(C_4\), the resulting lower bound decreases through \(t=.025\), where it exceeds .4746. Its log derivative is at most \(-2(1/2+6/\pi)+2<0\), since the tie correction in the denominator is increasing.
+
+At high signal send one worker's sign per axis and expose the first \(k\) axes. The worst ratio is \((2/\pi)(1+8t)/[8(1+t)]\). Concentration even with all real measurements has ratio at most \(C_1/C_4=(1+2t)/(1+8t)\). These give the second separation. \(\square\)
+
+The theorem compares two prescribed measurement geometries. It gives neither a unique transition point nor global optimality against mixed directions or unrestricted vector encoders.
+
+\section{4. Tests of the design rules}
+
+Our primary tests use gain ratios on controlled data. On recordings we report standardized prediction MSE, local computation and logical payload separately. Each experiment asks which decision is responsible for the result.
+
+\subsection{4.1 Is the real guarantee attainable by local messages?}
+
+Over 270 heterogeneous trees with 8–32 leaves, dimensions 4, 8 and 12, and varied internal caps, we solved the concave programs and synthesized actual local maps. The maximum supporting-bound gap in the simultaneous ratio was \(2.35\times10^{-7}\). On 2,048 fresh samples per case we compared lifted messages with direct summation. The average worst-width fraction was \textbf{.9537}, compared with .8731 for fitting the largest width alone and .8326 for the least concentrated feasible spectrum. Average full-width gains were 2.217, 2.300 and 2.273. Robustness costs some full-width accuracy. Design and lifting averaged 7.89 and 1.78 ms per tree, paid before the messages were sent.
+
+We next constructed repeated observations by resampling from activity, traffic and model-evaluation panels. The first two columns below use the width-specific fitted reference. The third uses upper bounds on the best affine fit allowed to use test moments, so it gives a retrospective lower bound on retention on the sampled rows. All are worst-width quantities. The test-aware comparator serves only as an audit.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{Full-width fit} & \textbf{Single stream} & \textbf{Test-aware lower bound} \\
+\midrule
+HAR & .9358 & .9759 & .8119 \\
+PeMS04 & .9957 & .9966 & .9659 \\
+PeMS08 & .9947 & .9970 & .8480 \\
+PromptEval & .9864 & .9920 & .9182 \\
+\(\tau^2\) & .9585 & .9803 & .7848 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The gains over fitting full width are small in traffic. Removing one block can reverse the difference on \(\tau^2\). These are archived outcomes and simulated repeated views. They establish neither online agent cost savings nor independence of live judges. At one byte, vector coding or packing binary observations often wins against directly quantizing real projections. Appendix B describes the samples and references.
+
+\subsection{4.2 Does the digital recommendation change with signal strength?}
+
+Use the eight-sensor setup of Theorem E. Group the four relays by which axis they measure. The column \(3+1\) assigns three relays to one direction and one to an orthogonal direction. Every worker sends a four-level thresholded observation. Each relay partitions 16 local posterior means into four cells. The collector successively partitions the 256 joint posterior means to construct ordered symbols. We choose one of nine symmetric threshold scales per column using the known Gaussian law. Scalar partitions use optimal contiguous segmentation at each split. Higher-dimensional partitions use weighted Lloyd iterations. No global optimality of the complete tree is assumed.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Prior variance \(t\)} & \textbf{4} & \textbf{3+1} & \textbf{2+2} & \textbf{2+1+1} & \textbf{1+1+1+1} \\
+\midrule
+Null score & .7242 & .5749 & .5479 & .4246 & .3167 \\
+.025 & .7197 & .6197 & .6051 & .4750 & .3634 \\
+.075 & .6139 & .6870 & .6858 & .5624 & .4444 \\
+.10 & .5767 & .6812 & .7140 & .5963 & .4805 \\
+.25 & .4508 & .6033 & .6447 & .7331 & .6469 \\
+.50 & .3694 & .5477 & .5865 & .7089 & .8152 \\
+2 & .2772 & .4805 & .5025 & .6764 & .8391 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Entries are achieved minimum gain ratios, with the limiting score in the first row. Intermediate allocations matter. We fitted at 121 Gauss–Hermite nodes and re-evaluated the frozen tables at 301. Across 75 configurations (15 variances including the null by five groupings, with a subset displayed) the largest normalized discrepancy was \(5.57\times10^{-5}\). For four positive variances we checked 196,608 additional draws per cell. All 80 prefix estimates agreed within 2.37 Monte Carlo standard errors. These checks measure computational error, not uncertainty in a fitted prior.
+
+\textbf{A stronger control reverses an earlier comparison.} We reused 48 Gaussian train/test draws covering three dimensions, four variances and four seeds. At \(t=.025\), for \(d=6,16,24\), a tuned quantized spectral scheme achieved .6313, .6362 and .6304. It exceeded a tuned common-axis comparator. A single alternative, using all eight sensors, a learned one-axis vector code and a posterior partition tree, achieves \textbf{.6885, .6836 and .6617} on the same draws. The analogous three-axis values are .5428, .5521 and .5595. We take the minimum after averaging gain ratios across seeds at each width. Each draw uses 12,288 examples for fitting and 49,152 for evaluation. We compute the cross term against the exact conditional mean given the observations to reduce variance. The follow-up is exploratory. The point estimates favor the one-axis code at \(t=.01,.025,.05\). At \(d=24,t=.05\) the .0003 difference is unresolved, with a paired deletion range of [$-$.0150, .0235]. At \(t=.25\) it loses by .1674–.1773. Appendix B reports every setting with a leave-one-paired-draw sensitivity analysis. The earlier comparison cannot support superiority over learned finite codes.
+
+\subsection{4.3 The price of uncertainty with matched digital budgets}
+
+For two one-bit sensors the exact limiting informed gains, scaled by \(2t^2\), are .475963 and .636620. The nested threshold achieves .465632 and .622801. Both ratios are .978293. As a check we enumerated 95 marginal probabilities at each leaf and the seven distinct binary splits up to complementation. For every split we chose the best binary refinement within each cell. The grid includes the analytic probabilities. At zero signal the 63,175 cases produce the analytic value even when a linear program optimizes public mixing. This checks implementation consistency. The proof supplies the global comparison.
+
+At positive \(t\) we use 301-node quadrature in one dimension. For the eight-sensor setting we compare 45 actual progressive codes from §4.2 (five groupings by nine thresholds) at each \(t\), with separate choices allowed at each width for the denominator. A public policy draws a code before seeing data or width, with the index shared. Its optimum in this menu is a linear program: maximize the smallest coordinate of a convex combination of normalized gain vectors.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{\(t\)} & \textbf{Two sensors, limiting rule} & \textbf{Two, best fixed} & \textbf{Eight, real-reference choice} & \textbf{Eight, digital choice} & \textbf{Eight, digital mixture} \\
+\midrule
+.001 & .9783 & .9783 & .9968 & .9968 & .9969 \\
+.025 & .9786 & .9786 & .9089 & .9089 & .9326 \\
+.05 & .9789 & .9789 & .8298 & .8627 & .9053 \\
+.25 & .9803 & .9817 & .8479 & .8582 & .8833 \\
+.50 & .9810 & .9841 & .8123 & .8615 & .8888 \\
+2 & .9815 & .9915 & .9308 & .9502 & .9583 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Every column is scored against the corresponding \textbf{digital menu} redesigned by width. The real-reference column selects the stream by \(G/C_k\) before this evaluation. At \(t=.50\), simply changing the criterion recovers 4.93 percentage points. In contrast to the real convex spectrum in Theorem A, mixing can help in the finite menu. For positive signal these ratios describe the stated libraries. They bound neither side of the unrestricted optimum in general, because both the numerator and denominator are restricted.
+
+\textbf{Stronger informed redesign.} A known width need not accept a progressive partition. For each of the 45 upstream maps, we now give the collector a fresh \(4^k\)-cell code at each \(k\). At \(k=4\) transmit all four relay symbols directly. For \(k=1,2,3\) we use ordered scalar segmentation or multivariate Lloyd refinement from the prefix and ten new weighted initializations, retaining the best achieved gain. Each informed denominator is the largest gain across the 45 refitted collectors at that width. We rescore the real-reference choice, reoptimize over the original 45 progressive streams and optimize a public mixture.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{\(t\)} & \textbf{Real-reference choice} & \textbf{Best fixed stream} & \textbf{Public mixture} & \textbf{Lower estimate vs unrestricted digital, \(d=4\)} \\
+\midrule
+.001 & .9952 & .9952 & .9953 & .4476 \\
+.025 & .8972 & .8972 & .9237 & .4564 \\
+.05 & .8199 & .8627 & .8993 & .4297 \\
+.25 & .8479 & .8582 & .8781 & .4411 \\
+.50 & .8107 & .8526 & .8840 & .4837 \\
+2 & .9308 & .9502 & .9559 & .6694 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+At \(t=.5\), the original informed menu attains .9980, .9810, .9915 and .9896 of the stronger gains. The improvement from choosing by the digital reference remains 4.19 percentage points. The first three columns are comparisons to achieved designs. Multivariate local optimization leaves a possible gap.
+
+The last column uses a different, fully unrestricted denominator bound. At the null each leaf reports one of four symbols. Revealing all leaf symbols separately gives a score trace of at most \(1.62\), since their conditional scores are independent after fixing coins, weighted by \(1/\sqrt8\), and each obeys the four-cell bound in Theorem E. Every subsequent operation can only reduce this trace. Theorem C applied to the \(4^k\) possible outputs yields
+
+\mathrow{D^{(k)}\le\frac{1.62\cdot8t^2}{1+1.62\cdot8t/\min(4,4^k-1)} .}{}
+
+A second bound uses Gaussian rate–distortion. Condition on all independent protocol coins and average the resulting bound. Give all unquantized observations to the collector. It suffices to quantize their posterior mean, which is isotropic Gaussian with per-coordinate variance \(V=8t^2/(1+8t)\). For one symbol apply the four-cell bound. At later widths use \(I(\hat Y;M)\le 2k\log 2\), where \(\hat Y\) denotes the full posterior mean. For reconstruction error \(D\) on this mean, the Gaussian maximum entropy bound gives \(I(\hat Y;M)\ge2\log(4V/D)\) by conditioning and bounding entropy by the trace. Hence the gain cannot exceed \(4V(1-2^{-k})\). In combination we obtain
+
+\mathrow{D^{(k)}\le 8t^2\min\left\{
+ \frac{1.62}{1+8t\cdot 1.62/\min(4,4^k-1)},\ \frac{L_k}{1+8t}\right\},
+ \qquad L_1=1.62,\qquad L_k=4(1-2^{-k})\ \ (k>1).}{}
+
+We maximize the worst ratio to these combined upper bounds over our 45 streams. The last column therefore gives a lower estimate on the unrestricted digital value subject to numerical integration error in the numerator. It reaches .7544 at \(t=8\). The gap to the fitted comparisons can reflect better protocols, looseness in the upper bounds, or both. The first relaxation discards the relay constraints and bounds each cell separately. The centralized relaxation also ignores the leaf alphabets.
+
+\subsection{4.4 How far does the recommendation travel?}
+
+For heterogeneous sensors even assigning every device a channel can be counterproductive. In a missing-location prediction task on REALDISP, training-only selection of one sensor per pair gave .8744 standardized MSE at 18–24 payload bits, against .8855 at 26–32 bits for additive recoding of all devices. Median full-width CPU arithmetic fell from 12.62 to 6.90 $\mu$s. The person-level interval for the error difference includes zero. Selecting the locally stronger sensor beats joint subset selection on two other archives and under placement shift. The reduction in payload is exact under the specified schedule. An advantage for the selection criterion does not transfer reliably.
+
+This distinction also matters for graphs. A bridge cannot transmit 16 independent linear responses in one scalar. A supervised shortcut can fix the cut, yet rewiring for this task can harm a shared-sum task. With other latent states or a known local control objective, restrictions can select a different statistic before sensing. Appendices C and D separate these tests from the repeated-view theorems.
+
+\section{5. Connections and limits}
+
+\textbf{Related work.} \href{https://arxiv.org/abs/1202.6299}{Goela and Gastpar} study reduced-rank distributed maps. \href{https://people.eecs.berkeley.edu/~ananth/2002\%2B/Pramod/SchurFinal.pdf}{Viswanath and Anantharam} supply a close fixed-width signature design precedent. \href{https://arxiv.org/abs/2305.15523}{Li et al.} learn distributed representations at variable bandwidth. The real contribution here concerns recursive feasibility, constructive lifting and a sharp uniform fraction for a precommitted stream. \href{https://arxiv.org/abs/0802.3761}{Luschgy, Pagès and Wilbertz} treat principal subspaces in centralized Gaussian quantization. Theorem B preserves every intermediate alphabet. The conditional score identity used by \href{https://web.stanford.edu/~aozgur/FisherAllerton.pdf}{Barnes, Han and Özgür} and weighted Gaussian sum coding on trees studied by \href{https://arxiv.org/abs/1601.06224}{Yang, Grover and Kar} identify close precedents to the null experiment. Here the uniform estimate permits optimizing before taking the limit. We make no priority claim for posterior quantization, additive inference or sensor selection.
+
+\href{https://isl.stanford.edu/~cover/papers/transIT/0269equi.pdf}{Equitz and Cover} distinguish successive refinement in rate-distortion theory from nested scalar quantization, where individual optima need not nest. \href{https://authors.library.caltech.edu/records/vn1nc-rtv93}{Muresan and Effros} address multiresolution scalar quantization via histogram segmentation. Our digital criterion uses a single observation per sensor, a constrained tree before the embedded code, and a worst-width fraction of estimation gain. Theorem D prices this incompatibility explicitly even when the relay statistic has just three distinct conditional means. Neither the existence of a nested code nor the possibility of a refinement loss is new.
+
+There is a useful connection between the two proofs. Both compare an ordered set of attainable gain vectors to its coordinatewise maxima. For real messages the dominating frontier is parametrized by a convex set of spectra with concave gains. In the digital problem the weak-signal frontier consists of conditional score energies of nested partitions. Two one-bit sensors admit a supporting line touching a single realizable threshold design. The larger finite menus already show why convexification can matter. A uniform frontier for arbitrary digital trees at finite signal remains open.
+
+\section{6. Conclusion}
+
+A design has to preserve evidence before a solver can combine it. One real stream has a sharp worst-case guarantee. With binary links, even when a common measurement axis suffices, the threshold that protects both widths differs from either width's optimum. This identifies a specific cost of delayed bandwidth information and a way to pay less of it. An ordinary vector GBP implementation can realize the real solution. Restriction maps parameterize compatible local measurements, and rewiring changes which combinations can reach the receiver. Each should be credited only for changes demonstrated under a matched budget.
+
+\clearpage
+
+\section{Supplementary material}
+
+\section{Appendix A. Complete real-linear argument}
+
+We give the detailed proof of Theorem A, retaining the lemma numbering of the real-link study for comparison with the archived calculations. Theorem A combines Lemma 1 and Theorems 2 and 4. Extra results on vector sensors, precision and covariance shifts delimit that statement. Longer auxiliary derivations and their literature review are in the accompanying real-link study, Appendices A and E.
+
+\subsection{A.1 Which experiments can pass through a tree?}
+
+Let \(Y\) be centered with covariance \(K\succ0\) in \(\mathbb R^d\). Leaf \(i\) observes
+
+\mathrow{X_i=\sqrt{\tau_i}Y+\epsilon_i,\qquad \tau_i>0.}{}
+
+The noises have zero mean, identity covariance and zero cross-covariance with one another and with \(Y\). For Gaussian data the decoder is unrestricted. Otherwise all encoders and decoders are affine, with means removed. Each internal node maps child messages linearly to its parent. Edge \(e\) carries at most \(b_e\ge1\) real entries. The collector forms a stream, and the decoder receives the first \(k\) coordinates. The width and design coins are independent of the observations. Costs exclude the initial distribution of fixed model parameters. Gain is the reduction in expected squared error from predicting zero.
+
+\textbf{Lemma 1 (dominating Gaussian messages).} For every collection protocol there are leaf projectors \(P_i\) such that
+
+\mathrow{W_e=\sum_{i\in S_e}\tau_iP_i,\qquad \operatorname{rank} W_e\le b_e}{}
+
+for the leaves \(S_e\) below every edge. The root sum \(W\) dominates the precision of the original collection in positive semidefinite order. Conversely every such family admits exact upward information addition. One may saturate scalar leaves at rank one.
+
+\emph{Proof.} A packet \(AY+\xi\) with residual covariance \(R\) has information \(J=A^\top R^\dagger A\). Redundant rows can be discarded because every signal coefficient factors through the map acting on full-rank private observation noise. Separate subtrees have uncorrelated residuals. Whitening and projecting onto the transmitted row space gives \(J_e\preceq\sum_c J_c\). At a leaf the information is its quality times a row-space projector.
+
+Suppose child families have been constructed. Project \textbf{all} their leaf spaces into the range of \(J_e\) with orthoprojector \(U\). The projector onto the image of \(P_i\) dominates \(UP_iU\), since this compression is a contraction on that image. Lower span dimensions cannot increase. Summing gives at least \(UJ_eU=J_e\). At the collector join the child families. To refill a zero direction, enlarge each edge span top down inside the enlarged parent, retaining its old span and extending up to the smaller of its cap and the parent dimension. Each leaf can now hold a line. This increases information and respects all caps.
+
+Let \(U_e\) have orthonormal columns spanning the final space on edge \(e\), with identity basis at the collector. A leaf transmits \(m_i=\sqrt{\tau_i}U_i^\top X_i\). At a parent,
+
+\mathrow{m_e=\sum_c U_e^\top U_c m_c.}{}
+
+The lifted message has signal \(W_eY\) and noise covariance \(W_e\). The posterior or best linear estimate at full width is \((K^{-1}+W)^{-1}m_{\rm root}\). This proves attainability. \(\square\)
+
+This is GBP for a common latent variable with conditionally independent Gaussian likelihoods. Precisions are precomputed. A cellular sheaf representation places the parent coordinates on its vertex and the child coordinates on the incident edge, with restrictions \(U_c^\top U_e\) and identity at the child. The displayed update uses the adjoints. This identifies what a learned or designed restriction changes. A conventional vector GBP implementation with the same factors and maps computes the same answer. Flattening the objective into a centralized matrix computation gives another equivalent implementation whenever the data are available.
+
+\subsubsection{A.1.1 A recursive spectral invariant}
+
+Assume now \(b_i=1\) at the leaves. For equal totals write \(s\succeq_{\rm maj} w\) when every leading partial sum of the decreasing vector \(s\) dominates the corresponding one of \(w\), padding with zeros. Assign leaf \(i\) the one-entry list \((\tau_i)\). At an internal node sort the concatenated child lists to obtain \(w\). Set \(r=\min(d,b_e,|w|)\), taking the collector cap as \(d\). Compute the least concave majorant through the prefix constraints
+
+\mathrow{(0,0),\quad (j,\textstyle\sum_{i\le j}w_i)\ \ (1\le j<r),\quad (r,\textstyle\sum_i w_i).}{}
+
+Its \(r\) slopes are the new list \(w_e^*\). Equivalently, put all the tail mass in entry \(r\) and pool adjacent increasing runs by their weighted mean until slopes decrease.
+
+\textbf{Theorem 2 (closure and lifting).} The saturated information sums on this subtree are exactly the positive semidefinite matrices whose decreasing spectra majorize \(w_e^*\) and have the same total. In particular their rank cannot exceed \(r\). Every such matrix can be realized constructively through the entire subtree.
+
+\emph{Proof.} For a sum of positive matrices, concatenate their eigenvectors scaled by the square roots of their eigenvalues into a matrix \(V\). The eigenvalues of \(VV^\top\), padded as needed, majorize the diagonal of \(V^\top V\) by Schur–Horn. Concatenating vectors preserves majorization, since a leading sum of a sorted union maximizes over allocations of its length across the component lists. Induction gives the merged lower prefix bounds. The actual cumulative spectrum is concave and reaches the total by \(r\), so it dominates the stated majorant.
+
+Conversely every candidate spectrum majorizes the unpooled concatenation. The real Schur–Horn theorem gives columns of squared norms \(w_j\) whose outer products sum to the desired matrix. Return each column to the child that supplied its norm. The sum for a child has rank at most the number of its columns, spectrum majorizing that child's list, and range inside its parent. Apply induction. For an explicit construction begin with orthogonal eigen-columns padded with zeros. For the largest remaining requested squared length \(t\), choose adjacent squared norms \(a\ge t\ge b\). Rotate the pair with squared cosine \((t-b)/(a-b)\), using either column for a tie. Fix the column of length \(\sqrt t\) and retain the other of squared norm \(a+b-t\). The remaining columns are mutually orthogonal. Their sorted squares majorize the remaining requests by the prefix inequalities before and after the chosen pair. Iterate. \(\square\)
+
+\textbf{Corollary 3 (comparing resources).} Design A dominates every attainable collection precision of B if and only if for every \(j\)
+
+\mathrow{\sum_{i\ge j}w_i^*(A)\ \ge\ \sum_{i\ge j}w_i^*(B).}{}
+
+This is weak supermajorization. For necessity take B's least spectrum, use eigenvalue monotonicity and apply Theorem 2 to A. For sufficiency add the extra total mass to the leading eigenvalue of any saturated B spectrum and keep its eigenvectors. Every tail constraint for A holds. The span stays the same, so substitution is valid inside any larger tree. For a non-saturated protocol first apply Lemma 1 on the full tree. In acquisition search one may therefore discard dominated nonempty subtrees of equal or higher cost. The number of incomparable options need not be small.
+
+Four quality-one leaves feed two scalar relays with the same edge count, depth and cut capacity. Grouping them \(3+1\) gives list \((3,1)\), while \(2+2\) gives \((2,2)\). At \(K=I_2\) the full-width gains are \(3/4+1/2=1.25\) and \(2(2/3)=4/3\). Both attain \(4/5\) at width one. The topology matters even when capacity alone is unchanged. With one rank-two leaf of quality one the spectrum must be \((1,1)\) after saturation. Replacing this leaf by two scalar leaves would incorrectly permit \((2,0)\). the archived real-link study, Appendix A treats higher ranks using real Horn inequalities.
+
+\subsection{A.2 The sharp cost of not knowing the width}
+
+Let \(w=w^*_{\rm root}\) have length \(r\), total \(B\), and let \(\lambda_i\) be the decreasing eigenvalues of \(K\). Write
+
+\mathrow{\mathcal S=\{x_1\ge\cdots\ge x_r\ge0:\ x\succeq_{\rm maj}w\},\qquad
+ G_k(x)=\sum_{i\le\min(k,r)}\frac{\lambda_i^2x_i}{1+\lambda_i x_i},\qquad C_k=\max_{\mathcal S}G_k .}{}
+
+\textbf{Theorem 4 (a single stream).} For the allowed widths \(1,\ldots,r\) the best guaranteed fraction of the gain of a protocol redesigned for each width is
+
+\mathrow{\rho^*=\max_{x\in\mathcal S}\min_k G_k(x)/C_k
+ \ \ge\ \alpha,\qquad \sqrt\alpha\,\operatorname{atanh}\sqrt\alpha=1.}{}
+
+The left side increases from zero to infinity on \((0,1)\). Numerically \(\alpha=0.69481653805\ldots\). No larger dimension-independent bound holds. The same program restricted to a subset of widths remains exact. A grant at the collector after collection and public randomization independent of width cannot improve the guarantee in expectation at each width.
+
+\emph{Reduction.} By Lemma 1 a single \(W\) dominates all late readouts. Their precision has rank at most \(k\) and ordered eigenvalues bounded by those of \(W\). The opposite-order eigenvalue inequality for sums and convexity of \(u\mapsto1/u\) lower bound the posterior trace by pairing the largest precisions with the smallest eigenvalues of \(K^{-1}\). Aligning \(W\) with \(K\) and transmitting the first \(k\) entries of the information vector attains this bound simultaneously. The gain is \(G_k\). Averaging feasible spectra stays feasible, and concavity of every gain rules out improvement by randomization. The lifting algorithm in Theorem 2 realizes the solution.
+
+\emph{Universal lower bound.} Fix a full-support distribution \(p\) on widths. Relax decreasing order while retaining nonnegativity, total mass and prefix lower bounds. Sorting improves all prefix gains by the marginal order \(\lambda_i^2/(1+\lambda_i x)^2\). Thus the optima are unchanged. Maximize \(\sum_k p_k G_k\) and call its optimizer \(x^*\). Polyhedral optimality provides prices
+
+\mathrow{\theta_i=\nu-\sum_{j=i}^{r-1}\mu_j,\qquad \mu_j\ge0}{}
+
+for the prefix constraints. Each coordinate's expected marginal equals \(\theta_i\) if positive and is at most \(\theta_i\) otherwise. Since \(x^*_1\ge w_1>0\), all prices are positive and nondecreasing. By complementary slackness every feasible \(x\) satisfies \(\theta^\top x\le C=\theta^\top x^*\). By the same marginal conditions \(x^*\) maximizes expected gain on that larger priced simplex.
+
+Put \(h_i=\theta_i x_i,\ m_i=\lambda_i,\ v_i=\theta_i/\lambda_i\). The individual gains are \(m_i h_i/(v_i+h_i)\). Their initial slopes \(m_i/v_i\) decrease. Let \(e_i\) be the best gain with budget \(C\) using the first \(i\) modes of this simplex and \(e_0=0\). Define \(R_i=\sum_{j\le i}\sqrt{m_jv_j}\) and \(S_i=C+\sum_{j\le i}v_j\). Equalizing derivatives gives \(h_j=\sqrt{m_jv_j}S_i/R_i-v_j\) while all included modes are active. On this prefix \(e_i=\sum_{j\le i}m_j-R_i^2/S_i\). Once a new mode is inactive all subsequent increments vanish by initial slope ordering. For each positive increment \(c_i=e_i-e_{i-1}\),
+
+\mathrow{\frac{c_i}{m_i}=
+ \frac{(S_{i-1}-\sqrt{v_i/m_i}R_{i-1})^2}{S_{i-1}S_i}
+ \le \frac{C^2}{S_{i-1}S_i}.}{}
+
+The unsquared numerator is positive by activity and at most \(C\) since \(\sqrt{v_i/m_i}\sqrt{m_jv_j}\ge v_j\) for \(j<i\).
+
+Purchasing gain \(\alpha c_i\) in every coordinate costs \(v_i\phi(c_i/m_i)\), where \(\phi(t)=\alpha t/(1-\alpha t)\). The bound on \(c_i/m_i\) is the average of \(C^2/u^2\) on \([S_{i-1},S_i]\). Monotonicity and Jensen's inequality give
+
+\mathrow{\sum_i v_i\phi(c_i/m_i)
+ \le\int_C^\infty\phi(C^2/u^2)\,du
+ = C\sqrt\alpha\,\operatorname{atanh}\sqrt\alpha=C .}{}
+
+This purchase is feasible in the larger simplex and earns \(\alpha e_k\) at each width. Its expected gain is at least \(\alpha\sum p_k C_k\). The maximizing \(x^*\) in the original set therefore achieves at least this much. By continuity the statement holds for all \(p\). Applying the convex minimax theorem to \(\sum_k p_k[G_k(x)-\alpha C_k]\) gives one feasible deterministic \(x\) with every difference nonnegative.
+
+\emph{Sharpness.} Take \(r=d\) leaves with \(\tau_i=B/d\), a star and \(K=\lambda I\), with \(t=(B\lambda)^{-1}=d^{-1/2}\). All decreasing allocations of mass \(B\) are possible. In units of \(\lambda\), the informed gain is \(k/(1+kt)\) with increments \(\delta_i=1/[(1+(i-1)t)(1+it)]\). Any purported fraction \(a\in(\alpha,1)\) requires per-mode gains \(z_i\) whose prefix sums dominate those of \(a\delta_i\). Their cost divided by \(B\) is \(\sum_i t z_i/(1-z_i)\). Convex tangents at \(a\delta_i\) have decreasing nonnegative slopes. Summation by parts therefore lower bounds cost by \(\sum_i t a\delta_i/(1-a\delta_i)\). As \(d\) grows this converges by integral comparison to \(\int_1^\infty a/(u^2-a)\,du=\sqrt a\,\operatorname{atanh}\sqrt a>1\), a contradiction. \(\square\)
+
+\subsubsection{A.2.1 Vector sensors}
+
+\textbf{Proposition 5 (block symmetry).} Suppose each leaf sends \(q\) coordinates, \(d\) and all edge caps are multiples of \(q\), the decreasing prior eigenvalues are constant on consecutive blocks of \(q\), and grants are \(q,2q,\ldots,d\). Divide every dimension and capacity by \(q\) and keep one eigenvalue per block. The optimal informed gains equal \(q\) times those of this scalar problem. The simultaneous ratio is identical, including the sharp worst-case constant.
+
+\emph{Proof.} Saturate each leaf at rank \(q\) by the top-down construction. Replace the ordered spectrum of each subtree by its consecutive block means. The initial leaf list is now \((\tau_i)\). At a merge, the leading \(qh\) sum of the parent dominates the sum over children of their leading \(qh_c\) sums for every allocation \(\sum h_c=h\). This follows from the diagonal of the concatenated Gram matrix in Theorem 2. Taking the largest such sum and dividing by \(q\) gives the required majorization of the merged block lists. The parent block spectrum is concave in cumulative sums and reaches the total by its reduced rank limit. Induction proves reduced scalar feasibility. Jensen within each block bounds the gain at \(q\ell\) by \(q\) times the reduced gain at \(\ell\). Conversely tensor the reduced leaf projectors with \(I_q\). This preserves all caps, achieves equality and realizes every desired prefix simultaneously. \(\square\)
+
+For arbitrary heterogeneous ranks bounded by \(R\) we have a coarse guarantee of at least \(\alpha/R\) by using one line per leaf, even relative to a redesign allowed all the ranks. A proof is in the archived real-link study, Appendix A. The optimal constant for general vector sensors is open here. We make no scalar-list equivalence claim for a generic rank-two leaf.
+
+\subsubsection{A.2.2 A finite-alphabet bound for Gaussian observations}
+
+A compression to one real coordinate is different from communication in bits. The next proposition bounds what is lost when a designed analog protocol is digitized. It also explains why a code that changes the measurements can beat it.
+
+\textbf{Proposition 6.} Assume joint Gaussianity. Let \(Z\) collect the ideal scalar leaf projections, \(h\) be the ideal aligned output information vector, and \(f_j=\lambda_j/(1+\lambda_j x_j)\). Keep all linear maps, quantize scalar messages after each map, and denote the resulting output by \(\tilde h\). Decode \(f_j\tilde h_j\) for \(j\le k\) and zero otherwise. The increase in mean squared error at width \(k\) is exactly
+
+\mathrow{\sum_{j\le k}f_j^2\,\mathbb E(\tilde h_j-h_j)^2.}{}
+
+Indeed, \(\mathbb E[Y_j\mid Z]=f_j h_j\) and all quantized messages are functions of \(Z\). Orthogonality eliminates the cross terms even when quantization errors at different edges are dependent.
+
+For an ideal wire of standard deviation \(\sigma>0\), use nearest rounding to \(2^b\) equally spaced levels including the endpoints \(\pm a\sigma\), saturating beyond them. Omit zero-variance wires. Write \(\varphi\) and \(\bar\Phi\) for the standard normal density and survival function. Starting with \(D_{\rm in}=0\) at the leaves and including the collector readout, propagate componentwise root mean square error bounds at each linear map \(A\) by
+
+\mathrow{D_{\rm out}=|A|D_{\rm in}+\eta_b(a)\,\sigma,\qquad
+ \eta_b(a)^2=\left(\frac{a}{2^b-1}\right)^2+
+ 2\left[(1+a^2)\bar\Phi(a)-a\varphi(a)\right].}{}
+
+If the perturbed input to a quantizer is inside its range, its error relative to the ideal input is bounded by the input perturbation plus half a step. Outside the range the output is a clipped endpoint, so the error is bounded by the perturbation plus the ideal overload. These two cases are disjoint. Squaring only the extra term and integrating gives the displayed normal-tail bound. Minkowski's inequality finishes the recursion. Thus the achieved gain relative to the informed \textbf{real-linear} comparator is at least
+
+\mathrow{\rho^*-\max_k\frac{\sum_{j\le k}f_j^2D_j^2}{C_k}.}{}
+
+A negative bound provides no useful positive guarantee. In particular, the bound does not explain the two-bit crossover reported below. This is a result about implementing a fixed analog measurement family. It gives no converse for arbitrary vector codes.
+
+\subsubsection{A.2.3 Correlated noise and an estimated prior}
+
+An estimated covariance changes both the appropriate projections and their decoding weights. A useful robustness guarantee is possible without estimating new restriction maps for each deployment.
+
+\textbf{Theorem 7 (a common design under moment uncertainty).} Work in nominal coordinates with centered variables. Keep \(X_i=\sqrt{\tau_i}Y+\epsilon_i\), but allow cross-leaf correlations and directional noise. Assume \(\operatorname{Cov}(Y,\epsilon)=0\) for the stacked residual \(\epsilon\) and
+
+\mathrow{0<\ell K_0\preceq K\preceq u K_0,\qquad
+ cI\preceq R=\operatorname{Cov}(\epsilon)\preceq CI,\qquad
+ 0<\ell,c\le1\le u,C .}{}
+
+Use Theorem 4 once with the conservative prior \(\ell K_0\) and residual covariance \(CI\), equivalently dividing all qualities by \(C\) after rescaling the inputs. For every admissible law, at every width, the resulting fixed linear protocol retains at least
+
+\mathrow{\alpha\,(\ell/u)^2\,c/C}{}
+
+of the actual informed linear optimum on the tree. This covers known invertible changes of coordinates at the sensors after local calibration. Unknown observation maps and mean biases need separate treatment.
+
+\emph{Proof.} The estimate has the form \(AY+L\epsilon\), where \(A\) is diagonal in the nominal prior basis with entries in \([0,1]\). Its true gain is
+
+\mathrow{\operatorname{tr}[(2A-A^2)K]-\operatorname{tr}(LRL^\top).}{}
+
+It can only improve relative to the conservative model because \(2A-A^2\succeq0\). Conversely, reducing \(R\) to \(cI\) helps every fixed protocol. The optimum with isotropic noise is monotone in the ordered eigenvalues of the prior by Theorem 4, so \(uK_0\) gives an upper bound. We use monotonicity of the optimized value here, since other fixed linear protocols need not have a symmetric signal response. For \(g(\lambda,x)=\lambda^2x/(1+\lambda x)\),
+
+\mathrow{\frac{g(\ell\lambda,x/C)}{g(u\lambda,x/c)}
+ =(\ell/u)^2(c/C)\frac{1+u\lambda x/c}{1+\ell\lambda x/C}
+ \ge(\ell/u)^2(c/C)}{}
+
+on each positive mode. The normalized feasible allocations are unchanged by common quality scaling. Maximizing at each width and invoking Theorem 4 proves the claim. \(\square\)
+
+The original nominal stream also guarantees \(\alpha(2\ell-C)c/u^2\) when \(2\ell\ge C\). At shrinkage \(a\) the nominal noise contribution is \(\lambda a(1-a)\le\lambda a\), the nominal gain. The actual gain is at least \(\ell\) times nominal gain minus \(C-\ell\) times this noise contribution. For \(2\ell<C\) this argument gives no positive bound. In the random perturbation tests of Appendix B the nominal stream beat the conservative one on average at every tested perturbation radius. These are deterministic statements conditional on moment bounds, not confidence statements about how accurately a small sample estimates covariance.
+
+\section{Appendix B. Protocols, diagnostics and interpretation}
+
+\subsection{Optimization and verification}
+
+Each node sorts the child weights and pools adjacent violations of decreasing slopes. A merge with \(m\) inputs costs \(O(m\log m)\) for sorting and \(O(m)\) for pooling after sorting. The root program has \(r\) mass variables and an epigraph variable. The constructive recovery uses singular value decompositions and planar rotations at the merges. These are offline operations. Once the maps have been distributed, online work consists of one upward pass, with at most \(d b_i\) multiply-adds per leaf, \(b_c b_e\) per child-to-parent projection and a diagonal decoder in the prior basis. Multiplying a generic result back into the original coordinates adds \(O(kd)\). Logical messages in the dense implementation use at most \(\sum_e b_e+k\) scalars. A choice to transmit a precision matrix on every invocation would cost more. Here none are required because the model is fixed. The acquire, encode and readout costs are separate.
+
+For normalized masses \(w/B\), let \(s\) be a candidate allocation on the unit simplex. With decreasing order relaxed, prefix constraints are exactly the feasibility of moving mass from each position to earlier positions. To see sufficiency, satisfy demands from the last position backwards, using any available mass at or to the right of that position. The tail bounds ensure there is always enough. A linear functional with coefficients \(a\) therefore has support \(\sum_j(w_j/B)\max_{i\le j} a_i\). We solve the nonlinear programs with SLSQP, repair feasibility by taking prefix maxima against the required prefix sums and sorting the differences, and compute a separate upper bound by maximizing the tangent over that relaxation. This bounds each informed optimum between an attained value and a tangent value. Divide an attained simultaneous design by the respective upper values for a lower certificate. To upper bound the optimum, divide the individual tangents by attained positive informed gains, take a convex combination and minimize its support upper bound by linear programming. Re-evaluate that bound with normalized nonnegative mixture weights. This argument uses neither a solver termination code nor an assumption that SLSQP reached a global optimum. The reported numerical tolerances are floating-point diagnostics, not interval proofs.
+
+Files with stems frame and group contain the priors, virtual mass lists, allocations, informed bounds, dual weights, absolute gains and simulation checks. In the 270 cases, groups of four leaves have caps uniform on 1–3, pairs of such groups have caps uniform on 1–5 and the collector is unrestricted. Quality is a lognormal draw with log standard deviation one times .08, 1 or 12. The prior profile is \(\lambda_j=\exp[-a(j-1)]\) for \(a=0,.12,.6\). The greedy assignment study uses unit lognormal scale. The simulator also checks local matrix domination on four Gaussian random networks per tree. These generic draws need not encounter a zero projected vector. The top-down extension in Lemma 1 is needed in that case. Numerical assertions include rank, reconstructed precision, an oracle gap tolerance and a floor of .69481 for the simultaneous lower bound. A failed assertion stops its entire shard. The two final sweeps contain every planned case.
+
+\subsection{Recordings and resampled evaluations}
+
+We use the \href{https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones}{UCI smartphone HAR archive}, with its official train/test subjects. At each instant we retain the three body acceleration and three body gyro measurements and their six squares. A window contains 128 time points. The traffic archives \href{https://github.com/guoshnBJTU/ASTGNN/tree/9c2e19b98c4cedf1f35214d8789685b6381b3aad/data}{PeMS04 and PeMS08} supply the first measurement channel of 16 evenly spaced stations by index. We use nonoverlapping intervals of twelve five-minute observations, the first 70 percent of intervals for training and the final 20 percent for testing. The intervention is random access within an observed window. The target is its mean, including the means of the squared channels where present. No forecasting or activity classification is evaluated.
+
+Standardize with the training observation mean and marginal standard deviations. Whiten by the mean within-window covariance and rotate by the prior eigensystem fitted on the window means. The eigenvalue floors \(10^{-7}\) and \(10^{-8}\) were inactive for these recordings. The secondary loss undoes the last two transforms. We draw 16 worker arrays per test window for the nonlinear methods and hold draws fixed across methods. Test observations are never used to fit the prior or compute the whitening transforms.
+
+The binary panel uses eight candidate pools in each of 57 \href{https://huggingface.co/datasets/PromptEval/PromptEval_MMLU_correctness/tree/1639d5ea14c362f6964f260ae81bd903af760187}{PromptEval MMLU} subjects, with 64 fitting questions each, and all eight retained configurations in each of airline, retail and telecom from \href{https://taubench.com/}{$\tau$\textsuperscript{2}-bench}. Training and test counts for these domains are 27/20, 33/23 and 49/27 among complete cases. The archives have eight and four slots respectively. We measure finite-table proportions by sampling independently with replacement for each configuration and worker. Slots need not be exchangeable as model runs. The definition of the target is the empirical table itself. The disjoint experiment uses the first half for fitting moments and sampling and targets the mean of the other half. The training noise diagonal was floored at .01 for 27 of 456 and 4 of 24 coordinates on the full tables and 49 and 7 on the half tables. Prior eigenvalues were floored at .001 for 0 and 1, then 0 and 2, respectively. These changes regularize the fitted model. They are outside the exact unfloored guarantee. Further Monte Carlo checks use 64 draws per item. Previously studied panels were reused and the tasks were specified sequentially. This is evidence from held-out rows with adaptive study design.
+
+For the exact evaluation let \(p\) be the item mean in the observation pool, \(q\) the target, \(D_u\) the single-worker within-item covariance and \(\hat q=c+\sum_i L_iX_i\). Conditional on the item, in scoring coordinates,
+
+\mathrow{\mathbb E\|\hat q-q\|^2=\|c+\textstyle\sum_i L_i p-q\|^2+
+ \sum_i\operatorname{tr}(L_iD_u L_i^\top).}{}
+
+This removes the randomness of replay for linear estimates, including linear decoding of losslessly packed bits. The binary noise matrix is diagonal because each coordinate index is sampled separately. Exact formulas for recording losses appear in branchwindows2.py, binary losses in branchanalytic.py. A delete-one-unit diagnostic recomputes the entire ratio including the minimizing width after removing each test subject, successive 24-hour block (including a partial last block), examination subject or agent domain. The simultaneous advantage over full-width design in percentage points ranges from 3.51 to 4.07 on HAR, .053 to .132 on PeMS04, .200 to .242 on PeMS08, .550 to .582 on PromptEval and $-$.218 to 2.255 on the three agent domains. The agent result is particularly fragile. These ranges are sensitivity analyses.
+
+\subsection{Digital alternatives and learning}
+
+The real recording simulator uses 255 signed levels with symmetric clipping at four predicted root mean squares. Proposition 6 uses all endpoint-inclusive levels and a separate analytic choice of range in the Gaussian sweep. There are three seeds for each neural initialization. The learned maps have independent leaf parameters, two scalar inputs per relay, four relay inputs at the collector and a prefix-masked head for each width. Linear weights are supplemented by width-16 SiLU residuals initialized with zero output. We initialize the linear weights by the robust design, by separate principal axes or by a random orthonormal basis with a linear conditional decoder. Training uses 1,600 batches of 192 sampled windows, AdamW, a cosine schedule from .003 to .0001 and a straight-through rounding approximation. The objective averages the MSE divided by the fitted informed gain over widths. The linear-only control starts at the robust design. Its mean losses in archive order are .0724, 1.8284 and 2.0427. Neural axis initialization yields .0695, 1.4981 and 1.8311. Networks simulate rounded levels in floating point. The replay timing of these networks does not include packet serialization.
+
+The simple vector code fits 256 centroids on up to 50,000 training samples and estimates a centered target per symbol with two pseudo-observations at zero. The decoder uses the second moments of sums of \(k\) symbols. The extended experiment fits dictionaries with ten Lloyd updates on up to 18,000 points from 24,000 draws. The calibrated eight-worker encoder estimates the target mean per codeword, fits a linear correction for each two-worker average, then applies a learned relay dictionary and another target table. The collector linearly recalibrates the four messages before successively coding the residual with four 256-entry codebooks. The four-worker arm uses one worker per pair and forwards each leaf index unchanged. The direct eight-worker control uses centroid reconstructions and averages. The hybrid learns a linear target predictor on the quantized spectral relay outputs and applies residual VQ to that predictor. The seed range is 108–110. The one-index baseline and deterministic linear designs each use a single fitted design. Timing is a median over repeated local computations with one numerical thread. Table memory is the size of stored numerical arrays counted by the implementation, excluding runtime objects, duplicated tables on separate devices and training data. Neither wall time nor scalar counts measure energy.
+
+For recorded inputs the four and eight worker variants use the same worker samples and matched random streams up to the extra relay. The unrestricted bypass sends a full calibrated vector after pairing in place of a single index. Paired stage errors are provided in the stages files. The new correction and codebook are changed together at that intervention. This identifies their combined effect.
+
+\subsection{Gaussian bit sweep and subsequent tests}
+
+All methods receive the same 8-worker test samples and use a collector grant of 1–4 symbols. The first screen used 12,288 fitting and 24,576 test draws in each cell. The three dictionary seeds reuse the test draws per cell. The repeated scalar score for the screen is \(G_k\) minus the sampled squared perturbation from Proposition 6, divided by the real reference. For comparison methods use the empirical cross-product gain \(\mathbb E(2Y^\top\hat Y-\|\hat Y\|^2)\) before normalization. These estimators target the same population gain. The sign formula gives its expectation directly. Residual VQ dictionaries have \(2^b\) centers per stage. In the shared variants, a codebook either returns a centroid or a calibrated average of the conditionally denoised training targets. The four-worker route skips the second competing quantization. The rotated version uses independent orthogonal coordinate systems at the workers, a common relay codebook for the paired case and a linear correction on concatenated relay messages. This alters multiple decisions and is a stronger control rather than an isolated rotation effect. Each version has the same alphabet per active link. Dictionary memory and number of active links need not match.
+
+The independent two-bit follow-up used 12,288 fitting draws and 49,152 evaluation draws per seed. Its conditional cross term substitutes \(\lambda\bar X/(\lambda+1/8)\) for the target because the estimators depend only on the observations. The separate allocation controls then reused those test draws. They put equal mass on one through four axes, or use the simultaneous solution. The tuning comparison estimates prefix regression from the conditional training targets and selects the range from the original analytic value and .7, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5 and 3 training standard deviations by worst training fraction. These fitted alternatives consume training data and are outside the fixed decoder certificate. At .01 the plain spectral scores were .611–.614, versus .475–.506 for the strongest screened competitors. At .05 the spectral scores were .589–.591 and the screened competitors .563–.590. Individual seeds changed the order at .05. The method comparisons are finite experiments with restricted alternatives.
+
+\subsection{Moment-shift audit}
+
+Recenter the test response in the numerator baseline but keep the original prediction error, including the offset of the frozen decoder. The reported gain is \((\operatorname{tr} K_t-\operatorname{tr} E_t)/d\), where \(E_t\) is the full error second moment of the training design. For the changed loss replace the traces by traces weighted by \(D_t^{-1}\). All 63 empirical within-item covariance matrices in this audit had smallest eigenvalue above \(10^{-9}\) in scoring coordinates. The numerical program floors tiny prior eigenvalues at \(10^{-9}\), which can only enlarge the oracle upper bound. This is a post hoc assessment. It uses no estimates from the test panel to change the encoder, decoder or training-fitted reference.
+
+A separate Gaussian check uses 40 nominal priors with eight dimensions, eight leaves and four scalar relays. For each perturbation size \(\delta\), set \(\ell=c=1-\delta,\ u=C=1+\delta\). Rotate a diagonal perturbation spanning the full range independently for the prior in relative coordinates and the entire \(64\times64\) noise matrix. Also test the deterministic corner \(K=\ell K_0,R=CI\). All gains are exact covariance calculations. Divide by the individually width-informed optimistic upper bound \((u K_0,cI)\) and take the minimum over widths. The next table gives means over 40 draws. The theoretical column uses each instance's numerically lower-bounded simultaneous optimum in place of the universal constant.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Deviation} & \textbf{Conservative certificate} & \textbf{Conservative protocol at corner} & \textbf{Conservative protocol, random} & \textbf{Nominal protocol, random} \\
+\midrule
+.02 & .8672 & .9307 & .9545 & .9550 \\
+.10 & .5342 & .7618 & .8682 & .8714 \\
+.25 & .2096 & .5172 & .7355 & .7471 \\
+.45 & .0526 & .2907 & .5964 & .6259 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The conservative design does not optimize average-case performance against random perturbations. It loses to the nominal design in those averages. The certificate protects a family of distributions and rapidly becomes loose. The table tests the inequality and its limitations.
+
+\subsection{How conservative are the moment bounds on these data?}
+
+Use relative eigenvalues of the empirical test prior against the regularized training prior in nominal coordinates. Clip the lower and upper extrema toward zero and infinity as needed to include one. Use the analogous extremal eigenvalues of the test noise covariance against identity. These are retrospective discrepancies, not advance bounds. Rows for the two binary families give medians by column, so inserting the displayed medians into the formula need not reproduce the median factor.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{\(\ell\)} & \textbf{\(u\)} & \textbf{\(c\)} & \textbf{\(C\)} & \textbf{Centered guarantee for conservative design} \\
+\midrule
+HAR & .276 & 1.587 & .466 & 1.134 & .00864 \\
+PeMS04 & .218 & 2.518 & .660 & 1.302 & .00265 \\
+PeMS08 & .182 & 4.797 & .441 & 1.324 & .00033 \\
+PromptEval & .465 & 2.520 & .617 & 1.724 & .00615 \\
+$\tau$\textsuperscript{2}-bench & .074 & 8.305 & .530 & 2.778 & .000001 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+If the measurement mean differs by \(\mu\) from the design mean, the additional error of the conservative rule is at most \(\|\mu\|^2\) since its signal shrinkage is a positive contraction. With eight unit-quality leaves and \(\lambda_{\max}=v\) for \(K_t\), the informed gain is at least \(8v^2/(C+8v)\) by repeated measurement of one direction and one scalar per relay. Subtracting the bias budget divided by this lower bound leaves a positive guarantee for only 10 of 57 PromptEval subjects and for none of the other panels. The unmodified design has an even more restrictive sufficient condition. The data-dependent values in Section 4.2 come from the direct oracle audit. Theorem 7 cannot explain those high values from the worst covariance ratios alone.
+
+\subsection{A high-precision implementation check}
+
+We repeated the fixed linear protocols on the continuous windows with every transmitted scalar serialized as an integer or IEEE floating point value and deserialized at the next node. All precision variants use the same 16 sets of sampled observations. Signed integers use a symmetric range of four (eight bits) or six (sixteen bits) predicted standard deviations. Floating values are normalized by predicted standard deviation and restored at reception. Mean squared deviations of the transmitted predictor from the unquantized replay, per output coordinate averaged across widths, are below.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Source} & \textbf{Signed 8} & \textbf{Signed 16} & \textbf{Float 16} & \textbf{Float 32} \\
+\midrule
+HAR & .001363 & .000417 & \(6.53\cdot10^{-9}\) & \(9.73\cdot10^{-17}\) \\
+PeMS04 & .001302 & \(7.46\cdot10^{-7}\) & \(6.19\cdot10^{-7}\) & \(8.90\cdot10^{-15}\) \\
+PeMS08 & .001001 & \(3.41\cdot10^{-8}\) & \(4.43\cdot10^{-7}\) & \(6.46\cdot10^{-15}\) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The corresponding total payloads are \(12+k,\ 2(12+k),\ 2(12+k),\ 4(12+k)\) bytes. Median-then-averaged CPU replay took roughly 46–48 $\mu$s with signed 8-bit conversion and 24–25 $\mu$s with normalized half precision. This timing includes conversion to and from byte strings, unlike the earlier arithmetic microbenchmark. Floating point replay closely reproduces the designed measurement, but higher fidelity need not improve a misspecified predictor's test error. This measures serialization on a CPU and gives no physical link performance result.
+
+\subsection{Digital replication and scope}
+
+All primary generated samples and physical recordings in this extension were evaluated on CPU compute nodes. The Gaussian experiments use eight independent noises, a shared Gaussian signal and an analytic conditional-mean cross term. The one-axis control uses the same codebook trained on one representative worker and a pair code fitted on averages of its reconstructions. At the collector, the conditional estimates for the 256 states are averaged over the fitting draws and recursively clustered. The following study supersedes any interpretation of the former narrow comparison as a general win for quantized spectral codes.
+
+For the population calculation each leaf uses thresholds \((-a,0,a)\sqrt{1+t}\) for \(a\in\{.6,.75,.9,1,1.1,\allowbreak 1.25,\allowbreak 1.4,1.55,1.7\}\). Conditional on the latent coordinate, take differences of Gaussian cdfs for the four probabilities. Products give the law of the pair, and summing by the fitted relay map gives four new conditional probabilities. Multiply these for relays observing the same axis before integration. Independent axes factor. Evaluate each reconstruction by its inner product with the true conditional mean and subtract its squared norm from twice this product. At zero signal use truncated-normal first moments directly. For same-axis thresholds use ordered segmentation, for other groups Lloyd restarts. At positive signal these procedures are numerical. Width-specific choices in the 45-code comparison are allowed to choose a different stream, with no additional refitting.
+
+The two-leaf check uses the Cartesian product of marginal probabilities .05 through .95 spaced by .01, augmented by \(p_0,p_1,1-p_0,1-p_1\), where \(p_1\) maximizes \(A\). For each nonconstant Boolean split up to flipping the output, a two-against-two split reveals all states after refinement. For a singleton split take the best of the three ways to separate one of the remaining tuples from the other two. At positive signal integrate joint probabilities and first moments before forming conditional means. The code that attains the limiting bound pools the mixed pair even at positive signal by exchangeability.
+
+\subsection{Weak signals, finite messages and prior work}
+
+\textbf{The statistical object.} For a fixed tree protocol let \(M\) be the final packet or one prefix. In the Gaussian location model \(X_i=\sqrt{\tau_i}\theta+Z_i\), with independent standard normal vectors \(Z_i\), the score at the origin is \(S=\sum_i\sqrt{\tau_i}Z_i\). The induced score of \(M\) is \(\mathbb E_0[S\mid M]\). Its squared norm in expectation is the trace of the packet’s Fisher information. This identity applies to the entire stochastic map from all inputs to the packet. \href{https://web.stanford.edu/~aozgur/FisherAllerton.pdf\#page=2}{Barnes, Han and Özgür, Lemma 1 and equation (1)} give the conditional-score characterization and establish the optimal centered half-space for one Gaussian bit in Section IV. Their \href{https://yanjunhan2021.github.io/paper/fisher_info_isit.pdf\#page=3}{blackboard analysis, Proposition 1} also treats scores of distributed transcripts. \href{https://www.lehigh.edu/~pav309/papers/VenkTongSwami_Quant_06CISS.pdf}{Venkitasubramaniam, Tong and Swami} study score quantizers for distributed parameter estimation, including criteria based on prior-averaged Fisher information.
+
+\textbf{Bayesian gain.} For a Gaussian prior \(N(\mu,tI)\), write \(p_{\mu,t}\) for the marginal packet law. Holding the protocol fixed when differentiating gives
+
+\mathrow{\mathbb E[\theta-\mu\mid M]=t\nabla_\mu\log p_{\mu,t}(M).}{}
+
+Thus the reduction in total squared error from the best constant is exactly \(t^2\) times the Fisher trace for the prior mean in the marginal experiment. The scalar identity is also the commuting specialization of \href{https://arxiv.org/pdf/1603.00472\#page=10}{Czajkowski, Jarzyna and Demkowicz-Dobrzański, equation (20)}. Averaging the conditional Fisher information over the prior generally gives a different quantity. For a fixed finite partition, the normalized gain converges to the conditional-score objective at zero. This limit alone does not justify interchanging optimization and the weak-signal limit.
+
+\textbf{Which parts depend on the tree?} \href{https://salvoros.folk.ntnu.no/pub-pdf/conferences/2018\%20dsp.pdf}{Cheng et al.} design multibit quantizers for weak-signal detection with a Rao test. \href{https://www.mit.edu/~jnt/Papers/J122-09-BayesianTree.pdf}{Tay, Tsitsiklis and Win} study Bayesian detection error exponents for growing trees. Our limiting estimation experiment has an especially close analogue in \href{https://arxiv.org/abs/1601.06224}{Yang, Grover and Kar}. They study weighted sums of independent Gaussian inputs on trees and derive accumulation of incremental mean square distortions. In the present limit maximizing the score norm is equivalent to minimizing the distortion in reconstructing that weighted sum. This equivalence preserves all local encoding constraints. Giving one central encoder the unquantized sum instead provides a relaxation. A locally optimal quantizer need not be optimal after later merges.
+
+\textbf{Two limits.} Suppose the final packet has at most \(2^b\) values and \(B=\sum_i\tau_i\). Gaussian rate distortion bounds the retained score energy by \(Bd(1-2^{-2b/d})\) in dimension \(d\). Its tangent at zero rate is \(2Bb\ln 2\), also implied by \href{https://arxiv.org/pdf/2102.05802\#page=2}{Barnes and Özgür, Theorem 1} with information in nats. \href{https://arxiv.org/abs/1406.6730}{No and Weissman} attain the Gaussian zero-rate slope by coding increasingly long blocks. Here the prior contracts while the tree, dimension and per-edge alphabet sizes stay fixed. The block-coding slope does not characterize the optimum for two-bit links.
+
+\subsection{Sensitivity to the sample and the code class}
+
+The table uses the same one-axis eight-sensor learned code at every setting. Both methods see exactly the same four paired draws in each row. The last column gives the range of the difference after removing one paired draw and recomputing the worst width after averaging. It is a sensitivity analysis, not a confidence interval or a rule for selecting the best rank.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Dimension} & \textbf{Variance} & \textbf{Learned} & \textbf{Spectral} & \textbf{Learned minus spectral} & \textbf{Leave-one-pair range} \\
+\midrule
+6 & 0.01 & 0.6642 & 0.6455 & +0.0187 & [+0.0002, +0.0435] \\
+6 & 0.025 & 0.6885 & 0.6313 & +0.0572 & [+0.0477, +0.0761] \\
+6 & 0.05 & 0.6383 & 0.6159 & +0.0224 & [+0.0127, +0.0319] \\
+6 & 0.25 & 0.4303 & 0.6076 & -0.1773 & [-0.1827, -0.1737] \\
+16 & 0.01 & 0.7137 & 0.6431 & +0.0706 & [+0.0657, +0.0750] \\
+16 & 0.025 & 0.6836 & 0.6362 & +0.0474 & [+0.0339, +0.0578] \\
+16 & 0.05 & 0.6562 & 0.6158 & +0.0404 & [+0.0385, +0.0438] \\
+16 & 0.25 & 0.4348 & 0.6122 & -0.1773 & [-0.1826, -0.1694] \\
+24 & 0.01 & 0.7020 & 0.6463 & +0.0557 & [+0.0424, +0.0860] \\
+24 & 0.025 & 0.6617 & 0.6304 & +0.0313 & [+0.0102, +0.0523] \\
+24 & 0.05 & 0.6125 & 0.6122 & +0.0003 & [-0.0150, +0.0235] \\
+24 & 0.25 & 0.4416 & 0.6089 & -0.1674 & [-0.1688, -0.1664] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+For the five resampled panels in §4.1 the corresponding delete-one-block ranges of the difference (single stream minus full-width fit, percentage points) are as follows.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Panel} & \textbf{Full difference} & \textbf{Minimum} & \textbf{Maximum} \\
+\midrule
+HAR & 4.018 & 3.510 & 4.073 \\
+04 & 0.089 & 0.053 & 0.132 \\
+08 & 0.223 & 0.200 & 0.242 \\
+prompt & 0.566 & 0.550 & 0.582 \\
+tau & 2.179 & -0.218 & 2.255 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+\section{Appendix C. A sensor is missing. Should its neighbors all transmit?}
+
+On \href{https://archive.ics.uci.edu/dataset/305/realdisp+activity+recognition+dataset}{REALDISP}, \href{https://github.com/romanchereshnev/HuGaDB}{HuGaDB} and \href{https://archive.ics.uci.edu/dataset/256/daily+and+sports+activities}{DSADS}, hide one location entirely. Its identity is known before sensing. Use 20 bins of three-axis acceleration elsewhere to predict its next five bins, a 15-dimensional target. Rotate every target. Train on people 1–8, 1–9 and 1–4 respectively. Average MSE equally over held-out people, targets, three codebook seeds and widths. REALDISP also has a separate placement shift for eight of its test people. Preprocessing uses training moments. These are heterogeneous forecasts. The isotropic reduction theorem does not apply directly.
+
+Each active leaf predicts the target with a ridge map and quantizes the forecast to four centroids. Train downstream rules on predictions cross-fitted by training person. For \(m=8,5,4\) leaves use \(G=\lceil m/2\rceil\) relays and \(k=1,\ldots,G\) output symbols. At a pair, either cluster the estimated conditional target means of all 16 tuples (\textbf{joint}), cluster an additive ridge fit to their two one-hot codes (\textbf{additive}), or forward just one preselected symbol (\textbf{local pick}). The last rule picks the child with lower training prediction error. All use the same progressive collector procedure.
+
+We also select a subset \(S\) by a training surrogate. For centered one-hot leaf codes \(Z_S\), cross moment \(L_S=Z_S^\top Y/n\) and \(A_S=Z_S^\top Z_S/n+.002 I\), maximize
+
+\mathrow{F(S)=\mathrm{tr}(L_S^\top A_S^{-1}L_S).}{}
+
+Completing the square identifies \(F\) as penalized error reduction under an additive decoder. \textbf{Fixed pairs} maximizes it by enumeration with one active device per relay. \textbf{Free greedy} adds the largest marginal improvement until \(G\) devices are active, each with its own forwarding slot. These two change both constraint and search method. \textbf{Free exact} enumerates all size-\(G\) subsets for the same surrogate and isolates the effect of the constraint. None optimizes the discrete test loss.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Policy} & \textbf{REALDISP} & \textbf{Placement shift} & \textbf{HuGaDB} & \textbf{DSADS} & \textbf{REALDISP $\mu$s} & \textbf{REALDISP bits} \\
+\midrule
+Training mean & 1.1142 & 2.3981 & .8594 & .9942 & — & 0 \\
+Central ridge & .8763 & 3.6435 & .6653 & .6130 & — & full inputs \\
+All, joint & .8935 & 2.4367 & .6694 & .6800 & 12.61 & 26–32 \\
+All, additive & .8855 & 2.4143 & .6651 & .6445 & 12.62 & 26–32 \\
+Local pick & .8879 & 2.3871 & .6643 & .6064 & 6.91 & 18–24 \\
+Fixed pairs & .8744 & 2.4205 & .6662 & .6113 & 6.90 & 18–24 \\
+Free greedy & .8784 & 2.3963 & .6675 & .6181 & 6.92 & 18–24 \\
+Free exact & .8787 & 2.3958 & .6675 & .6181 & — & 18–24 \\
+Random subset & .9629 & 2.3997 & .7401 & .6454 & — & 18–24 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Local pick beats fixed pairs on HuGaDB, DSADS and the placement shift at the same logical cost. The fixed-pair design retains 91.3\%, 95.4\% and 93.5\% of the all-device training surrogate on the three archives. Free selection raises that surrogate but gives no consistent test improvement. In 22 of 27 REALDISP target-seed cells free greedy needs two original children behind the same capped relay. Such a plan requires new routing. Fixed pairs is feasible with the existing links.
+
+Averaging within people before computing paired differences, fixed pairs minus additive on REALDISP is $-$.01112 with a descriptive 95\% Student interval [$-$.02336, .00112] across nine people. Eight improved. Differences are +.00113 on HuGaDB (nine people) and $-$.03314 on DSADS (four). These small exploratory comparisons do not establish equivalence or consistent accuracy improvement. The shift can erase nearly all predictive value. A single greedy device on that shift scored 2.3413. It would be inappropriate to choose this setting using the shifted test data.
+
+\textbf{Engineering costs.} All-active communication is \(2(m+G+k)\) bits, compared with \(2(2G+k)\) for selected devices using two hops. This counts logical payload, excluding headers, task identification and model distribution. We checked bit packing and verified that the decoder is single-valued for every transmitted prefix. Times are median single-example, full-width CPU arithmetic with compiled affine centroid scores and table lookup, using in-memory samples. They exclude network delay, sensing, serialization and training. Median fixed-pair subset selection took 1.91 ms on REALDISP, with another 64.5 ms for the collector and lookup setup, excluding common leaf training. All sensors were recorded offline. Energy was not measured.
+
+\textbf{Does exact message passing help train the code?} We trained categorical leaf and relay networks and marginalized the auxiliary full-state decoder loss exactly by sum-product, comparing the same architecture with straight-through and soft-mean objectives. Deployment hardened the symbols and refitted a common progressive head. Mean errors (exact / straight-through / soft) were .9364 / .9798 / .9715 on REALDISP, .7254 / .7310 / .7703 on HuGaDB and .7489 / .7935 / .8124 on DSADS. The direction replicated on the two follow-up archives. REALDISP median fitting took 9.22 / 5.18 / 4.72 seconds. The simpler subset rules achieved lower errors. Exactness pertains to the stochastic training loss.
+
+\subsection{Implementation details and protocol chronology}
+
+Use nonoverlapping 25-bin examples. Remove the target before ordering devices. Cross-fit each training person's predictions with the other people's standardized data using a .03 ridge penalty on the average loss. Means and scales are fitted on all training people, shared within these folds. Fit four local centroids using four starts. Estimate the joint relay table with six zero pseudo-observations per state. The collector shrinks empirical conditional means toward additive ridge predictions with ten pseudo-observations, then recursively splits the occupied states into at most four weighted clusters per level. For an unseen state choose a complete path by nearest fitted occupied mean. Trailing inactive slots in the initial cross-archive implementation use fixed padding. The later relay and selection controls remove padding and use the active number of states, which can affect clustering initialization. The main comparison of message rules uses the latter throughout.
+
+The REALDISP follow-up held the leaf codes fixed. Unweighted averaging of local centroids yielded .91413. Estimating joint targets gave .89346 (paired difference $-$.02067, descriptive 95\% interval [$-$.03129, $-$.01006]), but additive fitting achieved .88552. Additional fixed random permutations produced .90556, .89616 and .88494. The low-dimensional prediction specified before the first wearable runs was inconclusive: for the first symbol, projecting local forecasts onto three target PCs gave .91557 versus .91775 for full forecasts. Over all widths the corresponding .89587 exceeded .89346. Direct raw-feature quantization gave .95614.
+
+In the first transfer implementation the joint versus mean errors were .66904 versus .67110 on HuGaDB and .67835 versus .69344 on DSADS. The direction and the exact versus surrogate neural directions had been specified before the transfer runs. Subsequent subset search and the fixed-wiring replay are exploratory. Neural leaf networks use a width-24 SiLU hidden layer, a categorical four-symbol output and trainable relay tables. With conditional state probabilities \(p_s\) and auxiliary predictions \(D_s\), exact training minimizes \(\sum_s p_s\|D_s-y\|^2\). Soft training uses \(\|\sum_s p_sD_s-y\|^2\), omitting conditional output variance. Straight-through uses hard decisions and the soft derivative. Train 1,050 batches of 192 with AdamW and cosine learning-rate decay from .012 to .001. The hard deployed symbols use a separately fitted progressive head.
+
+For selected leaves the learned nearest-centroid calculation compiles to four affine scores. Use the same compilation for all-leaf relay tables. For the timing experiment all inputs are already in contiguous memory and a final prediction is looked up after local decisions. The separate bit audit packs the concatenated symbols with byte padding and verifies that every reachable shared prefix gives one prediction. This checks logical transmission. It does not measure a network stack. All comparisons concern a known target and preloaded tables. The project archive contains earlier real-link calculations, including the simulated repeated observations and independent task panels.
+
+\section{Appendix D. Which engineering interventions transfer?}
+
+\textbf{Graph bottlenecks.} For 16 independent sources requested under a permutation, a static scalar bridge limits cross-cut rank to one and forces average linear MSE at least \(15/16\). Across eight seeds, original GBP, FoSR plus GBP and greedy resistance reduction plus GBP obtained .94960, .93921 and .93881. A tree with task-supervised shortcuts obtained .00297. Shuffling endpoints at full rank returned .92856. For a shared sum, the original graph solved the problem to numerical precision while the supervised tree gave .79094. On three matched permutation seeds, GBP, a linear MPNN and GraphSAGE used 122, 1,098 and 17,568 logical scalar hops and obtained .00318, below \(10^{-10}\) and .00198. One calibrated GBP update also solved it. This is evidence about task alignment under a specified cut. It gives no general cure for oversquashing.
+
+\textbf{When earlier task information matters.} In SARCOS inverse dynamics a one-bit torque group broadcast before local encoding lowers real tree MSE to .130269, below a .131726 lower bound for every shared rank-one affine leaf scheme on the deduplicated test panel. At eight bits the tree reaches .131760 and misses that comparison. Neural baselines improve further. In a robot simulation a restriction to a scalar residual moment reduced logical traffic from 480 bits in eight rounds to 96 in one. Success differed by +.29 percentage points with interval [$-$.64, 1.22]. Here geometry permits local action. Neither outcome follows from Theorem A. In questionnaire allocation one extra late query reversed the observed benefit of early width notice. Archived agent tasks likewise show why stronger acquisition baselines matter.
+
+The underlying study and released summaries include exact splits, graph interventions, the linear floor and additional negative outcomes. The robot example changes the actuation statistic. For contact \(j\) the scalar moment not supplied by a local force is \(\tau_j-c_j^\top F_j\). A second handle can supply this moment with a force couple when geometry and force bounds allow. In 2,048 paired simulations the helper and reduced tree succeeded 1,545 and 1,539 times. The result depends on local actuation and a shared physical model.
+
+In the two questionnaire panels the gains of earlier notice over equal-budget late measurement were .000378 and .000452 per target. Giving the late rule one extra query reversed the signs. On 57 PromptEval subjects the analogous equal-budget difference was .000040 and on 70 archived agent tasks it was $-$.000124. On 88 completed WebShop trees, Gaussian prediction with four revealed rewards beat shuffled probe locations by .00962 in reward MSE yet lost to gradient boosting by .01761. These are different decision problems. They help identify the boundary of the main result and cannot be pooled into a single effect size.
+
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,array,longtable,graphicx,xstring,enumitem,fancyhdr,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\pgfplotsset{compat=1.17}
+\definecolor{navy}{HTML}{17354B}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{rust}{HTML}{A5451C}
+\definecolor{stone}{HTML}{496374}
+\usepackage[breaklinks=true,colorlinks=true,allcolors=teal,pdftitle={When Can Agents Stop Asking? A Sheaf Model for Selective Gaussian Belief Propagation}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlist{leftmargin=*,nosep}
+\linespread{1.025}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.68}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{stone}When Can Agents Stop Asking?}
+\fancyhead[R]{\small\color{stone}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{navy}When Can Agents Stop Asking?\par}
+\vspace{5pt}
+{\Large A Sheaf Model for Selective Gaussian Belief Propagation\par}
+\vspace{9pt}
+{\small Extended edition \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\input{paper/findings}
+\input{paper/model}
+\input{design/completion}
+\input{paper/innovation}
+\section{Identifying a latent decision under faults}
+\input{design/owner}
+\input{design/adaptive}
+\section{Agents with private tools}\label{sec:field-science}
+\input{docs/related}
+\input{paper/protocol}
+\input{paper/science}
+\input{paper/qa_results}
+\input{paper/stress}
+\input{hot/hot}
+\input{paper/hot_results}
+\input{paper/route_results}
+\input{baselines/cal}
+\input{checks/parallel}
+\input{paper/cal_results}
+\section{Computation and practical limits}
+\input{checks/latency}
+\input{paper/timing}
+\input{checks/batch_time}
+\input{checks/isolate}
+\input{paper/grouping}
+\input{paper/closing}
+\clearpage
+\part*{Technical companion \\ Static panels and the historical evidence}
+The following companion develops the static setting from which the
+adaptive protocols grew. Its experiments use different data and goals.
+All references here to frozen single-model evaluation concern these
+earlier studies. We retain the negative results and the historical
+ledger to show how the questions about agents arose.
+\input{paper/intro}
+\input{literature/related}
+\input{theory/theory}
+\input{literature/osc}
+\input{paper/local}
+\input{gbp/bridge}
+\input{paper/position}
+\input{paper/flow}
+\input{paper/latin}
+\input{paper/sim}
+\input{classify/classify}
+\input{classify/transfer}
+\input{study/cycle}
+\input{qa/arc}
+\input{emotion/emotion}
+\input{paper/end}
+
+\appendix
+\input{paper/audits}
+\input{history/history}
+\input{paper/earlier}
+\input{paper/repro}
+
+\bibliographystyle{plainnat}
+\bibliography{literature/references,docs/refs,design/prior}
+\end{document}

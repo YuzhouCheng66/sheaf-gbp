@@ -1,0 +1,110 @@
+\clearpage
+\section{Using paid answers from ordinary service to validate a change}
+\label{sec:reuse}
+A census can cost more than a switch saves. Here we use a normal
+static run for each validation batch and buy at most $P$ further
+answers. Only the diagnostics need extra work. We first construct
+an observable contrast using the same audit coins in two orders.
+We then quantify uncertainty when that contrast is noisy and the
+deployment set is the unobserved complement of the validation set.
+
+\paragraph{What is observable?}
+Fix one batch and its responses. Preassign independent marks with
+probability $t=1-\rho$ to every row. Run first discovery in the
+static order, buying all marked rows and every row after the first
+marked disagreement. Buy any unpaid members of a fixed pilot set of
+size $P$ and use their expert answers as corrections. Relative to the
+same static run, skips and credited skips each fall by at most $P$
+pathwise. Corrections cannot increase missed disagreements. The
+choice of pilots and the fitted rule may depend on the batch inputs
+but must be independent of the audit marks. In particular, the
+candidate can use the pilots' expert answers without using whether
+they were already paid.
+
+Delete the pilots. On the $L=N-P$ remaining rows let order 0 be the
+original restricted order and order 1 the fitted order with maximum
+advancement $w$. Let $T_0,T_1$ be the positions of the first marked
+disagreement in these orders, taking $L+1$ if absent. All marked
+answers are known. Thus both positions can be computed even though
+we cannot compute both orders' realized credits.
+
+\begin{proposition}[Paired partial observation]\label{prop:reuse}
+Let $d$ be the smaller of the increments in expected raw skips and
+in expected credit, divided by $N$, for deployment of the fitted
+order with paid pilots against the original static order. The
+expectations integrate fresh audit coins. For a fixed $c>0$ set
+\[
+ X=\frac{\rho}{N}\{w+\min(c,T_1-T_0)\},\qquad
+ a=\frac{\rho}{N}(w+\rho^q c+P),\qquad D=\rho(w+c)/N .
+\]
+Then $0\le X\le D$ and $\E X\le d+a$.
+\end{proposition}
+\begin{proof}
+A marked disagreement cannot advance by more than $w$, proving
+the range. Write $s_z(j)$ for the position of disagreement $j$
+in order $z$, with the same sentinel for absent positions.
+For $J$ geometric on the positive integers with parameter $t$,
+$T_z$ has the law of $s_z(J)$. Put $\Delta_j=s_1(j)-s_0(j)$.
+The raw change on the residual rows is $\rho\E\Delta_J$.
+Indeed an agreeing row with $k$ preceding errors is skipped with
+probability $\rho^{k+1}$, and disagreement contributions are order
+independent. Summing over agreements is equivalent to counting those
+before $s_z(J)$ and multiplying by $\rho$. The inversion formula
+gives the credit change $\rho\E[\Delta_J\mathbf1\{J\le q\}]$.
+These identities also hold with fewer than $q$ errors since
+$\Delta_j=0$ after the last error.
+
+\clearpage
+For $H(v)=\min(c,v)$ and $x\le x'$, $y\le y'$, concavity gives
+\[
+ H(y-x)+H(y'-x')\ge H(y'-x)+H(y-x').
+\]
+Thus among all couplings of the two position laws their common
+quantile coupling maximizes the mean clipped difference. To see
+this for finite supports, transfer mass from crossed pairs to the
+two aligned pairs, preserving margins. Match the smallest remaining
+values until one marginal atom is exhausted and iterate. The common
+$J$ realizes that coupling. Consequently
+\[
+ \E H(T_1-T_0)\le \E H(\Delta_J)
+ \le \E[\Delta_J\mathbf1\{J\le q\}]+\rho^q c .
+\]
+For raw skips use $H(v)\le v$ directly. Deleting pilots costs at
+most $\rho P$ expected skips or credit, since each pilot originally
+earns at most $\rho$ and deletion cannot hurt any remaining row.
+This proves the assertion.
+\end{proof}
+
+\paragraph{Averaging part of the randomness.}
+If $T_0=h\le L$, the static service already bought everything after
+$h$ in the restricted order, even if a deleted pilot triggered the
+stop earlier. The marks on this suffix remain independent conditional
+on $h$ in the fixed table. The error at $h$ moves to position $j$ in
+order 1. List the later errors in order 0 that precede $j$ in order
+1, by increasing new position $r_1<\cdots<r_k$. Replace the clipped
+term by
+\[
+ \sum_{\ell=1}^k (1-\rho)\rho^{\ell-1}\min(c,r_\ell-h)
+    +\rho^k\min(c,j-h).
+\]
+It is zero for $h=L+1$. This conditional expectation preserves the
+mean and the range while weakly reducing variance. It never needs a
+skipped answer.
+
+\paragraph{Accounting.}
+For $M$ fixed batches, validate a uniform subset $S$ of size $T$.
+Let $\ell$ lower bound the mean of $d_i$ on the complement with
+probability $1-\delta$ (Theorem~\ref{thm:race}). Switch only if
+\[
+                     N(M-T)\ell-PT>0 .
+\]
+Except on an event of probability at most $\delta$, whenever we
+switch, this expression lower bounds both net changes, in calls,
+counting the validation difference against the actual corresponding
+static runs and the expected improvement on the remaining batches.
+The latter uses fresh coins. The $P$ in $a$ pays for deploying probes
+in future batches. The $PT$ here covers additional past validation
+purchases. A refusal can still cost up to $PT$. This comparison
+assumes the same prior investment on both sides. It need not hold
+against a different baseline, for realized future invoices, wall
+time, or for a new population.

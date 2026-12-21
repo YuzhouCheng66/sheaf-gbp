@@ -1,0 +1,30 @@
+\paragraph{Which witness should count more?}
+Fix one question, its passages and one channel of shared keys.
+For a key $z$, let $S_z$ be the ordered pairs $(i,j)$, $i\ne j$,
+on which the two endpoint restrictions agree at $z$. Write
+$m_z=|S_z|$ and keep only keys with $m_z>0$ in $Z$.
+The compatible triples $(i,z,j)$ are sections subject to distinct
+endpoints. There are two natural probability laws on these triples.
+
+Suppose $Z$ is nonempty. Draw a key with probabilities $\pi_z$,
+then a uniform pair in $S_z$. Marginalizing the key gives
+\[
+ \Pr(I=i,J=j)=\sum_{z:\,(i,j)\in S_z}\frac{\pi_z}{m_z}.
+\]
+A uniform key gives pair mass proportional to the specificity score
+$W_{ij}=\sum_{z:\,(i,j)\in S_z}1/m_z$. Normalizing $W$ over outgoing
+or incoming pairs gives the corresponding conditional probabilities
+given one endpoint with positive mass. Uniform sampling
+of sections gives $\pi_z=m_z/\sum_{u\in Z}m_u$ and pair mass
+proportional to the raw count $C_{ij}$. Each score is Bayes optimal
+for exact ordered-pair selection under its own law. For an unordered
+answer one adds the two directional masses.
+
+For example, let two keys support only $(1,2)$ and three other keys
+each support both $(1,3)$ and $(1,4)$. The three specificity scores
+are $2,3/2,3/2$ and the counts are $2,3,3$. Under uniform keys,
+choosing by specificity improves success from $3/10$ to $2/5$.
+Under uniform sections the count rule wins by $3/8$ to $2/8$.
+The learned selector uses these quantities as features. Neither
+prior is assumed to describe the data, and empty channels contribute
+zero features.

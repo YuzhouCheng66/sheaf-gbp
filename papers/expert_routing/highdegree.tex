@@ -1,0 +1,76 @@
+\section{Recovering the winning pair from many temperatures}
+\label{app:highdegree}
+
+Write $y_{ij}=\exp(z_{ij}/T)$ for $T>0$. The receiver has the first
+$d$ power sums of each row, excluding its diagonal.
+\citet[Theorems 3.1--3.2 and Lemma 3.8]{acMoments} use Chebyshev
+polynomials to estimate the largest root from moments and to construct
+lists with matching moments. We adapt both arguments to identify an
+edge. For the lower bound we start from the integer interpolation in
+Proposition~\ref{prop:powers} and require a unique winner even after
+embedding the lists in a symmetric table.
+
+\begin{proposition}[Margins at high degree]\label{prop:highdegree}
+For $n\ge4$ and $d\ge1$, there is a decoder recovering the winning
+edge whenever the gap $\Delta$ between the two largest logits satisfies
+\[
+ \Delta/T>2\log\cosh\!\left(\frac{\operatorname{arcosh}(2n-3)}{2d}\right).
+\]
+Conversely, let $m\ge2$, $1\le r\le d$ be integers and set
+$h=1+\lfloor d/(r+1)\rfloor$. If $h\,8^r\le n-m$, then for
+each $0<\gamma<1$ there are $m$ tables with identical summaries,
+distinct winning edges and common gap
+\[
+ \Delta/T=\log\frac{1+\gamma}{1+\gamma\cos(\pi/(2h))}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $C_j(\cos\theta)=\cos(j\theta)$ denote the Chebyshev polynomial.
+For $a>0$ compute $H_i(a)=\sum_{j\ne i}C_d(2y_{ij}/a-1)$ from the
+given moments and the row length. Rank vertices by
+$b_i=\inf\{a>0:H_i(a)\le n-1\}$. This set contains the row maximum.
+Write $R$ for the second largest edge value in $y$. Every outsider
+has $b_i\le R$. For a winning endpoint and $0<a\le R$, the top term
+is at least $C_d(2e^{\Delta/T}-1)>2n-3$ by
+$C_d(\cosh t)=\cosh(dt)$ and the assumed gap. Each remaining term
+is at least $-1$, so $H_i(a)>n-1$. Continuity at $R$ gives $b_i>R$.
+The two largest $b_i$ identify the edge.
+
+For the converse, interpolate at $2r$ on the nodes $0,\ldots,r$
+as in Proposition~\ref{prop:powers}, keeping the nodes unshifted.
+The two resulting multisets agree on moments of orders $0,\ldots,r$.
+Their common size is at most $8^r$ since each absolute coefficient is
+$\binom{2r}{r}\binom rj r/(2r-j)\le4^r\binom rj$. One list contains $2r$ once.
+All other entries on both sides are at most $r$, attained on the
+opposite side.
+
+Replace each entry $j$ by the $h$ roots of $C_h(t)=j/r-1$,
+counting multiplicities, and map each root to $y=1+\gamma t$.
+For $\theta=\arccos(j/r-1)$ the roots are
+$\cos((\theta+2\pi s)/h)$, $0\le s<h$, including at the endpoints
+by continuity. Summing $y^k$ over these roots cancels every Fourier
+mode except multiples of $h$. The remaining terms are multiples
+of $\cos(\ell\theta)=C_\ell(j/r-1)$ for $0\le\ell\le\lfloor k/h\rfloor$.
+This degree is at most $r$ for $k\le d$, so the lifted moments agree.
+
+Only $j=2r$ yields $t=1$, once at $s=0$. Every other root from that
+entry has angular distance at least $2\pi/h$ from zero modulo $2\pi$.
+The remaining entries have $\theta\ge\pi/2$, so their largest root is
+at most $\cos(\pi/(2h))$, attained for $j=r$. All $y$ are positive.
+Assign the two sorted lists of $T\log y$ to the shared auxiliaries
+as in Theorem~\ref{thm:representation}, putting all other edges
+strictly below both lists. This preserves the stated gap.
+\end{proof}
+
+Take the supremum of the minimum gap among $m$ tables with identical
+summaries and distinct winners. For fixed $m$ and $0<\eta<1$, throughout
+$\log n\le d\le n^{1-\eta}$ this quantity is of order
+$T(\log n/d)^2$ up to constants depending on $\eta$.
+Indeed, take $\gamma=1/2$ and $r=\lfloor\log_8((n-m)/d)\rfloor$.
+For large $n$, $1\le r\le d$, $r=\Theta_\eta(\log n)$ and
+$h\le d$, so the construction fits and its gap is
+$\Theta(T/h^2)$ with $h=\Theta_\eta(d/\log n)$.
+The upper bound uses $\log\cosh x\le x^2/2$.
+The bounds need not match for nearly linear $d$. These statements
+assume exact moments and make no numerical stability guarantee.

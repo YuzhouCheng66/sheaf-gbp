@@ -1,0 +1,125 @@
+\section{Recovering from the one-round failure}\label{sec:progressive}
+
+We chose the following refinement after observing the sign reversal at $\lambda=16$ in Table~\ref{tab:adaptivebits}. We first test whether a better one-round encoder could suffice. We then vary the number of rounds and quantize the change in each scalar message. All claims here concern the coupled family of Section~\ref{sec:coupledcontrol} with $r=s=1$, a proper edge coloring and $k\ge2$. Write $Q_0$ for the base prior precision, $U=I_N\otimes\mathbf1/\sqrt k$, $P=I-UU^\top$, $A=I+Q_0$ and $K_\lambda=(A+\lambda P)^{-1}$. Let $\Delta_{\rm sym}$ denote the excess over Bayes risk of the best channel-permutation-equivariant linear map.
+
+\begin{theorem}[Why one round eventually fails]\label{thm:locality}
+On a fixed connected, non-complete graph in this family,
+$\Delta_{\rm sym}=\Theta(\lambda^{-2})$ as $\lambda\to\infty$.
+The minimum excess of any estimator using each vertex's own and immediate neighbors' full observations remains bounded away from zero. Moreover, a protocol beating the symmetric oracle must deliver at least $\log_2\lambda-O(1)$ total bits to \emph{each} vertex, even with feedback. For every finite $\lambda$, some finite number of projected extrinsic GBP rounds, with sufficiently many but finite bits, strictly improves on this oracle.
+\end{theorem}
+\begin{proof}
+In the orthogonal splitting into common and contrast channels, block elimination gives
+\[
+ K_\lambda=U(U^\top A U)^{-1}U^\top+O(\lambda^{-1}),\qquad
+ U^\top K_\lambda P=-\lambda^{-1}(U^\top A U)^{-1}U^\top A P
+                     +O(\lambda^{-2}).
+\]
+Indeed the inverse of the contrast block is $\lambda^{-1}I+O(\lambda^{-2})$ on its range. The limiting operator is symmetric under simultaneous channel permutations. The second display's leading coefficient is nonzero since an edge of color $a$ has cross block $-\kappa e_a e_a^\top$ with $\kappa=\rho/(1-\rho^2)$. Every symmetric competitor has zero common-to-contrast and contrast-to-common blocks. The observation covariance is bounded above and below uniformly, so the squared response error is comparable to the squared Frobenius distance divided by $Nk$. This proves the rate. For finite $\lambda$, $K_\lambda$ cannot be symmetric under channel permutations because its inverse has those same edge blocks.
+
+The matrix $U^\top A U$ is strictly diagonally dominant with negative off-diagonals on edges. Its inverse is strictly positive by expanding in nonnegative powers of the diagonally scaled adjacency and using connectedness. A one-hop estimator therefore misses a nonvanishing response block at some nonadjacent pair. Even the best nonlinear one-hop predictor is linear by joint Gaussianity. For the bit claim, condition on $X_i$ and independent coins. The normalized common coordinate at $i$ of the full posterior mean is Gaussian with conditional variance $v_i$ bounded below for large $\lambda$, by the same nonzero remote response. More explicitly, independent unit observation noise implies $\operatorname{Cov}(X_{-i}\mid X_i)\succeq I$, so any nonvanishing coefficient on a remote block gives such a lower bound. We charge the joint incoming transcript including any information conveyed by scheduling, under a fixed maximum bit allocation. The conditional entropy argument of Theorem~\ref{thm:commonbits} gives excess at least $v_i2^{-2B_i}/(Nk)$ for $B_i$ incoming bits. Compare this to $\Delta_{\rm sym}$.
+
+For the positive result, a cavity at $i$ has precision $J_c=A_i+\operatorname{diag}(\pi)$ with $A_i$ the coupled unary posterior precision. Each channel receives at most one extrinsic precision, so $0\le\pi_a\le\kappa$. The outgoing precision $(\kappa^{-1}+e_a^\top J_c^{-1}e_a)^{-1}$ is monotone in incoming precisions. Starting at zero the precisions converge. The inverse of $J_c$ is entrywise nonnegative by strict diagonal dominance and nonpositive off-diagonals. Since $A_i\mathbf1\ge q_{\min}\mathbf1$ for $q_{\min}=1+1/(1+\rho)$, the row sum of incoming \emph{mean} coefficients is
+\[
+ e_a^\top J_c^{-1}\pi\ \le\
+ \frac{\kappa}{\kappa+q_{\min}}e_a^\top J_c^{-1}J_c\mathbf1
+ =\frac{\kappa}{\kappa+q_{\min}}<1 .
+\]
+The affine mean updates thus have convergent coefficients and a uniform contraction factor. Subtracting the limiting fixed point gives a contracting error plus a vanishing term, so the means converge. At a fixed point the two endpoint beliefs are the marginals obtained by joining their cavities with the edge factor. Elimination in this pair equates the incoming gradient at the belief mean with $\kappa e_a e_a^\top(\widehat\theta_i-\widehat\theta_j)$. Summing at each vertex gives the full normal equations. Explicitly, the two cavity normal equations at edge $ij$ have the same solutions as the two belief means after marginalization. The gradient of the incoming likelihood at $\widehat\theta_i$ therefore equals the edge gradient evaluated at these two means. The resulting global system is positive definite. This argument is about means only. Hence after finitely many rounds the mean excess is strictly smaller than $\Delta_{\rm sym}$. The quantization bound below tends to this finite-round excess, first taking the bit width large for a fixed clipping scale and then increasing the scale.
+\end{proof}
+
+\subsection{A finite-bit guarantee allowing clipping and dependent errors}
+
+Stack the scalar directed \emph{information} messages as $z_t=U_tX+W_tz_{t-1}$, with $z_0=0$. The output is $h_t=V_t X+G_t z_t$. Each directed row of $U_t$ uses only the sender's observation. The corresponding row of $W_t$ uses incoming messages at that sender except the reverse edge. Each output block of $V_t$ uses only its local observation, and $G_t$ uses only incoming messages there. Precisions are precomputed. At round $t$ the sender computes $w=U_t X+W_t\widehat z_{t-1}$ and transmits the index of a uniform $2^b$-bin midpoint quantizer on $[p-R_t,p+R_t]$ componentwise, saturating at the outer bins. The center $p=\widehat z_{t-1}$ is known at both ends of each link. This is a progressive refinement of the previous message. A zero radius transmits a fixed index and returns the center. All scales, radii and schedules are fixed from the model before observing data.
+
+\begin{proposition}[Clipping-aware excess bound]\label{prop:clipbound}
+Let $\sigma_t$ be the vector of standard deviations of the ideal increments $z_t-z_{t-1}$, computed from the observation covariance. Let $D(a)^2=2[(1+a^2)\Phi(-a)-a\phi(a)]$, where $\phi,\Phi$ denote the standard normal density and distribution function. Initialize $d_0=u_0=0$. With elementwise absolute values, powers and positive parts, set
+\begin{align*}
+ A_t'&=|W_t|d_{t-1},&
+ R_t&=a\sigma_t+(d_{t-1}-A_t')_+,\\
+ d_t&=A_t'+2^{-b}R_t,&
+ u_t&=\sqrt{(|W_t|u_{t-1})^2+(u_{t-1}+D(a)\sigma_t)^2}.
+\end{align*}
+If $E_t$ is the unquantized excess, the quantized excess is at most
+\begin{equation}\label{eq:clipbound}
+ \left(\sqrt{E_t}+\frac{\|\,|G_t|(d_t+u_t)\|_2}{\sqrt{Nk}}\right)^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $e_t=\widehat z_t-z_t$. Projection of $w$ onto the clipping interval has error relative to $z_t$ at most the larger of $|w-z_t|$ and the distance of $z_t$ to the interval. Rounding adds at most $2^{-b}R_t$. Thus
+\[
+ |e_t|\le2^{-b}R_t+
+ \max\{|W_te_{t-1}|,(|z_t-p|-R_t)_+\}.
+\]
+Set $v_t=(|e_t|-d_t)_+$. The guard term in $R_t$ gives
+\[
+ v_t\le\max\{|W_t|v_{t-1},\
+ v_{t-1}+(|z_t-z_{t-1}|-a\sigma_t)_+\}.
+\]
+The last positive part has componentwise root mean square $D(a)\sigma_t$ by Gaussian integration. Bounding the square of a maximum by the sum of squared arguments and using Minkowski's inequality gives the componentwise root mean square bound $u_t$. Apply posterior orthogonality and Minkowski's inequality again to the response perturbation $G_t e_t$.
+\end{proof}
+
+For a static zero-centered quantizer set $p=0$, $\sigma_t=\operatorname{sd}(z_t)$ and $R_t=a\sigma_t$. In the expression for $u_t$ replace the second squared term by $(D(a)\sigma_t)^2$. This follows from the same projection argument. Neither bound assumes independent quantization errors.
+
+\subsection{Experiments with increasing coupling}
+
+For a direct two-bit control, quantize each standardized first cavity projection to its nearest level in $\{-1.5,-0.5,0.5,1.5\}$ and use the best linear decoder with its own vertex observations. For a standard Gaussian $Z$ the quantized value $Q(Z)$ has cross moment $\mathbb E[ZQ(Z)]=\phi(0)+2\phi(1)$ and variance $1/4+4\Phi(-1)$. For pre-quantization correlation $r'$ the cross moment of two such values is
+\[
+ \int_0^{r'}\ \sum_{u,v\in\{-1,0,1\}}\phi_c(u,v)\,dc,
+\]
+where $\phi_c$ is the standard bivariate normal density of correlation $c$. Indeed $Q$ is a constant plus three upper-tail indicators and $\partial_c\phi_c=\partial_u\partial_v\phi_c$ by differentiation. We used 48-point Gauss--Legendre integration and checked the risks against 24 points to $10^{-12}$. The one-hop oracle uses exact Gaussian regression on all neighboring and local observations.
+
+For both scalar formats we search $1\le b\le16$, $1\le t\le12$ and $a=2.5,3,\ldots,8$. We minimize total bits $bt$ per directed link subject to \eqref{eq:clipbound} being below $0.95\Delta_{\rm sym}$, breaking ties by fewer rounds then smaller bound. These are sufficient budgets on this grid. A separate comparison tunes both formats under a common cap equal to the progressive budget, using $1{,}024$ independent calibration draws per case, seed $901793163$. At each feasible round count we use the largest allowed fixed width up to 16 and search the same clipping scales. The calibrated schedules minimize sample excess and need not satisfy the analytical guarantee.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Graph & $\lambda$ & $\Delta_{\rm sym}$ & One hop & Two bits & Static & Progress. & Bound & Sample\\
+\hline
+Path & 1 & 0.00842 & 7.76e-6 & 0.00118 & $2\times1$ & $2\times1$ & 0.669 & 0.167\\
+Path & 4 & 0.00207 & 1.49e-5 & 0.000392 & $3\times1$ & $3\times1$ & 0.45 & 0.072\\
+Path & 16 & 0.000277 & 2.37e-5 & 0.000255 & $5\times1$ & $5\times1$ & 0.703 & 0.181\\
+Path & 64 & 2.33e-5 & 3.27e-5 & 0.000259 & $7\times2$ & $2\times4$ & 0.888 & 0.0601\\
+Path & 256 & 1.59e-6 & 3.66e-5 & 0.000266 & $12\times2$ & $1\times11$ & 0.356 & 0.0309\\
+\hline
+$K_{6,6}$ & 1 & 0.0239 & 0.000134 & 0.00392 & $3\times1$ & $3\times1$ & 0.425 & 0.0626\\
+$K_{6,6}$ & 4 & 0.00416 & 0.000313 & 0.00134 & $5\times1$ & $5\times1$ & 0.535 & 0.179\\
+$K_{6,6}$ & 16 & 0.000367 & 0.000555 & 0.000999 & $7\times2$ & $7\times2$ & 0.777 & 0.386\\
+$K_{6,6}$ & 64 & 2.61e-5 & 0.000681 & 0.00108 & $10\times4$ & $2\times12$ & 0.502 & 0.00141\\
+$K_{6,6}$ & 256 & 1.7e-6 & 0.00072 & 0.00112 & $12\times6$ & $3\times12$ & 0.732 & 0.00149\\
+\hline
+\end{tabular}
+\caption{Population excesses in the first three numeric risk columns. Schedules are bits per round $\times$ rounds per directed link. The last two columns divide the progressive certificate and its held-out mean excess by $\Delta_{\rm sym}$. Values below one improve on the symmetric oracle.}
+\label{tab:progressive}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Graph & $\lambda$ & Cap & Static & Ratio & Progress. & Ratio & Paired gain & SE\\
+\hline
+Path & 1 & 2 & $2\times1$ & 0.167 & $1\times2$ & 0.165 & 0.0015 & 2.47e-5\\
+Path & 4 & 3 & $3\times1$ & 0.072 & $1\times3$ & 0.0693 & 0.00269 & 7.75e-5\\
+Path & 16 & 5 & $5\times1$ & 0.177 & $1\times5$ & 0.0425 & 0.135 & 0.000361\\
+Path & 64 & 8 & $4\times2$ & 1.05 & $1\times8$ & 0.0308 & 1.02 & 0.00587\\
+Path & 256 & 11 & $5\times2$ & 5.18 & $1\times11$ & 0.0253 & 5.16 & 0.0304\\
+\hline
+$K_{6,6}$ & 1 & 3 & $3\times1$ & 0.0626 & $1\times3$ & 0.0566 & 0.00605 & 3.19e-5\\
+$K_{6,6}$ & 4 & 5 & $5\times1$ & 0.174 & $1\times5$ & 0.0277 & 0.146 & 0.000417\\
+$K_{6,6}$ & 16 & 14 & $4\times3$ & 0.145 & $2\times7$ & 0.00153 & 0.144 & 0.000476\\
+$K_{6,6}$ & 64 & 24 & $6\times4$ & 0.482 & $2\times12$ & 0.000348 & 0.481 & 0.00261\\
+$K_{6,6}$ & 256 & 36 & $6\times6$ & 1.76 & $3\times12$ & 0.000425 & 1.76 & 0.018\\
+\hline
+\end{tabular}
+\caption{Separate empirical tuning under the same per-link bit cap. Ratios are held-out excesses divided by $\Delta_{\rm sym}$. The paired gain is static minus progressive in the same units, with its standard error. The methods may use different round counts and leave bits unused.}
+\label{tab:progressivetuned}
+\end{table}
+
+The held-out test consists of $65{,}536$ new observation vectors per graph and coupling, split equally between PCG64 seeds $123614921$ and $763924131$. All methods see identical observations. We measure the per-graph squared distance to the full posterior mean divided by $Nk$, whose expectation is precisely excess risk. The paired standard error uses independent graph instances as replicates. The script \texttt{progressive.py} records the schedules, calibration results and summaries in \texttt{progressive.json} and the held-out losses in \texttt{progressive\_raw.npz}.
+
+Two bits restore the one-round advantage on the path at $\lambda=16$. On $K_{6,6}$ at the same coupling, even complete neighboring observations are insufficient. At $\lambda=256$ on $K_{6,6}$ the progressive certificate uses $36$ bits over twelve rounds, compared with $72$ bits over six rounds for the zero-centered certificate. A dense six-coordinate float32 vector costs $192$ bits per directed link in one round with cached precisions. This last number is a representation cost, separate from the bandwidth-unconstrained symmetric oracle. The improved bit counts can require more synchronization. Ordinary Gaussian factor BP using the same masks and quantizer has identical updates. The comparison does not imply an advantage over all quantized protocols.

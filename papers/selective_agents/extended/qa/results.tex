@@ -1,0 +1,202 @@
+\subsection{How much did the display order change?}
+
+Across calibration and test we requested 54,240 lists, or 52,711
+distinct prompts within items, with 4,599,343 logical input tokens.
+Test questions formed 1,163 and 800 distinct clusters respectively.
+Table~\ref{tab:arc} gives costs per decision. Only the comparisons
+using the same supports and number of calls isolate order.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}lrr rr rr@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Prompt tokens}&\multicolumn{2}{c}{Accuracy (\%)}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Protocol & Calls & Bytes & Chall. & Easy & Chall. & Easy\\
+\midrule
+Directed ring, LS &4&4&321&296&51.89&72.56\\
+\quad Centered mean &4&4&321&296&51.50&72.13\\
+\quad Winner votes from margins &4&4&321&296&42.88&60.19\\
+One reversed edge, LS &4&4&321&296&44.86&63.34\\
+\quad Joint LS &4&4&321&296&50.83&71.52\\
+Two adjacent reversals, LS &4&4&321&296&42.58&59.88\\
+Alternating, LS &4&4&321&296&46.05&65.88\\
+\quad Fixed calibration &4&4&321&296&50.17&70.63\\
+Uniform over all 16 orders, LS &4&4&321&296&45.32&63.95\\
+\midrule
+Ring, both orders &8&8&643&591&53.05&74.00\\
+Balanced eight, LS &8&8&643&591&52.82&74.10\\
+All ordered pairs, LS &12&12&964&887&52.88&74.75\\
+\midrule
+Balanced triples, LS &4&8&364&332&54.59&75.25\\
+Shuffled triples, LS &4&8&364&332&49.96&72.25\\
+One full list, scores &1&3&102&92&43.61&60.50\\
+Full lists, four rotations, LS &4&12&407&369&53.91&75.25\\
+\bottomrule
+\end{tabular}
+\caption{ARC with eight-bit contrasts. Calls, response bytes and
+rounded mean input tokens are charged to a single protocol. Where
+orders are grouped, we average their hit rates. Native votes could
+use fewer bits. Reusing logits across analyses does not reduce the
+cost of running a protocol in isolation.}
+\label{tab:arc}
+\end{table}
+
+\paragraph{Main comparison.}
+The directed ring gained $5.84$ percentage points on Challenge
+(paired 95\% interval $[4.07,7.68]$) and $6.69$ on Easy
+($[4.88,8.63]$) over alternating order. The corresponding falls in
+calibrated log loss were from $1.202$ to $1.102$ and from $.902$ to
+$.702$ nats. Reversing all edges changed the winner on $28.15\%$
+and $19.25\%$ of directed designs, versus $67.90\%$ and $48.38\%$
+of alternating designs. Alternation is a deliberately confounded
+comparison. The gains over a uniformly random orientation were
+$6.57$ and $8.62$ points.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.69cm,font=\small]
+\foreach \x in {-2,0,2,4,6,8,10}
+ {\draw[stone!18] (\x,.48)--(\x,5.54);
+  \node[below,text=stone] at (\x,.42){$\x$};}
+\draw[stone] (0,.48)--(0,5.54);
+\foreach \r/\t/\x/\l/\h/\v/\a/\b in {
+5/{Random orientation}/6.57/5.15/8.03/8.62/7.17/10.10,
+4/{Alternating}/5.84/4.07/7.68/6.69/4.88/8.63,
+3/{Alternating, calibrated}/1.72/.26/3.18/1.94/.50/3.38,
+2/{Directed, mean}/.39/-.51/1.29/.44/-.38/1.25,
+1/{Ring, both orders}/-1.16/-2.45/.21/-1.44/-2.94/0}
+ {\node[anchor=east] at (-3.38,\r) {\t};
+ \draw[teal,very thick] (\l,\r+.14)--(\h,\r+.14);
+ \fill[teal] (\x,\r+.14) circle(2.25pt);
+ \draw[rust,very thick] (\a,\r-.14)--(\b,\r-.14);
+ \fill[rust] (\v-.11,\r-.25) rectangle (\v+.11,\r-.03);}
+\node[teal,anchor=west] at (-3.2,6){$\bullet$ Challenge};
+\node[rust,anchor=west] at (1,6){$\blacksquare$ Easy};
+\node at (3.6,-.6){Directed LS minus the indicated alternative (percentage points)};
+\end{tikzpicture}
+\caption{Changing the comparison changes the conclusion. Bars are
+paired pointwise 95\% intervals. The bottom row uses eight calls for
+the alternative. The top four match the four directed calls in cost.}
+\label{fig:arc}
+\end{figure}
+
+\paragraph{Mechanism and inexpensive controls.}
+An artificial offset of $+3$ added to every displayed float margin
+changed directed scores by less than $2\times10^{-15}$ in maximum
+norm. The changes for one reversal, adjacent reversals and alternating
+order were $2.25$, $3$ and $1.5$. On unmodified data the half-sum
+of opposite displayed margins estimates the common effect if the
+model holds. It averaged $-2.138$ and $-2.384$, with standard deviations
+of item means $1.302$ and $1.301$. The root mean squared deviations
+within an item were $.599$ and $.713$. This rules out
+an exact shared shift as a complete account of order dependence.
+
+Subtracting the validation mean of $-2.103$ on eight-bit reports
+left directed advantages of $1.72$ $[.26,3.18]$ and $1.94$
+$[.50,3.38]$ over alternating. On the one-reversal designs, estimating
+the shift from the same four comparisons gained $5.97$ and $8.17$
+points over ignoring it. On the directed ring, ordinary centered
+averaging came within $.39$ and $.44$ points of LS
+(Figure~\ref{fig:arc}). The clearest empirical effect is the choice of
+measurements. On the same four calls the evidence for an additional
+benefit of the Gaussian solver is weak.
+
+
+\paragraph{Rounding and clipping.}
+Validation clipping bounds were $10.295$, $11.405$ and $11.941$ for
+widths two to four. On the directed ring $1.63\%$ and $4.50\%$ of
+scalar contrasts exceeded those bounds. For balanced triples the rates
+were $1.80\%$ and $5.66\%$, and for full rotations $1.25\%$ and
+$4.09\%$. In a follow-up replay with saturation alone, the absolute
+accuracy change from float32 was at most $.13$ points in any of
+these three protocols or alternating order. Rounding the saturated
+ring margins to four bits cost an additional $1.24$ and $.88$ points
+on the directed ring. Directed minus alternating remained $5.75$ and
+$6.56$ points at four bits, versus $5.71$ and $6.56$ at float32.
+The four-bit ring needs 16 bits in aggregate but still uses four
+separately padded bytes. Four-bit balanced triples also need four
+padded bytes and yielded $54.33\%$ and $75.63\%$.
+
+\subsection{What additional calls buy}
+
+\paragraph{Six and eight comparisons.}
+On all 64 tournaments of the six unordered pairs, group by
+$(d_{\rm pos},\gamma_0)$, the distance and clean information.
+There are 24 schedules at $(2,2/3)$, 24 at $(2,10/3)$ and 16 at
+$(3,2)$. With joint LS, the respective Challenge accuracies were
+$51.62\%$, $52.46\%$ and $51.90\%$, with Easy accuracies
+$72.38\%$, $73.47\%$ and $73.13\%$. The larger distance did not
+give the highest clean accuracy. The third group and the six tied
+eight-call schedules support correction of one arbitrary margin by
+exhaustive deletion in the noiseless model. The eight-call schedules
+also have the LAD guarantee of Theorem~\ref{thm:flow}. We evaluate
+LAD by enumerating full-rank bases in the anchored model, using
+the first minimizing vertex up to $10^{-10}$.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}llrr rr rr@{}}
+\toprule
+&&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{One scaled}
+ &\multicolumn{2}{c}{One reversed}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Calls & Fit & Chall. & Easy & Chall. & Easy & Chall. & Easy\\
+\midrule
+6 & Joint LS &51.90&73.13&40.96&54.84&41.06&54.11\\
+ & Joint LAD &51.64&72.80&46.63&64.18&44.48&60.08\\
+ & Joint trim &51.47&71.88&50.86&71.27&49.36&68.69\\
+ & Trim without offset &44.42&62.89&45.13&63.70&41.20&57.01\\
+\midrule
+8 & Joint LS &52.82&74.10&43.71&59.83&45.39&62.22\\
+ & Joint LAD &52.68&73.38&51.81&72.89&51.59&72.40\\
+ & Joint trim &52.37&73.33&52.34&73.58&52.12&72.96\\
+ & Trim without offset &50.34&70.56&50.36&71.39&45.67&64.50\\
+\bottomrule
+\end{tabular}
+\caption{Eight-bit pair accuracy (\%) on designs of distance three
+(six calls) and four (eight calls). The stress multiplies one decoded
+margin by eight or negates it. We average over all locations and
+schedules within an item. Trim minimizes the sum of squared residuals
+after deleting exactly one observation.}
+\label{tab:arcfault}
+\end{table}
+
+In Table~\ref{tab:arcfault} the eight-call LAD advantage over joint
+LS with one scaled margin was $8.10$ $[6.69,9.46]$ and
+$13.06$ $[11.54,14.60]$ points. With one reversed sign it was
+$6.20$ $[5.21,7.17]$ and $10.17$ $[9.09,11.28]$. Explicit deletion
+was competitive at this small size. Both protections incurred a
+clean accuracy cost. Without added faults, eight-call LS minus
+twelve-call LS gave $-.06$ $[-.87,.77]$ and $-.65$ $[-1.48,.17]$
+points. The eight calls save a third of the calls and payload, but
+these intervals do not establish equivalence.
+
+\paragraph{Lists and full-information controls.}
+Balancing the order of four triples improved over independent
+shuffles by $4.64$ $[2.23,7.13]$ and $3.00$ $[.38,5.62]$ points.
+Against four full rotations the differences were $.69$
+$[-.94,2.32]$ and $.00$ $[-1.50,1.62]$. Triples used about 10\%
+fewer input tokens and eight response bytes instead of twelve.
+There was no demonstrated accuracy advantage over full rotations.
+The full rotations themselves beat the directed four-pair design by
+$2.02$ and $2.69$ points. A single full prompt remained the cheapest
+in calls. Wall time for each separate prompt policy cannot be
+inferred from the batched, cached suite.
+
+For these complete balanced covers the centered mean ranks exactly
+as LS, since the information is scalar on $X$ and replication is
+constant. Fitting a free intercept per report with ordinary Gaussian
+elimination also reproduced the centered scores to within $10^{-8}$.
+On clean balanced triples CTMC scored $54.42\%$ and $75.13\%$,
+conditional KL $54.08\%$ and $74.63\%$, and winner voting $48.33\%$
+and $69.50\%$. Deleting one triple unconditionally cost $4.20$ and
+$4.00$ points relative to LS. Under eightfold scaling of one list
+before transmission, trimming rose above damaged LS ($51.74$ versus
+$49.72\%$, $71.53$ versus $70.31\%$), but CTMC reached $52.55\%$
+and $73.22\%$. On a cyclic shift of one report, trimming changed LS
+from $46.03$ to $45.58\%$ and from $63.72$ to $65.53\%$.
+These stresses act before clipping, unlike those in
+Table~\ref{tab:arcfault}. They do not show a general benefit from
+rejecting a report.
+

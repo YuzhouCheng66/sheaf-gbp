@@ -1,0 +1,47 @@
+\section{Related work}\label{sec:generalrelated}
+
+\paragraph{What must be transmitted?}
+Cellular sheaves attach linear comparison maps to incidences
+\citep{generalSheaf}. Standard Gaussian factor graphs implement the same
+linear maps \citep[Tables~2--3]{generalFactor}. The communication question
+arises when the recipient needs only a function of the resulting estimate.
+Linear transform networks already optimize reduced-dimensional estimation
+with receiver side information \citep{generalGoela}. Coding for computing
+shows why the encoder's access to that information matters
+\citep{generalCompute}. Distributed filtering can communicate just the
+sign of a predicted measurement's innovation \citep{generalInnov}.
+Other approaches optimize transmitted features for inference
+\citep{generalTask} or group observations by their control consequences
+\citep{generalControl}. We specify the receiver's required output and which
+reference values both endpoints can reproduce. These choices determine
+what can be removed without changing the output.
+
+\paragraph{Cooperative transport and mapping.}
+Distributed Gaussian belief propagation has supported joint exploration,
+mapping and planning \citep{generalPat}. In cooperative transport,
+distributed observers estimate load state and parameters
+\citep{generalTransport}, and the grasp matrix separates net load effects
+from internal forces \citep{generalWrench}. We use the local actuator's
+range to identify which part of a desired planar force and moment requires
+a neighbor. The identity applies before actuator saturation. Tracking and
+contact outcomes require separate tests. In mapping, semantic octrees and
+hierarchical occupancy encoders trade spatial resolution against the data
+exchanged \citep{generalMap,generalAdaptive}. Our return message preserves
+a specified full-resolution decision by using the recipient's already
+transmitted subtree statistics. It need not preserve the posterior.
+
+\paragraph{Language model communication.}
+Patchscopes studies how a model reads inserted hidden representations
+\citep{generalPatch}. Interlat transfers hidden states between agents
+\citep{generalInterlat}. Other designs aggregate a prompt into one
+activation \citep{generalAggregate} or let a receiver attend to reusable
+context packets \citep{generalLatComm}. Evidence can also be contrasted
+at the output distribution \citep{generalCAD}. In our experiments with
+Qwen2.5 on SciQ \citep{generalQwen,generalSciQ}, we distinguish an
+intervention before the receiver's remaining transformer blocks from
+scoring candidate words with a readout. A contrast between two prompts
+is an empirical residual. Its Gaussian sufficiency would require an
+additional model. The private-evidence comparisons in
+\citet{generalBench} motivate evaluating text controls, transmitted
+bytes and interventions that disrupt the message's connection to the
+question.

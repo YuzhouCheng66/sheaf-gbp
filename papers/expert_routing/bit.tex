@@ -1,0 +1,162 @@
+\subsection{How many bits recover the risk of a fixed answer?}
+\label{sec:bits}
+
+Use the notation of Section~\ref{sec:marginal}. A sender holds a
+multiset (repetitions allowed) of $M\ge1$ ballots, each a $k$-subset of $n$ items. The
+expert will draw one ballot uniformly. Both ends know $M$ and the
+endpoint counts $d_j=Ma_j$ in decreasing order with index tie breaking.
+The local answer is fixed to $A=\{1,\dots,k\}$. Write $z$ for the
+number of ballots different from $A$. Knowing the single count
+$M-z$ of votes for $A$ gives the exact disagreement risk $z/M$.
+How much of that count do the endpoints already determine?
+
+\begin{proposition}[Exact extra message length]\label{prop:ballotbits}
+For given counts the possible values of $z$ are all the integers in
+\[
+ [l,u]=[ML,MU^0]
+ =\left[\max(M-d_k,d_{k+1}),\
+        \min\left(M,\sum_{j>k}d_j\right)\right].
+\]
+Over all endpoint counts, the maximum width $u-l$ is
+$M-\lceil M/r\rceil$, where $r=\min(k,n-k)$. The minimum worst-case
+number of additional fixed-length bits for zero-error recovery is
+\[
+ b_{\rm exact}=\left\lceil\log_2(1+M-\lceil M/r\rceil)\right\rceil .
+\]
+\end{proposition}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:interval}. Write
+$S=\sum_{j\le k}(M-d_j)=\sum_{j>k}d_j$. Fix $l\le z\le u$.
+If $z=0$, all ballots must equal $A$. Otherwise set aside $M-z$
+copies of $A$ and initialize another $z$ slots with $A$. To specify
+deletions, concatenate $M-d_j$ copies of each $j\le k$, keeping
+identical copies consecutive. Assign this list cyclically to slots
+$1,\ldots,z$. For additions, do the same with $d_j$ copies of each
+$j>k$, starting again at slot one. No run exceeds $z$, so an item
+occurs at most once per slot in either list. Both lists have length
+$S\ge z$, hence each slot deletes and adds the same positive number
+of distinct items. This realizes the prescribed counts and exactly
+$z$ disagreements.
+
+Here $S\le k(M-d_k)$ and $S\le (n-k)d_{k+1}$, so $S\le rl$.
+Since $u\le rl$, the width is at most
+$u-\lceil u/r\rceil\le M-\lceil M/r\rceil$.
+For $r=1$ or $M=1$ the width is zero. Otherwise put
+$H=\lceil(M-1)/r\rceil\le\lfloor M/2\rfloor$.
+For every $1\le h\le H$ take $k-r$ counts $M$, then $r$ counts
+$M-h$, $r$ counts $h$, and zeros thereafter. This order is feasible
+even at equality, and the interval is $[h,\min(M,rh)]$.
+At $h=H$ either $rH=M-1$, in which case $\lceil M/r\rceil=H+1$,
+or $rH\ge M$, in which case $\lceil M/r\rceil=H$.
+Both give the claimed width. In particular the first case includes
+odd $M$ at $r=2$. Different counts in a common interval must have
+different messages. Sending $z-l$ attains the resulting bit bound.
+\end{proof}
+
+The integer construction is a special case of
+\href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf}
+{Edmonds' matroid partition theorem (1965)}. The replacement sets
+are bases of a partition matroid truncated to rank $k$, with at most
+$k-1$ items of $A$. The counting step is the
+shared-side-information case of
+\href{https://doi.org/10.1109/TIT.1976.1055607}{Witsenhausen (1976)}.
+The following result connects the remaining ambiguity to paid routing.
+
+\paragraph{Quantization.}
+Let $J=2^b$. For a positive integer interval $[l,u]$, let $C_J(l,u)$
+be the smallest possible maximum ratio of last to first integer
+among partitions into at most $J$ consecutive blocks. To test a
+ratio $\gamma\ge1$, start at $x=l$, cover through
+$y=\min(u,\lfloor\gamma x\rfloor)$, and repeat from $y+1$.
+This greedy test is exact even for arbitrary message classes.
+Any class containing the smallest uncovered integer $x$ can cover
+no integer larger than $\lfloor\gamma x\rfloor$. Replacing that
+class by the full greedy block leaves the rest coverable by the
+remaining classes. For $r,M\ge2$ define
+\[
+ \kappa=\max_{1\le h\le H} C_J(h,\min(M,rh)),
+ \qquad H=\lceil(M-1)/r\rceil .
+\]
+Otherwise set $\kappa=1$. This is the worst optimal ratio over all
+endpoint counts. The displayed intervals are attainable. For
+$1\le l\le H$ the actual interval is contained in its displayed
+counterpart. If $l>H$, its width is at most $M-H-1$, so it fits
+after translation into the interval starting at $H$ since $rH\ge M-1$.
+Translating a partition back to the right only decreases its ratios.
+The case $l=0$ forces $u=0$ and requires no message.
+
+\begin{theorem}[Value of $b$ additional bits]\label{thm:ballotvalue}
+Fix $n,k,M,b$ and $0<\alpha<1/2$. On each row use the same deterministic
+encoder $f$ of its multiset, chosen before the instance, with at most
+$J$ possible messages in addition to the counts. Rows draw independently.
+The router sees these messages, counts and positive costs, may use
+all paid responses, and must meet \eqref{eq:acContract} on every vector.
+On each unqueried row $i$ it returns $A_i$. Let
+$F_A=F_p(q)$ for $p_i=z_i/M$, and let $\mathrm{OPT}_A$ be optimal
+valid credited savings with the full laws and the same fixed answers.
+For either benchmark $G\in\{F_A,\mathrm{OPT}_A\}$, over instances with
+$N\ge q$,
+\[
+ \lim_{q\to\infty}\sup_{f,R}\inf_I\frac{V_I(f,R)}{G_I}
+       =\frac{1}{\kappa}\ \ge\ r^{-1/2^b}.
+\]
+\end{theorem}
+
+\begin{proof}
+Send the block index and divide its upper endpoint by $M$ to obtain
+$p_i\le u_i'\le\kappa p_i$, with zero decoded exactly.
+Order by $u_i'/c_i$. Theorem~\ref{thm:value} gives the finite bound
+$V\ge[a(t,K)-\delta]_+F_A/\kappa$ for any valid choice of its parameters.
+The rank-only schedule of Theorem~\ref{thm:acConverse} makes the
+bracket tend to one. Also $\mathrm{OPT}_A\le F_A$.
+Dividing $[l,u]$ into $J$ geometrically spaced subintervals gives
+$C_J(l,u)\le(u/l)^{1/J}\le r^{1/J}$.
+
+For the converse suppose $\kappa>1$. For any encoder, take a degree
+vector attaining the maximum and one realizing multiset for each
+possible count. Two multisets with the same message must have risks
+$p_-<p_+$ with $p_+/p_-\ge\kappa$, by the greedy covering argument.
+As in Theorem~\ref{thm:marginals}, choose independent row types,
+using the lower risk with probability $\theta\in(0,1)$, and set
+$N=\lceil q/(\theta p_-)\rceil$ with unit costs. All transmitted
+information is identical across types. After mixing, the responses
+remain independent with fixed-answer risk
+$\bar p=\theta p_-+(1-\theta)p_+$. Theorem~\ref{thm:value} bounds
+type-averaged credit by $q/\bar p$ even with adaptive queries.
+If $Z$ counts lower-risk rows, the informed fractional benchmark is
+at least $\min(Z,q/p_-)$. Its expectation is at least
+$q/p_- -\sqrt{q/p_-+1}$ by the binomial variance bound. With the
+risks known the same theorem attains a $1-o(1)$ fraction of this
+benchmark uniformly. Some fixed type vector therefore gives ratio
+at most $(1+o(1))/[\theta+(1-\theta)\kappa]$. Take $q$ to infinity
+and then $\theta$ to zero. For $\kappa=1$ the upper bound is automatic.
+\end{proof}
+
+\paragraph{Large electorates.}
+For fixed $r\ge2$ and $b$, the geometric bound becomes sharp as
+$M$ grows. Take $h=\lfloor M/r\rfloor\ge1$ and cover $[h,rh]$.
+At each greedy step the next uncovered integer is at most
+$(\kappa+1/h)x$ when the current one is $x\ge h$. To reach $rh+1$
+in at most $J$ steps requires $(\kappa+1/h)^J h\ge rh+1$.
+Thus $r^{1/J}-1/h\le\kappa\le r^{1/J}$. This limit follows the
+large-$q$ limit in Theorem~\ref{thm:ballotvalue}.
+
+\paragraph{Examples and scope.}
+At $r=2$, for $M=4$ the limiting fractions at $b=0,1,2$ are
+$1/2,3/4,1$. For $M=8$ at $b=0,1,2,3$ they are
+$1/2,3/4,7/8,1$. Indeed $[2,4]$ forces ratio at least $4/3$
+with two messages and that ratio suffices for every $[h,2h]$
+through $h=4$. With four messages on $[4,8]$ it suffices to merge
+only $7$ and $8$, the closest pair in relative terms.
+These statements concern a fixed answer and separate row encoders.
+They do not charge for producing ballots or communicating endpoint
+counts. The extra scalar suffices to order fixed answers by risk
+per unit cost. Even exact sorting alone needs $b_{\rm exact}$ bits
+under the common encoder assumption. If different risks share the
+same counts and message, swapping two such rows of equal cost
+reverses their required order while leaving all messages unchanged.
+The scalar need not identify the best answer. For example,
+the four votes $13,14,23,24$ and the four votes $13,13,24,24$
+have the same degrees and zero votes for $12$, yet their largest
+pair probabilities are $1/4$ and $1/2$ respectively.

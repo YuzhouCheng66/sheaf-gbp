@@ -1,0 +1,190 @@
+\section{Delay estimation from small groups of channels}
+\label{sec:audio-results}
+
+An arrival time is observable only up to a local clock origin. We test
+whether a redundant arrangement of microphones can protect against
+one faulty computation of relative delays. We impose synthetic channel
+delays on the 300 official test recordings from the Free Spoken Digit
+Dataset \cite{audioFSDD}, spanning six speakers. A separate control uses
+300 white-noise probes. Each original signal provides a window of 2,048
+samples at 8\,kHz, chosen for maximal energy. We simulate 25 channels,
+with independent delays uniform on $[-6,6]$ samples, gains uniform on
+$[0.7,1.3]$, and one echo per channel delayed by 4 to 40 samples.
+Three environments use the same underlying delays. In the easiest
+one we round delays to whole samples, set the echo amplitude to
+0.15 of the direct path and add independent Gaussian noise at
+20\,dB. The others use fractional delays with amplitude 0.5 at
+5\,dB and 0.8 at $-8$\,dB. Noise is specified relative to the
+direct signal RMS over 2,048 samples. Only the speech waveforms
+are real. This test concerns timing differences and has no geometric
+source localization target.
+
+\paragraph{Measurements and faults.}
+Each worker reads at most five channels, selects its first as local
+reference and computes integer lags on $[-24,24]$ samples by generalized
+cross-correlation with phase transform \cite{audioKnapp}. It returns one
+signed 16-bit lag for each non-reference channel. A repeat reads the
+same stored samples on a fresh worker. It cannot remove acoustic errors
+by resampling. In separate stress tests one packet's reported time for
+one channel shifts by $h=\pm3$ or $\pm12$ samples. We draw the target
+channel and sign uniformly. A common uniform quantile selects one of
+its incident initial packets for each design. If the reference is hit,
+all four returned lags shift together. A microphone whose every
+transmission is affected would be a different fault model.
+
+\paragraph{Comparators.}
+Our rule uses the rows and columns of a $5\times5$ grid and
+Theorem~\ref{thm:district-noise} with $\epsilon=1$ sample and
+$\delta=6$. Choose the alignment with the smaller second-largest
+packet residual range, breaking ties in favor of rows. A failed
+packet triggers a new four-channel check with its two residual
+extremes and the two lowest unused IDs. If several packets fail,
+we use only the worst, outside the theorem's guarantee. Gaussian and
+trimmed refits on these same packets also pay for selection. Trimming
+minimizes the remaining sum of squared residuals over single-packet
+deletions. The packet Huber control runs 12 reweighting steps with
+threshold one sample in residual RMS. Robust DeN+MC alternates a
+least-squares projection on observed pairs and sparse hard thresholding
+\cite{audioVelasco}, retaining either one or four outlier pairs among
+the 40 measured lags. We allow 100 iterations and stop when the largest
+change in the sparse component is below $10^{-7}$ samples.
+
+One common-reference design compares 24 channels to a fixed anchor
+in six groups. Its repeated version duplicates the six groups in
+parallel and requests a third copy on disagreement, taking the median.
+Another comparator adds a fixed four-channel diagonal to the rows
+and columns. A third uses all five parallel diagonals. As separate
+central controls we give one processor all 25 channels, project all
+300 pair lags and optionally allow one sparse pair outlier. Here a
+fault affects a single incident pair. This changes both the access
+constraint and unit of failure.
+
+\paragraph{A prediction in the integer limit.}
+Let $P=I-\mathbf1\mathbf1^\top/q$. Suppose all initial differences
+are exact except that one row packet shifts item $(a,b)$ by $h$.
+Write the score error of unit-weight Gaussian fusion as a centered
+$q\times q$ matrix $E$. Its least-squares problem is
+\[
+   \min_E\ \|EP-h e_a e_b^\top P\|_F^2+\|PE\|_F^2 .
+\]
+The normal equation is $EP+PE=h e_a e_b^\top P$. Substitution gives
+\[
+  E=\tfrac{h}{2}(e_a+q^{-1}\mathbf1)(Pe_b)^\top,\qquad
+  \operatorname{osc}(E)=\tfrac{1+1/q}{2}|h| .
+\]
+Here oscillation ranges over all entries. The column case follows
+by transposition. For $q=5$ the predicted worst pair errors are
+1.8 and 7.2 samples. Each transverse alignment median ignores the
+single shifted observation. The row and column candidates then agree
+everywhere except at the affected item and have equal trimmed residual.
+The six-sample trigger repairs the large shift exactly. The small one
+leaves the tie-breaking orientation exposed to the full error on half
+the trials in expectation. Thus the two-sample success criterion can
+favor ordinary averaging for the smaller fault.
+
+\begin{table}[tb]
+\centering\small
+\caption{Delay recovery with one 12-sample report fault. Every column
+uses 300 speech clips. $E$ is mean maximum absolute pair error in
+samples. OK is the percentage with all 300 pair errors at most two
+samples. The resource columns use the 5\,dB setting. B counts
+lag payload bytes. The final two rows allow central access and
+change a single pair.}
+\label{tab:audio-comparison}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{20\,dB}&\multicolumn{2}{c}{5\,dB}
+&\multicolumn{3}{c}{Resources}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Policy & $E$ & OK & $E$ & OK & Calls & B & ms \\
+\midrule
+Common reference &12.00&0.0&13.33&0.0&6&48&2.77\\
+Repeat on disagreement &0.00&100.0&2.42&71.0&13&104&5.70\\
+Gaussian &7.20&0.0&7.91&0.0&10&80&4.30\\
+Packet Huber &6.63&0.0&7.53&0.0&10&80&4.95\\
+Trim one packet &6.00&50.0&7.60&37.3&10&80&4.37\\
+DeN+MC, one pair &5.68&51.3&7.56&36.3&10&80&4.86\\
+DeN+MC, four pairs &6.24&15.3&7.38&11.3&10&80&5.05\\
+Initial alignment &6.00&50.0&8.06&34.0&10&80&4.51\\
+Fixed extra, trim &4.96&58.7&6.37&47.3&11&86&4.92\\
+Adaptive, Gaussian refit &5.61&0.0&6.25&0.0&11&86&5.34\\
+Adaptive, median repair &0.00&100.0&2.47&68.0&11&86&5.45\\
+Adaptive, trimmed refit &0.00&100.0&2.11&75.3&11&86&6.12\\
+Three classes, trim &0.00&100.0&1.67&79.0&15&120&7.13\\
+\midrule
+All pairs &0.96&100.0&1.22&91.7&1&600&15.18\\
+All pairs, robust &0.00&100.0&0.75&94.0&1&600&15.43\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where an extra packet helps.}
+At 20\,dB, the Gaussian errors at shifts of three and twelve samples
+were 1.80 and 7.20 as predicted. Median repair succeeded on 50\% and
+100\% respectively, compared with 100\% and 0\% for the Gaussian fit.
+Both passed on all unaltered clips. With the large fault, the repair
+matched the repeated reference and three-class trimming in maximum
+error to numerical precision. It required 54 channel evaluations in
+place of 65 and 75. Mean times were 5.38, 5.75 and 7.16\,ms, giving
+paired savings of 0.37\,ms ($[0.25,0.49]$) and 1.77\,ms
+($[1.60,1.95]$). The ten-packet Gaussian solution took 4.30\,ms.
+
+\paragraph{A cheaper check for the repeated reference.}
+The timed repeat control redoes an entire group. In this experiment
+an honest pair calculation is deterministic and independent of other
+channels in the packet. On a disagreement between two copies, choose
+any differing reported lag, recompute just that channel and its
+reference, and accept the entire copy matching this lag. At least
+one fault has already occurred, so this additional answer is honest
+and identifies the correct copy. Under the stated fault and
+recomputation assumptions this gives exactly the same predictions
+as full repetition, even with noisy stored signals. Its logical
+cost with a disagreement is 13 calls, 62 channel evaluations and
+98 response bytes, compared with 11, 54 and 86 for median repair
+in the large-fault case. The full-repeat timing does not establish
+a speed advantage over that pair check.
+
+At 5\,dB with the large fault, a fixed extra packet with trimming
+passed on 47.3\% of clips. Choosing the packet from residuals while
+retaining trimming raised that fraction to 75.3\% at the same payload
+and one extra round (Table~\ref{tab:audio-comparison}). This comparison
+is against one fixed placement. The selected queries alone were
+insufficient. Ordinary Gaussian refitting on those queries still failed
+the two-sample criterion on every clip. The cheaper median repair
+improved success over the initial alignment by 34.0 percentage points
+($[28.3,39.3]$) but lost 7.3 points ($[2.7,12.0]$) to trimming on
+the same packets. Only 22.7\% of clips met the sufficient one-sample
+assumption on every non-injected packet. The theoretical tolerance
+of 23 samples does not imply success at two samples.
+
+\paragraph{Limits.}
+At 5\,dB without injection, median repair gave 69.0\% success compared
+with 77.3\% for ordinary Gaussian fusion, a loss of 8.3 points
+($[4.0,13.0]$). At the three-sample shift, the respective rates
+were 37.0\% and 27.7\%, but the mean maximum errors were 3.18 and
+2.92. The repeated reference achieved 71.0\% in all three 5\,dB
+conditions. Under the large shift the difference of median repair
+from repetition was $-3.0$ points ($[-7.7,1.7]$), with a time saving
+of 0.25\,ms ($[0.13,0.37]$). The all-pairs robust control led the
+5\,dB large-fault comparison at 94.0\%. On white probes in that cell
+median repair and repetition both achieved 100\%, with mean maximum
+errors 1.28 and 0.93. At $-8$\,dB and the large fault all speech
+policies failed the two-sample test. Median repair had mean maximum
+error 41.46 on speech and 36.49 on probes, above Gaussian fusion's
+34.18 and 30.55. Corrupted measurements across many channels defeat
+a one-packet model.
+
+\paragraph{Measurement scope.}
+Each case runs on one thread of an Intel Xeon Platinum 8358 with
+three concurrent cases. Methods are interleaved in randomized order.
+Mean CPU wall times include transforms of resident channel samples,
+lag estimation, payload packing and decoding, and adaptive decisions.
+They exclude simulation, file access, routing to workers, network
+transit and fixed-design precomputation. Workers in a round use batched
+array operations. Central methods share forward transforms and list
+the size of the in-memory lag array. Packet IDs and control messages
+are excluded throughout. Intervals are pointwise 95\% paired
+percentile intervals from 3,000 resamples of clips, conditional on
+these voices and this run. They do not measure between-machine or
+between-population variability.

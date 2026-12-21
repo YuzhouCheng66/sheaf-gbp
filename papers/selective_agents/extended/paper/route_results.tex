@@ -1,0 +1,75 @@
+\paragraph{Why clipping can obscure the offset.}
+Full column rank after gauge fixing ensures a unique fit. Recovering
+a true offset requires more. To see the obstruction, fix the charts
+and let $M$ be the maximum over all pairwise sums of the two
+box radii for the clipped corrections. Choose centered scores in
+each group so that the two highest in $z$ are in the second group
+and exceed every other entry by more than $M$ at the selection
+boundary. For instance take $z=(0,0,0,0,h,h,-h,-h)$ with $h>M$.
+Add a constant $D>h$ to all four entries of the first group and
+recenter globally. This preserves the within-group data but the
+true best two now lie in the first group. Even perfectly measured
+mixed reports cannot change the selected group after clipping.
+Without clipping, exact mixed reports recover the shifted truth by
+the rank argument. A certificate of stability under the clipped
+rule is compatible with complete failure to find the relevant titles.
+
+\input{tables/route}
+\paragraph{Evidence and answer quality.}
+On these 640 new questions, selective routing obtained 264 exact
+matches. Relative to ranking by local leaders it won 41 and lost
+26. EM improved by 2.34 points ($[-0.16,4.84]$, unadjusted exact
+McNemar $p=0.086$), F1 by 2.14 ($[-0.42,4.67]$), and cost rose
+by 426 tokens per example ($[413,438]$). The gain in complete
+title coverage was 11.41 points ($[7.66,15.00]$) and in complete
+supporting sentences 6.88 ($[3.75,9.84]$). In a post hoc breakdown
+we gained complete title coverage on 113 examples, lost it on
+40 and left that indicator unchanged on 487. The net changes in
+correct answers in those groups were $+23,-7,-1$. The groups
+depend on both policies' outputs, so these counts are descriptive.
+
+\paragraph{What explains the difference?}
+Table~\ref{tab:field-route-pairs} compares policies with the same
+final editor. The unclipped fit found all titles more often.
+Simply averaging scores by title achieved slightly higher EM.
+Removing the peer excerpt still allows exchange of a candidate
+title. This changed the selected set on 162 questions, with
+eight EM wins for the full communication policy and six losses.
+We cannot attribute an improvement in EM to excerpt exchange or
+to Gaussian fitting. Central ranking was cheaper and had the
+highest observed EM. It uses a 7B reader with access to the whole
+catalogue, which changes both access and assignment of work.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Exploratory paired changes for selective routing minus
+each alternative. Coverage and EM changes in percentage points
+with pointwise 95\% intervals. Changed counts differences in the
+unordered set of selected documents.}
+\label{tab:field-route-pairs}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Control&Changed&All titles&EM\\
+\midrule
+Local leaders&501&$+11.41\ [7.66,15.00]$&$+2.34\ [-0.16,4.84]$\\
+Two per directory&338&$+6.09\ [3.75,8.44]$&$+0.78\ [-1.09,2.66]$\\
+No bridge&311&$+3.13\ [0.94,5.31]$&$+1.56\ [-0.31,3.44]$\\
+No peer excerpt&162&$-0.94\ [-2.34,0.47]$&$+0.31\ [-0.78,1.56]$\\
+Per-title mean&457&$-1.09\ [-4.22,2.03]$&$-0.47\ [-2.81,1.88]$\\
+Unbounded GBP&384&$-2.97\ [-5.63,-0.31]$&$+0.63\ [-1.41,2.66]$\\
+Central top four&582&$-4.06\ [-8.13,0.00]$&$-0.78\ [-3.44,1.88]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost of a fixed decision.}
+All 640 ordered sets and answer strings matched full bounded
+routing. The policy needed zero, one or two reviews on 37, 133
+and 470 questions. It omitted 207 calls and 51,774 tokens,
+saving 7.53\% ($[6.49,8.61]$). The independent check evaluated
+674,656 joint box vertices across the audited prefixes.
+Two effects limit savings. One must certify twelve comparisons,
+and the editor still reads four excerpts even if both reviews are
+skipped. The original 320-question and new 640-question studies
+differ in sample and decision target. Their EM difference cannot
+estimate the benefit of changing the target.

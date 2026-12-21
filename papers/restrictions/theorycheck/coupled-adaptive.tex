@@ -1,0 +1,51 @@
+\section{Calibrating one-bit cavity messages under coupling}
+\label{sec:adaptivebits}
+
+The fixed calibration in Section~\ref{sec:coupledcontrol} deteriorates under strong coupling. We retain one bit per directed edge and use the known model to calibrate the decoder. For an edge from $j$ to $i$ of color $a$, send the sign of the first-round cavity projection $e_a^\top A_j^{-1} X_j/s$, where $A_j$ is the unary posterior precision before any messages arrive. A control sends $\operatorname{sign}(X_{ja})$. In either case let $Z_i$ be the vector of incoming \emph{pre-sign} scalars normalized to unit variance. The receiver uses the best linear estimate from $F_i=(X_i,\operatorname{sign}Z_i)$,
+\[
+ \widehat\theta_i=\operatorname{Cov}(\theta_i,F_i)
+ \operatorname{Cov}(F_i)^{-1} F_i .
+\]
+All matrices can be precomputed. For a centered Gaussian vector $Y$ jointly Gaussian with $Z_i$, regression gives $\operatorname{Cov}(Y,\operatorname{sign}Z_i)=\sqrt{2/\pi}\operatorname{Cov}(Y,Z_i)$. The sign covariance has entries $2\arcsin(r)/\pi$ for the corresponding pre-sign correlation $r$. Indeed two projections of a rotationally symmetric standard Gaussian in the plane at angle $\arccos r$ have opposite signs with probability $\arccos(r)/\pi$. These identities give the population risk by taking traces of the residual covariance. Global model knowledge for calibrating coefficients is assumed free, as for the dense oracles.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrrrr}
+\hline
+ & \multicolumn{2}{c}{Path} & \multicolumn{4}{c}{$K_{6,6}$}\\
+$\lambda$ & Raw & Cavity & Raw & Cavity & Common LB & Rank LB\\
+\hline
+0 & 0.482673 & 0.482673 & 0.443294 & 0.443294 & 0.452381 & 0.452381\\
+0.05 & 0.471862 & 0.471860 & 0.431008 & 0.431004 & 0.439727 & 0.439340\\
+0.25 & 0.434315 & 0.434286 & 0.390232 & 0.390158 & 0.397117 & 0.395817\\
+1 & 0.342169 & 0.341972 & 0.299055 & 0.298647 & 0.300907 & 0.299249\\
+4 & 0.208042 & 0.207562 & 0.178450 & 0.177319 & 0.176030 & 0.175493\\
+16 & 0.117189 & 0.116495 & 0.097438 & 0.095649 & 0.093797 & 0.093745\\
+\hline
+\end{tabular}
+\caption{Per-scalar risks with one bit on each directed link and model-specific linear decoding. The last two columns give lower bounds for three common bits per link on average and shared rank at most three per node.}
+\label{tab:adaptivebits}
+\end{table}
+
+For $K_{6,6}$ use the conditional covariance $V_i$ of the paired posterior means defined in the proof of Theorem~\ref{thm:coupledbits}. The common three-bit bound is the Bayes risk plus $(\prod_i\det V_i)^{1/(Nk)}/2$, by the arithmetic--geometric mean inequality. The rank-three bound adds the sum of the three smallest eigenvalues of each $V_i$ divided by $Nk$, summed over vertices. At $\lambda=1$ the cavity protocol beats both bounds. Relative to the symmetric linear oracle of Table~\ref{tab:coupledcontrol} it wins on both graphs through $\lambda=4$ on this grid and loses at $\lambda=16$. In particular, at $\lambda=4$ on $K_{6,6}$ the cavity projection improves the raw sign enough to reverse the comparison. The experiment holds the decoder class and bit cost fixed while changing the pre-sign projection. The calculations are reproduced by \texttt{coupled\_adaptive.py}.
+
+As a separate check we generated $100{,}000$ independent graph instances per case at $\lambda=1,16$ using a single NumPy PCG64 stream seeded with $481793160$. We sampled signals by a Cholesky factorization of the prior precision, evaluated the sign bits directly and used identical observations for all three estimators. Each standard error uses the per-instance paired difference of losses averaged over all $72$ outputs. The Monte Carlo check in Table~\ref{tab:adaptiveMC} confirms the change of ordering under strong coupling.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\hline
+& & \multicolumn{3}{c}{Raw minus cavity} & \multicolumn{3}{c}{Symmetric minus cavity}\\
+Graph & $\lambda$ & Exact & Sample & SE & Exact & Sample & SE\\
+\hline
+Path & 1 & $0.1963$ & $0.1917$ & $0.0159$ & $4.8892$ & $4.8617$ & $0.0309$\\
+Path & 16 & $0.6939$ & $0.7120$ & $0.0151$ & $-0.4518$ & $-0.4463$ & $0.0133$\\
+$K_{6,6}$ & 1 & $0.4086$ & $0.4555$ & $0.0302$ & $12.6155$ & $12.7197$ & $0.0536$\\
+$K_{6,6}$ & 16 & $1.7892$ & $1.8209$ & $0.0243$ & $-1.5912$ & $-1.6349$ & $0.0225$\\
+\hline
+\end{tabular}
+\caption{Paired loss differences and Monte Carlo standard errors in units of $10^{-3}$. Positive values favor cavity signs.}
+\label{tab:adaptiveMC}
+\end{table}

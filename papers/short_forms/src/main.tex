@@ -1,0 +1,99 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{xurl}
+\pdfstringdefDisableCommands{\def\\{ }}
+\usepackage[preprint]{icml2027}
+\definecolor{ink}{HTML}{19395A}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{rust}{HTML}{A24925}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\icmltitlerunning{When Do Two Counts Suffice? Sheaf Gaussian Belief Propagation for Short Forms}
+\makeatletter
+\def\icmlcorrespondingauthor@text{withheld for review}
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{When Do Two Counts Suffice?\\Sheaf Gaussian Belief Propagation for Short Forms}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Affiliation withheld}
+\icmlkeywords{Gaussian belief propagation, covariance estimation, survey design, cellular sheaves}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\hypersetup{pdfsubject={Research preprint on short-form design}}
+\begin{abstract}
+How should we predict unasked responses from a short questionnaire and few training records? We introduce a covariance estimator for grouped items with known scoring directions. A sheaf restricts each group to a signed sum and a total, then lifts their dependence to individual items for Gaussian belief propagation. We characterize when these messages preserve cross-group linear prediction. Across three archives with 64 training records per fit, the estimator improves Brier loss over shrinkage on the same directions. On a personality inventory, 36 questions beat nine 40-question designs, the closest by 0.000475 Brier. Counts reduce storage but can slow single predictions. A rule for switching to raw responses misses all six profitable exceptions in two archives. Pooled forecasts favor raw responses correctly on two language model tasks, where competing methods still achieve lower point estimates.
+\end{abstract}
+
+\section{Introduction}
+Suppose a designer has 64 complete questionnaires with 160 responses each. The next respondents can answer only 40 questions. Which questions should everyone receive, and how well can a predictor recover the unasked answers? This problem arises before deployment, when a common form can be delivered in one round. The objective here is accurate prediction of individual response probabilities. An accurate estimate of a respondent's total score need not deliver that prediction.
+
+The inventory supplies structure that a generic covariance estimator would have to discover. Items belong to groups, and the scoring key specifies which responses contribute in the same direction. For a group with positive and negative items, a tendency to endorse every statement and a tendency to endorse only the positive statements affect two different sums. A single keyed sum collapses some of this variation. An unrestricted cross-group covariance instead asks a small training set to distinguish every pair of items.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Stealth]
+\node[anchor=west,ink] at (0,1.53) {\textbf{One observed group}};
+\foreach \k/\a/\b in {0/+/1,1/+/0,2/+/1,3/+/1,4/$-$/0,5/$-$/0,6/$-$/1,7/$-$/0}{
+\pgfmathsetmacro{\xx}{.22+.40*\k}
+\node[ink] at (\xx,1.08) {\a};
+\draw[ink!35,fill=ink!5,rounded corners=.4pt] (\xx-.17,.44) rectangle (\xx+.17,.86);
+\node at (\xx,.65) {\b};}
+\draw[->,ink] (3.30,.65)--(4.00,.65);
+\node[draw=sea,fill=sea!6,rounded corners=2pt,align=center,minimum width=1.35cm,minimum height=.77cm] (C) at (4.83,.65) {$c_+=3$\\$c_-=1$};
+\draw[->,sea] (5.6,.65)--(6.23,.65);
+\node[draw=ink,fill=ink!5,rounded corners=2pt,align=center,minimum width=1.72cm,minimum height=.77cm] at (7.23,.65) {Shared\\coordinates};
+\node[anchor=west,ink] at (0,-.07) {Eight binary answers};
+\node[anchor=west,sea] at (3.85,-.07) {Signed sum 2, total 4};
+\end{tikzpicture}
+\caption{A restriction with two coordinates. Three positive items and one negative item were endorsed. The counts determine the message after centering and a change of basis. They conceal which individual statements were endorsed.}
+\label{fig:example}
+\end{figure}
+
+We use a cellular sheaf to specify which functions of a group can interact across an edge. A local covariance determines a lift from these functions back to item space. Pooling cross-group estimates separately for the two directions and their interaction yields a fully specified Gaussian model, which we call \emph{Sheaf GBP}. Here GBP denotes Gaussian belief propagation. Ordinary vector GBP with the same factors gives identical beliefs. The empirical question is whether the restrictions and the resulting covariance estimate are useful when the factors must be learned.
+
+Our study separates three questions. First, which restrictions preserve unrestricted linear prediction, and what is the cost of choosing the wrong subspace? Second, with the directions fixed, how much comes from estimating their relationships rather than from selecting questions? Third, when a whole group is observed, is it worth retaining the identities of the responses within each count? The third question has two answers worth distinguishing. An exact property of a fitted Gaussian model can fail for a new population. We test this failure using fixed forms, projected predictors, and training-only forecasts recorded before test scoring.
+
+\section{Related work}
+Short scales can preserve much of the information required for psychometric scoring \citep{yarkoni2010}. Adaptive surveying already uses approximate Gaussian inference on latent-trait factor graphs \citep{lewenberg2017}. Active matrix factorization selects observations to reduce uncertainty in respondent-level imputation \citep{zhang2020}. We adopt the prediction perspective and test both fixed and sequential item response models \citep{birnbaum1968}. Our estimator uses a prescribed subspace per group, preserves the whole within-group covariance, and estimates cross-group variation in that subspace. The closest control keeps the same local matrices and directions and replaces only the cross-group estimator with oracle approximating shrinkage (OAS) \citep{chen2010}.
+
+Restriction maps provide a common language for comparing local coordinates \citep{hansen2019}. Neural sheaf diffusion learns maps to propagate node features \citep{bodnar2022}. Here the item key fixes the span, and a fitted local metric fixes its basis. Gaussian message passing implements inference \citep{weiss2001,ortiz2021}. Our experiments use the closed-form elimination on a star. No improvement in convergence on loopy graphs is assumed.
+
+Language model evaluation also asks how many prompts are needed to predict behavior. Sparse benchmarks seek accurate scores or abilities \citep{tinybench2024,metabench2025}, while active acquisition uses dependencies between examples \citep{aea2025} and adaptive testing uses item information \citep{atlas2026}. We study two tasks in this domain as a test of what happens when the groups have little semantic justification.
+
+\input{method}
+\input{evidence}
+\input{boundary}
+
+\section{Conclusion}
+A small set of known directions can improve estimation even when every method has access to the same responses. The strongest evidence comes from keyed inventories with many groups and few complete training records. Keeping two counts is justified by a precise covariance condition, and gains over matched estimators survive at fixed inputs. When item identity matters, keeping the structured prior and relaxing its input restriction can help. The experiments support this distinction more strongly than they support automatic switching or a universal speed advantage.
+
+\section*{Impact statement}
+A form that predicts missing answers could reduce respondent burden. It could also infer sensitive attributes that respondents chose to withhold. These archive experiments evaluate responses with known ground truth. They provide no justification for overriding consent, assigning individual psychological diagnoses, or making educational decisions about individuals. Performance can vary across groups and changes to the administration of a survey. Deployment would require prospective validation, permission for the intended data use, and safeguards against such inferences.
+
+\bibliographystyle{icml2027}
+\bibliography{paperrefs}
+\clearpage
+\onecolumn
+\appendix
+\input{appendix_estimation}
+\input{appendix_protocols}
+\input{appendix_analysis}
+\end{document}

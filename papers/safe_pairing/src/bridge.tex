@@ -1,0 +1,32 @@
+\clearpage
+\section{One projection, two design questions}
+\label{sec:bridge}
+\noindent\emph{Research context for the preprint.} When communication is expensive, a designer can change who communicates, what is transmitted, or how the recipient decodes it. A single residual matrix distinguishes two questions that point in opposite directions. In one, missing directions cost information. In the other, directions left unconstrained allow adaptation.
+
+\paragraph{A linear identity.}
+Take a linear map $L:\mathbb R^p\to\mathbb R^q$ and a target $B:\mathbb R^p\to\mathbb R^k$. Write $P_L=I-L^\dagger L$, the orthogonal projector onto $\ker L$, and define $K=B P_L B^\top$. Three useful quantities are
+\[
+ \min_Q \|B-QL\|_F^2=\operatorname{tr}K,\qquad
+ \operatorname{rank}(B|_{\ker L})=\operatorname{rank}K,\qquad
+ \sup_{\substack{Lu=0\\\|u\|_2\le1}} a^\top Bu=\sqrt{a^\top K a}.
+\]
+Indeed $BL^\dagger$ attains the row-wise least-squares optimum with residual $BP_L$. This residual has the same image as the restriction of $B$ to $\ker L$, and $K=(BP_L)(BP_L)^\top$. The support function in the last identity is the norm of $P_LB^\top a$, attained along that vector when it is nonzero.
+
+\paragraph{Message design.}
+Suppose the recipient knows $Lu$ and needs $Bu$. For a centered input with identity covariance, the first identity gives optimal linear mean squared error. Exact recovery for every input is equivalent to $K=0$. With an unrestricted sender that sees $u$, the minimum number of \emph{additional real linear coordinates} needed for exact recovery is $\operatorname{rank}K$. Each new coordinate can reduce the dimension of the missing image by at most one. Sending a basis of the row space of $BP_L$ attains the bound because $Bu=BL^\dagger Lu+BP_Lu$. This count can be optimistic under distributed access, noise or quantization.
+
+On a network cut, a scalar static linear channel can transmit only one independent direction. For a 16-dimensional whitened input and an identity target, one scalar observation leaves at least $15/16$ mean squared error per coordinate under linear decoding. A scalar sum target can be recovered exactly by transmitting just that sum. Graph rewiring changes which maps can reach the recipient. A tree makes message dependencies easy to schedule, but it can still have the wrong cut capacities.
+
+\paragraph{Local interfaces and inference.}
+Suppose a robot needs a torque $\tau$ and knows that its local force contributes $c^\top F$. A helper needs only the residual $\tau-c^\top F$ if it can supply the remainder and no other task depends on the components of $F$. A graph sheaf can represent the two local maps into the edge's common torque space. With Gaussian noise the associated penalty has the form
+\[
+ \tfrac12\|R_{i e} x_i-R_{j e} x_j\|_{\Lambda_e}^2 ,
+\]
+where the two restrictions map local states to a shared edge space and $\Lambda_e$ is a positive precision matrix. Ordinary vector Gaussian belief propagation can use the same factor. A communication saving must come from the choice of edge statistic, graph or protocol. Renaming the solver cannot improve an unchanged Gaussian objective.
+
+\paragraph{Sampling design.}
+Now let $L=AX$, $B=[\mu_1,\ldots,\mu_k]^\top X$, and let $u$ represent a relative change in action probabilities. Here $Lu=0$ preserves exposure and $Bu$ gives the gains. The same matrix becomes
+\[
+ K=B P_L B^\top=V^\top V .
+\]
+If $K=0$, no admissible change affects any expected reward. With known means and full-rank $K$, sufficiently small gains in all directions can be realized locally, since the positive baseline admits a neighborhood of zero in $\ker L$. Theorems 1 and 2 show what remains possible when the means must be learned with exact protection across laws. At the first possible round and on each fixed column span of $V$, the gains are proportional to $\det K$. Thus the residual that a decoder tries to eliminate is precisely the freedom a constrained designer can use. The two applications share an algebraic identity. The learning thresholds additionally require the statistical assumptions in Section 2. They make no claim about a robot's success rate or the speed of a Gaussian solver.

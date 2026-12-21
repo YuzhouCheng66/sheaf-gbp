@@ -1,0 +1,28 @@
+\section{Which change improved the messages?}\label{sec:factorial}
+
+\paragraph{Holding payload and rounds fixed.}
+A comparison between separately optimized schedules changes several variables at once. On $K_{6,6}$ we therefore freeze the bit width, horizon and clipping constant of the selected progressive schedule. We independently switch the center (zero or the previous decoded value) and radius (the absolute or increment-based schedule in Section~\ref{sec:progressive}). This requires no refitting. All four arms see the same 16,384 independent samples per condition, PCG64 seed 778052. We score squared deviation from $K_\lambda X$, an unbiased estimate of excess risk by posterior orthogonality. The crossed settings diagnose sensitivity and are deliberately mismatched.
+
+\begin{table}[htbp]
+\centering\small
+\caption{MSE above Bayes risk divided by $\Delta_{\rm sym}$, so a value below one beats the symmetric oracle. Columns give center and radius. The last column uses the same number of rounds without quantization.}
+\label{tab:factorial}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$\lambda$ & $b\times T$ & Zero, abs. & Prev., abs. & Zero, incr. & Prev., incr. & Ideal\\
+\midrule
+1 & $3\times1$ & .06254 & .06254 & .06254 & .06254 & .01260\\
+16 & $7\times2$ & .38570 & .38570 & .42248 & .38421 & .38743\\
+64 & $2\times12$ & 78.39 & 46.60 & 195.20 & .001404 & .0000051\\
+256 & $3\times12$ & 283.38 & 264.16 & 3142.74 & .001499 & .000164\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $\lambda=64$ and $256$, a zero center with the narrow increment radius clips $54.5\%$ and $60.5\%$ of scalar updates. Moving the center lowers these rates to $0.0078\%$ and below $0.00001\%$. The absolute radius avoids clipping but lacks resolution at these widths. Thus the gain in these two rows requires the combination of centering and refinement. At $\lambda=16$ the gain is small. Quantization can move a finite-round estimate slightly closer to the posterior than its unquantized counterpart. With just one round all four arms coincide. Table~\ref{tab:factorial} does not compare optimum static and progressive coders at an unrestricted number of rounds.
+
+\paragraph{Packet cost.}
+With 16 header bytes per link per round and groups of $M$ independent instances packed together, the charge is $T(16+\lceil Mb/8\rceil)$ bytes per directed link. At $\lambda=256$ it is 204 bytes for a single instance versus 40 for sending six float32 entries in one round. With $M=32$ these figures are 336 and 784 bytes. The latter full-state representation is a size reference. It is neither an optimal code nor a way to realize the global symmetric oracle in one round. The rounds impose a latency cost even when the payload is smaller.
+
+\paragraph{Graph transfer.}
+We froze $(b,T,a)$ at $(3,1,2.5),(7,2,4),(2,12,5),(3,12,5.5)$ for $\lambda=1,16,64,256$, respectively. We generated 32 graphs on 12 vertices by sampling six successive disjoint perfect matchings, rejecting edge repetitions, and 32 paired graphs by dropping each edge with probability $.35$, retrying disconnections. The graph seed is 920623. This procedure does not sample all graphs uniformly. We recompute the offline precision and radius arrays from each graph, with no search over hyperparameters. The analytic excess bound is below $\Delta_{\rm sym}$ in all 256 cases. On 1,024 additional draws per case (seed 920624), the largest observed ratio of mean excess to $\Delta_{\rm sym}$ was $0.07424$. The one-hop oracle already fails at $\lambda=16$ for 19 of the 32 regular graphs and none of the thinned graphs. It fails for all 64 graphs at both larger couplings. This finite-panel result does not establish that the same schedules transfer to larger graphs or misspecified priors.

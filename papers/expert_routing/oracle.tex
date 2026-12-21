@@ -1,0 +1,74 @@
+\subsection{Finite budgets in the homogeneous experiment}
+\label{sec:acOracle}
+We can solve the testing example of Theorem~\ref{thm:acConverse} at
+small $q$ without restricting the router to a family of thresholds.
+Set $N=4q$, use unit costs, and let the only local answer be zero.
+Here $d$ denotes the number of ones in a fixed binary expert vector.
+Put $L=N-q+1$. At $L$ paid queries, every completion is safe and
+stopping weakly dominates further queries. Let $H_{d,m}(h)$ be the
+hypergeometric probability of seeing $h$ ones in a uniform $m$-subset.
+
+\begin{lemma}[Count reduction]\label{lem:acOracle}
+For any fixed router valid on every binary vector there is a router of at
+least the same value at every common Bernoulli parameter $p$,
+described by nonnegative variables $z_{mh},y_{mh}$ for
+$0\le h\le m\le L$. The conditions are
+\begin{align*}
+ z_{00}+y_{00}&=1,\qquad y_{Lh}=0,\\
+ z_{mh}+y_{mh}&=\frac{h}{m}y_{m-1,h-1}+
+                  \frac{m-h}{m}y_{m-1,h}\qquad(m>0),\\
+ \sum_{m,h} z_{mh} H_{d,m}(h)\mathbf1\{d-h\ge q\}
+   &\le\alpha\qquad(0\le d\le N).
+\end{align*}
+Out-of-range terms vanish. Conversely every such point yields a valid
+router. Its successful saving divided by $N$ on vectors with $d$ ones is
+\[
+ v_d=\sum_{m,h}z_{mh}H_{d,m}(h)
+          \mathbf1\{d-h<q\}(1-m/N).
+\]
+\end{lemma}
+\begin{proof}
+Stop by $L$ and permute the rows uniformly, independently of the
+original router's seed. The permutation
+averages the fixed-vector risks and leaves the i.i.d.\ values unchanged.
+Since all rows have the same costs and local predictions, every
+successive new query now draws from the remaining population uniformly.
+Extend this sequence beyond stopping by sampling the remaining rows.
+Given $h$ ones among the first $m$ draws, their order is uniform and
+independent of $d$ and the original seed. Define $z_{mh}$ and $y_{mh}$ as the
+probabilities of stopping at $m$ and of continuing past $m$ conditional
+on this count, including only paths which reach $m$. These probabilities
+are averages over binary prefixes with $h$ ones, so the same variables
+work for every $d$. The last draw is one with probability $h/m$,
+giving the recurrence. At stopping exactly $d-h$ ones remain.
+Conversely, sample rows without replacement and stop on reaching
+$(m,h)$ with probability $z_{mh}/(z_{mh}+y_{mh})$ wherever the
+denominator is positive. The recurrence recovers the required path
+probabilities by induction.
+\end{proof}
+
+\paragraph{Numerical comparison.}
+Write $b_{d,N}(p)=\binom Nd p^d(1-p)^{N-d}$. The relative value
+$V_p/F_p(q)$ equals $\max(1,4p)\sum_d b_{d,N}(p)v_d$.
+One linear program maximizes this at a known $p=1/4$. For the unknown
+parameter, maximizing the minimum on a finite grid gives an upper
+bound on the best worst-case ratio over $[0,1]$. To obtain a lower
+bound, evaluate one feasible policy over that whole interval.
+The Bernstein coefficients of the first piece are $v_d$ before
+restriction to $[0,1/4]$. For the other piece multiply by $4p$,
+giving coefficients $0,4v_0/(N+1),\dots,4i v_{i-1}/(N+1),\dots,4v_N$
+of degree $N+1$ before restriction to $[1/4,1]$. On each subinterval
+the minimum coefficient lower bounds the minimum value since the
+basis is nonnegative and sums to one. Repeated subdivision tightens
+this bound. The lowest evaluated point supplies the next grid constraint.
+
+We reconstruct the stopping probabilities and recompute risks for
+every $d$, mixing in full review if needed to leave numerical slack.
+For upper estimates, nonnegative inequality multipliers and free equality
+multipliers bound the objective after maximizing the residual linear
+form over the unit box containing every feasible point. We report the
+remaining gap. These are floating-point checks of the finite problem.
+The known-$p$ column concerns $p=1/4$ specifically. The unknown-$p$
+column optimizes the worst ratio to $F_p(q)$ over $p\in[0,1]$ in
+this homogeneous example. An evaluated worst parameter belongs to the
+reconstructed policy and need not be a unique minimizer.

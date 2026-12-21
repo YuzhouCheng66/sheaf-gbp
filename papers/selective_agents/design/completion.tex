@@ -1,0 +1,139 @@
+\subsection{Skipping calls while preserving a full-information decision}
+\label{sec:field-completion}
+
+A different target is to reproduce the answer of a specified solver
+that reads every report, even if those reports disagree. This test
+requires no common latent score or corruption budget. It does require
+valid bounds on the replies that have not been read.
+
+\paragraph{Relation to threshold stopping.}
+Fagin, Lotem and Naor study top-$k$ aggregation with monotone
+scores and access to sorted lists \cite{fieldFagin2003}. Their
+instance-optimality results use that access model. Our queries
+reveal whole unsorted packets and their coefficients can have either
+sign. A more direct comparator is the deterministic boosting
+certificate of Jang, Woo and Lee \cite{fieldJang2026}, which compares
+the leading margin with twice the sum of unseen coordinate bounds.
+Here the response matrix lets us compute a separate attainable bound
+for each rival, retaining the constraints among entries of a packet.
+
+Let $R$ stack the restriction maps from global centered scores to
+the centered score charts. For unweighted least squares with the
+minimum-norm convention, the reference scores are
+\[
+ s=Wy,\qquad W=(R^*R)^\dagger R^*,\qquad
+ s=\sum_a W_a y_a ,
+\]
+where $W_a$ is a block of columns of the fixed response matrix.
+The same argument applies to any fixed affine response, including
+Gaussian posterior means with known precisions and GBP implementations
+of the same map. A known additive term can be included in the
+observed contribution. Scalar voting averages are a special case.
+The operations below use the sensitivities of the full response.
+Recomputing the least-squares map using only acquired rows would
+generally change these sensitivities.
+
+\begin{proposition}[Exact completion test]\label{prop:field-complete}
+After acquiring $I$, let $s_I$ be the known contribution.
+Suppose the admissible remaining reports range over the Cartesian
+product of nonempty compact sets $U_a$, $a\notin I$. Write
+$h_U(v)=\max_{u\in U}v^\top u$. For $b=e_i-e_j$, the smallest
+attainable full-information margin is
+\begin{equation}\label{eq:field-completion}
+  L_{ij}=b^\top s_I-\sum_{a\notin I} h_{U_a}(-W_a^\top b).
+\end{equation}
+A fixed label $i$ wins every completion under smallest-ID tie breaking
+exactly when $L_{ij}>0$ for $j<i$ and $L_{ij}\ge0$ for $j>i$.
+If no label passes, no rule using just this history can guarantee
+the full-information answer over the stated product.
+\end{proposition}
+\begin{proof}
+The minimum separates across the missing blocks. Compactness gives
+an attaining choice for each block, and the product permits these
+choices simultaneously for the tested contrast. The tie inequalities
+are the pairwise conditions for winning. If one fails there is a
+completion defeating the proposed label. Different rivals may need
+different completions, which is sufficient for this conclusion.
+\end{proof}
+
+\paragraph{Two types of logit bounds.}
+Write $P_a=I-\mathbf1\mathbf1^\top/|S_a|$ for chart centering.
+If raw logits lie in independent intervals with center $m_a$ and
+half-width vector $r_a\ge0$, their admissible centered vectors form
+$U_a=P_a(m_a+\operatorname{diag}(r_a)[-1,1]^{|S_a|})$.
+The possible full responses form a translated zonotope, a sum of
+line segments. For each contrast write $v_a=P_aW_a^\top b$ using
+the centered extension of $W_a$ to raw coordinates. Its attainable
+interval has center and radius
+\[
+ b^\top s_I+\sum_{a\notin I} v_a^\top m_a ,
+ \qquad
+ \sum_{a\notin I}\sum_k r_{ak}|v_{ak}|.
+\]
+The endpoints are obtained by choosing box corners according to
+the signs of $v_a$. In particular a bound $B_a$ on the range
+of each chart, largest minus smallest entry, gives a radius term
+$B_a\|v_a\|_1/2$. Indeed every such chart has a lift in
+$[-B_a/2,B_a/2]^{|S_a|}$ by subtracting its midrange.
+
+If the intervals instead constrain the centered entries themselves,
+the zero-sum condition couples the coordinates. For the nonempty set
+$U=\{u:m-r\le u\le m+r,\ \mathbf1^\top u=0\}$, the exact support is
+\[
+ h_U(v)=\min_{\lambda\in\mathbb R}
+       \left((v-\lambda\mathbf1)^\top m+\sum_k r_k|v_k-\lambda|\right).
+\]
+This follows by dualizing the equality in the bounded feasible
+linear program and maximizing over the box. For $m=0$ and common
+half-width $B$ the minimizing $\lambda$ is a median of the entries
+of $v$. Treating a bound on the range and a bound on each centered
+entry as interchangeable can change a stopping decision.
+On a four-label example, 24 endpoint and support checks against
+explicit vertex enumeration gave maximum discrepancy below $10^{-14}$.
+
+\paragraph{Cost and sharpness.}
+For fixed uncertainty sets the lower bound for a contrast can only
+increase when an admissible reply arrives. Acquiring $a$ adds
+$b^\top W_a y_a+h_{U_a}(-W_a^\top b)\ge0$ to its current lower
+bound. This quantity measures the realized benefit of one call.
+Before querying, the largest possible increase is the corresponding
+width $h_{U_a}(W_a^\top b)+h_{U_a}(-W_a^\top b)$. Dividing this
+width by the prompt cost is one possible ordering heuristic.
+The stopping test is valid for any order based only on acquired data.
+
+Unlike the latent-score recovery problem, preserving a full vote
+can require every call in the worst case. For a linear reference
+suppose each $U_a$ contains zero and is centrally symmetric about
+zero. Consider the history of zero replies. If an unread block can
+produce a nonconstant score contribution $W_a u$, completing it with
+$u$ or $-u$ and all other unread blocks with zero gives disjoint
+sets of maximizers. Hence every such block must be read on this
+history. Blocks contributing only constants can always be omitted.
+This proves an exact worst-case lower bound, including for adaptive
+policies. Savings on other histories depend on the margins observed.
+
+\paragraph{History-dependent prompts.}
+Suppose a full policy computes a discrete action at a public state
+by the reference rule, and the next state depends only on the current
+state, that action and shared randomness. A cost-saving policy may
+acquire reports at that state until the test succeeds, falling back
+to all remaining reports if necessary. With identical initial state
+and coupled random tapes, the two policies then have the same action
+and next state. Induction gives identical decisions through termination.
+This requires a well-defined potential reply for each call at a given
+state, independent of which other calls were skipped. For example,
+in a peer round all potential calls can read the same frozen base
+history, with the full response matrix fixed before the round.
+Passing earlier queried replies to later peers would change that
+history and requires a separate argument. If an omitted
+reply enters a later prompt, changes a cache that affects inference
+or advances a shared random stream, agreement on the immediate winner
+alone is insufficient. The entire state update must be preserved or
+the omitted reply must be recoverable when needed.
+
+For correlated constraints a Cartesian outer bound remains sufficient
+but can be conservative. Scores clipped in advance to a known interval
+give guarantees for the clipped reference. A bound inferred only from
+the observed test logits cannot certify an unseen, unrestricted
+logit. Likewise, weights chosen after reading all replies require
+joint control of those weights and the missing observations.

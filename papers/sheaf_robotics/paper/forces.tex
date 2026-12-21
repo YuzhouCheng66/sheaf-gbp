@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,font=\small]
+\fill[navy!6,rounded corners=4pt] (.5,.2) rectangle (7.5,1.6);
+\draw[navy,rounded corners=4pt] (.5,.2) rectangle (7.5,1.6);
+\draw[stone,densely dashed] (1.45,.9) -- (6.55,.9);
+\draw[teal,very thick,->] (1.45,.9) -- (1.45,-.71) node[right] {$-u_{ij}z_j$};
+\draw[teal,very thick,->] (6.55,.9) -- (6.55,2.51) node[left] {$+u_{ij}z_j$};
+\draw[navy,very thick,->] (1.45,.9) -- (2.74,1.97) node[right] {$F_j$};
+\fill[navy] (1.45,.9) circle(2.3pt) node[left] {$j$};
+\fill[navy] (6.55,.9) circle(2.3pt) node[right] {$i$};
+\draw[rust,thick,->] (4.55,.9) arc[start angle=0,end angle=265,radius=.55];
+\node[rust,fill=navy!6,inner sep=1pt] at (4,.9) {$z_j$};
+\node[anchor=west,align=left,text width=6.65cm] at (8.12,.92)
+{\textcolor{navy}{\bfseries Source contribution}\\[-1pt]
+$G_j y_j=(F_j,\tau_j)$\\[3pt]
+\textcolor{rust}{\bfseries Moment still needed}\\[-1pt]
+$z_j=\tau_j-c_j^\top F_j$\\[3pt]
+\textcolor{teal}{\bfseries Moment of the two extra forces}\\[-1pt]
+$(c_i-c_j)^\top u_{ij}z_j=z_j$};
+\end{tikzpicture}
+\caption{One observation's contribution, shown for two horizontally separated
+handles. The source applies the translation force $F_j$. The two opposite forces
+create an extra moment without changing the net force. Only their shared
+amplitude needs to travel. Other sources act at the same time.}
+\label{fig:pair}
+\end{figure}

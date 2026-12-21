@@ -1,0 +1,209 @@
+\section{Why require two guarantees?}
+
+Suppose a service audits the fraction of a model panel answering each question correctly. A cheap audit queries two models and reports their average score. Each model has a fixed share of the traffic. If slow models are paired together, fewer questions wait for a slow reply. If models with complementary errors are paired together, the pair average better tracks the panel. Both effects depend on \emph{who is called together}, even when the expected bill is unchanged.
+
+The operator might combine error and delay into one loss. Alternatively it might promise that neither metric will degrade relative to the incumbent, averaged over repeat runs. We ask what one policy can deliver without knowing the population and without a margin for error. Consider two settings.
+
+\begin{itemize}
+\item The metrics agree by construction on every admissible population. This is one objective. One observation can suffice for a strict improvement on the next item.
+\item Agreement happens to hold at today's population, but both metrics can vary independently elsewhere. Under universal exact protection no finite amount of data can buy a strict improvement here. This remains true with complete feedback on past items and even if a known-population oracle could improve both substantially.
+\end{itemize}
+
+Table~\ref{tab:regimes} summarizes the answer. We identify the obstruction, construct a policy for all remaining populations, then quantify what relaxing the promise buys. The result applies to any positive baseline in a linearly constrained simplex. Pairing gives a direct interpretation to changing the graph. Our evidence concerns estimation of panel performance. We do not train or improve the underlying models.
+
+\input{roadmap}
+
+\section{From co-querying to a linear experiment}
+
+\input{geometry}
+
+At each round, a fresh independent item from a common distribution carries potential rewards \(r_e^j\in[0,1]\) for actions \(e=1,\ldots,m\) and objectives \(j=1,\ldots,k\). Dependence within an item is unrestricted. The policy is fixed independently of the unknown law. Before seeing any part of the current item it selects a distribution
+\[
+ p_t\in\mathcal D=\{p\ge0: Ap=AD\},\qquad D_e>0 ,
+\]
+where the row span of \(A\) contains the all-ones row. It samples one action and observes at least its rewards. An action can be an allowed edge of a fixed graph. Zero-mass actions outside the baseline support are excluded throughout. With unsigned vertex-edge incidence \(A\), these constraints preserve each endpoint's inclusion probability at every history.
+
+Write \(\mu_j=\mathbb E r^j\). The gain at deterministic time \(t\) is
+\[
+ G_j(t)=\mu_j^\top(\mathbb E p_t-D).
+\]
+An exactly protected policy at \(t\) has \(G_j(t)\ge0\) \textbf{for every admissible law and every \(j\)}. The expectation includes the entire random history. A particular history may lose. The same question can be asked of cumulative gains \(\sum_{s\le t}G_j(s)\). We make no optional-stopping, pathwise or high-probability claim.
+
+\textbf{Pairing identities.} Let \(y_i,\ell_i\in[0,1]\) be score and normalized duration. For equal exposure \(AD=(2/n)\mathbf{1}\) the arithmetic score \(s_{ij}=(y_i+y_j)/2\) has conditional mean \(\bar y=n^{-1}\sum_i y_i\) for each item. Take
+\[
+ r^1_{ij}=(y_i-y_j)^2,\qquad r^2_{ij}=1-|\ell_i-\ell_j|.
+\]
+Because \(s_{ij}^2=(y_i^2+y_j^2)/2-r^1_{ij}/4\) and \(\max(\ell_i,\ell_j)=(\ell_i+\ell_j+1-r^2_{ij})/2\), reductions in mean squared error (MSE) and expected normalized wait are exactly \(G_1/4\) and \(G_2/2\). Expected additive charges are fixed when individual potential costs do not depend on the partner. A weighted loss of MSE plus \(\lambda\) times wait, \(\lambda\ge0\), corresponds to a \textbf{single} reward \(\rho=(r^1+2\lambda r^2)/(1+2\lambda)\). We fix arithmetic reporting to isolate pairing.
+
+\textbf{Could the decoder evade this comparison?} For exact protection the same choice is forced if scores are functions of the sampled pair's scores, history and private randomness, and if they preserve the panel mean in expectation for every fixed input at each history. To see this write the departure from arithmetic scoring as \(h_e\). At a product law with i.i.d. coordinates (including random durations), let \(Y_i=y_i-\mathbb E y_i\). Then \(2\mathbb E\sum_e p_e s_e h_e=\sum_i\mathbb E[Y_i\sum_{e\ni i}p_e h_e]=0\). Nonincident terms can be inserted by independence and centering, after which pointwise preservation gives zero. The cross term against the panel mean also vanishes. All balanced arithmetic designs have the same product-law risk. Thus excess risk at the protected round is the mean square departure. It must vanish. Any finite input history and current array occur with positive probability for some i.i.d.-coordinate law of finite support. This forces arithmetic output almost surely on queried pairs at that round, or throughout a protected cumulative horizon by summing squares. The argument needs the extra pointwise condition and does not extend directly to positive tolerance.
+
+\textbf{Degrees of freedom.} Set \(X=\operatorname{diag}D\), \(W=\ker(AX)\), \(P=\operatorname{proj}_W\), and
+\[
+ d=\dim W,\qquad v_j=PX\mu_j,\qquad V=[v_1\ \cdots\ v_k].
+\]
+Every feasible adjustment is \(Xh\) for \(h\in W\) subject to \(h_i\ge-1\). Its gains are \(V^\top h\). With \(m\) edges and \(n\) vertices, \(d=m-n+b\) where \(b\) counts bipartite components, including isolated vertices. A left null vector alternates sign over edges and vanishes on components containing an odd cycle. A tree permits no adjustment. The four-cycle \(C_4\) has one dimension. Adding both diagonals gives \(K_4\) with two. Positive baseline mass on the added actions is part of this redesign.
+
+The projection uses a weighted signless Laplacian,
+\[
+ P=I-XA^\top(AX^2 A^\top)^\dagger AX .
+\]
+The endpoint sum can also be represented by a scalar graph sheaf with opposite endpoint restrictions, giving coboundary \(A^\top\) up to edge signs. Gaussian belief propagation (GBP) is one possible solver for suitable well-posed systems. Our experiments use direct linear algebra. The claims concern the feasible information and action spaces, independently of the solver.
+
+\textbf{Richness.} The population class is closed under finite mixtures and the attainable \(V\)'s contain a neighborhood of zero in \(W^k\). This is a local condition on the class. It holds for the unrestricted score and duration model. For small edge parameters \(u_e\) the sign vector \(z\in\{-1,1\}^n\) with mass
+\(2^{-n}(1-2\sum_{ij}u_{ij}z_i z_j)\)
+has binary disagreement probabilities \(1/2+u_{ij}\), by orthogonality. Use \((z_i+1)/2\) for scores and an independent copy with reversed parameters for the agreement reward on durations. Repeat for more channels. Constants project to zero and \(PX\) maps onto \(W\). A class imposing identical objectives everywhere would fail this condition.
+
+\section{The rank and time thresholds}
+
+\input{volume}
+
+\textbf{Theorem 1 (exact protection).} Under the model and richness condition, fix a positive integer \(t\). For any exactly protected policy at \(t\), every gain is zero if \(\operatorname{rank}V<k\) or \(t<2k\). If \(d<k\), even \(\mathbb E p_t=D\). Conversely a single policy protects all rounds and improves every objective strictly at every \(t\ge2k\) wherever \(V\) has full column rank. These statements also hold for cumulative protection at \(t\), replacing the distribution by its time average in the equality claim.
+
+\textbf{Theorem 2 (first possible gain).} At \(t=2k\), for each objective of any such policy and any full-rank profile,
+\[
+ G_j(2k)=c_j(\operatorname{span}V)\det(V^\top V),\qquad c_j\ge0.
+\]
+The coefficients depend on the policy and design. For \(d=k\) they are constants independent of the population. The same representation applies to cumulative gains under cumulative protection.
+
+For two objectives the determinant is \(\|v_1\|^2\|v_2\|^2\sin^2\theta\). It vanishes both at agreement and opposition (Figure~\ref{fig:volume}). Scaling both projected means by \(1/2\) on their span divides \textbf{every} protected fourth-round gain by 16. Section 5 bounds the coefficient on four-model panels.
+
+\textbf{Why agreement can be as restrictive as opposition.} A fixed policy integrated over \(t-1\) past i.i.d. items has an expected action polynomial of degree at most \(t-1\) in finite mixture weights. If \(v_2=c v_1\) for \(c<0\), protection forces both gains to vanish. Polynomial continuation in \(c\) forces the same conclusion for positive \(c\). More generally a positive linear relation kills all gains and extends to every dependency. At a zero column, nonnegativity also kills every first derivative in that column. Each gain polynomial therefore needs at least two degrees in \emph{each} column. At the threshold, elementary column additions preserve the polynomial, while scaling a column multiplies it by the square of the scale. Appendix A shows why additional information in the item law cannot bypass this argument.
+
+\textbf{How to attain the threshold.} Form the polynomial vector
+\[
+ \begin{gathered}H(V)=V\operatorname{adj}(V^\top V)\mathbf{1},\\
+ V^\top H(V)=\det(V^\top V)\mathbf{1}.\end{gathered}
+\]
+The adjugate is defined even at singular matrices. For each of \(2k-1\) independent baseline pulls, \(P e_E r^j_E\) is an unbiased observation of \(v_j\), where \(e_E\) denotes the sampled coordinate vector. In each expanded term of \(H\), replace the vector and the \(2(k-1)\) arguments of its inner products by observations from distinct pulls. Average over orders if desired. This gives an unbiased \(\widehat H\in W\) with norm at most \(B=k^2(k-1)!\), by counting terms of norm at most one. From round \(2k\) onward use
+\[
+ p=D+(2B)^{-1}X\widehat H .
+\]
+Every coordinate is at least half its initial mass and every gain equals \(\det(V^\top V)/(2B)\). One can sample a uniformly random signed expansion term and multiply by \(B\), retaining the same bound and expectation. Repeating blocks of \(2k-1\) pulls at the current positive distribution and updating relative to that distribution gives nondecreasing unconditional expected rewards by conditioning at the start of each block.
+
+\textbf{Implication for regret.} At a dependent population with some feasible \(q\) improving every channel by at least \(g>0\), any policy exactly protecting every round incurs at least \(gT\) expected regret on each channel relative to \(q\) at horizon \(T\). A single cumulative promise at \(T\) suffices. The obstruction persists if all past potential outcomes become visible.
+
+\section{What a small tolerance buys}
+
+\textbf{Theorem 3 (escape from dependence).} Suppose \(V\) at law \(R\) has dependent columns and \(g_*=\max_{q\in\mathcal D}\min_j(q-D)^\top\mu_j>0\). Allow \(G_j(t)\ge-\varepsilon\) at every law. For any fixed \(0<g<g_*\), the earliest round at which a policy can achieve all gains at least \(g\) at \(R\) is \(\Theta_{R,g}(\log(1/\varepsilon))\) as \(\varepsilon\downarrow0\). The lower bound needs protection only at that round and one gain of size \(g\). The upper bound protects every round.
+
+To see the lower bound, mix \(R\) toward a law that makes a linear relation strictly positive. On an interval near that endpoint, each gain lies between \(-\varepsilon\) and \(C\varepsilon\). A degree-\(t\) polynomial can grow at most exponentially in \(t\) when extrapolated back to \(R\). Conversely, estimate every edge mean using baseline pulls. Maximize the minimum estimated advantage over \textbf{all mixtures}. Adopt the maximizing distribution if the estimated advantage exceeds a simultaneous confidence radius. Otherwise retain \(D\). A confidence radius smaller than half the gap to the target suffices asymptotically. A common improvement may require mixing several actions. Testing vertices alone can fail. Appendix B gives the construction and constants.
+
+\textbf{Exact example.} On \(C_4\) use the uniform baseline over matchings \(A=(12,34)\) and \(B=(23,41)\), with a uniform edge in the chosen matching. Let \(y=(0,1,1,0)\) and \(\ell=(0,0,1,1)\). Both rewards are one on \(A\), zero on \(B\). Committing to \(A\) would gain \(1/2\) in each. Universal exact protection forbids any gain. For a restricted experiment with \(n\) independent baseline pilots, final mass on \(A\) at least \(1/2\) on every history, and full gain required here, the smallest worst-case shortfall per reward is exactly
+\[
+ \varepsilon_n=\frac{1}{2(n+1)}\left(\frac{n}{2(n+1)}\right)^n .
+\]
+The first sufficient pilot sizes for tolerances \(10^{-2},10^{-3},10^{-4}\) are 3, 6 and 8. This sharp curve concerns the stated pilot and one-sided final action. The general theorem does not require that restriction.
+
+\section{How much can the first safe decision achieve?}
+
+\textbf{Panel design.} We use the public xRouteBench~\citep{xroutebench2026,feng2026llmrouter} test tables, taking six generic tasks with 2,100 rows in total. In each task take every four-model subset of the first twelve endpoints in lexical order. These \(6\binom{12}4=2,970\) finite populations overlap heavily. We average them equally and do not treat them as independent replicates. Sample rows uniformly with replacement. An evaluator with an answer key observes correctness and recorded time on the two purchased responses. Unparseable attempted answers score zero. We estimate the mean correctness of the \textbf{four} models on each row. We clip time at ten seconds and divide by ten before taking the maximum. This is a replay of archived measurements, not a test of concurrent service.
+
+\textbf{From a theorem to a numerical ceiling.} On \(K_4\), equal exposure forces opposite edges to have equal mass. Thus choose among three perfect matchings with probabilities \(\pi\), then choose a uniform edge. Write \(a,b\) for the three matching means of the two rewards, \(L=I-\mathbf{1}\mathbf{1}^\top/3\), \(v=2La/3,\ w=2Lb/3\), and \(D_*=\|v\|^2\|w\|^2-(v^\top w)^2\). The baseline is uniform (Figure~\ref{fig:match}). The factor 2 rescales both columns, preserving Theorem 2 with rescaled constants. The theorem applies even if feedback identifies the particular edge.
+
+\textbf{Corollary 4.} For every universally protected fourth-round policy on this design under the unrestricted panel model,
+\[
+ G_1\le (81/16)D_*,\qquad G_2\le (81/8)D_* .
+\]
+Indeed \(d=k=2\) so each coefficient is constant. At the legal deterministic panel \(y=(0,0,1,1),\ \ell=(0,1,0,1)\), the matching order \(12|34,13|24,14|23\) gives \(a=(0,1,1), b=(0,1,0)\) and \(D_*=16/243\). Even an oracle gains at most \(1/3,2/3\), respectively. Dividing proves the claim. The two upper bounds need not be tight. This comparison allows full past feedback.
+
+Our symmetrized cubic update achieves \(G_1=G_2=(9/8)D_*\) using three observations (Appendix C). Thus the best possible fourth-round gains are within factors 4.5 and 9 of this simple witness. We evaluate its expectation by summing over all 1,728 ordered discrete triples after randomized rounding, independently of the determinant calculation. The maximum absolute discrepancy was below \(3\times10^{-18}\).
+
+\begin{table*}[t]
+\centering\small
+\caption{Fourth-round reductions, averaged over 2,970 panels, in units of $10^{-6}$. Losses count panels with either reduction below $-10^{-12}$. The protected optima maximize the smaller reward coefficient. The separate ceilings need not be jointly attainable.}
+\label{tab:t1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Fourth-round rule & MSE & Wait & Losses & Feedback \\
+\midrule
+Uniform pairing & 0 & 0 & 0 & None \\
+Protected cubic & 0.1253 & 0.2507 & 0 & Queried pair \\
+\midrule
+Optimum, independent uniform pilots & .1880 & .3760 & 0 & Queried pair \\
+Optimum, preplanned pilots & .2115 & .4230 & 0 & Queried pair \\
+Optimum, adaptive pilots & .2820 & .5640 & 0 & Queried pair \\
+\midrule
+Separate upper bounds & 0.5640 & 2.2560 & --- & Up to full history \\
+Weighted update with \(\lambda=1/4\) & 76.378 & 93.369 & 1,552 & Queried pair \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\textbf{What changes under adaptation?} In one optimal policy, suppose matching 1 returned two negative signs after rounding. If matching 2 then returns \((-,-)\), the third matching probabilities are \((1/3,2/3,0)\). If it returns \((+,-)\), they are \((0,1/3,2/3)\). Both histories queried the same two matchings. The policy changes where it samples next while its \emph{unconditional} third action remains uniform at every population. A preplanned schedule cannot make that change.
+
+\input{scatter}
+
+The scalar rule uses one baseline sample, then holds its update from round two. Two further baseline draws with the same update delayed to round four give identical fourth-round expectations. As Figure~\ref{fig:trade} shows, it sacrifices MSE on 524 panels and wait on 1,028 (loss threshold \(10^{-12}\)). The known-law mean of the best attainable minimum of the two reductions is \(1,943.87\) in the same units. Room for improvement exists. The tiny fourth-round effect is intrinsic to this guarantee at this time. The ceiling does \textbf{not} apply at later rounds or to policies given population-specific prior data.
+
+\textbf{Theorem 5 (exact value of adapting the pilots).} Suppose only the queried pair's scores and durations are revealed. Require exact protection at every round through round four. With \(G_j(4)=c_j D_*\), the maximum of \(\min(c_1,c_2)\) is
+\[
+ \underbrace{27/16}_{\text{i.i.d. uniform}}
+ \quad<\quad\underbrace{243/128}_{\text{preplanned}}
+ \quad<\quad\underbrace{81/32}_{\text{adaptive}} .
+\]
+Here the categories specify the \textbf{first three matching choices}. Preplanned choices may be correlated but are independent of the reports. At every step the actual edge is uniform within the matching. Every fourth choice may use all pilot feedback. The optimal coefficients are for reward units before conversion to MSE and wait. The entries in Table~\ref{tab:t1} use symmetric optimizers. Maximizing a single metric alone is a different problem.
+
+A useful proof device is to consider binary panels with a random global flip of each channel. The observed information then reduces to a pair of reward bits per matching. Random endpoint orientations carry no additional information once the bits and edge are given. The attainable response laws fill an open set, so the polynomial first-gain identity continues to arbitrary two-bit tables, even inconsistent ones. In the artificial table \(a=(1,0,0), b=(0,1,0)\), the sum of gains is at most \(1/3\), giving \(c_1+c_2\le81/16\). We attain equality while protecting all earlier rounds. For all three classes, Appendix D gives exact finite linear programs and rational primal and dual certificates. The constants characterize an entire class of policies, beyond the particular cubic update.
+
+\textbf{Relaxing the promise.} At horizon \(N\) equal to the number of task rows, spend \(m_0=\lfloor N/3\rfloor\) uniform pulls proposing a matching. Spend another \(m_0\) uniform pulls independently validating it. A randomized test accepts only if both objectives clear a threshold calibrated to bound worst-case expected shortfall by \(\varepsilon\) per reward. Otherwise retain the baseline. The no-test control commits at the same time after paying the same pilot cost. We use 64 shared random histories per panel, integrating future performance exactly conditional on the decision. The cubic policy is held from round four and evaluated in expectation.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean reductions per item including pilots ($10^{-6}$). The tolerance bounds expected shortfall in reward units.}
+\label{tab:t2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule & MSE & Wait & Accepted \\
+\midrule
+Cubic, held & 0.122 & 0.244 & --- \\
+Test, \(10^{-4}\) & 0.028 & 0.502 & 0.0047\% \\
+Test, \(10^{-3}\) & 3.917 & 14.864 & 0.349\% \\
+Test, \(10^{-2}\) & 75.347 & 290.219 & 11.368\% \\
+No test & 297.248 & 1,356.278 & 100\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The tolerance in Table~\ref{tab:t2} is in reward units. At \(10^{-2}\) the allowed expected MSE increase is \(0.0025\), much larger than the mean measured improvement. The bound protects each law in expectation, not each accepted choice. The smallest tolerance led to nine acceptances out of 190,080 histories. Its means are especially noisy. Neither these numerical tolerances nor this pilot split are deployment recommendations. Appendix C reports heterogeneity across tasks. The accompanying code provides the full response-dependent policy and exact certificates. These experiments illustrate distinct promises and do not estimate the asymptotic exponent in Theorem 3.
+
+\textbf{Does repeated exact updating help?} We took fresh blocks of three observations under the current distribution, replacing the held decision by a damped, inverse-probability corrected cubic update. Mean per-item MSE reduction including exploration rises from 0.122 to 0.905 in \(10^{-6}\) units. A 12-observation variant yields 0.677. Allowing a mixed matching distribution at the validation stage with \(\varepsilon=.01\) yields 39.10 units of MSE reduction and 250.07 of wait reduction, both below the corresponding pure nomination. This is a follow-up on the same data. The fourth-round optimum does not determine the later optimum. Appendix E gives the formulas, horizon breakdown and a bound that becomes weak at long horizons.
+
+\section{Is the price of protection permanent?}
+
+On the same four-model tasks we have seen small gains even after a few hundred observations. Is that inevitable with unlimited data? The answer separates full rank from dependence.
+
+\textbf{Theorem 6 (long-run value).} Let \(\mathcal V_t\) be the supremum over policies exactly protecting every round through \(t\) of \(\min_j G_j(t)\). Write \(g_*=\max_{q\in\mathcal D}\min_j(q-D)^\top\mu_j\) for the best common reward improvement with the law known. Under the assumptions of Theorem 1,
+\[
+ \lim_{t\to\infty}\mathcal V_t =
+ \begin{cases}
+  0 & \operatorname{rank}V<k,\\
+  g_* & \operatorname{rank}V=k .
+ \end{cases}
+\]
+One horizon-dependent policy, independent of the law, achieves the second line with deficit \(O(t^{-1/2})\) uniformly for fixed design on sets with Gram determinant and common margin bounded below by positive constants. The worst-case order for \textbf{one learner across the class} is sharp on a well-conditioned simplex family even with full feedback. The pointwise supremum in \(\mathcal V_t\) allows a different protected policy for each target law. Its deficit is at most \(O(1/t)\) on those sets. These quantifiers matter.
+
+\textbf{How to preserve the promise during learning.} First use half the pilot data to propose an empirically optimal shift \(h\). Merely testing and adopting this shift would risk violating exact protection. Write \(d(Y)=\det(Y^\top Y)\), \(M(Y)=Y\operatorname{adj}(Y^\top Y)\). On validation data, use the correction
+\[
+ b(U)\big[d(Y)h+M(Y)(U-Y)^\top h\big].
+\]
+At \(Y=V\), its vector of true gains is \(d(V)b(U)U^\top h\), nonnegative if the scalar gate \(b\) is zero whenever a validation gain is negative. At \(Y=U\), it can reproduce the proposed shift. Estimate the polynomial in \(Y\) using \(2k\) independent draws, forming \(U\) from the remaining validation data. Averaging over all ways to leave those draws out keeps the result close to a feasible shift on \textbf{every} history. A deterministic shrinkage then ensures validity without disturbing the sign of expected gains. Appendix F gives explicit constants, the proof and a matching lower bound.
+
+The limit can jump at an aligned population with \(g_*>0\) approached by full-rank populations. Each finite-time gain of a fixed policy varies continuously along mixtures. Thus no sequence of protected policies can track that jump uniformly even on the full-rank side. The long-run result explains why the early ceiling does not justify a permanent pessimistic conclusion. It is an existence and rate result with large constants. We do not identify the experimental block policy with this estimator.
+
+\section{Related problems}
+
+Balanced sampling~\citep{deville2004cube} motivates fixed inclusion probabilities. Absolute expediency in learning automata~\citep{aso1979expediency} studies improvement under an unknown stationary environment. Our single-objective case belongs to this tradition. Conservative bandits~\citep{wu2016conservative} and hierarchical safe multi-objective linear bandits~\citep{xue2026safe} study guarantees relative to a baseline. We isolate simultaneous zero expected shortfall against an interior mixture at one specified time, requiring the same learner to work for an entire mixture-closed class.
+
+The closest classical obstruction is Lehmann's multiparameter problem~\citep{lehmann1952testing}. In the two-parameter example in Testing Statistical Hypotheses, Chapter 4, Problem 7~\citep{lehmann1959testing}, analyticity extends a power equality from part of a boundary, ruling out a nontrivial unbiased test of a quadrant. Related similar tests of a composite null~\citep{miles2026optimal} also study power along lower-dimensional sets. In decision-theoretic language~\citep{kasy2014decision}, we ask where simultaneous weak dominance of a baseline can be strict. Each of our gains is constrained by the \textbf{same} random action vector. Continuing identities from positive relations among its payoffs forces a rank condition, a minimum sample degree, and the volume law. The validation gate uses the classical intersection--union principle~\citep{berger1996bioequivalence}.
+
+Finite coin simulation~\citep{nacu2005fast} also relates implementable probabilities to Bernstein polynomials. Here histories select new actions and the protected quantities are signed expected differences. An expected shortfall bound does not itself give a small probability of an adverse action, since losses may cancel gains. This is why our lower bound extrapolates a polynomial from an interval of conflicting payoffs instead of applying a two-point testing bound to an assumed rare event.
+
+Multi-objective gradient methods~\citep{sener2018multitask} seek a common direction given gradients. With known means the analogous criterion here is strict separation of zero from the convex hull of the projected means. The rank condition is stronger. It comes from learning under a universal promise. The sample splitting used to estimate a polynomial is classical U-statistic methodology~\citep{hoeffding1948,korolyukU}. The new argument combines nonnegativity of all the gains with their common action vector to force dependence zeros, a minimum degree and a transformation law at that degree. We also characterize the limiting value, separating the first possible gain from long-run performance. We do not claim priority for unbiased polynomial estimation, Laplacian projection or confidence testing.
+
+\section{What to do with the distinction}
+
+First decide whether the application needs a weighted objective or individual guarantees. For a single objective one can update every round and use the graph constraints to control variance. Such applications should benchmark against inexpensive fixed matching lists and against policies that estimate the joint distribution of the reports. Second, check which projected directions survive exposure constraints. Adding cycles can increase dimension but cannot guarantee independent objectives. Third, price the tolerance. Even on a graph with enough freedom, exact protection can rule out a useful early improvement. A validation period can be preferable if some shortfall is acceptable.
+
+Our results require a fixed action support, no informative current-item context, i.i.d. sampling and stable potential outcomes. Richness need not hold when providers have known fixed latencies or objectives are structurally linked. Guarantees do not address drift, queues, covariance changes caused by joint execution, or the welfare of users within an average. The upper bound on four-model panels is time-specific. Sharp finite-time values beyond the first useful round, especially near rank loss, remain open.

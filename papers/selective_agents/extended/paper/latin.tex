@@ -1,0 +1,117 @@
+\subsection{Omit one label and change the slot order}\label{sec:latin}
+
+Consider $K\ge3$ labels, $K$ reports, each omitting a different label.
+To balance positions, use each label once in each of the $K-1$ slots.
+Place the omitted label in column zero, a bookkeeping column that is
+never shown. The resulting array is a Latin square $L$.
+All such designs have the same $R^*T=0$ and on $X$
+\[
+ R^*R=\frac{K(K-2)}{K-1} I_X .
+\]
+Indeed each label occurs $K-1$ times, and the row centering subtracts
+$\sum_i x_i^2/(K-1)$ from $(K-1)\sum_i x_i^2$ for centered $x$.
+Still, the order within a packet can determine whether missing reports
+are tolerable.
+
+Let $h(L)$ be the largest number of rows that send the same $k$
+columns onto the same set of $k$ symbols, for some $1\le k<K$.
+Column zero is allowed. The selected rows and columns form a Latin
+subrectangle \citep{atlasWanless}. The number of columns need not
+equal the number of rows.
+
+\begin{theorem}[Subrectangle formula]\label{thm:latin}
+For the omit-one design with an unknown shared position vector,
+\[
+ d_{\rm pos}(L)=K-\max\{2,h(L)\}.
+\]
+Consequently every such design with $K\ge4$ has distance at least
+$\lceil K/2\rceil$. The best possible upper bound $K-2$ is attained
+exactly when every triple of rows gives a connected bipartite graph
+between columns and symbols, joining each column to its entry in each
+of those rows. The cyclic square $L_{ij}=i+j\bmod K$ has
+$h(L)=K/p$ where $p$ is the smallest prime factor of $K$.
+\end{theorem}
+\begin{proof}
+Call a row hidden if its centered scores plus the slot effect vanish
+for a common $x\ne0,b$. Two rows impose at most $2(K-2)$ scalar
+conditions on $(K-1)+(K-2)$ unknowns. A nonzero kernel vector cannot
+have $x=0$, since one hidden row would force $b=0$. Any subrectangle
+as defined above also gives hidden rows. Center the indicator of its
+symbol set, then cancel the common centered restriction by $b$.
+
+For the converse suppose at least three rows are hidden. Relabel
+symbols to make one such row the identity. Each other hidden row
+is a permutation $P$ satisfying
+\[
+ x_{P(i)}-x_i=
+ \begin{cases}
+  \alpha_P & i\ne0,\\
+  -(K-1)\alpha_P & i=0 .
+ \end{cases}
+\]
+The shown coordinates follow by subtracting two hidden rows, and the
+other coordinate follows by summing. If $\alpha_P\ne0$, a permutation
+cycle avoiding zero is impossible by telescoping. Thus $P$ is a
+$K$-cycle and
+$x_{P^j(0)}=x_0-(K-j)\alpha_P$ for $1\le j<K$.
+All entries of $x$ are distinct and equally spaced. The endpoint $x_0$
+determines the sign of the increment, and the range determines its
+magnitude. This leaves a unique permutation with nonzero increment,
+and only the identity with zero increment. This contradicts three
+distinct hidden rows. Hence all the permutations preserve the levels of
+$x$. Any nonempty proper level set supplies the required subrectangle.
+
+Within such a rectangle a fixed column has distinct entries across
+rows, so the height is at most $k$ and, by taking complementary
+columns, at most $K-k$. For three selected rows a disconnected
+component gives equal numbers of columns and symbols by regularity,
+and conversely a proper subrectangle disconnects the graph.
+For a cyclic square the shifts carrying a fixed nonempty proper
+column set to the same symbols form a coset of its stabilizer.
+A proper subgroup has size at most $K/p$ and this bound is realized
+by taking the column set to be a subgroup of that size.
+\end{proof}
+
+Connectivity of every pair of rows, the row-Hamiltonian condition,
+is sufficient but unnecessary. For even $K>2$, requiring every pair
+to be connected would make each relative permutation a $K$-cycle.
+Three rows would then give three odd relative permutations whose
+product around the triangle is the identity, an impossibility.
+The triple criterion can hold at even orders. Its role here is to
+characterize estimability after packet deletions with unknown slots.
+No general construction at all orders is assumed.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \offset/\name/\rows in
+{0/Cyclic/{012345,123450,234501,345012,450123,501234},
+ 7.1/Connected triples/{012534,143250,230145,325401,451023,504312}}{
+ \begin{scope}[xshift=\offset cm]
+ \node[anchor=west,font=\bfseries\sffamily\small,text=navy] at (-.9,.73) {\name};
+ \foreach \c in {0,...,5}{
+ \ifnum\c=0 \node[font=\sffamily\scriptsize,text=stone] at (0,.29) {omit};
+ \else \node[text=stone,font=\sffamily\scriptsize] at (\c*.59,.29) {\c};\fi}
+ \foreach \row [count=\i from 0] in \rows{
+   \pgfmathtruncatemacro{\shadeid}{mod(\i,2)}
+   \ifnum\shadeid=0 \fill[teal!9] (-.28,-\i*.45+.04) rectangle (3.24,-\i*.45-.38);\fi
+   \node[anchor=east,text=stone,font=\scriptsize] at (-.38,-\i*.45-.17) {$a_{\i}$};
+   \foreach \j in {0,...,5}{
+     \pgfmathtruncatemacro{\num}{\j+1}
+     \StrChar{\row}{\num}[\val]
+     \pgfmathtruncatemacro{\evenid}{mod(\val,2)}
+     \def\ink{stone}
+     \ifnum\shadeid=0 \ifnum\evenid=0 \def\ink{rust}\else\def\ink{teal}\fi\fi
+     \node[text=\ink,font=\sffamily\bfseries] at (\j*.59,-\i*.45-.17) {\val};
+   }
+ }
+ \draw[stone,dashed] (.295,.12)--(.295,-2.68);
+ \end{scope}}
+\end{tikzpicture}
+\caption{Two six-label designs with identical clean information.
+The highlighted rows are the surviving reports $0,2,4$. On the left,
+columns $0,2,4$ contain just the even symbols in all three rows.
+A change of the even--odd contrast can be absorbed into a slot effect.
+The design on the right avoids this ambiguity on every triple.}
+\label{fig:latin}
+\end{figure}

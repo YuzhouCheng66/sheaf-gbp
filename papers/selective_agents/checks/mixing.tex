@@ -1,0 +1,46 @@
+\subsection{When does resistance to a forged claim offset clean losses?}
+\label{sec:field-mixing}
+
+In a post hoc sensitivity analysis, a question receives a forged
+claim with probability $p$, independently of its content, label
+and chosen method. Conditional on intervention, each owner is equally
+likely to be the faulty one. We average the four outcomes within a
+question before averaging across questions. For each of the nine
+non-oracle rules observed at both endpoints, let $A_0,A_1$ denote
+clean and attacked accuracy, and $T_0,T_1$ the mean logical token
+charges. The two first-round rules pay for four calls. The other
+seven pay for eight, including reports discarded during fitting.
+Then
+\[
+  (A(p),T(p))=(1-p)(A_0,T_0)+p(A_1,T_1).
+\]
+For a pair with endpoint accuracy differences $d_0,d_1$, a unique
+tie occurs at $p_*=-d_0/(d_1-d_0)$ if $d_0\ne d_1$ and the ratio
+lies in $[0,1]$. We distinguish an upward crossing from a downward
+one and report ties throughout the interval separately. These scenarios
+do not estimate real attack rates.
+
+At $p=0,0.10,0.25,0.50,1$ we report pointwise 95\% percentile
+intervals using 5,000 paired cluster bootstrap draws. Each draw
+resamples normalized questions with all associated observations.
+For unstable ratios we instead invert a simultaneous band. In each
+draw take the maximum absolute change in accuracy difference over
+all 36 pairs and both endpoints. Its 95th percentile $r$ gives the
+approximate set of possible ties
+\[
+  \{p\in[0,1]\mid |(1-p)d_0+pd_1|\le r\}.
+\]
+Linearity in the mixture weights extends the endpoint bound to every $p$.
+
+The empirical frontier retains rules undominated in accuracy and
+mean tokens. For unknown $p\in[0,q]$ we use the lower accuracy and
+higher cost at the two endpoints $0,q$, separately for each rule.
+We also display conservative coordinates by subtracting a common
+accuracy allowance and adding a common token allowance. Each is
+the bootstrap 97.5th percentile of the largest one-sided deviation
+over rules and endpoints, upward for accuracy and downward for cost.
+The two allowances target joint 95\% coverage within a panel.
+These bounds describe performance of the recorded rules. They do
+not establish which rules belong to the population frontier.
+Sampling uncertainty excludes model retraining and changes in the
+attack mechanism.

@@ -1,0 +1,54 @@
+\section{The Gaussian model and the common-map control}\label{sec:model}
+
+\subsection{Local agreement and uncertainty}
+Choose an orientation for each edge of a finite graph. A cellular sheaf of real inner-product spaces assigns a vertex space $\mathcal F(i)=\RR^{p_i}$, an edge space $\mathcal F(e)=\RR^{r_e}$ and restrictions $R_{ie}$ from vertex to incident edge. Its coboundary $D$ maps the direct sum of vertex spaces to the direct sum of edge spaces by $(D\theta)_e=R_{ie}\theta_i-R_{je}\theta_j$. The global sections $H^0(G;\mathcal F)=\ker D$ satisfy every comparison exactly. A block-diagonal edge metric $W=\bigoplus_e W_e\succ0$ gives the weighted Laplacian $D^\top W D$. Reversing orientations leaves it invariant \citep{generalSheaf}.
+
+Our soft model has negative log density, up to an additive constant,
+\begin{equation}\label{eq:energy}
+ \frac12\sum_i(\theta_i^\top A_i\theta_i-2h_i^\top\theta_i)
+ +\frac12\sum_{e=ij}\|R_{ie}\theta_i-R_{je}\theta_j\|_{W_e}^{2}.
+\end{equation}
+We use positive definite unary precisions $A_i$ and edge metrics $W_e$. Then $J=A+D^\top WD\succ0$, and the posterior mean and mode are $J^{-1}h$. Finite weights allow disagreement. With all weights multiplied by a scalar tending to infinity, the mean converges to the $A$-metric projection of $A^{-1}h$ onto $\ker D$. Indeed, in whitened coordinates each eigenmode of $A^{-1/2}D^\top WD A^{-1/2}$ of eigenvalue $\ell$ is multiplied by $(1+t\ell)^{-1}$. The statistical comparisons below concern finite noise and prescribed requests. The dimension of $H^0$ alone does not determine them.
+
+\subsection{One update in two representations}
+On $i\to j$ remove the incoming message from $j$. Add the other canonical messages to the unary to give cavity precision $Q$ and information $u$. With $e=ij$, set
+\begin{equation}\label{eq:update}
+ S=W_e^{-1}+R_{ie}Q^{-1}R_{ie}^\top,\quad
+ \Omega=S^{-1},\quad \xi=\Omega R_{ie}Q^{-1}u .
+\end{equation}
+Gaussian marginalization gives a likelihood on $R_{je}\theta_j$ with precision $\Omega$ and information $\xi$ \citep{generalFactor}. This follows by adding independent Gaussian noise of covariance $W_e^{-1}$ to the image of a draw from the cavity. The receiving node adds $(R_{je}^\top\Omega R_{je},R_{je}^\top\xi)$ to its canonical parameters. Thus an ordinary linear Gaussian factor with design $[R_{ie},-R_{je}]$ and precision $W_e$ duplicates the entire iteration, including loops, given the same initialization and schedule. We assume no unproved convergence on loops.
+
+A dense edge message contains $r_e(r_e+1)/2+r_e$ reals. With fixed Hessians, precisions can be computed offline even for a fixed finite sequence of loopy updates. Only $r_e$ reals then vary per update. A learned precision depending on the current input invalidates this latter accounting. Neither count bounds the cost of solving a dense local system.
+
+\begin{proposition}[Common-map reduction]\label{prop:common}
+Suppose every restriction at vertex $i$ is the same surjection $P_i$ into a common space. In the coordinates $(z_i,w_i)$ with $z_i=P_i\theta_i$, write the transformed unary precision and information as
+\[
+ \begin{pmatrix}B_i&C_i\\ C_i^\top&F_i\end{pmatrix},
+ \qquad \binom{b_i}{f_i}.
+\]
+Ordinary identity-map GBP on $z$ with unaries
+\[
+ \widetilde A_i=B_i-C_iF_i^{-1}C_i^\top,\qquad
+ \widetilde h_i=b_i-C_iF_i^{-1}f_i
+\]
+generates the same edge messages at each update. Local means of $w_i$ are recovered as $F_i^{-1}(f_i-C_i^\top\widehat z_i)$.
+\end{proposition}
+\begin{proof}
+Complete the square in $w_i$. All incident factors and messages depend only on $z_i$, so removing any one message commutes with this integration. Induct from matching edge initializations using \eqref{eq:update}. The conditional mean of $w_i$ is affine in $z_i$, yielding the stated recovery rule. The argument also applies to compatible damping performed in the same canonical message coordinates.
+\end{proof}
+
+For a single rank-deficient matrix $P$ shared by all incidences,
+use $\operatorname{im} P$ as the common edge space and restrict
+the edge metric to that image. The same argument applies. If $P=I$
+on a connected graph, the kernel of $D$ consists of constant signals.
+With $n$ vertices in $c$ connected components and a common surjection $P$, it also allows independent
+private displacements, so its dimension is
+$c\,\rank P+n\dim\ker P$. These private directions need not represent
+additional shared information.
+
+For $P=[I_3\ 0]$ and diagonal unaries, the other 13 coordinates remain purely local. With correlated unaries those private observations can influence $z_i$ through the Schur complement. Equal maps \emph{at the two ends of each edge} are a weaker condition than equality \emph{across all edges at a vertex}. Even when $R_{ie}=R_{je}$ on every edge, their row spaces may differ between edges. A change of basis on the same row space merely changes the edge metric when applied to both ends.
+
+\paragraph{Implementation check.}
+We compared the released diagonal 16-dimensional layer in the
+\href{https://github.com/YuzhouCheng66/sheaf-gbp-control/tree/4a45c66f271cd759d0b825aeacc019c96ee1c520}{p5 controller}
+with independent three-coordinate cavity sums. The control used all 13 parametric T layouts with 8 through 20 agents, 32 random unaries in each of three precision regimes, six synchronous rounds and double precision. Tree edges had variance $10^{-5}$, other radius edges $10^6$. Over 1,248 instances, maximum absolute discrepancies were $1.85\,10^{-13}$ in message precision, $5.33\,10^{-14}$ in message information and $3.56\,10^{-15}$ in final public means. Perturbing private means and precisions changed no public entry. This checks the analytic layer with synthetic unaries. A network could still use private features when generating public evidence or choosing actions.

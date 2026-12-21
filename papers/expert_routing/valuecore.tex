@@ -1,0 +1,135 @@
+\clearpage
+\section{The exact value of observing a signal}
+\label{sec:binarycore}
+Suppose a service runs one of two known configurations. What is
+it worth to find out which? Consider two possible residual
+disagreement vectors, known except for which is active. Use unit
+costs and first discovery, with the same fixed pilot set for all
+comparisons. This benchmark grants full information about both
+alternatives. The learned rules later in the paper get much less.
+
+Classify each residual request by its two disagreement bits. A
+$00$ always agrees and an $11$ always disagrees. The informative
+conflict is between the $u$ requests of type $01$ and the $v$ of
+type $10$. Put $G(x)=1-\rho^{\min(x,q)}$. On reversing these two
+blocks, relative to the better order for each state, the respective
+losses are
+\[
+ L_0=\rho uG(v),\qquad L_1=\rho vG(u).
+\]
+Let a paid observation $Y$ have probability mass $p_z(y)$ given
+state $z$, with no independence assumption on its components.
+Set $\tau_z=\Pr(Z=z)L_z$ and $O=\min(\tau_0,\tau_1)$.
+
+\paragraph{Theorem (value of a signal).}
+Relative to the \emph{best} static permutation, perfect version
+information gains $O$ credited calls. The best ordering policy
+using $Y$ gains exactly
+\[
+ \boxed{O-\sum_y\min\{\tau_0p_0(y),\,\tau_1p_1(y)\}} .
+\]
+For $\tau_0=\tau_1$ this equals $O$ times the total variation
+distance $\frac12\sum_y|p_0(y)-p_1(y)|$. If either disagreement set
+contains the other, no signal can improve the best static order.
+
+\paragraph{Proof.}
+Move $00$ first and $11$ last, improving both states weakly.
+Let $I$ count pairs with a $10$ before an $01$. In state zero
+an $01$ after $x$ rows of type $10$ loses $\rho G(x)$ by the
+inversion formula. Concavity implies $G(x)\ge xG(v)/v$ when $v>0$.
+Summing bounds the two regrets below by
+$L_0 I/(uv)$ and $L_1(1-I/(uv))$ when $uv>0$.
+Putting the $10$ block first with probability $I/(uv)$ and the
+$01$ block first otherwise attains both lower bounds. Thus no
+interleaving improves on choosing the better of the two whole
+blocks for each transcript. Its weighted regret is the smaller
+of the displayed terms, summed over transcripts. Without a signal
+the regret is $O$. If $uv=0$, one order is optimal in both states.
+\hfill$\square$
+
+\paragraph{Consequences.}
+With equal priors and $u=v=n\ge q$, the maximum gain is
+$\rho n(1-\alpha)/2$. For $H$ possible tables, requests with the
+same $H$-bit signature can be kept together. Splitting one class
+between two positions gives a concave regret in the split size,
+minimized at an endpoint. With $J$ signatures a subset program
+then solves the offline problem in $O(HJ2^J)$ operations after
+grouping and tabulation (Corollary~\ref{cor:signatures}).
+The cost can be exponential in the number of requests.
+
+\paragraph{Does grouping ever beat sorting by marginal risk?}
+Take four recorded reference tables on the same 2,600 2Wiki
+questions. Hide the index of the active one, chosen uniformly.
+There are 15 signatures. Even giving marginal sorting its best
+tie order yields 44.39\% credit versus 47.63\% for the program.
+Two paid disagreement bits raise the latter to 53.41\%.
+Appendix~\ref{sec:sigtest} reports exhaustive numerical checks.
+This offline benchmark excludes building the four tables.
+
+\clearpage
+\section{Why a good signal can still lose money}
+Real routers have to estimate which rows might disagree. Let
+$\sigma(Y)$ be any fitted ordering rule. Hold the probe positions
+fixed and let $V_z(\sigma)$ integrate the new audit in state $z$.
+Take equal prior probabilities. As a control feed the rule an
+independent transcript $Y'$ from the same marginal distribution.
+The two rankings have identical distributions. Only one contains
+information about the true state.
+
+\paragraph{A sharp comparison.}
+Write $D(\sigma)=V_0(\sigma)-V_1(\sigma)$, let $\Delta$ be its
+range over permutations and $S$ the total variation distance of
+the two transcript laws. Direct expansion gives the gain of
+the true transcript over the independent control:
+\[
+ \frac14\sum_y(p_0(y)-p_1(y))\,\E D(\sigma(y))
+    =\frac14 S\Delta\eta,\qquad -1\le\eta\le1 .
+\]
+Here $\eta$ is the normalized difference, zero for a zero denominator.
+With $c$ rows of type $00$ and $r$ of type $11$, the sharp range is
+\[
+ \Delta=\rho\{uG(r+v)+vG(r+u)+c[G(u)+G(v)]\}.
+\]
+To maximize $D$, put $01$ first and $10$ last. Between them $00$
+should precede $11$ since crossing disagreement $j$ in state zero
+has at least the weight of crossing $j+u$ in state one. Exchange
+the states for the minimum. Assign these orders to the positive
+and negative parts of $p_0-p_1$ to attain the upper bound.
+The full proof is in Proposition~\ref{prop:range}. This control
+can perform much worse than the best static permutation.
+
+\paragraph{Many workers.}
+Pair $2m$ workers uniformly. A fair independent bit per pair sets
+opposite versions, producing a uniform balanced assignment. Feed
+each pair's true transcript to the rule with probability $x$,
+independently substituting the control otherwise. If $b_k$ is
+mean credit with a uniform $k$ pairs linked to their real states,
+\[
+ f(x)=\sum_{k=0}^m\binom mk x^k(1-x)^{m-k}b_k,\qquad
+ f(1)-V_{\rm static}
+ =\underbrace{f(0)-V_{\rm static}}_{\text{blind change}}
+ +\underbrace{\frac m4\E[S\Delta\eta]}_{\text{information}} .
+\]
+Reveal true transcripts in random order. Conditional on the other
+pairs, each step is the binary comparison above on the entire
+residual batch. Average over a uniform step and telescope
+(Theorem~\ref{thm:ghost}). Four evaluations per step suffice for
+deterministic signals. The first term includes pilot fees and any
+damage from changing priorities without learning. A signal can be
+useful yet fail to cover this cost. The decomposition can be
+estimated offline from a paired history. It does not imply that
+its coefficients transfer to other batches. The blind term can
+have either sign relative to a deployed baseline.
+
+\paragraph{A feasible update.}
+For a worker $s$, let $a_i,b_i$ be fitted disagreement risks under
+the two versions. Give the versions equal prior odds and buy rows
+$P_s$ before the audit. The fitted likelihood ratio is
+\[
+ R_s=\prod_{i\in P_s}
+ (b_i/a_i)^{D_i}\{(1-b_i)/(1-a_i)\}^{1-D_i}.
+\]
+Order remaining rows by $(a_i+R_s b_i)/(1+R_s)$. This approximates
+workers as independent and ignores any balance constraint. It need
+not maximize credit. The fixed-table guarantee is independent of
+the accuracy of these probabilities.

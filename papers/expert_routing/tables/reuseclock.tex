@@ -1,0 +1,15 @@
+{\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{rlrrrrrr}\toprule
+Batches & Policy & Calls & EM (\%) & Credit (\%) & Breaches & Expert (s) & Total (s)\\\midrule
+48 & Static & 644.38 & 97.974 & 34.19 & 3/48 & 2.442 & 3.431\\
+48 & Reuse & 644.38 & 97.974 & 34.19 & 3/48 & 2.459 & 3.461\\
+\midrule
+64 & All & 1024.00 & 97.847 & 0.00 & 0/64 & 3.839 & 3.848\\
+64 & Static & 635.58 & 97.932 & 36.49 & 2/64 & 2.391 & 3.362\\
+64 & Update & 608.27 & 97.926 & 38.44 & 3/64 & 2.304 & 3.283\\
+64 & Update PI & 617.00 & 97.952 & 36.21 & 5/64 & 2.356 & 3.334\\
+64 & Update BA & 833.44 & 97.865 & 18.61 & 0/64 & 3.119 & 4.115\\
+\midrule
+112 & Static & 639.35 & 97.950 & 35.50 & 5/112 & 2.413 & 3.392\\
+112 & Reuse + update & 623.74 & 97.947 & 36.62 & 6/112 & 2.371 & 3.360\\
+\bottomrule\end{tabular}}

@@ -1,0 +1,650 @@
+% Standalone research manuscript. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{inconsolata,microtype,booktabs,array,adjustbox,ragged2e,graphicx,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{xurl}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Slate}{HTML}{466079}
+\definecolor{Pale}{HTML}{EAF2F2}
+\hypersetup{pdftitle={When Can a Few Judges Represent a Panel? Learning from Overlapping Queries},colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,bookmarksdepth=2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Slate}Learning from overlapping judge panels}
+\fancyhead[R]{\sffamily\small\color{Teal}Research manuscript}
+\fancyfoot[C]{\small\sffamily\color{Slate}\thepage}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{15}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.7}{14.9}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .7pt minus .4pt}
+\setlist{leftmargin=1.5em,nosep,topsep=4pt,itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.055}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\newcommand{\opentable}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\sffamily\small}
+\newcommand{\closetable}{\end{minipage}\par\medskip}
+\newcommand{\mathrow}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \if\relax\detokenize{#2}\relax
+    \begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}%
+  \else
+    \makebox[.90\linewidth][c]{\begin{adjustbox}{max width=.90\linewidth}$\displaystyle #1$\end{adjustbox}}%
+    \makebox[.10\linewidth][r]{\small (#2)}%
+  \fi
+  \end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\small\color{Teal} SEQUENTIAL QUERY DESIGN \hfill\color{Slate} WORKING PAPER\par}
+{\color{Teal}\rule{\linewidth}{1.05pt}}\par\vspace{5pt}
+{\sffamily\bfseries\fontsize{23}{25}\selectfont\color{Ink}\raggedright When Can a Few Judges Represent a Panel? Learning from Overlapping Queries\par}
+
+\vspace{7pt}
+{\sffamily\bfseries\color{Teal}Abstract\par}
+{\small An evaluation protocol commits to the average of a fixed panel, yet can afford only \(k\) reports per item. We study rules that stay in range and reproduce that average in expectation on the \textbf{entire product of report ranges}. Under balanced sampling with full support, we give an exact criterion for beating the sample mean. Two groups that differ by one judge must disagree in conditional expectation when the shared reports are neither all at the bottom nor all at the top of the scale. This yields a local learning rule and a sharp distinction between two and three binary votes. Sparse designs have a second source of improvement, characterized by circulations on an incidence graph. In a fixed holdout with 38 additional judges, bounded joint design reduces variance by 15.6\% relative to uniform pairs and 1.35\% relative to optimized pairing. Optimized pairing alone has lower mean error than bounded joint fitting in historical judge, model-evaluation and agent panels. In soft-label distillation the constraints preserve expected cross-entropy and ensure each loss is bounded below. On four further classification datasets the average prediction drift from a fully supervised distillation reference falls 9.54\% relative to optimized pairing. The class Brier score does not improve. Charging for calibration reverses the comparison with uniform sampling at 3,072 examples. A further test at 9,216 examples on six additional tasks favors joint design over optimized pairing on every dataset mean. The median per-task reduction is 3.67\%. Spending less on calibration and more on extra queries is competitive.\par}
+\medskip
+{\color{Pale}\hrule height 1.1pt}
+
+\section{1. What is the evaluation supposed to preserve?}
+
+Consider a benchmark scored by a mixture of judges. Replacing them by a cheaper regressor can change the benchmark, especially on a new domain. We study the following deployment requirement. Even on a single adversarially chosen item, a team that repeatedly randomizes which judges it asks should recover the score the original panel would have assigned. No judge needs to be correct. A committee with shared blind spots will retain them.
+
+Our motivating example is surprisingly restrictive. Choose two of six binary judges uniformly. After training on a large archive, could a model exploit the identities of the two judges to improve on averaging them? If it must always return a legal score and preserve the full mean, \textbf{no}. Now ask three judges. When two of them split, one could predict that the third is systematically stricter than another available third judge. We can offset these effects across possible triples without changing the expectation on a single item. We prove exactly when this mechanism exhausts all possible improvements, including nonlinear ones.
+
+This perspective separates three choices in inference with limited messages. Which messages should be allowed to arrive together? Which adjustments are identified by their shared coordinates? How can the corresponding equations be solved locally? The sampling design answers the first question. Overlap and cycle spaces answer the second. Gaussian belief propagation (GBP) provides a solver for two quadratic systems arising in the third. Changing the solver alone cannot change the optimal statistical risk.
+
+\subsection{Setting}
+
+Let \(x\in[0,1]^n\) list the potential reports for one item, \(n>k\ge2\), and \(m(x)=\sum_i x_i/n\). Before observing any reports, draw a set \(e\) of size \(k\) with probability \(p_e\). Write \(\mathcal E=\{e:p_e>0\}\). Assume equal marginal exposure \(\pi_i=\sum_{e\ni i}p_e=k/n\). We learn a schedule and measurable local scores \(f_e\) from independent calibration data. The bounded problem is
+
+\mathrow{0\le f_e\le 1,\qquad \sum_e p_e f_e(x_e)=m(x)\quad\text{for every }x,\qquad
+ \min R(f,p)=\mathbb E_X\sum_e p_e(f_e(X_e)-m(X))^2.}{1}
+
+The data law in the objective may be singular. The constraint holds on the entire product space, including configurations absent from training. For binary reports one can equivalently impose it on the vertices and extend by multilinear interpolation. Conditional on the potential reports, (1) gives unbiasedness over the schedule. It requires a fixed distribution of potential reports unaffected by co-selection. Exposure is equal in expectation. Independent draws do not enforce equal quotas on a finite benchmark.
+
+The ordinary mean \(b_e=\sum_{i\in e}x_i/k\) is feasible. For any common response \(Y\) fixed before the draw, expanding the square yields
+
+\mathrow{\mathbb E(f_e-Y)^2=\mathbb E(m-Y)^2+R(f,p).}{2}
+
+Thus reducing variance lowers squared error against any such response \emph{relative to another preserving rule on the same panel}. It cannot improve on querying everyone. For \(N\) fixed items with independent draws the MSE of the benchmark mean is the average conditional variance divided by \(N\). For an unrestricted predictor add the square of the average conditional bias to that variance term. Accuracy after thresholding, rankings and truth discovery are separate targets.
+
+\subsection{A training objective that requires both constraints}
+
+A concrete use of a panel is \href{https://research.google.com/pubs/archive/44873.pdf}{soft-label distillation}. A student receives one stored probability label per item. Suppose each individual binary cross-entropy loss must be bounded below over all student logits, and the randomized labels must preserve the full teacher's expected loss for every item and every logit. These requirements give exactly the range and pointwise mean constraints in (1). The fixed query count and equal exposure are separate design assumptions. Indeed
+
+\mathrow{\ell(z,f)=\log(1+\exp z)-fz}{}
+
+is unbounded below in one direction exactly when \(f\notin[0,1]\). Loss equality at any nonzero logit implies \(\mathbb E_e f_e=m\). Conversely (1) gives both properties, including after any fixed reweighting of items. For the logit derivative the mean squared difference from the full teacher gradient is \textbf{exactly} \(R\). For a parameter gradient this difference is weighted by \(\|\nabla z\|^2\) at each item. With a fixed linear smoother \(W\) and independently drawn labels of variances \(v_i\), the expected squared prediction drift per test point is \(\sum_i\|W_{\cdot i}\|^2v_i/N_{\rm test}\). Bias adds \(\|W\,\mathrm{bias}\|^2/N_{\rm test}\). A trained nonlinear student need not be unbiased. Reusing a sampled label across epochs does not give a fresh unbiased gradient conditional on the current weights.
+
+This protocol requires no calibrated human truth. It preserves the \emph{teacher's} chosen target, including any systematic errors. A procedure caring only about a single aggregate or using bounded logits can reasonably drop one of the requirements. A penalty on model weights can also bound the regularized objective despite illegal individual labels.
+
+\subsection{Context}
+
+Design-unbiased estimation and joint choice of samples and estimators have a long history \href{https://www.stat.cmu.edu/~brian/905-2008/papers/Godambe-1955.pdf}{Godambe}, \href{https://academic.oup.com/biomet/article-abstract/95/3/521/217377}{optimal sampling under a linear model}. \href{https://arxiv.org/abs/2605.20572}{Recent minimax results for bounded outcomes} optimize worst-case variance with constraints on inclusion probabilities. Here the \textbf{output} must also lie in range, the sample size is exact, and we ask which laws permit a strict reduction in \emph{average} variance at a specified design. Admissibility against uniform domination across populations would not answer this question. Our affine program is closely related to \href{https://epubs.siam.org/doi/10.1137/19M1263534}{multilevel BLUE} and \href{https://www.sciencedirect.com/science/article/pii/S0378375810005318}{multiresponse optimal design}.
+
+There are further connections with \href{https://www150.statcan.gc.ca/n1/pub/12-001-x/2013002/article/11869/section3-eng.htm}{model-assisted estimation}, \href{https://www.jmlr.org/papers/v17/15-012.html}{incomplete U-statistics} and \href{https://www.tandfonline.com/doi/abs/10.1080/01621459.1981.10477661}{linear opinion pooling}. In our setting only the selected current reports are available. Balance couples different subset-specific kernels, and preservation averages over query identities rather than over marginal events of a probability forecast. A regression correction without range constraints need not produce legal labels.
+
+In ML evaluation, \href{https://arxiv.org/abs/2605.23362}{Lee et al.} allocate a budget across instances and judges under independent unbiased noise. \href{https://proceedings.mlr.press/v306/chen26cq.html}{Chen et al.} study inference with noisy automatic judges. Neither a common unbiased latent signal nor a correct label is assumed here. Inverse-variance weighting around a latent truth generally violates (1). We compare against exact optimization of the ordinary rule under our constraints and against predictors allowed to violate them. We do not claim superiority on those other objectives.
+
+\section{2. A boundary for learning from overlap}
+
+\textbf{Theorem 1 (complete schedules).} Suppose every \(k\)-set has positive probability. The ordinary mean can be strictly improved at this fixed schedule under (1) if and only if there are \(k-1\) shared judges \(R\) and distinct outsiders \(i,j\) such that
+
+\mathrow{\Pr\left(0<\sum_{r\in R}X_r<k-1,\
+        \mathbb E[X_i-X_j\mid X_R]\ne0\right)>0 .}{3}
+
+No density or independence assumption is needed.
+
+The two sets \(Ri=R\cup\{i\}\) and \(Rj\) can exchange a function of \(X_R\), added on one side and subtracted on the other after division by the respective sampling probabilities. Such an exchange costs no extra calls. On the interior event both scores have slack in both directions, even if the unobserved outsider is at an extreme. A bounded exchange opposing the conditional difference, restricted to a set with positive slack, reduces the first variation of (2). The harder assertion is that these tests suffice. In particular, endpoint adjustments could have moved mass around many overlapping queries at once.
+
+\textbf{Proof of necessity.} Assume (3) fails for every choice. Write \(h_e=f_e-b_e\). Unanimous bottom and top inputs force each \(h_e(0)=h_e(1)=0\). Expand uniquely around the zero vector by inclusion-exclusion,
+
+\mathrow{h_e(x_e)=\sum_{\emptyset\ne S\subseteq e} h_{eS}(x_S).}{}
+
+Each component vanishes whenever a coordinate of \(S\) is zero. For each \(S\), \(\sum_{e\supseteq S}p_e h_{eS}=0\) identically. Split \(h_{eS}=h_{eS}(\mathbf1)\prod_{i\in S}x_i+r_{eS}\). The residual vanishes if any coordinate of the subset is zero and also if all are one. For adjacent sets containing \(S\), the conditional expectation of their mean difference given the shared reports vanishes except at those endpoints. Therefore the linear functionals \(r\mapsto\mathbb E[b_e r(X_S)]\) agree on such residuals. All sets containing \(S\) are connected by swaps that retain \(S\), so the residuals cancel in the first variation.
+
+For the product terms put \(c_{eS}=p_e h_{eS}(\mathbf1)\) and \(g_{eS}=\mathbb E[b_e\prod_{i\in S}X_i]\). Both row and column sums of \(c\) vanish. We show \(g_{eS}=A_e+B_S\) on incidences. For \(k=2\) take \(A_{ij}=\mathbb E[X_i X_j]/2\), and use that a two-element \(S\) occurs only once. For \(k\ge3\), on swapping \(i\) for \(j\) while retaining \(S\subseteq R\),
+
+\mathrow{k(g_{Ri,S}-g_{Rj,S})=\mathbb E[(X_i-X_j)X_l]\quad(l\in R).}{}
+
+Indeed the conditional difference is supported on unanimous endpoints, where the product equals the indicator of an all-ones overlap and hence \(X_l\). Any two indices outside \(i,j\) can appear together in \(R\), so the right hand side is independent of \(l\). These differences sum to zero around any triple of outsiders, by choosing a common fourth index. They are \(a_i-a_j\) for some \(a\). Taking \(A_e=\sum_{i\in e}a_i/k\) proves the claim by connectivity. Thus \(\sum c_{eS}g_{eS}=0\). The entire risk change is the nonnegative squared norm of \(h\). \(\square\)
+
+\textbf{Consequences.} Two binary votes have no interior shared event. In fact at any balanced pair design the sample mean is optimal separately at every input. For three binary votes a split shared pair suffices if the two potential third votes have different conditional means. For example, let \(X_1,X_2\) be independent fair bits and \(X_3=X_1,\ X_4=X_2\). On \(X_1=1,X_2=0\) the means for 123 and 124 are \(2/3,1/3\). Moving both to \(1/2\) on that event under uniform triples saves \(1/288\) in expected squared error, preserving the mean even on counterfactual inputs. In a separate direction, two multilevel scores suffice whenever the expected partners differ at an interior shared value.
+
+\subsection{A local update with a quantitative guarantee}
+
+Let \(w_{Ri}=p_{Ri}/\sum_{j\notin R}p_{Rj}\) and center each outsider by its possible replacements,
+
+\mathrow{d_{Ri}=\mathbb E[X_i-\sum_{j\notin R}w_{Rj}X_j\mid X_R],\quad
+ t_R=\min(s_R,k-1-s_R)/(k-1),\quad s_R=\sum_{l\in R}X_l.}{}
+
+Use predictions \(u_{Ri}(X_R)\in[-1,1]\) satisfying \(\sum_i w_{Ri}u_{Ri}=0\). Centering any set of predicted means in \([0,1]\) suffices. Define
+
+\mathrow{f_e=b_e-\frac{2}{k^2}\sum_{i\in e}t_{e\setminus i} u_{e\setminus i,i}.}{4}
+
+Write \(\langle a\rangle=\sum_e p_e\sum_{i\in e}\mathbb E[a_{e\setminus i,i}]\). This rule is feasible and
+
+\mathrow{R(b,p)-R(f,p)\ \ge\ \frac{2}{k^3}\big[\langle t d^2\rangle-\langle t(u-d)^2\rangle\big].}{5}
+
+Indeed weighted centering gives preservation. The sum of margins within a set is bounded by the smaller of its total score and its total headroom, proving range. The linear saving is \(4\langle tdu\rangle/k^3\). Cauchy–Schwarz and \(t\le1/2\) bound the quadratic cost by \(2\langle tu^2\rangle/k^3\). This proves (5) and constructively proves sufficiency in Theorem 1. A neural predictor can replace conditional frequency tables if its inputs are restricted to the common coordinates and the same centering is applied. We test tables only. The sign of the benefit depends on estimation error, while feasibility does not.
+
+\section{3. Which graph should change?}
+
+There are two distinct graphs. The \textbf{sampling design} specifies which subsets can be queried. Its \textbf{overlap graph} connects possible queries through shared reports. An edge in the latter moves a function from one possible answer to another at calibration time. Computing the resulting rule on an item requires only the sampled reports. A tree of physical communication links has a different cost again.
+
+\textbf{Theorem 2 (arbitrary support).} Under preservation on the entire product space at a fixed balanced design the ordinary mean is optimal among all bounded rules in (1) exactly when both tests pass.
+
+1. For every two active sets \(e,f\) with nonempty overlap \(R\), \(\mathbb E[b_e-b_f\mid X_R]=0\) on \(0<\sum_R X_i<|R|\), almost surely.
+
+2. Form a bipartite graph between active sets \(e\) and their nonempty subsets \(S\), with one edge per incidence \(S\subseteq e\). The values \(g_{eS}\) in Theorem 1 must have zero alternating sum around each cycle.
+
+\textbf{Proof.} The first test allows the residual argument above for any two sets containing \(S\), even if they differ in more than one member. The second is precisely the existence of potentials \(A_e+B_S\), by summation on a spanning forest. Conversely a failed first test gives a feasible signed transfer. For a failed second test put alternating unit flow \(c\) on the offending cycle. Each query receives a multiple of a difference of two products divided by \(p_e\). This vanishes at both endpoints and preserves (1) by cancellation. Its magnitude before division is bounded both by \(\sum_{i\in e}x_i\) and by \(\sum_{i\in e}(1-x_i)\): use \(1-\prod x_i\le\sum(1-x_i)\) for the latter. A sufficiently small signed step stays feasible and strictly reduces risk. \(\square\)
+
+For binary reports the first test alone can be vacuous. Consider four triples, the stars of a tetrahedron with judges on its six edges. No two queries share more than one judge. Only singleton subsets can carry flow. Given the oriented incidence matrix \(D\) of the bipartite graph between four triples and six individual judges (10 vertices and 12 edges in this example), project the edge moments \(g\) onto \(\ker D\),
+
+\mathrow{q=g-D^\top(DD^\top)^\dagger Dg .}{}
+
+This is the ordinary graph Hodge decomposition. At uniform set probabilities use weights \(1/k-\alpha q_{ei}\). Exposure and row sums are preserved. The directional derivative at zero is \(-2\|q\|^2/|\mathcal E|\). Ground one vertex per connected component to solve the Laplacian equations. This positive definite system with nonpositive off-diagonals is walk-summable, hence amenable to GBP. The projection can be useful precisely when deleting overlaps defeats the swap test.
+
+\subsection{Choosing whom to query}
+
+For equal inclusion probabilities, minimizing the sample mean's error over \(p\) is a linear program. With pairs, this maximizes \(\sum p_{ij}\mathbb E(X_i-X_j)^2\), by expanding the square. The exact solver is a minimum-cost assignment excluding the diagonal, followed by symmetrization. It can return odd cycles. We call this baseline \textbf{Match}. It is optimal for bounded binary pairs at a known law, even against arbitrary nonlinear joint designs. A perfect matching leaves each judge a single possible partner and no opportunity to learn a different preserving rule.
+
+For multilevel pairs every preserving rule is additive. In a mixed rectangular difference with respect to \(i,j\), only their own pair survives in (1), and the right side is zero. With \(h_{ei}(0)=0\), the exact constraints are
+
+\mathrow{f_{ij}=h_{ei}(x_i)+h_{ej}(x_j),\quad
+ 0\le h_{ei}(x)\le h_{ei}(1),\quad h_{ei}(1)+h_{ej}(1)=1,\quad
+ \sum_{e\ni i}p_e h_{ei}(x)=x/n .}{}
+
+This also proves that for pairs Theorem 1's test restricted to active partners works on \emph{any} support. Endpoint flows alone have zero gradient. We optimize both \(p_e\) and the products \(p_e h_{ei}\) at common piecewise-linear knots. Constraints are linear. Each error term is the perspective of a square, giving a convex second-order cone program. Interpolation preserves the identities everywhere. We refer to this bounded rule as \textbf{Joint}.
+
+\subsection{What if outputs may leave the scale?}
+
+This relaxation tests the cost of a legal probability label. In Appendix A we solve for the best preserving affine pair rule with a fixed centering. Its improvement over a centered average is strictly positive exactly when a judge's covariance with its active partners varies. A weighted sheaf Laplacian separates the latent discrepancies that overlap can remove from the component that survives even at zero independent noise. The same optimum is computable by ordinary GBP on a smaller, always walk-summable judge graph. This secondary result explains why changing the representation alone offers no statistical advantage. The affine rule is an informative control for evaluation scores but can be invalid for soft-label training.
+
+\section{4. Experiments}
+
+We replay recorded scores. We sum over all possible draws exactly for each held-out item. No new API calls, human annotations or live agents were commissioned. Primary scores use \([-1,1]\), obtained from \([0,1]\) by \(2x-1\), so squared errors are four times the unit-scale errors. The binary mechanism experiment uses \([0,1]\). We report equal-weight means over specified panels, never treating reused questions, judges or domains as independent replications.
+
+\subsection{4.1 A held-out test of joint design}
+
+We used trial 1 of \href{https://huggingface.co/spaces/nvidia/judges-verdict/tree/main/benchmark/judge_results}{NVIDIA's public judge results}, with \href{https://huggingface.co/datasets/nvidia/judges-verdict}{public domain and annotation records}. The first 16 sorted models provided exploratory evidence. Before comparing the remaining models we fixed the split, training procedure, metric and main comparator in the project protocol. The remaining 38 models form consecutive blocks of 16, 16 and 6. Each block defines a different full-panel target. Training uses all reports in that block on 1,129 records from four identified domains, without human labels. Test uses 409 previously unused generated answers covering 408 normalized prompts in the same release. We excluded generated answers in the domain and annotation files and prompts occurring in identified records. These are new test prompts for this analysis, not a claim of absence from model training. All models matched all 2,406 keys. We replace invalid scores by the midpoint and test complete cases separately.
+
+We fit Joint with four equal intervals, quadratic shrinkage .02 toward the ordinary rule and .001 total uniform exploration mass. Match has no exploration constraint. The row “same schedule” evaluates ordinary averaging at the learned Joint probabilities. Fixed-fit learns the score at .999 Match plus .001 uniform. Every bounded method uses exactly two judges.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Held MSE} & \textbf{Block 1} & \textbf{Block 2} & \textbf{Block 3} & \textbf{Mean} \\
+\midrule
+Uniform mean & .044930 & .100325 & .054218 & .066491 \\
+Uniform, learned score & .040197 & .087598 & .052737 & .060177 \\
+Match & .037045 & .078879 & .054808 & .056911 \\
+Fixed-fit & .037046 & .078885 & .054806 & .056912 \\
+Same schedule, mean & .036024 & .081039 & .054252 & .057105 \\
+\textbf{Joint} & \textbf{.035701} & \textbf{.078306} & \textbf{.054426} & \textbf{.056144} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Joint saves .000766 over Match. A 2,000-draw paired percentile bootstrap resampling prompt groups jointly across all blocks gives [.000203, .001376], conditional on calibration and these judges. The three individual intervals are [.000556, .002222], [$-$.000905, .002061] and [.000035, .000779]. Complete-case gains remain positive on 387, 408 and 408 rows respectively. Monotone fits differ negligibly in mean loss. Block 3 actually favors uniform learned scoring. Across blocks the newly learned schedule \textbf{alone} loses .000194 against Match. Fitting the score on that schedule saves .000961, whereas learning scores on near-Match accomplishes little. Optimizing the second decision after committing to the first can remove almost all its value.
+
+The original block had won on all seven exploratory groups (.057888 vs .064061), but loses on these new items (.059667 vs .059468). On the seven previously used groups the new blocks win 5, 5 and 1 times respectively. On the only 200 records with available human annotations, Joint loses narrowly to Match on all three new panels against human scores. There is no evidence here of a general improvement in judging quality.
+
+\textbf{Relaxing the constraints.} Affine joint design gives .041004 versus .045600 for centered Match on the new panels, but exceeds the legal scale on 16.4\% of draws. Clipping reduces loss to .039504 while breaking preservation. Ridge regression onto the full-panel score at the affine schedule gives .031045, and using the single best training pair gives .028965, violating balance in the latter case. For the benchmark mean their MSEs are .000113 and .002263 respectively, versus .000137 for bounded Joint and .000100 for affine joint. Even at the aggregate level a biased surrogate can win. The constraint matters when maintaining the reference score on each item is itself required.
+
+\subsection{4.2 Tests of the predicted boundary}
+
+After seeing these results we thresholded the reports at the midpoint, counting ties as zero, and fitted every feasible local binary table on 21 existing splits. These comprise the four NVIDIA blocks, 14 historical judge transfers and three agent evaluation domains. We first held the sampling probabilities uniform.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Binary study} & \textbf{Splits} & \textbf{Two votes, largest absolute change} & \textbf{Three votes, mean} & \textbf{Three votes, learned} & \textbf{Held wins at three} \\
+\midrule
+New NVIDIA & 3 & \textless{} \(4\cdot10^{-11}\) & .016503 & .016034 & 2 \\
+Original NVIDIA & 1 & \textless{} \(4\cdot10^{-11}\) & .021126 & .020104 & 1 \\
+Historical judges & 14 & \textless{} \(4\cdot10^{-11}\) & .025729 & .024650 & 10 \\
+Agent domains & 3 & \textless{} \(4\cdot10^{-11}\) & .015980 & .016810 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The two-vote null holds to numerical precision. The three-vote fit improves training risk in all 21 cases but transfers in 13. When also optimizing the schedule, the gain over the exact linear-program design for ordinary triples is small. For the new NVIDIA blocks aggregate loss changes from .015243 to .015216. For the historical panels it changes from .019367 to .019331 with only five wins. Theorem 1 characterizes a population opportunity, not an out-of-sample win rate.
+
+\textbf{Sparse schedules.} We next used four tetrahedron stars for six judges, and cyclic triples \(\{i,i+1,i+3\}\bmod n\) for larger panels. Distinct groups intersect in at most one binary vote. Only Theorem 2's cycle mechanism can help. One projected step with a ridge-regularized line search improves 4/4 NVIDIA and 12/14 historical splits, but hurts all three agent domains. The respective errors change from .017594 to .017461, .026057 to .025725 and .014827 to .015458. Allowing an unrestricted change of schedule with the \emph{plain} triple mean gives .015741, .019367 and .016155. The cycle mechanism is real but does not compensate for every poor graph.
+
+\subsection{4.3 Can selection alone explain the gains?}
+
+We fit (4) using four bins per common report and 16 pseudo-observations shrinking the centered differences toward zero. This calculation uses full calibration rows, with only the selected reports at deployment. The following two-vote study compares the local step on a uniform schedule against changing only the schedule. The last columns separately relax the output range. Centered Match uses the covariance in Appendix A, equation (6) to choose the ordinary centered pair. Historical tasks overlap and the agent transfers have only 20–27 test items each.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr>{\RaggedLeft\arraybackslash}p{50.27pt}r>{\RaggedLeft\arraybackslash}p{50.27pt}@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Reports} & \textbf{Splits} & \textbf{Uniform} & \textbf{Local (4)} & \textbf{Match} & \textbf{Centered Match} & \textbf{Affine joint} & \textbf{Affine wins vs centered Match} \\
+\midrule
+Historical judges & 14 & .132233 & .131022 & .109805 & .112394 & .094990 & 14 \\
+NVIDIA, original & 7 & .078177 & .071192 & .064061 & .051418 & .050289 & 5 \\
+RewardBench & 4 & .241592 & .241593 & .210828 & .205594 & .207001 & 2 \\
+PromptEval & 57 & .191189 & .190509 & .165855 & .162186 & .162466 & 26 \\
+Agent domains & 3 & .057007 & .056809 & .052073 & .050065 & .055129 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+On the 14 historical splits, uniform affine fitting gives .106793 and ordinary centered averaging on the joint schedule gives .109681. Both contribute to the .094990 result. Ten of 14 conditional bootstrap intervals against centered Match exclude zero in its favor. On RewardBench the mean reverses when enforcing sign symmetry in calibration (.206886 vs .210828). The PromptEval local gain appears in 57 of 57 splits but averages only .000680, much less than changing the design. With both range and preservation constraints, an exploratory joint fit loses on average to Match on historical judges, PromptEval and agents (Appendix B). We find no general advantage on agent tasks.
+
+\subsection{4.4 Does a student benefit?}
+
+We treated the recorded panel scores as soft targets, trained on the 409 items and evaluated student drift on the 200 human-rated items. This reuses data after inspecting the original comparisons. It is a proposed protocol, not evidence that the original benchmark requires it. For each student the reference is the same learning algorithm trained on the full panel. These results are on the probability scale.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Calibration rows} & \textbf{Label MSE, Match} & \textbf{Label MSE, Joint} & \textbf{Smoother drift, Match} & \textbf{Smoother drift, Joint} \\
+\midrule
+32 & .014218 & .014612 & .000435 & .000447 \\
+128 & .014037 & .014076 & .000429 & .000429 \\
+512 & .014203 & .013983 & .000432 & .000426 \\
+1,129 & .014228 & .014036 & .000432 & .000426 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+We average the same three new panels, using three calibration subsamples for each smaller size. With full calibration a fixed text similarity smoother benefits by 1.44\% relative to Match. Training a logistic student on 128 independent label draws per design gives mean drift .0000580 against .0000552 for Match. The difference is within Monte Carlo uncertainty. The logistic student is regularized and does not test the need for bounded individual losses. At Joint probabilities, preserving affine labels reduce smoother drift further to .000377 but leave the valid interval on 23\% of draws. Pooling all 54 models into a single panel gives smoother drift .000540 versus .000543 and logistic drift .0000707 versus .0000736. Each is a sensitivity analysis on the same records.
+
+Clipped ridge labels at the bounded Joint schedule lower new-panel item error to .008319 but increase smoother drift to .000553 and logistic drift to .0000849. They still give better mean human-label loss for the smoother (.194841 versus .201974). Retaining a given teacher's predictions and learning a more accurate student are distinct goals. These results identify a trade-off and do not establish a reliable logistic student improvement.
+
+\textbf{Additional neural test.} We then fixed a separate experiment on four UCI datasets. Twelve trained models supplied soft targets to a small ReLU student on 3,072 inputs. We compared against the same student taught by all 12, with matched initialization and training order. At the specified 512 calibration rows, Joint reduces prediction drift by 9.54\% compared with Match (13 of 16 splits, three of four dataset means). Averaging on the Joint schedule gives only a 0.91\% reduction. Of the 5.79 units saved in the table, 5.24 arise from changing the score on that schedule.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Drift \(\times10^6\)} & \textbf{Uniform} & \textbf{Match} & \textbf{Same schedule, mean} & \textbf{Joint} & \textbf{Affine on Joint} \\
+\midrule
+HTRU2 & 8.57 & 6.40 & 6.59 & 6.53 & 6.48 \\
+MAGIC & 89.16 & 56.88 & 56.20 & 52.53 & 56.96 \\
+EEG & 98.70 & 63.15 & 62.60 & 51.87 & 46.11 \\
+Grid & 178.16 & 116.45 & 115.29 & 108.78 & 106.25 \\
+Mean & 93.65 & 60.72 & 60.17 & 54.93 & 53.95 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The affine score is slightly better on average but invalid on 1.23\% of draws. Training did not diverge. The mean Brier loss against observed classes is .122544 for Joint versus .122526 for Match. With only 128 calibration rows the mean drift reduction is 1.67\%, with seven of 16 wins. At 512 rows the cost including calibration is 12,288 teacher predictions versus 36,864 for full supervision. Match pays the same prediction cost and is faster to fit. Appendix B.5 gives the full protocol and uncertainty.
+
+\textbf{Does the advantage survive the full cost?} If the per-item cap is lifted, the same 12,288 calls can instead purchase four uniformly chosen teachers per item. That gives drift 38.86 in the table's units, beating Joint in all 16 splits. In a follow-up keeping the same three datasets with sufficient records, the ranking changes as the cost of 512 calibration rows is spread across more examples.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Student examples} & \textbf{Uniform, same total calls} & \textbf{Match} & \textbf{Joint} \\
+\midrule
+3,072 & 28.59 & 42.14 & 36.98 \\
+6,144 & 41.54 & 37.02 & 31.86 \\
+9,216 & 47.17 & 36.30 & 32.19 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+At 9,216 Joint reduces drift by 31.76\% versus same-budget uniform and 11.32\% versus Match. The absolute benefit varies substantially by dataset. At 128 calibration rows, even the original four-dataset comparison favors Joint over same-budget uniform, but the improvement over Match is uncertain. Appendix B.6 derives the finite-population label break-even calculation and distinguishes it from measured student performance.
+
+\textbf{Transfer to six further datasets.} We fixed the 9,216-row test and added competitors that allocate part of their calibration budget to a third query on half the rows. On six new LIBSVM tasks the mean drift in the same units is 146.99 for uniform at budget, 101.03 for Match and 87.85 for Joint. Joint improves over both baselines on every dataset mean. Its 13.05\% aggregate reduction against Match shrinks to 3.89\% if Sensorless is removed. Mixed Joint reaches 89.05. Even mixed Match with ordinary averaging beats fixed Joint on four of the six tasks, as does mixed Joint. Without Sensorless, mixed Match, mixed Joint and fixed Joint have respective drifts 56.08, 55.53 and 59.79. These results support the value of using overlap at a fixed design budget and leave the allocation of that budget unresolved (Appendix B.7).
+
+\subsection{4.5 Efficiency and deployment cost}
+
+Across the 85 affine fits above, independent elimination of the sheaf system reproduces direct coefficients within \(2.5\times10^{-15}\). Judge-graph GBP agrees within \(2.3\times10^{-12}\). Maximum absolute normalized interaction spectral radius is .828 after rounding up. The median run uses 16 iterations and 936 directed scalar transmissions if messages are sent separately. Repairing after one iteration brings the maximum coefficient constraint violation from .1163 to below \(10^{-15}\). It gives .097190 on historical judges versus .094990 at convergence. Median measured solve times are 11 and 357 microseconds for a dense direct solve and our instrumented Python GBP respectively. These timings include different implementation overheads and exclude schedule optimization. A centralized direct solve is preferable here.
+
+The new held-out Joint fit averages 65.3 ms of offline construction and optimization on CPU, excluding data acquisition. A fitted pair requires two scalar interpolations and an addition after sampling. Two calls save 87.5\% versus a 16-member panel, or 66.7\% versus six members. Match and uniform sampling have identical expected call counts and judge mix. If calibration requires \(T\) fresh full-panel rows, cost is \(nT+2N\) calls, lower than \(nN\) only when \(N>nT/(n-2)\). At \(T=1129\) the 409-item experiment would not amortize fresh calibration. Reusing existing full-panel logs changes this calculation. We measure no live latency or dollar savings. Some archived reports aggregate repeated model calls.
+
+\section{5. Discussion}
+
+The most useful intervention depends on the protocol. Two binary judges leave the entire optimization problem in the sampling graph. Interior reports or a third vote create opportunities to learn a score, and sparse graphs can hide those opportunities in cycles. Theorems 1–2 isolate what the output constraint costs. Theorem 3 in Appendix A identifies the residual directions if the constraint is lifted. Ordinary Gaussian inference can compute the affine answer. The value of the graph lies in choosing which information is shared and which target is preserved.
+
+The empirical case for learning beyond optimized selection is narrow. A frozen panel is justified when reproducibility of that panel is a requirement. It may be inappropriate for predicting human preferences. Prompt-dependent evaluation policies, correlated judge failures, adaptive budgets and temporal drift remain open. The actual law of future reports can change without invalidating (1), but such a change can erase every learned advantage in variance.
+
+\clearpage
+
+\section{Technical appendices}
+
+\section{A. Proofs and implementation details}
+
+\subsection{A.1. What the overlap tests measure}
+
+Let \(T_p h=\sum_e p_e h_e(x_e)\). The space of allowable changes before imposing the range is \(\ker T_p\). For nonempty \(S\subseteq e\), the anchored component used in Theorem 1 is
+
+\mathrow{h_{eS}(x_S)=\sum_{A\subseteq S}(-1)^{|S|-|A|}h_e(x_A,0_{e\setminus A}).}{}
+
+Exchange the two subset summations to obtain the expansion. Applying this operator in the full \(n\)-cube to \(T_p h\) proves the column cancellation, since terms missing an index of \(S\) vanish. Boundedness and preservation force the intercept to vanish. A weighted zero sum of functions on \(S\) can always be routed on a tree connecting the containing sets, by eliminating leaves. A single tree on the whole graph need not connect those sets for \emph{each} \(S\). This is the distinction between connectivity and the ability to realize every allowed change. Theorem 2 further accounts for the boundary of the cube.
+
+For a failed interior test put \(D_R=\mathbb E[b_e-b_f\mid X_R]\), \(z=\sum_{i\in R}X_i\). Use the event \(A=\{\epsilon\le z\le |R|-\epsilon,\ |D_R|\ge\epsilon\}\) for a sufficiently small positive \(\epsilon\). It has positive probability by a countable union. Subtract \(t D_R1_A/p_e\) from \(b_e\) and add \(t D_R1_A/p_f\) to \(b_f\). Extend the conditional mean by a bounded version everywhere. For \(0<t<\epsilon\min(p_e,p_f)/k\) the result is feasible, and its derivative is \(-2\mathbb E[D_R^2 1_A]\). On the incidence graph the second test is equivalent to vanishing gradient against all real circulations, by the cycle decomposition on a spanning forest. The alternating flow proof uses both the zero row sum at each active set and the zero column sum at each subset.
+
+For binary votes, the only anchored functions on \(S\) are multiples of \(\prod_{i\in S}x_i\). Therefore the entire feasible tangent space at the ordinary mean is a circulation space. With full support and \(k\ge3\), the no-gain condition is equivalently
+
+\mathrow{\mathbb E\prod_{i\in S} X_i=c_{|S|}+\sum_{i\in S} a_i,\qquad 2\le |S|\le k.}{}
+
+Indeed a swap holding any nonempty set of at most \(k-1\) coordinates fixed changes that joint moment by \(a_i-a_j\), by extending those coordinates to \(R\) and using the endpoint calculation in Theorem 1. Swap connectivity proves the formula. Conversely, the indicator of any mixed binary pattern on \(R\) is a signed sum of nonempty products with coefficients summing to zero. The difference between outsider moments against it is zero by the formula. Singleton means are unrestricted except for consistency with a probability law.
+
+For two votes the stronger pointwise statement is elementary. If only endpoints are used, or if the local rules are affine and bounded, their form on \(ij\) is
+
+\mathrow{f_{ij}(x)=b_{ij}+u_{ij}(x_i-x_j),\quad
+ u_{ij}=-u_{ji},\quad\sum_{j}p_{ij}u_{ij}=0 .}{}
+
+For each \(x\) the change in conditional variance is precisely \(\sum_{i<j} p_{ij} u_{ij}^2(x_i-x_j)^2\). The linear term is a sum of \(p_{ij}u_{ij}(x_i^2-x_j^2)\) and vanishes. With interior values one can also vary nonlinear residuals independently of endpoint weights. Dropping the all-input constraint invalidates the proof: at one fixed input a constant estimator equal to its full mean would achieve zero variance.
+
+\subsection{A.2. A finite-sample implication for the inexpensive update}
+
+Suppose \(X_R\) has at most \(B\) cells, with a fixed coding for each \(R\). Take \(T\) independent full calibration rows from the deployment law. Within each cell use the sample average of \(X_i-\sum_j w_{Rj}X_j\), set to zero if empty. If coding is lossy, write \(d^B\) for the conditional expectation given the cell. For counts \(N\sim\mathrm{Bin}(T,q)\) with probability \(q>0\),
+
+\mathrow{\mathbb E[(u-d^B)^2\mid N]\le 2/(1+N),\qquad
+ q\mathbb E[1/(1+N)]=[1-(1-q)^{T+1}]/(T+1).}{}
+
+The first inequality uses variance at most one for nonempty cells and the range of the conditional mean for the empty case. Summing and using orthogonality in the unweighted regression loss gives
+
+\mathrow{\mathbb E_{\rm train}\langle t(u-d)^2\rangle
+ \le \tfrac12\langle(d^B-d)^2\rangle+kB/(T+1).}{}
+
+Consequently the right side of (5) is positive in expectation once its signal exceeds this bound. For pseudocount \(\lambda\ge1\) and zero prior on the difference, the conditional MSE is at most \((N+\lambda^2)/(N+\lambda)^2\le\lambda/(N+1)\). Replace \(kB\) by \(\lambda kB/2\). This conservative bound need not certify the measured splits. It does not assume independence across overlaps on one item. Cross-domain deployment adds an approximation term from changing conditional means. We have made no claim that training error alone estimates that term.
+
+\subsection{A.3. The affine relaxation}
+
+Allowing real-valued outputs changes the optimality criterion. Let \(B_e\) select a pair, \(w=\mathbf1/n\), \(\mu\) be the calibration mean, and \(C\) its covariance plus a positive diagonal ridge. Consider \(f_e=w^\top\mu+\beta_e^\top B_e(x-\mu)\), with \(\sum p_e B_e^\top\beta_e=w\). Let \(C_e=B_eCB_e^\top\). Eliminating the coefficients by Lagrange multipliers gives
+
+\mathrow{M=\sum p_e B_e^\top C_e^{-1} B_e,\quad M\theta=w,\quad
+ \beta_e=C_e^{-1}B_e\theta,\quad
+ R_C^*=w^\top M^{-1}w-w^\top Cw.}{6}
+
+Here \(R_C\) uses the fitted second moment, not held-out data. A centered average can be improved in this objective exactly when some judge's covariance with its active partners varies. Optimizing \(p\) is convex with an assignment oracle. There exists an optimum with at most \(2n-1\) pairs. The next subsections prove these facts.
+
+\textbf{Theorem 3 (two representations of the affine optimum).} Write \(C=AA^\top+\operatorname{diag}(s_i^2)\), \(s_i>0\), with rows \(a_i^\top\). On the overlap graph put vectors at pair vertices with inner product weighted by \(p_e\). Connect pairs sharing \(i\) with weight \(p_e p_f/\pi_i\), using the same restriction \(z\mapsto a_i^\top z/s_i\) at both ends of each such edge. Let \(L\) be the corresponding weighted sheaf Laplacian and \(d_{ij}=(a_i+a_j)/2-\bar a\), where \(\bar a\) is the panel mean loading. Then
+
+\mathrow{R_C^*=\frac{n-2}{2n^2}\sum_i s_i^2+\langle d,(I+L)^{-1}d\rangle_p.}{7}
+
+In the limit of vanishing common noise scale, the remaining excess is exactly the squared norm of the projection of \(d\) onto the global sections \(\ker L\). Meanwhile the ordinary judge graph precision \(M\) in (6) is walk-summable for every positive definite \(C\) and every balanced pair design. Gaussian BP on it converges to the correct means.
+
+Equation (7) identifies which latent discrepancies can be removed by shared information. In rank one with nonzero loadings, any connected pair graph aligns all pair values in the zero-noise limit. A disconnected matching succeeds only when every pair is balanced. For higher rank, each shared judge constrains only a projection. This use of a \href{https://link.springer.com/article/10.1007/s41468-019-00038-7}{cellular sheaf Laplacian} is an interpretation and factorization of the same inference problem. The covariance decomposition need not be unique. Neither a new Gaussian inference primitive nor a runtime gain follows. For early stopping we can restore exact preservation at any iterate by broadcasting the local residual \((w-M\hat\theta)_i/\pi_i\) as an additive change to every incident coefficient. Section A.4 bounds the resulting error using \href{https://www.jmlr.org/beta/papers/v7/malioutov06a.html}{walk summability}.
+
+\subsubsection{Gain and sparsity in the affine relaxation}
+
+Centering uses the calibration mean. For fixed slopes each intercept minimizing the calibration squared error sets the mean prediction on its pair equal to the full mean. These intercepts together preserve the target exactly when the slopes do. Regularizing the covariance is equivalent to computing variance under additional independent diagonal noise. Put \(\beta^0=(1/2,1/2)^\top\). Subtracting the target variance from the average of the pair second moments is valid because of (1). Differentiating with a multiplier for preservation gives (6). \(M\succ0\) follows by coverage and positive definite pair blocks.
+
+The exact fitted gain over centered averaging is
+
+\mathrow{G(p)=\sum_e p_e\|\beta^0-\beta_e\|_{C_e}^2
+ =\min_z\sum_e p_e\|C_e\beta^0-B_ez\|_{C_e^{-1}}^2.}{}
+
+The first equality is Pythagoras, as the fitted slopes are perpendicular to preserving perturbations in the indicated metric. The second minimum occurs at \(z=\theta\). Let \(\ell,L_0\) bound the smallest and largest eigenvalues of the active local covariances. For \(V=\sum_i\pi_i\operatorname{Var}_{j\mid i}(C_{ij})\), where \(j\) has law \(p_{ij}/\pi_i\),
+
+\mathrow{V/(4L_0)\le G(p)\le V/(4\ell).}{}
+
+Replacing the inverse metric by the identity reduces the minimum to fitting the mean of \((C_{ii}+C_{ij})/2\) separately at each judge. This proves the bounds. Against the best centered ordinary schedule, the net gain of joint design is
+
+\mathrow{\max_p\left[G(p)-\tfrac12\big(\mathbb E_p C_{ij}-\min_q\mathbb E_q C_{ij}\big)\right].}{}
+
+All diagonal and target terms cancel by the exposure constraint. A graph can thus have a larger gain from overlap yet lose on total risk.
+
+The objective \(\phi(p)=w^\top M^{-1}w\) is the supremum of \(2w^\top z-z^\top Mz\) over \(z\). Its derivative is \(-d_e=-\theta^\top B_e^\top C_e^{-1} B_e\theta\). For symmetric costs the symmetric matrix with entries \(np_{ij}/2\) is doubly stochastic with zero diagonal. Every feasible such matrix is a mixture of derangements, since a positive coefficient cannot contribute to a diagonal zero. Conversely symmetrize any derangement and undo the scaling. Linear optimization is therefore a single assignment. The linearization gap \(\max_q d^\top(q-p)\) bounds the remaining suboptimality.
+
+At optimality the dual of that linear assignment in edge variables has vertex prices \(y_i\) with \(d_e\le y_i+y_j\), equality on active pairs. Let \(a_e\) be the unsigned pair incidence vector. The columns \((a_e,B_e^\top C_e^{-1} B_e\theta)\) on the support are perpendicular to \((-y,\theta)\). A nonnegative combination giving \((\pi,w)\) therefore needs at most \(2n-1\) columns, by eliminating linear dependencies. Exposure gives normalization, and the same positive definite system has the same solution. At any feasible iterate the analogous compression uses at most \(2n\) columns. This preserves the fitted value but need not preserve held risk. In our implementation the search uses at most 120 away-step Frank–Wolfe iterations and returns the iterate with the smallest recorded linearization gap. The largest such gap in the 85 reported equal-exposure designs was below .000029.
+
+\subsection{A.4. Sheaf factorization and ordinary Gaussian messages}
+
+Set \(u_{ei}=\beta_{ei}-1/2\). Its constraints are \(\sum_{e\ni i}p_e u_{ei}=0\) for every \(i\). Use the squared norm \(\|u\|^2=\sum_e p_e\sum_{i\in e}s_i^2 u_{ei}^2\) on this subspace. Let \((Ku)_e=\sum_{i\in e}a_i u_{ei}\). The latent part of the risk is \(\|d+Ku\|_p^2\). For independent noise source \(i\), the contribution in units of \(s_i^2\) is \(\sum_{e\ni i}p_e\beta_{ei}^2-1/n^2=(n-2)/(2n^2)+\sum_{e\ni i}p_e u_{ei}^2\). This yields the floor in (7).
+
+For \(\bar z_i=\pi_i^{-1}\sum_{e\ni i}p_e z_e\), the constrained adjoint is
+
+\mathrow{(K^*z)_{ei}=s_i^{-2}a_i^\top(z_e-\bar z_i).}{}
+
+It has zero weighted sum for each judge. Expanding its squared norm by the weighted variance identity gives
+
+\mathrow{\langle z,KK^*z\rangle_p
+ =\sum_i\sum_{\{e,f\}:e\cap f=\{i\}}
+ \frac{p_ep_f}{\pi_i}\left|\frac{a_i^\top(z_e-z_f)}{s_i}\right|^2 .}{}
+
+Each unordered pair of active queries appears once. This is exactly the restriction energy in Theorem 3. The optimal correction is \(-K^*(I+KK^*)^{-1}d\). Substitution proves (7). Replacing \(s_i\) by \(\epsilon s_i\) multiplies the Laplacian by \(\epsilon^{-2}\) and the noise floor by \(\epsilon^2\). Spectral decomposition proves the stated limit at fixed design and fixed loadings. With scalar nonzero loadings the kernel consists of component constants, so the limiting excess vanishes precisely when every component has zero weighted mean discrepancy. Connectivity is sufficient since \(\sum_e p_e d_e=0\).
+
+For the ordinary precision in (6), let \(D=\operatorname{diag}M\), \(W=|I-D^{-1/2}MD^{-1/2}|\) entrywise and \(\rho_*=\max_{ij:p_{ij}>0}|C_{ij}|/\sqrt{C_{ii} C_{jj}}\). Each inverse two-by-two block has the same absolute correlation as its covariance block. Its absolute off-diagonal quadratic form is bounded by \(\rho_*\) times its diagonal form by \(2|ab|\le a^2+b^2\). Summing embedded blocks gives \(\rho(W)\le\rho_*<1\). This is the walk-summability criterion for convergence of zero-initialized synchronous Gaussian BP means. It does not give exact loopy variances.
+
+At any approximate solution define \(\delta=w-M\hat\theta\). Use
+
+\mathrow{\hat\beta_e=C_e^{-1}B_e\hat\theta+B_e\operatorname{diag}(1/\pi_i)\delta.}{}
+
+Summing shows exact preservation. Writing \(r=\rho(W)\), the square root of its fitted excess over the optimum is bounded by
+
+\mathrow{\sqrt{\delta^\top D^{-1}\delta/(1-r)}
+ +\frac n2\sqrt{\sum_e p_e(B_e\delta)^\top C_e(B_e\delta)} .}{}
+
+The first term bounds the uncorrected difference in slope norm via \(M\succeq(1-r)D\). The second is the norm of the repair. Pythagoras applies to the repaired rule. This concerns arithmetic feasibility of the slopes at a given design, not statistical accuracy of the fitted covariance.
+
+For two fixed affine rules let \(v_e\) denote the coefficients of the prediction minus the target on the reports centered at the same training mean. Let \(H\) be the difference of their \(\sum_e p_e v_e v_e^\top\) matrices. Then the change in risk under second moment \(T\) is \(\operatorname{tr}(TH)\). If \(\|C^{-1/2}TC^{-1/2}-I\|_{\rm op}\le\epsilon\), the departure from the fitted difference is at most \(\epsilon\|C^{1/2} H C^{1/2}\|_*\) by spectral and nuclear norm duality. The test second moment must include mean drift. Substituting only the test covariance can miss an arbitrarily bad intercept error on an unrestricted scale.
+
+\section{B. Experimental record}
+
+\subsection{B.1. Chronology, reference scores and provenance}
+
+The archive contains chronological internal specifications. They are plain text, not public preregistrations. We began with passive adaptation and the affine schedule search. The bounded program came after the first affine comparisons. Only the reserved block comparison specified in KELP-REPLICATE is presented as the primary held-out comparison for the bounded program. The binary, sparse, local, factorization, human-label sensitivity and student analyses are mechanism checks or follow-ups. We do not pool their evidence with that comparison. Data from a fixed release can share generation methods and training contamination across every block.
+
+\begin{itemize}
+\item \textbf{NVIDIA.} Trial 1 at revision 92764ec7e3f742e022b122b32a6739c85da0ed20. Models are sorted by file path. Block 0 takes 16, blocks 1–3 the next 16, 16 and 6. Exact matching uses the question, answer and reference. Where the public auxiliary record lacks a question, we only match a unique generated answer. Invalid cells number 321 across \(54\times2406\) possible records, including records not used in a particular fit. A score missing under the evaluation contract receives the midpoint. Conditioning on complete records changes both training and test sets. The four domains are SQuAD (346), HotpotQA (342), enterprise RAG (346) and TechQA (95). We hold a domain out of training when evaluating it. The three other groups are CORAL (317), a second auxiliary set tagged dc767 (309) and 200 annotated records. Counts describe evaluation lists and need not partition all release keys. We exclude normalized question overlap with held data in each fit. The annotations are public training labels from the distribution, used only to assess the panel designs. A separate earlier passive supervision test uses these labels for fitting on disjoint rows. Original block results are never counted as a fourth new block.
+\item \textbf{Historical judge splits.} The six common columns of the \href{https://huggingface.co/datasets/potsawee/mmlu-llm-judges}{MMLU}, \href{https://huggingface.co/datasets/potsawee/truthful-qa-llm-judges}{TruthfulQA} and \href{https://huggingface.co/datasets/potsawee/halueval-llm-judges}{HaluEval} archives give nine directed fits including three within-dataset splits. Source sizes 16,896, 3,757 and 11,886, target sizes 11,188, 2,128 and 8,114 follow the above order. In \href{https://github.com/JinHongDu-Lab/DIAL}{DIAL} we retain ten judges in one response order, training on 4,229 Arena records and evaluating on held Arena, MT-Bench and PandaLM (2,295, 1,199 and 945). For the two external DIAL transfers no independent-group guarantee across datasets is assumed. On \href{https://huggingface.co/datasets/RLHFlow/LLM-Preferences-HelpSteer2}{HelpSteer2 preferences} we retain eight joint complete columns on the frozen split (4,771 fitting and 2,604 or 448 test rows). The historical scores are archived scalar predictions on a common signed scale. The same judges recur. Reversing a train-test direction does not create fresh source material.
+\item \textbf{RewardBench.} We joined 16 \href{https://huggingface.co/datasets/allenai/reward-bench-results}{reward model score files} to the 2,985 filtered examples by subset and ID. We take the first valid file per provider in the recorded order and keep failures in the catalog. Differences of chosen and rejected scores are converted to signs, with ties zero. Gold orientation is hidden by a fixed hash of the normalized prompt. Fit on the remaining three \href{https://github.com/allenai/reward-bench/blob/main/rewardbench/constants.py}{domain groups} after excluding prompts shared with test. Test sizes are 358 chat, 456 hard, 1,431 reasoning, 740 safety. These are equal-weight averages within domain, not official leaderboard scores. A second fit includes each training prompt with both orientations. The standard assignment and affine predictions can react differently to an arbitrary choice of orientation.
+\item \textbf{Model and agent configurations.} In \href{https://huggingface.co/datasets/PromptEval/PromptEval_MMLU_correctness/tree/1639d5ea14c362f6964f260ae81bd903af760187}{PromptEval MMLU} one report is a model's average correctness on eight prompt choices, among 15 models. Each of 57 subject panels trains with 64 questions. In \href{https://taubench.com/}{$\tau$\textsuperscript{2}-bench} one report is a configuration's mean reward across four stored trials, among eight configurations. Train/test counts for airline, retail and telecom are 27/20, 33/23 and 49/27 on complete cases. These targets measure empirical configuration averages. Two reports correspond to 16 and eight trial results respectively. The legacy raw field named “seconds” on the agent rows instead holds a sum of agent and user cost fields. It is excluded from latency and monetary claims.
+\end{itemize}
+
+\subsection{B.2. Design algorithms}
+
+A sufficient implementation recipe for bounded pairs is as follows.
+
+1. Scale calibration reports to \([0,1]\). For every pair create \(p_e\), endpoint mass \(a_e\) for the first judge and \(p_e-a_e\) for the second, and interior variables \(y_{ei,t}=p_e h_{ei}(t/K)\). Fix \(y_{ei,0}=0\). Require all masses to lie between zero and that side's endpoint mass. At each knot \(\sum_{e\ni i}y_{ei,t}=t/(Kn)\). Set \(\sum_{e\ni i}p_e=2/n\), \(p_e\ge .001/\binom n2\).
+
+2. The residual for row \(z\) and pair \(e\) is \(r_{ez}=\sum_{i\in e}\mathrm{interp}(y_{ei},x_{zi})-p_e m(x_z)\). Stack \(r_{ez}/\sqrt{T}\) and \(\sqrt{.02}(y_{ei,t}-p_e t/(2K))\) into \(v_e\). Minimize \(\sum_e l_e\) subject to \(\|(p_e-l_e,2v_e)\|_2\le p_e+l_e\), equivalent to \(l_e\ge\|v_e\|^2/p_e\).
+
+3. Use Clarabel with absolute, relative and feasibility tolerances \(10^{-9}\). Divide by \(p_e\) and move each local table toward averaging by a common fraction \(\max(10^{-4},4K\eta)\) with \(\eta\) the maximum endpoint constraint violation in unscaled local tables. Check all knots, including both endpoints. The primary analysis has maximum recorded all-input preservation bound below \(10^{-7}\) and range violation below \(10^{-9}\). No clipping is used for a preserving method. The monotone variant adds ordered-knot inequalities. For comparison with fixed probabilities use uniform probabilities or .999 Match plus .001 uniform. The plain Match comparator has no floor or shrinkage.
+
+4. At inference draw one pair with these probabilities. Query only those two judges. Evaluate the two interpolants and sum. For a signed score return twice the result minus one. All tables are learned offline. The student and primary bounded programs use \(K=4\). The initial PromptEval screen uses eight intervals. Small solver violations in that exploratory version allowed a maximum absolute signed score of about 1.0000044. These initial results are sensitivities only.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Earlier bounded screen} & \textbf{Unmodified Match} & \textbf{Joint, mean score only} & \textbf{Joint, learned score} \\
+\midrule
+Historical & .109805 & .109974 & .109853 \\
+NVIDIA original & .064061 & .063733 & .057888 \\
+PromptEval & .165855 & .167373 & .169437 \\
+Agent domains & .052073 & .052283 & .054571 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Binary \(k\)-sets instead use one table on all \(2^k\) patterns, fix the two endpoints, and impose preservation on the coefficients of the multilinear expansion by Möbius inversion. The endpoint at all ones makes one equality redundant. The conic objective uses the local second moment and a .02 ridge on the difference from ordinary table values. Equation (1) makes the omitted target term constant. The ordinary baseline solves a linear program on all sets with no probability floor. A tie between optimal schedules can lead to different held scores. On all binary tests we compare learned scores with the same schedule before comparing to the distinct LP schedule. The largest summed linear residual after shrinkage was below \(8\times10^{-14}\). For sparse triples we use lexicographic edge order for the tetrahedron and retain original column order for the cyclic construction. If \(D\) is the signed incidence matrix, \(q\) the projected gradient and \(z_e=q_e^\top X_e\), choose the step minimizing the empirical squared error of \(b_e-\alpha z_e\) plus \(.02\alpha^2\|q\|^2/|\mathcal E|\) with nonnegative weights. We check the same mechanism on all 32 equiprobable words of five bits, duplicating the first into the first two tetrahedron reports. Error drops from .041667 to .040130, while all pairwise interior tests are empty. Grounded GBP reproduces the projection within \(2\times10^{-14}\). The slowest sparse run required 623 synchronous iterations.
+
+For the affine fit, the covariance uses denominator \(T\) and .02 identity ridge in signed units. Empirical intercepts use only source reports. The unconstrained surrogate regresses the training panel mean on the selected pair with sum-of-squares ridge 1 and an unpenalized intercept. The best-pair variant selects by training MSE. In the main comparison the surrogate uses the affine joint schedule. The separate distillation study uses the bounded schedule for its ridge and affine controls. An independent factor implementation uses the eigensystem of the fitted covariance before ridge for \(A\), with \(s_i^2=.02\). Rank-one sensitivity keeps only the leading factor and assigns the discarded diagonal variances to the noise. Mean held MSE on historical judges becomes .094713, close to .094990. Exact factorization does not imply full rank is necessary.
+
+\subsection{B.3. Student training and uncertainty}
+
+The student experiments fix a vocabulary from the 409 distillation items using normalized sublinear TF–IDF word unigrams and bigrams with up to 30,000 features on the question, response and available reference text. Evaluation uses the disjoint 200 human-rated records. These models require a reference at evaluation. The linear smoother assigns weights proportional to \(\exp(10\,\mathrm{cosine})\) over 32 nearest rows. Conditional expected squared losses are exact from the first two moments. Independent subset sampling is by item. Calibration subsets are the first 32, 128 and 512 rows of three seeded permutations of the 1,129 records. We use all records for the largest fit. The four original blocks and the combined 54-judge panel share data. On the combined panel, at 32 rows, Joint increases label error to .017050 from .016741. At full size Joint reduces it to .015793 from .015939. Its offline solve takes 1.73 seconds versus 0.53 milliseconds for the assignment call alone in this run.
+
+The logistic model uses the linear kernel with additive constant .01 and unit squared-norm penalty coefficient in the gradient. With Gram matrix \(G\), labels \(y\) and coefficients initialized at zero it takes 90 updates
+
+\mathrow{c\leftarrow c-\frac{c+\sigma(Gc)-y}{1+\max_i \sum_j G_{ij}/4}.}{}
+
+Each of 128 repetitions draws a fresh label file, held fixed across updates. Matched uniforms are reused across designs. The reference uses full labels with the same optimizer. In the three new blocks, estimated standard errors for logistic drift against full supervision range from .0000034 to .0000061 across Match and Joint separately. These are Monte Carlo errors conditional on data, not population confidence intervals. The main holdout paired resampling uses a separate 2,000-draw experiment with fitted probabilities held fixed. No intervals here account for searching among applications or calibration sizes.
+
+\subsection{B.4. Negative controls and prior studies}
+
+In 652 archived triples we revisited an older passive task. A supervised lookup table is fixed for each received pair of a triple. A separate half of the held groups supplies unlabelled random pair receipts with 12 streams. We compare EM adaptation with a quadratic penalty of ten for departing from the prior average prediction. It helps on all six cross-task transfers among MMLU, TruthfulQA and HaluEval, and hurts on all three within-task tests. An additional 20 triples of the first six original NVIDIA judges on the public annotated records use 106 supervised, 42 unlabelled and 52 evaluation rows. Mean squared error changes from .139441 to .140261, while logistic regression on the original pair values gives .115041. This is a prediction experiment with a different estimand. It motivated concentrating on explicit design rather than assuming that preserving an old prediction is desirable.
+
+The separate research archive develops the passive case, gives sharp tree retention results for several overlap families, and records earlier physical graph, robot sensing, questionnaire and agent work. A tree over \emph{receipts} restricts available adjustments. A tree over \emph{devices} can alter physical cut capacity. Neither operation turns a generic cyclic inference problem into an equivalent tree by deleting edges. No new physical graph rewiring or live robot gain is claimed in this study.
+
+\subsection{B.5. Distilling model ensembles on four additional datasets}
+
+Following the first student experiment we locked a separate protocol in KELP-NET. We used \href{https://archive.ics.uci.edu/dataset/372/htru2}{HTRU2}, \href{https://archive.ics.uci.edu/dataset/159/magic\%2Bgamma\%2Btelescope}{MAGIC Gamma Telescope}, \href{https://archive.ics.uci.edu/dataset/264/eeg\%2Beye\%2Bstate}{EEG Eye State} and \href{https://archive.ics.uci.edu/dataset/471/electrical\%2Bgrid\%2Bstability\%2Bsimulated\%2Bdata}{Electrical Grid Stability} from the UCI Machine Learning Repository. We use the binary class column and exclude the continuous stability target from grid predictors. These are classification benchmarks only. Exact duplicate feature rows are removed, retaining the first. Each of four independently seeded permutations per dataset allocates 4,096 rows for fitting teachers, 512 for calibration, 3,072 for distillation and 1,024 for evaluation. The smaller calibration uses the first 128 rows of the calibration block. We winsorize features at training percentiles .5 and 99.5 and standardize on teacher training data alone. This is a random-row test, without temporal or subject separation. In particular neighboring EEG observations can be dependent.
+
+Four feature views use all columns or omit one of three cyclic column classes. In each view we train logistic regression, Extra Trees (48 trees, minimum leaf size 3) and histogram gradient boosting (60 iterations, maximum 15 leaves). Each reports the probability of the lexicographically second class. These 12 teachers define one reference ensemble. Joint uses four intervals and the same ridge and probability floor as above. Match uses the uncentered second moment. We also compare averaging on Joint probabilities, a preserving centered affine score on the same probabilities and a clipped ridge prediction of the full teacher on those probabilities. The latter two controls have no range or preservation guarantee respectively.
+
+Each student has 32 ReLU hidden units trained by unregularized minibatch gradient descent on binary cross-entropy, 16 epochs, batch size 128 and step .18. For each split the reference and all variants share the initialization and batch order. For the randomized designs, 16 paired draws of a complete soft-label file are held fixed through training. The primary endpoint is MSE on the evaluation inputs relative to the prediction of the student trained on full teacher labels, at 512 calibration rows. We average repetitions and splits within a dataset, then give every dataset equal weight. The smaller sample, teacher label MSE, Brier loss against observed classes, maximum logits and invalid-label frequencies are secondary. Splits overlap, and the 16 label draws are not 16 independent tasks. There is no tuning on the test inputs.
+
+At 512 calibration rows, paired mean drift improvement over Match is \(5.79\times10^{-6}\) with Monte Carlo standard error \(1.57\times10^{-6}\) conditional on the 16 fitted splits. At 128 it is \(0.98\times10^{-6}\) with standard error \(1.66\times10^{-6}\). For each split we compute the sample variance of 16 matched differences, divide by 16, sum these conditional variances and divide by the square of the split count. These quantify simulation noise only. The mean of per-dataset percentage changes is different from the reported relative change in the pre-specified equally weighted risk. The HTRU2 counterexample has low absolute error.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{512 calibration rows} & \textbf{Label MSE} & \textbf{Drift \(\times10^6\)} & \textbf{MSE vs teacher on test} & \textbf{Brier vs class} \\
+\midrule
+Full & 0 & 0 & .005432 & .122556 \\
+Uniform & .006798 & 93.65 & .005511 & .122603 \\
+Match & .004074 & 60.72 & .005477 & .122526 \\
+Same schedule, mean & .004233 & 60.17 & .005485 & .122548 \\
+Joint & .003804 & 54.93 & .005479 & .122544 \\
+Affine & .003726 & 53.95 & .005479 & .122556 \\
+Clipped ridge & .003056 & 418.77 & .006093 & .125975 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Clipped ridge is strongest on raw label MSE and weakest on student fidelity. As in the text experiment, biased errors can survive averaging across inputs. The largest observed absolute training logit across all methods and runs was 14.43, with no non-finite outputs. Unboundedness of an individual loss is a mathematical possibility, not a prediction that these finite training runs must diverge. Mean offline program time at 512 rows was 44.1 ms versus .11 ms to compute assignment costs and solve Match, excluding teacher execution. At 128 rows teacher cost is 7,680 predictions including calibration. Uniform sampling needs no calibration, so it costs only 6,144 predictions. These are counts for a hypothetical sparse deployment. Replay measures all teacher outputs to assess counterfactual schedules. Model training, serving overhead and unequal costs per model are not included.
+
+\subsection{B.6. When can calibration pay for itself?}
+
+A second analysis was specified after reviewing the 512-row results. If an application caps queries at two per item, a four-query procedure is inadmissible. If \textbf{only total teacher calls} matter, the comparison must instead spend the full calibration allowance. With \(N\) student examples and \(T\) full calibration examples, uncalibrated uniform sampling can use \(\bar k=2+nT/N\) teachers on average. Put \(j=\lfloor\bar k\rfloor\) and \(r=\bar k-j\) for \(\bar k<n\). Allocate one extra query to a uniformly selected set of exactly \(rN\) examples and sample without replacement within rows. This gives exposure equality in expectation and a fixed total count. Its exact conditional label MSE is
+
+\mathrow{R_{\rm budget}=\bar S^2\left(\frac{1-r}{j}+\frac{r}{j+1}-\frac1n\right),\qquad
+ S^2(x)=\frac1{n-1}\sum_i(x_i-m(x))^2 .}{}
+
+The bar averages over examples. Conditional inclusion probabilities \(j/n\) and \(j(j-1)/(n(n-1))\) for individual and distinct joint inclusion give the formula. Convexity of the reciprocal gives this allocation minimum mean variance among allocations of query counts independent of the item with uniform subsets, when rows are exchangeable for design. Feature-adaptive schedules and informative inclusion probabilities can do better. At or beyond \(\bar k=n\), full reporting suffices.
+
+With \(n=12,T=512\), the ratios \(R_{\rm budget}/R_{\rm uniform\,2}\) at 3,072, 6,144 and 9,216 examples are .4, .6 and \(11/15\). Using the measured 3,072-row ratio .003804/.006798 as a hypothetical constant, the label crossover is near 5,100 examples, obtained by linear interpolation between three and four queries. This is not a student guarantee. We directly retrained the students. At 3,072 we retained all four datasets. For the size sweep, grid has insufficient rows, so we use the same other three throughout. We preserve teacher, calibration and test indices and append new student inputs from the unused permutation tail. Training retains 16 epochs, so total optimization work grows with sample size. All comparisons at any one size share the same updates. We also reran the entire sweep at \(T=128\).
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Calibration \(T\)} & \textbf{Student rows \(N\)} & \textbf{Datasets} & \textbf{Total calls} & \textbf{Uniform at budget} & \textbf{Match} & \textbf{Joint} & \textbf{Joint wins over uniform} \\
+\midrule
+512 & 3,072 & 4 & 12,288 & 38.86 & 60.72 & 54.93 & 0/16 \\
+512 & 3,072 & 3 & 12,288 & 28.59 & 42.14 & 36.98 & 0/12 \\
+512 & 6,144 & 3 & 18,432 & 41.54 & 37.02 & 31.86 & 7/12 \\
+512 & 9,216 & 3 & 24,576 & 47.17 & 36.30 & 32.19 & 11/12 \\
+128 & 3,072 & 4 & 7,680 & 73.70 & 58.57 & 57.59 & 13/16 \\
+128 & 3,072 & 3 & 7,680 & 52.48 & 40.54 & 38.45 & 9/12 \\
+128 & 6,144 & 3 & 13,824 & 60.86 & 38.56 & 36.01 & 10/12 \\
+128 & 9,216 & 3 & 19,968 & 59.32 & 37.93 & 34.44 & 11/12 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Entries are mean student prediction drift multiplied by \(10^6\). The 3,072-row rerun exactly recovers the stored Match, Joint and uniform-two drift means for every split. In the three-dataset sweep at \(T=512\), conditional simulation standard errors for uniform-at-budget minus Joint are 1.43, 2.17 and 2.44 in table units. Gains at 9,216 by dataset are .14 on HTRU2, 11.47 on MAGIC and 33.35 on EEG. With only these three datasets the estimated label-risk ratio at 3,072 is .501, giving a label crossover near 4,100 if held fixed. On those three datasets the equal-budget uniform versus Joint label errors are .002064 vs .002587, .003096 vs .002583 and .003786 vs .002592. The change of sign agrees with the direct student measurements. A crossover between the tested sizes is descriptive and need not transfer to a new collection of tasks. The comparisons are at a specified calibration size. They do not optimize all hybrid strategies that could reuse calibration rows as student examples or split excess budget between calibration and additional queries.
+
+\subsection{B.7. A separate equal-cost transfer test}
+
+We designed a final transfer test after the size sweep. Its purpose was to check the 9,216-example result on other sources and allow a competitor to spend part of the calibration cost on extra queries. The KELP-OUT protocol specified six tasks from the \href{https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html}{LIBSVM binary} and \href{https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html}{multiclass} archives. Sensorless was converted to classes 1–5 versus 6–11. We used the same split sizes, feature views, number of runs, teacher families, student architecture and learning settings as above with fresh seeds. We use selected public files with random row splits for distillation, without claiming benchmark classification records. Exact feature duplicates are removed before splitting. The input manifests identify the precise files.
+
+The total is 24,576 calls. Ordinary Match and Joint spend 6,144 on 512 full calibration rows. The uncalibrated comparator gives a third uniformly sampled teacher to exactly 6,144 randomly selected inputs. Two additional competitors spend 1,536 on 128 calibration rows, learn either Match or Joint, and allocate the remaining 4,608 calls to a third teacher on exactly half the inputs. For an initial pair \(e\), sample \(J\) uniformly from outside \(e\), independent of reports, and score \((2f_e+X_J)/3\). The same call cost here counts every teacher prediction once regardless of model complexity.
+
+Balance implies that the additional teacher is marginally uniform, since \((1-2/n)/(n-2)=1/n\). The new rule preserves the target and is in range. Its conditional squared error, averaged over items, is exactly
+
+\mathrow{R_3=\frac{4R_f+V-8\,\mathbb E[(f_e-m)(b_e-m)]/(n-2)}{9},
+ \qquad V=\mathbb E\frac1n\sum_i(X_i-m)^2.}{}
+
+Indeed \(\mathbb E[X_J-m\mid X,e]=-2(b_e-m)/(n-2)\). Average this expression with \(R_f\) for a half-allocation. Thus adding one teacher can improve a preserving estimator without fitting any extra coefficients. The mixed strategies remain valid when rebalancing across items is allowed, but violate a strict two-query cap.
+
+All six tasks passed the download and row-count rules. There were 24 dataset-split combinations with 16 paired query draws per design. Each entry is drift from the full-teacher student's predictions in units of \(10^{-6}\).
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Dataset} & \textbf{Uniform 2} & \textbf{Uniform at budget} & \textbf{Match} & \textbf{Joint} & \textbf{Match + extra} & \textbf{Joint + extra} \\
+\midrule
+a9a & 90.74 & 68.46 & 61.94 & 61.52 & 54.55 & 54.99 \\
+covtype & 114.82 & 86.88 & 79.53 & 76.20 & 71.32 & 69.99 \\
+ijcnn1 & 77.74 & 59.15 & 47.85 & 47.05 & 44.87 & 41.92 \\
+Sensorless & 733.10 & 526.40 & 295.16 & 228.14 & 298.39 & 256.64 \\
+skin & 75.10 & 56.67 & 40.93 & 35.94 & 42.87 & 41.96 \\
+w8a & 114.23 & 84.40 & 80.79 & 78.24 & 66.81 & 68.78 \\
+Mean & 200.96 & 146.99 & 101.03 & 87.85 & 96.47 & 89.05 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+Uniform 2 uses only 18,432 calls, all other columns 24,576. In the table's units the paired means for uniform at budget and Match minus Joint are 59.14 and 13.18, with conditional Monte Carlo standard errors 2.72 and 1.81 respectively. The corresponding split wins for Joint are 24/24 and 19/24. The mixed comparators lose on the arithmetic mean, yet beat ordinary Joint in 15 and 16 of 24 splits. The gap against mixed Joint is 1.20 with conditional standard error 1.82. This is not evidence of superiority over optimally allocating the calibration budget.
+
+The prespecified mean gives each task the same weight in the original MSE units. Sensorless supplies 84.7\% of the total reduction against Match. Sensitivity after inspection gives a median per-task relative reduction of 3.67\% against Match and 16.38\% against uniform at budget. Omitting Sensorless yields reductions of 3.89\% and 15.92\%, respectively. Omitting it reverses the ranking against both mixed methods. At the same 512 calibration rows, Joint's exact mean label error is .003288 versus .003529 for Match. Mixed Joint gives .003210. Mean class Brier scores for uniform at budget, Match and Joint are .094482, .094387 and .094360. Such small differences do not establish an improvement in classification. Mean fit times for Match and Joint are .14 and 48.29 ms, excluding the teachers. Cost equality concerns counts, not FLOPs. The same 12 teacher construction and 32-unit student recur in every new task.
+
+\section{C. Connecting physical routing, local representations and overlap}
+
+A single accounting identity places the preceding study inside the earlier communication results. Use a fixed complete input \(X\), response \(Y\), encoded messages \(W=W(X)\), and an exogenous index \(I\) specifying which coordinates arrive. Put \(\mu=\mathbb E[Y\mid X]\), \(\nu_i=\mathbb E[Y\mid W_i]\), \(T h=\sum_i p_i h_i(W_i)\), with \(W_i\) denoting the receipt, and let \(a\) be a fixed baseline. In the receipt-weighted \(L^2\) space let \(P\) project onto the preserving changes \(\ker T\), and \(Q\) onto the changes realizable on the chosen comparison graph, a subspace of \(\ker T\). For this statement use finite tables, or closed subspaces and a nonempty closed convex feasible set. For finite tables take the image of the all-input constraints before quotienting out null observations. Let \(C\subseteq\operatorname{im} Q\) enforce legal outputs, \(v=-Qa\), and \(u=\operatorname{proj}_C v\). For any feasible change \(d\),
+
+\mathrow{\begin{aligned}
+ \mathcal L(a+d)-\mathcal L(\mu)
+ ={}&\mathbb E\|\mu-\nu_I\|^2\\
+ &+\|(I_{\rm op}-P)(a-\nu)\|^2\\
+ &+\|(P-Q)a\|^2\\
+ &+\|u-v\|^2\\
+ &+\|d-u\|^2+2\langle d-u,u-v\rangle .
+\end{aligned}}{8}
+
+Here \(I_{\rm op}\) is the identity operator. All terms are nonnegative. Conditional expectation gives the first line. Since \(\langle\nu,h\rangle=\mathbb E\langle Y,Th\rangle=0\) on the kernel, decomposing \(a-\nu+d\) along the nested subspaces gives the next two lines and \(\|d-v\|^2\). Expand the latter around \(u\). The final cross term is nonnegative by the projection inequality. Dropping it would in general change the identity.
+
+The terms distinguish information never received, error fixed by the preservation requirement, missing comparison directions, the price of legal outputs, and estimation or solution error. A physical shortcut or learned restriction changes what is observable and can affect \textbf{all} terms. Sparsifying the comparison graph at fixed receipts changes the feasible corrections. Gaussian messages compute some of the quadratic optima. They cannot restore a coordinate absent from every receipt. In the present problem \(Y=m(X)\) for panel fidelity and \(a=b\) preserves it. Equation (8) organizes comparisons at each fixed design. It is not a claim that varying a design changes a single term independently.
+
+\opentable
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{100.44pt}>{\RaggedRight\arraybackslash}p{171.79pt}>{\RaggedRight\arraybackslash}p{160.77pt}@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Earlier intervention} & \textbf{Observed consequence in the supporting studies} & \textbf{Limitation} \\
+\midrule
+Route requested coordinates across a scalar cut & The 16-source linear permutation problem has a \(15/16\) MSE floor across one scalar. A supervised tree reached .00297. Shuffled endpoints yielded .92856. & On a shared sum the original graph was exact and the supervised tree gave .79094. Rank and alignment both matter. \\
+Restrict the robot message to a residual moment & In 2,048 paired simulation trials communication fell from 480 to 96 logical bits and from eight rounds to one. & Success difference +.29 percentage points with interval [$-$.64, 1.22]. The physical actuation and geometry assumptions are essential. \\
+Give early task information before encoding & Real-valued tree MSE .130269 versus a shared rank-one affine lower bound .131726 on deduplicated SARCOS. & At eight bits the tree missed the bound. Neural controls improved further. \\
+Change query timing in two questionnaire studies & Gains .000378 and .000452 at equal query budget. & One extra late question reversed both comparisons. Agent transfers were mixed. \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\closetable
+
+The archive preserves the old controls and analyses behind these numbers. They motivate the distinction between choosing an interface, changing its graph and solving its inference equations. They do not provide additional samples for the panel hypothesis.
+
+\end{document}

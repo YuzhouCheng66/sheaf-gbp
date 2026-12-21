@@ -1,0 +1,110 @@
+\section{Short forms from 64 complete responses}
+
+\paragraph{Validation design.}
+We used two earlier IPIP inventories, HEXACO-100, a multiple-selection knowledge test and a teacher survey for development. We then froze the local mixture and used separate, internally recorded evaluation plans for three further archives. The data are historical. A prospective comparison here means that the protocol preceded test scoring in the project. It does not imply a prospective field trial or external registration. The statistical units are blocks, cities or languages. Each fit uses 64 complete training rows and a separate test block of 128. Appendix~\ref{app:data} gives the sampling and constant-label conventions.
+
+On the public IPIP 16-scale archive \citep{ipip16,ipipkey}, each scale supplies five candidate and five target items. We ask 40 questions or the first 36 of that ordering and predict the same 80 responses. The 64 disjoint test blocks contain 8,192 records. On the OECD Survey on Social and Emotional Skills (SSES) \citep{oecd2019,oecdkey}, we ask four of eight candidate groups of eight items, predicting 56 items in seven other groups. We have 9,344 test records from ten cities, with schools separated within each city and age cohort. On \emph{Which English?} \citep{hartshorne2018,englishdata}, we ask three of six four-option questions and predict all 16 marks on four different questions. We have 8,704 test records from 25 first languages. The last two archives permit whole-group compression.
+
+We compare each method on its own budgeted form and then hold the form fixed to compare predictors. A positive paired loss reduction in this section favors our estimator. Tables report $10^3$ times Brier unless indicated otherwise. We use paired two-sided $t$ intervals with 5\% family error controlled by Bonferroni within each specified family. This adjustment does not cover all analyses jointly. With only ten cities in SSES, the sampling approximation warrants caution.
+
+\begin{table}[t]
+\caption{Partial groups in IPIP. Each method selects its own form. Time in $\mu$s is the median cost of processing one respondent once candidate responses are available. The last method selects sequentially.}
+\label{tab:ipip}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Asked & Brier & Time \\
+\midrule
+Sheaf GBP & 40 & \textbf{175.538} & 7.23\\
+Sheaf GBP, shorter & 36 & 176.372 & 7.20\\
+Same directions, OAS & 40 & 176.847 & 7.24\\
+Correlated single factors & 40 & 180.551 & 7.24\\
+Equal loadings & 40 & 189.065 & 7.25\\
+Single mixture estimate & 40 & 185.807 & 7.24\\
+Full OAS & 40 & 190.893 & 7.24\\
+Common response style & 40 & 183.520 & 65.36\\
+Keyed common factor & 40 & 184.690 & 64.79\\
+Fixed 2PL & 40 & 184.829 & 8.58\\
+Adaptive 2PL & 40 & 184.454 & 737.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where a shorter form works}
+
+These forms use individual answers within partially observed groups. Both the 40- and 36-item forms have lower mean loss than all nine 40-item controls in Table~\ref{tab:ipip}, with the adjusted intervals excluding zero in both families. The closest control applies OAS to the same two directions, normalizing its within-group coordinate blocks. At equal budget the difference is $1.309$ $[1.070,1.549]$, about $0.74\%$ relative. Our form wins in 62 of 64 blocks. With four fewer questions the difference is $0.475$ $[0.188,0.762]$, with 42 block wins. Asking fewer questions costs $0.834$ relative to our own longer form. The savings thus depend on the comparator.
+
+Holding the chosen 40 questions fixed, all twelve paired comparisons favor the proposed predictor after adjustment. Matched losses include 176.846 for two-direction OAS, 189.331 for ridge regression, 192.315 for CatBoost and 186.949 for TabPFN v2. The 40-item fit, design and readout construction take a median 1.67 ms versus 1.85 ms for two-direction OAS. Both use 26,240 bytes of readout coefficients. The fixed 2PL processes 128 responses in 61 $\mu$s versus 82 $\mu$s for our implementation. Faster individual processing and faster batch processing are distinct claims.
+
+\paragraph{Which part of the estimator matters?}
+With independent 40-item designs, removing the second direction costs 2.250, replacing it by a random direction costs 2.030, using one pooled shrinkage weight costs 1.219, and removing the cross-channel term costs 0.163. All four differences survive adjustment in an eight-comparison ablation family. Randomly regrouping items while preserving the key composition raises loss to 201.538 in an exploratory check. Regrouping changes both local dependence and group membership.
+
+To separate the form and readout effects, evaluate each of two predictors on each of their two forms. Average the readout advantage over both forms and the form advantage over both readouts. The sum equals the difference between the respective end-to-end systems. Against two-direction OAS the contributions are $1.312$ from readout and $-0.002$ from selection, up to rounding. A large part of the gain persists if both methods ask the same questions.
+
+\subsection{Retraining changes the explanation}
+
+For each IPIP mask we fit the entire procedure four times on disjoint training records, sharing the test cases. For two predictions $p,p'$ on one case with target $y$, write $\langle\cdot,\cdot\rangle$ for the inner product divided by the target count. Then
+\begin{align*}
+ \tfrac12(\|p-y\|^2+\|p'-y\|^2)
+ &=\langle p-y,p'-y\rangle\\[-2pt]
+ &\quad+\tfrac12\|p-p'\|^2 .
+\end{align*}
+Under independent retraining conditional on the case and mask, the first term estimates the error of the mean prediction ($J$), the second the training variance ($V$). This identity applies after clipping. We average over each pair of fits, preserving the mask as the unit of analysis.
+
+\begin{table}[t]
+\centering
+\caption{Retraining decomposition on the 16 scales. Each row subtracts Sheaf GBP from the comparator. Positive $\Delta V$ means our predictions vary less across fits. All designs use 40 questions.}
+\label{tab:retr}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Control & $\Delta J$ & $\Delta V$ & Total\\
+\midrule
+Key alone & 2.793 & $-0.516$ & 2.277\\
+Two-direction OAS & 0.560 & 0.744 & 1.303\\
+All channels, pooled & 3.021 & 1.041 & 4.062\\
+Full OAS & 1.079 & 14.154 & 15.233\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against two-direction OAS, reduced variability accounts for about 57\% of the difference (Table~\ref{tab:retr}). Against a single keyed channel, the second channel increases training variability, but improves the average predictor by more. We had expected a fully expanded representation to improve the mean predictor at the cost of variance. Both components instead worsened. Extrapolating the variance as $1/n$ at fixed $J$ predicted improvements of 0.931 and 0.745 over two-direction OAS at 128 and 256 training cases. Observed improvements were 0.742 and 0.302. We cannot use that extrapolation as a rule for choosing width.
+
+\begin{table*}[t]
+\caption{Whole-group prediction. Left, each method chooses its own groups. Right, each predictor uses the same questions as Sheaf GBP. Values are mean Brier $\times 10^3$. The bottom row on the left receives one fewer group. The residual models on the right keep the indicated prior slope and tune a ridge update from counts or raw bits.}
+\label{tab:whole}
+\centering\small
+\begin{tabular}{lrr@{\qquad\qquad}lrr}
+\toprule
+Own design & SSES & English & Matched input questions & SSES & English\\
+\midrule
+Sheaf GBP & 171.882 & 59.584 & Sheaf GBP & 171.882 & 59.584\\
+Key alone &175.930&60.105& Zero prior, counts &176.865&60.906\\
+Two-direction OAS &173.665&60.639& Zero prior, raw &176.981&61.067\\
+Correlated single factors &177.061&60.643& OAS prior, counts &173.335&60.807\\
+Full OAS &187.041&64.719& OAS prior, raw &173.149&60.730\\
+Active matrix factorization &177.555&60.581& Logistic regression &216.926&66.585\\
+Fixed 2PL &178.199&60.303& CatBoost &187.567&61.920\\
+Two-factor response model &173.866&60.061& TabPFN v2 &182.952&62.686\\
+Pooled shrinkage &172.178&59.500& TabICL v2 &187.955&66.570\\
+\midrule
+Sheaf GBP, shorter &174.418&59.994& Sheaf prior, counts &171.767&59.703\\
+&&& Sheaf prior, raw &171.615&59.589\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{What transfers to whole groups?}
+For these archives, the primary test concerned the switching rule in Section~\ref{sec:limits}. The fixed estimator was a separate prespecified comparison. On SSES the fixed estimator beats seven of eight own-design controls after adjustment, and on English it beats five (Table~\ref{tab:whole}). Against two-direction OAS the gains are $1.783$ $[1.248,2.318]$ and $1.055$ $[0.535,1.575]$. Pooled shrinkage is competitive on both and has the lowest point estimate on English among the own-design controls. These data favor structured pooling but do not establish the necessity of three separate weights.
+
+The shorter SSES design asks three groups instead of four. It loses to the four-group OAS design by 0.753. The shorter English design asks two instead of three and improves over OAS by 0.645. Both lose to the longer pooled-shrinkage control. A shorter form is therefore a defensible option on some archives, with an empirical cost that depends on how coarse a query is.
+
+On identical forms, the fixed estimator beats all eight prescribed controls in each archive. The tabular foundation models receive the raw bits and fit one classifier per target. A separate conditional comparison keeps the input, form and tuning procedure fixed and changes only the prior of a residual ridge predictor. Replacing two-direction OAS with our prior improves count-based predictions by $1.568$ $[1.145,1.991]$ and $1.104$ $[0.724,1.485]$ in a four-way family per archive. For raw inputs the corresponding improvements are $1.533$ and $1.140$. Thus, the structure helps even when all original bits remain available.
+
+\paragraph{Efficiency and attribution.}
+In a subsequent implementation check, a dense Gaussian calculation with the same covariance agrees on the fixed form to within $3\times10^{-15}$ in coefficients, intercepts and candidate gains. Three English designs diverged when nearly tied gains changed order at machine precision. Comparisons on the same form remove this tie-breaking effect.
+
+SSES count encoding requires 18.29 bits on average versus 32 raw bits, and 4,032 versus 14,784 bytes of readout. Single-case execution including count extraction but excluding bit packing takes 9.22 versus 7.63 $\mu$s. For 128 cases it takes 46.86 versus 53.02 $\mu$s. On English the corresponding storage is 896 versus 1,664 bytes, with 9 versus 12 bits. Single and batch execution both slow down. These savings are relative to a dense implementation. An ordinary Gaussian solver can compile the same count representation.
+
+\paragraph{Can score calibration close the gap?}
+After a calibrated matrix factorization model did well on the language model tasks below, we brought it back to all three response archives. We used raw scores, keyed scores or both to correct its predictions. This exploratory comparison reuses the 205 test blocks. Of 32 paired differences, 28 favor our method after simultaneous adjustment (Appendix~\ref{app:cal}). All point estimates favor our estimator. The gap narrows substantially on SSES when both scores are used on identical forms, to $0.857$ $[-0.042,1.756]$. On English, with independent forms, none of the three calibrated comparisons excludes zero. These results give stronger support for an advantage on the inventory than on the language test.

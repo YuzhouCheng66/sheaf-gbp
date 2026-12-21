@@ -1,0 +1,122 @@
+\section{From matching keys to a retrieval experiment}
+\label{sec:experiment}
+\paragraph{Panels and chronology.}
+We use HotpotQA distractor \citep{relayHotpot}. We retain pools of
+ten distinct titles with nonempty text and two different supporting
+titles. We shuffle documents deterministically using a salted hash of
+the ID. To group questions we retain alphanumeric ASCII spans in lowercase
+and join them with single spaces. From a salted hash ordering of development
+questions we exclude the 1,504 groups examined in earlier experiments.
+The next 1,536 form panel A. The following 1,536 form panel B. The next
+2,600 form batch C. These are subsets of the public development data.
+We never access the hidden test set.
+
+We remove all questions matching any normalized development question
+from training. A separate ordering of eligible training groups supplies
+20,000 examples for fitting and 1,500 for development and calibration.
+The scorer receives the question and articles. Answers, type labels,
+original positions and supporting sentence labels are excluded. The
+same Wikipedia article may occur in training and evaluation.
+
+We inspected A retrieval counts before introducing the transformed
+Gaussian controls and deciding the calibration protocol. The same fitted
+models then scored B. We specified the label-free audit before running
+C. This was an internal holdout design. The supplement records the plans.
+Other published systems may have used these questions in development.
+All intervals condition on fitted models and reference predictions.
+
+\paragraph{Local and relational evidence.}
+A vector $h_i\in\mathbb R^{40}$ per document includes BM25, query term
+and phrase matches, title containment, rare matches, lengths and question
+cues. We compute term weights within the ten articles. This use of pool
+statistics already exceeds the assumptions of Theorem~\ref{thm:brPoint}.
+The document model predicts whether an article is one of the two
+supporting articles and selects its two highest logits. A Gaussian model
+with independent unit-precision observations of those logits gives
+exactly the same ranking.
+
+For $i<j$ the pair scorer uses
+\[
+ \phi_{ij}=[h_i\vee h_j,\ h_i\wedge h_j,\
+  a_{ij}\vee a_{ji},\ a_{ij}\wedge a_{ji},\ c_{ij}],
+\]
+where $\vee,\wedge$ are coordinatewise maxima and minima.
+The directional vector $a_{ij}\in\mathbb R^{16}$ tests the title of $j$
+against the body of $i$. The first two coordinates are exact phrase
+matches after tokenization, with the whole title and after stripping a
+trailing parenthetical. Other coordinates measure title overlap, words
+matched beyond the question, and interactions of a mention with query
+evidence at its source. The vector $c_{ij}\in\mathbb R^{20}$ includes
+union and exclusive coverage of query words, shared phrases, title and
+content overlaps. The two phrase indicators test existence of sections.
+Other features supply soft evidence. Symmetrization retains whether
+a match exists but can lose its orientation.
+
+A wildcard permits candidates with no exact match. For a training-free
+control we add two points for a short-title match in either direction to
+the sum of two lexical scores and the IDF weight of joint query coverage.
+Each lexical score adds five points for a short title in the question,
+weighted title and document matches to content words, and half a point
+per matching query bigram. Appendix~\ref{sec:brRule} derives an exact
+algorithm for this rule. The learned score need not separate by key.
+All measured pair-based selectors evaluate all 45 pairs.
+
+\paragraph{Training and controls.}
+For each training question we draw one positive and eight of the 44
+negatives uniformly without replacement, reusing the draws across pair
+models. Sampling changes the class prior. We use the logits for ranking.
+We train histogram gradient-boosted classifiers \citep{relFriedman} with
+100 iterations, at most 15 leaves per tree, learning rate 0.12, $\ell_2$
+penalty 1 and no early stopping. The pointwise model uses all 200,000
+document rows. Four pair classifiers use the same 180,000 rows and
+either 80 document features alone, these with $c$, these with the
+32 coordinates from $a$, or all 132 features. A standardized logistic
+regression on all features has inverse regularization strength one.
+We also permute the incidence vectors among the 45 pairs within each
+question at evaluation, keeping other features and weights fixed.
+Retraining without incidence features avoids this intervention's
+artificial mismatches.
+
+\paragraph{Inference.}
+The full predictor maximizes the pair logit $z_{ij}$ over $i<j$.
+A matched ordinary max-sum factor first computes $\max_{j>i}z_{ij}$
+and retains the argument, then maximizes over $i$. Both break ties
+lexicographically after shuffling. The raw Gaussian fit and two
+transformed fits in Proposition~\ref{prop:brTilt} use this same table,
+at temperatures one and 0.1 for the latter two. We time the Gaussian
+mean using its closed form and verify iterative messages separately.
+Appendix~\ref{app:graph} describes greedy expansion, personalized
+PageRank and a Gaussian graph smoother initialized from the trained
+document scores.
+
+\paragraph{Neural controls.}
+Frozen MS MARCO MiniLM-L6 and BGE-reranker-base \citep{mini,bge}
+each score the 1,536 pools in A in batches of ten question--document
+pairs. A second policy keeps the best document, appends the first
+32 whitespace-delimited tokens of its title and text representation
+to the question, and scores the other nine again. The models use their
+own tokenizers, 256 padded positions per sequence and float32 on an
+NVIDIA L40S with TF32 disabled. We count non-padding positions separately.
+The frozen models received no task-specific training here. Our local
+model used 20,000 labeled task examples. The supervised Beam Retrieval
+archive \citep{relayBeam,relayBeamArchive} is our strongest directly
+aligned external control. Appendix~\ref{app:relaycontext} explains the
+mapping and its limitations.
+
+\paragraph{Timing and uncertainty.}
+We use one CPU thread per local scoring process. After four warm-up
+examples we time in-memory extraction and ranking, excluding file I/O,
+offline fitting, loading, metrics and the reader. The neural clock
+includes tokenization, transfers and returning scores to the CPU,
+ending before the last argmax or sort. The local clock includes selection.
+Shared-score comparisons add separately timed readouts to the common
+score calculation. A transformed fit is charged the full local time
+including its maximum plus the projection. Small differences depend on
+implementation. Concurrent jobs, CPU type and memory traffic affect
+service times. We do not measure energy, bills or saturated throughput.
+
+We evaluate exact unordered pair recovery (EM) and fraction of gold
+articles found (recall). We use 5,000 paired question bootstrap samples
+for percentile intervals. These are marginal intervals without selection
+or multiplicity adjustment. We give switch counts when a few decisions
+drive the comparison.

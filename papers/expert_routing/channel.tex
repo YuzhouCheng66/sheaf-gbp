@@ -1,0 +1,94 @@
+\subsection{Independent private randomness and nonuniform risks}
+\label{sec:private}
+A voter need not be a model of the deployed expert. To identify what
+generalizes, let the row mismatch probability be $p=\phi(z)$ for
+a known nondecreasing function on $\{0,\ldots,M\}$ taking values
+in $[0,1]$, positive for $z>0$. The law may otherwise vary by row.
+Assume independent expert responses. Use the same $\phi$ everywhere.
+Replace the block ratio $y/x$ by $\phi(y)/\phi(x)$, maximizing the
+optimal partition ratio over \emph{all} feasible degree vectors with
+$l>0$. Denote the result by $\kappa_\phi$, taking one if the
+maximum is empty. The zero interval is always a singleton.
+One cannot in general shift intervals to the left under this change.
+
+\begin{theorem}[Private randomization does not improve the limit]
+\label{thm:private}
+For either fixed-answer benchmark in Theorem~\ref{thm:ballotvalue},
+the optimal worst-case limiting fraction is $1/\kappa_\phi$.
+This holds even if the sender draws a private message
+independently for every row, conditional on its multiset. Channels may depend on $N,q$ and row identity but are chosen
+before the instance. They cannot use the rest of the batch, shared
+random seeds or expert draws. The router receives
+only the counts, messages and costs before paying for responses.
+\end{theorem}
+\begin{proof}
+For achievability, send the deterministic block index and rank by
+the upper risk divided by cost, as before. Greedy covering still
+works by monotonicity. Suppose $\kappa_\phi>1$. In a maximizing
+interval require each block ratio to be strictly less than
+$\kappa_\phi$. Greedy needs more than $J$ blocks. Realize the first
+$J+1$ starting counts as multisets with the same degrees. Their
+risks $p_1,\ldots,p_{J+1}$ satisfy $p_{j+1}\ge\kappa_\phi p_j$.
+
+Fix $N=Jq^2$, unit costs and $\eta=q^{-1/2}$, with
+$q>\max(J^2,2/p_1)$. Take arbitrary channels for this size.
+On each row separately, assign each of the
+$J$ messages to the highest numbered type sending it with probability
+at least $\eta$, leaving it unassigned if no such type exists.
+At least one type receives no assignment on each row.
+Since $J\eta<1$, the highest type receives an assignment.
+There is therefore a common omitted type $a\le J$ on at least
+$q^2$ rows. On exactly $q^2$ such rows draw types independently,
+choosing $a$ with
+probability $\theta=1/(q p_a)$, spreading the remaining mass
+uniformly over all higher types. Give the remaining rows type
+$a+1$. Even a router informed of the prior and the chosen rows
+must contend with the following ambiguity. On any message sent with probability
+at least $\eta$ by type $a$, a higher type has probability at least
+$\eta$ of sending it too. The posterior probability of $a$ on
+such a message is at most $\theta J/((1-\theta)\eta)=O(q^{-1/2})$.
+The expected number of type-$a$ rows sending any other message
+on the selected rows is at most $q^2\theta J\eta=O(\sqrt q)$.
+
+Condition on the entire message vector. Posteriors factor over rows.
+Write $h_i$ for the posterior probability of type $a$, and $x_i$
+for the conditional probability of skipping row $i$ and staying
+within budget. For clarity, let $S_i$ denote the event that row $i$ is skipped,
+$D_i$ its disagreement and $Y_{-i}$ the number of other skipped
+disagreements. On paths skipping $i$, changing its response
+leaves the path unchanged. Thus, suppressing the conditioning,
+\[
+ p_i^{\rm post} x_i \le p_i^{\rm post}\Pr(S_i,Y_{-i}\le B)
+ =\mathbb E[D_i\mathbf1\{S_i,Y\le q\}].
+\]
+Summing bounds this by $q$. This argument for the upper bound
+of Theorem~\ref{thm:value} requires
+no conditional validity and gives
+\[
+ p_{a+1}\sum_i(1-h_i)x_i
+ \le \sum_i p_i^{\rm post}x_i\le q .
+\]
+For the common messages use the uniform posterior bound and for
+the others use $x_i\le1$ and average. Thus $\mathbb E\sum_i x_i
+\le q/p_{a+1}+O(\sqrt q)$. The number of type-$a$ rows $Z$ has mean $q/p_a$ and
+variance at most $q/p_a$, so $\mathbb E F_A\ge
+\mathbb E\min(Z,q/p_a)\ge q/p_a-O(\sqrt q)$.
+By Theorem~\ref{thm:acConverse}, $\mathbb E\mathrm{OPT}_A\ge
+(1-O_\alpha(q^{-1/3}))\mathbb E F_A$, uniformly in the batch
+size. For either positive denominator $G$, the ratio
+$\mathbb E V/\mathbb E G$ is an average of $V_I/G_I$ with weights
+proportional to prior mass times $G_I$. Some deterministic instance has
+ratio at most $1/\kappa_\phi+o(1)$. Constants are uniform over
+channels because the positive risk set is finite. This is a worst
+case over $N\ge q$. The construction lets $N/q$ grow. It need
+not be sharp for a fixed batch aspect ratio.
+\end{proof}
+
+The argument does not assert that a single transfer function fits
+different corpora or score regimes. In particular the live counts
+in Section~\ref{sec:onebit} are measurements, not a known $\phi$.
+For uniform voting and no extra bits $\kappa=\min(r,M)$.
+The small-instance checks enumerate 671,767 multisets over 116
+parameter settings. They also check arbitrary message classes,
+1,097 comparisons with interval dynamic programming and 372
+small audits. These are checks on the finite ingredients only.

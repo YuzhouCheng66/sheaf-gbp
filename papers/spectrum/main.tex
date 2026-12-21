@@ -1,0 +1,222 @@
+% !TeX program = xelatex
+% Self-contained technical report. Compile twice with XeLaTeX.
+\documentclass[UTF8,a4paper,11pt,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[width=165mm,top=24mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,booktabs,array,enumitem,fancyhdr,ragged2e}
+\usepackage{unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage[table]{xcolor}
+\usepackage{hyperref,bookmark}
+\setmainfont{LibertinusSerif-Regular.otf}[
+ BoldFont=LibertinusSerif-Bold.otf,
+ ItalicFont=LibertinusSerif-Italic.otf,
+ BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{SourceSansPro-Regular.otf}[BoldFont=SourceSansPro-Semibold.otf]
+\definecolor{Ink}{HTML}{182B3B}
+\definecolor{Blue}{HTML}{005E69}
+\definecolor{Muted}{HTML}{435C69}
+\definecolor{Stripe}{HTML}{F1F6F7}
+\definecolor{Pale}{HTML}{B8CED2}
+\hypersetup{unicode,colorlinks=true,linkcolor=Blue,urlcolor=Blue,pdftitle={什么时候普通高斯 BP 就够了？},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{Blue}GBP\quad / \quad RESIDUAL SPECTRUM}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}高斯近似与误差谱}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}TECHNICAL REPORT\quad / \quad 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Blue}\thepage}
+\renewcommand{\headrule}{\color{Pale}\hrule width\headwidth height0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.55em,topsep=3pt,parsep=2pt,itemsep=5pt}
+\setlist[enumerate]{label=\textcolor{Blue}{\bfseries\arabic*.}}
+\setlist[itemize]{label=\textcolor{Blue}{\small\textbullet}}
+\ctexset{
+ section={format=\raggedright\fontsize{15}{20}\selectfont\sffamily\bfseries\color{Blue},beforeskip=8pt,afterskip=4pt},
+ subsection={format=\raggedright\fontsize{12.4}{16}\selectfont\sffamily\bfseries\color{Ink},beforeskip=6pt,afterskip=2pt}}
+\raggedbottom
+\newcommand\subline[1]{{\color{Blue}\sffamily\bfseries\small #1\par}}
+\newcommand\reporttitle[2]{%
+  {\sffamily\bfseries\fontsize{22}{29}\selectfont #1\par}
+  \subline{#2}\vspace{3pt}}
+\newcommand\rowhead[1]{{\sffamily\bfseries\color{Blue}#1}}
+\newcommand\tabletitle[2]{\par\smallskip
+  {\small\sffamily\bfseries\textcolor{Blue}{表 #1}\quad #2\par}\nobreak}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Z}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\begin{document}
+\color{Ink}
+\fontsize{10.5}{16.4}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\reporttitle{什么时候普通高斯 BP 就够了？}{二元树与评测档案\quad / \quad 2026 年 12 月 20 日}
+
+\textbf{离散报告经过高斯化，丢掉多少预测信息，值得花多少标签补回来？} 固定树上可以精确回答丢掉多少个方向，弱观测下还可给出每类方向的误差量级。新的三阶修正有明确适用区间。真实评测显示，估好二阶结构有时更重要。这两个发现相容，但一个不能代替另一个的证明。
+
+\section*{一　主定理如何改变工程判断}
+
+普通 Gaussian BP 在矩匹配树上给出最优仿射预测。它和精确二元 BP 的差可被分解。对固定正二元树，边相关非零，所有叶分别通过独立的可靠度 $\epsilon$ 报告，每次报错概率为 $(1-\epsilon)/2$。以全部原节点为目标。本文预测如下。
+
+\tabletitle{1}{固定二元树的非线性维度与校准代价}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{30.40mm}Y{65.60mm}Y{64.00mm}@{}}
+\toprule
+\rowhead{量} & \rowhead{结论} & \rowhead{工程含义} \\
+\midrule
+非线性维数 $k$ & 分叉数加活跃链数，至多 $3m-5$ & 仅适用于固定线性解码，$m$ 是报告数 \\
+前 $p$ 个方向 & 每个方向漏掉 $\Theta(\epsilon^4)$ 平方风险 & $p$ 是叶对协方差对原节点场的导数秩 \\
+其余 $k-p$ 个方向 & 每个方向漏掉 $\Theta(\epsilon^6)$ 平方风险 & 全局正负号对称时只有这一档 \\
+校准代价 & 已知参考树，限定失配族的最优最坏超额风险与 $\sum_j\min\{\sigma_j^2,1/n\}$ 同阶 & $\sigma_j^2$ 是方向能量，$n$ 是独立、完整、有标签的联合样本数 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+关键构造保留观测和目标各自的完整分布以及全部二阶矩，允许二者之间的高阶关系变化。对称失配类内，没有标签时普通 GBP 精确达到最小的最坏超额风险。若模型确实正确，精确二元 BP 已是最优。所谓校准代价只针对不知道高阶关系是否可靠的情形。真实任务中基、方向强弱和全部隐标签常常不可得。
+
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/papers/gbp_trees/extended.pdf}{主证明}从场导数和中心矩恢复得到两档谱，另给出正的联合概率构造、下界证明和反例。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-GAUSS.md}{一般有限状态证明}覆盖可逆的多类转移。与\href{https://arxiv.org/abs/1004.4360}{树累积量}、\href{https://arxiv.org/abs/1212.0478}{离散图模型逆协方差}和\href{https://arxiv.org/abs/1712.10163}{高噪声不变量估计}有密切先例。
+
+\section*{二　合成实验区分秩、误差和可学习性}
+
+\begin{enumerate}
+\item \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-tree.csv}{472 个直接边缘化的树配置}覆盖 2 至 7 叶、不同拓扑、偏置和 8 个随机种子。直接传播高斯消息、路径协方差和加权仿射投影相符。所有恒等式最大绝对误差约 $1.16\times10^{-14}$。在三个绝对秩容差 $10^{-9},10^{-11},10^{-13}$ 下与预测全符。每个可能根的指定项均检出全部方向。在 456 个非零情形中，指定项的线性拟合消除超额风险的中位比例仅 44.87\%，全部二、三次项为 97.84\%。秩正确不能作为精度保证。
+\item 对这 456 个非零情形，\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-anglesummary.csv}{同项数比较}按算术平均计，结构指定项恢复 48.58\%，等宽随机项 54.82\%，从已知白化残差中贪心选项 77.74\%，全部项 94.19\%。贪心用到参考模型的完整残差，不能据此宣布新任务可无监督选项。预先写的\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-ANGLES.md}{主角度实验说明}对线性极小极大范围表述过宽，原数值表只解释为等权角点先验下的风险。完整立方体的修正见\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/papers/gbp_trees/extended.pdf}{树研究长稿}。
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=3,itemsep=2pt,topsep=0pt]
+\item \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-weak.csv}{最初 672 个配置}的协方差激活计数、稀疏互矩、全部互矩和后验数值秩全部匹配。但从 $\epsilon=.04$ 减半到 $.02$，有 105 个配置至少一个奇异值的斜率与预期相差超过 0.1，最大相差 0.988。在\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-stable.csv}{补充的稳定计算}中，利用自旋乘积基直接计算交叉矩，避免小量相减，并增加 112 个末端条件均值反对称、链内仍有偏置的配置。原信号下两种算法差异极小。784 个配置共 5,504 个非零方向，4,192 个在第一档。减半到 $2\times10^{-4}$ 后最大斜率偏差为 0.00853，减半到 $2\times10^{-6}$ 后为 $8.60\times10^{-7}$ 以内。数值支持固定树的极限，实际工作强度未必已进入这个极限。
+\item \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-regimes.csv}{谱与风险汇总}中，$\epsilon=.10$ 时，高斯遗漏占全部可获改善的中位数为 0.0288\%，三阶修正后残留占原遗漏的中位数为 0.0443\%。$\epsilon=.50$ 时两数分别为 0.803\% 和 35.11\%。两个百分数分母不同。低噪声时截断可能非常差。
+\item \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-starsummary.csv}{三叶两点实验}将每种情形的独立标签压为四个充分计数，180 组各 40,000 次模拟。对 $\theta=1/2\pm\delta$，令 $D$ 为非线性能量。目标 $nD\delta^2$ 由 0.25 增至 1、4 时，按经验平方损失选错的比例平均由 30.05\% 降至 14.86\%、1.88\%，似然比基准为 29.76\%、14.52\%、1.76\%。实际样本数向上取整。该实验只核验一维机制。
+\end{enumerate}
+
+\section*{三　真实记录上的两种任务定义}
+
+\href{https://huggingface.co/datasets/PromptEval/PromptEval_MMLU_correctness}{PromptEval MMLU}用 57 科、每科 64 道训练题，共 10,394 道测试题。复用旧题、旧模型与分工，第四批模板取旧随机排列的第 25 至 32 位。对每题，查询 8 个候选中的若干次，预测另外 7 个模型各 8 个模板的成功概率。每科先平均，科目等权。该实验检验新模板，不能证明换题库或新模型后仍成立。
+
+\href{https://taubench.com/}{\(\tau^2\)-bench 公开归档}提供真实工具使用回合的历史奖励。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-DATA.md}{来源及排除说明}和\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-AMEND.md}{覆盖修订}记录筛选过程。8 个配置含两个 GPT-5.2 配置。按三个官方训练和测试集合取完整二元奖励，航空 27/20，零售 33/23，电信 49/27。原 178 个训练任务、100 个测试任务只留 109 和 70。银行域改用额外配置后仍只有 40 个完整任务，达不到 48 个训练任务要求，未评分。每项任务轮换 70 种四对四分工，然后才做任务等权分析。不同模型的同号 trial 不是共同随机种子。此处是离线重放，没有发起新模型调用，也没有将被排除任务填零。
+
+以下表中 Brier 越小越好。$\Delta$ 为对照减本方法。采用配对均值 t 区间，在预定的各组、各来源内做双侧 95\% Bonferroni 调整。题目、学科和任务存在依赖，区间视为描述性证据。后续探索复用相同测试行，不能当作确认性复现。
+
+\subsection*{3.1　固定一次探测，检验高斯化本身}
+
+每个候选查一次，逐槽位重放。训练端使用其余重复的多数作代理节点，Chow–Liu 树估边，并以独立观测叶接入本次探测。目标标签只在训练拟合和事后评分中使用。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-FIELD.md}{原设计}与\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-fieldsumm.csv}{各方法明细}分开记录模型内风险和实测风险。
+
+\tabletitle{2}{每个候选探测一次时的 Brier 损失}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{72.00mm}Z{46.40mm}Z{41.60mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{PromptEval，8 次} & \rowhead{\(\tau^2\)，4 次} \\
+\midrule
+同树普通 GBP & .159353 & .116811 \\
+同树二元 BP & .160299 & .115754 \\
+结构指定项 & .159712 & .115912 \\
+同宽贪心项 & .160293 & .115735 \\
+全部三阶以内 & .160365 & .115745 \\
+经验高斯 & .152127 & .114220 \\
+结构收缩高斯 & .146598 & .110543 \\
+2PL & .152394 & .115104 \\
+逻辑回归 & .153070 & .116769 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\newpage
+
+二元 BP 相对同树 GBP 的\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-fieldpairs.csv}{六项校正区间}分别为 \(-\)0.000946 [\(-\)0.001466, \(-\)0.000425] 和 +0.001058 [\(-\)0.000801, +0.002916]。树的后验在拟合树下最优，迁移后可能过度修正。这个实验不能单独分解拓扑错误、代理节点定义和有限样本误差。
+
+令 $f$ 为两个已裁剪预测之差，$e$ 为目标减高斯预测。二元法相对高斯的平方损失收益恰为 $(2\alpha-1) E\|f\|^2$，其中 $\alpha=E\langle e,f\rangle/E\|f\|^2$。两域用测试行事后诊断的 $\alpha$ 分别为 0.192 和 1.250，不能用来部署。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-gatepairs.csv}{只用训练内交叉拟合的切换实验}中，连续混合得到 .159410 和 .116064，对高斯均不明确。保守开关只在 57 科中的 1 科开启，Agent 的 210 个训练分工均关闭。该组结果未能证实开关策略有效。
+
+\subsection*{3.2　多次探测，检验问卷方法能否迁移}
+
+候选组均匀独立抽样。用历史组均值、组间协方差和有限池抽样方差，预测目标均值，再裁剪至合法概率。结构方案先在各组内估计受收缩的协方差，再对组均值的相关结构借力，把最终高斯条件均值编译为小矩阵。普通匹配 GBP 与直接求解的均值一致。这里的差异来自估计、压缩和查询设计。没有证据表明换一个等价求解器能改变精度。所有实施对照使用同一批观测。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-LOCK.md}{原设计} · \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-pairs.csv}{配对差} · \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-operational.csv}{时间和费用}
+
+\tabletitle{3}{多次探测的 Brier 损失、单题推断时间和存储}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{36.00mm}Z{22.50mm}Z{19.50mm}Z{16.50mm}Z{18.00mm}Z{19.50mm}Z{18.00mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{PromptEval 24 次} & \rowhead{单题读出 \(\mu\mathrm{s}\)} & \rowhead{系数字节} & \rowhead{\(\tau^2\) 8 次} & \rowhead{单题读出 \(\mu\mathrm{s}\)} & \rowhead{系数字节} \\
+\midrule
+结构收缩高斯 & .143284 & 7.10 & 504 & .105898 & 7.11 & 160 \\
+经验高斯 & .150994 & 7.12 & 504 & .110805 & 7.08 & 160 \\
+OAS 协方差 & .146965 & 7.11 & 504 & .108715 & 7.10 & 160 \\
+总分回归 & .149382 & 16.91 & 112 & .107088 & 17.00 & 64 \\
+增强岭回归 & .147182 & 7.11 & 504 & .111151 & 7.05 & 160 \\
+组率低秩分解加均值校准 & .146125 & 46.24 & 520 & .107364 & 46.51 & 176 \\
+二参数 IRT & .149003 & 20.27 & 3,200 & .110091 & 20.29 & 1,800 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+PromptEval 六个对照的校正区间都高于零。Agent 仅对 2PL 勉强为正，差 +.004193 [.000009, .008378]，其他五项未分出胜负。总分回归在 Agent 的平均成功率绝对误差 .09593，结构方法 .09712，次指标亦无普遍优势。没有在线延迟或真实采购报价。单条时间仅含输入就绪后的读出，各实现优化程度不同。经验高斯、OAS 与结构方法同为一次小矩阵乘法。结构方法拟合比普通经验估计贵，前者在两域约 1.10 和 0.80 ms，后者约 0.23 和 0.18 ms，仅计相应程序的估计步骤。8 次 Agent 同表重放的平均归档成本均为 1.2034 个费用单位。PromptEval 的 24 次查询只比较次数和载荷。
+
+\textbf{最强挑战。} \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-strongpairs.csv}{放开逐格选择}后，沿用旧方案校正 PMF、逐位 2PL、稠密 OAS、分块及联合模板估计器，各自从 64 个候选格中贪心挑选，试 8、16、24、32 次。24 次时本方法 .143284，逐格 PMF .145256，差 +.001972 [.000562, .003383]。允许把 PMF 的预测先按目标模型平均再评分，结果 .144436，区间 [\(-\).000238, .002542]。联合模板方法逐格 .143398，先平均 .143050，均未分胜负。这里每个预算合并调整 10 项。分组方法的 504 字节和 16 位计数载荷很小，逐格 PMF 原预测器 11,216 字节、24 位输入。若进一步重写平均后的读出，这个存储比较也会改变。不能宣布超过所有自由方案或领域最佳方法。
+
+\section*{四　能否直接据此部署校正}
+
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/shift/PRISM-PROBE.md}{受控噪声检验}将真实成败位按独立对称信道翻转，隐藏共享槽位号，精确积分所有噪声。每组只探测一次，沿用原训练和测试分割。此处以经验联合分布及其矩匹配高斯为对照，无树假设。表中是相对经验高斯的 Brier 改善。正值表示有利。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-probepairs.csv}{配对数值}
+
+\newpage
+
+\tabletitle{4}{不同观测可靠度下相对经验高斯的 Brier 改善}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{15.00mm}Z{25.50mm}Z{22.50mm}Z{21.00mm}Z{22.50mm}Z{22.50mm}Z{21.00mm}@{}}
+\toprule
+\rowhead{可靠度} & \rowhead{PromptEval 三阶} & \rowhead{经验全条件} & \rowhead{结构收缩} & \rowhead{\(\tau^2\) 三阶} & \rowhead{经验全条件} & \rowhead{结构收缩} \\
+\midrule
+.10 & +.000006 & +.000007 & +.000354 & +.000004 & +.000004 & +.001521 \\
+.25 & +.000026 & +.000132 & +.000475 & +.000123 & +.000124 & +.001507 \\
+.50 & \(-\).010766 & \(-\).000637 & +.000840 & +.000606 & +.000779 & +.001361 \\
+.75 & \(-\).077224 & \(-\).007709 & +.001909 & \(-\).002574 & \(-\).000010 & +.001362 \\
+.95 & \(-\).160022 & \(-\).024102 & +.004285 & \(-\).009251 & \(-\).003910 & +.002714 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+PromptEval 三阶在 .10 的区间 [.000002, .000011]，到 .50 变为 [\(-\).014979, \(-\).006552]。结构收缩在五个强度上均优于经验高斯，\(\tau^2\) 上相应区间都跨零。在测试经验律上事后计算的理想三阶剩余与理想高斯遗漏之比，PromptEval 在 .10 为 .00391，在 .50 已为 3.70。即使知道经验分布，展开在此处也会过度修正。训练估计误差可能叠加，不能全归因于训练不足。该组诊断使用人为信道，同一批记录的噪声实验不增加独立数据集。
+
+\section*{五　不运行目标时的预算比较}
+
+目标不运行时的风险比较适用于同一合法仿射读出、先随机后观察、能看到候选对错的场景。独立组内抽样时多查询一次的期望收益取决于组内方差和对应系数的平方范数。每组至少两次，计数就能给出分配差的无偏估计。裁剪或各臂重训会改变结论。相关先例包括\href{https://proceedings.mlr.press/v28/sabato13.html}{重复特征选择}与\href{https://empslocal.ex.ac.uk/people/staff/ferro/Publications/ferro2013.pdf}{有限集成评分校正}。
+
+\begin{itemize}
+\item \href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-design.csv}{预报与实测}显示，历史优化分配相对均匀，PromptEval 的 24 次固定受限读出改善 .000118，\(\tau^2\) 的 12 次却恶化 .000113。后者历史预计改善 .000068，盲估为 \(-\).000117。每个固定分工在全部 70 个任务中每题只用一次回放，\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-singleroles.csv}{70 个相关场景}中盲估方向错 7 个，直接沿用历史错 58 个。只有 29 个单分工的普通任务级区间排除零。裁剪后 16 个分工的赢家符号改变，重新拟合后有 38 个改变。无标签比较不能直接替代部署评测。\(\tau^2\) 重训后的历史方案 .103978 对均匀 .104031，差的区间跨零，且费用 1.889 对 1.805。
+\item 固定受限读出时，覆盖更多组对随机放弃半数组的优势，PromptEval 8\(\times\)3 对 4\(\times\)8 为 .006829，\(\tau^2\) 4\(\times\)2 对 2\(\times\)4 为 .001696。前者调用数分别为 24 和 32。后者在航空和零售为正，电信约为零。\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/results/shift/prism-sensitivity.csv}{分领域结果}保留反例。两者都不能代表最优选组基线。
+\item 共享模板协调相对独立抽样的收益小。PromptEval 受限估计改善约 .000005，\(\tau^2\) 没有明确改善。该项盲估保留了逐槽观测。读出计数位数不代表共享协调的全部通信量。\(\tau^2\) 分配比较需每组 3 次，覆盖和共享各用 2 次，不能合称来自一次 8 调用记录。
+\end{itemize}
+
+\section*{六　证据边界}
+
+在推断器之外，结构收缩与预算分配可以分开检验。把一个共享限制映射换成等价线性因子不会改变高斯解。只有在同等信息、参数和查询预算下，额外的异构映射或学习规则产生了无法由现有收缩对照解释的可复现改善，才能将该项收益单独归因于 Sheaf。
+
+当前最重要的证据缺口是一个真正具有树或近树观测结构、允许校准且有独立测试标签的外部任务，以及只依靠可观察训练量决定是否校准的规则。还需与该场景当前最强的可复现方法比较。现有 LM 与 Agent 实验是评测结果预测，不说明基础模型本身变强，也不支持领域 SOTA 的结论。
+
+\medskip\hrule\smallskip
+{\small\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/spectrum/README.md}{配套实验、数据来源与复现说明}\par}
+\end{document}

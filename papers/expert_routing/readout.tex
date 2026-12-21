@@ -1,0 +1,74 @@
+\section{What reaches a reader?}
+\label{sec:reader}
+A downstream reader may give the same answer from different passages.
+Conversely, improving retrieval accuracy does not ensure it can use
+the evidence. We ran Qwen2.5-0.5B-Instruct \citep{smallreader} on
+Hotpot C, placing the two paragraphs before the question, using
+greedy decoding with a 12-token limit. We normalize case, punctuation,
+articles and whitespace, with zero F1 for mismatched yes/no categories.
+The setup measures a small reader on a fixed prompt. It does not
+target a question-answering leaderboard.
+
+We ran each distinct question and ordered support input once on
+a four-thread CPU service, in float32, at batch size one. There were
+2,789 such requests for the joint and live Beam comparison. We ordered
+different requests by question parity and reused equal inputs.
+Each deployed policy is charged for one read on each of the 2,600
+questions. We add its measured input preparation and generation
+time to the corresponding local and GPU retrieval time, excluding
+routing overhead. This is projected serial work. It differs from
+elapsed time when using multiple devices concurrently.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.65pt}
+\caption{Hotpot C, $B=13$. Sup is support EM, EM and F1 concern
+the final answer. Calls are to Beam. In and Out count thousands of
+reader tokens. Ret and Read are seconds of serial work, Net is the
+percentage saved relative to always using Beam. All scores are in
+percent. BA averages 1,024 draws. First, Grid and Batch PI integrate
+over probe choices. Joint only violates the fidelity requirement.}
+\label{tab:reader}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Rule & Sup & EM & F1 & Calls & In & Out & Ret & Read & Net\\\midrule
+\tablerows{tables/answer}
+\bottomrule\end{tabular}
+\end{table}
+
+Beam improves on joint-only reading by 21 exact answers
+(30 gains, nine losses), or .808 points with a paired 95\%
+interval of [.346, 1.269]. Of 189 retrieval disagreements, 128
+change the decoded text. First discovery changes an expected
+4.19 pairs and 3.86 texts. Relative to Beam, its EM difference is
+$+.055$ points with interval $[-.004,.136]$. There is no evidence
+here for an accuracy gain over full service. For a common
+deterministic reader, even if every different input changes its
+score, the average change of a bounded score cannot exceed $Y/N$.
+This conclusion requires agreement on input order as well as set.
+
+First discovery reduces retrieval work by 35.68\%. Including the
+reader leaves only 5.07\% [4.87, 5.26] serial savings. The number of
+reader tokens changes little. A tariff proportional only to reader
+tokens therefore gives almost no benefit. With per-call Beam price
+$P$, local cost $C$ per question and reader prices $P_i,P_o$ per
+token, net savings are
+\[
+ (2600-\mathbb E[\text{calls}])P-2600C
+       -\Delta_{\rm in} P_i-\Delta_{\rm out}P_o,
+\]
+where each $\Delta$ is the change in total tokens against full service.
+This excludes fixed deployment costs. The break-even price can be
+computed without assuming a commercial tariff.
+
+\paragraph{Uncertainty.}
+Paired intervals resample questions 5,000 times with each question's
+fixed expected routing weights. They describe variation of those
+contributions, without refitting, resorting or rerunning the audit
+on a new batch. They are not prediction intervals for individual
+executions. Across 1,024 first-discovery masks the central 95\%
+of observed calls ranged from about 983 to 2,089. The breach count
+was 62 (6.05\%, exact binomial interval 4.67--7.69\%), consistent
+with the analytical 5\%. The frozen seed used 1,171 calls, changed
+nine pairs and returned 29.31\% answer EM. Reporting only that
+mask would overstate the expected savings.
+
+\input{selector}

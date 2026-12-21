@@ -1,0 +1,45 @@
+\paragraph{Physical effort on fresh trials.}
+We fixed the eight-bit feedback gains, encoder, quantizer and nominal
+trajectory on 2,048 new episodes. The joint design uses
+$S=HCH^\top+R$ in Proposition~\ref{prop:lift-effort}. An ablation uses
+$S=R$ only in this optimization, leaving the posterior map unchanged.
+The two-helper variant adds a second distant neighbor where available,
+charges both deliveries and jointly optimizes the lift for this support.
+The primary endpoint is the sum of $0.08\sum_{t,j}\|f_{jt}\|^2$ over
+episodes completed by both the original and the candidate, using actual
+applied forces after clipping. This pairing avoids rewarding early failure.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Allocation & Bits & Success & Joint & Original sum & New sum & Saved & Common mean\\
+\hline
+Original farthest & 96 & 1,535 & 1,535 & 32,967 & 32,967 & 0.00\% & 21.17\\
+Pairwise, fixed links & 96 & 1,539 & 1,530 & 32,859 & 32,785 & 0.23\% & 21.11\\
+Joint, fixed links & 96 & 1,537 & 1,526 & 32,671 & 32,140 & 1.63\% & 20.81\\
+Joint, selected links & 96 & 1,546 & 1,523 & 32,563 & 31,671 & 2.74\% & 20.58\\
+Sensor noise only & 96 & 1,535 & 1,514 & 32,333 & 33,076 & $-2.30$\% & 21.66\\
+Up to two helpers & 192 & 1,543 & 1,513 & 32,253 & 30,302 & 6.05\% & 19.90\\
+Full float32 tree & 2,112 & 1,543 & 1,508 & 32,137 & 24,867 & 22.62\% & 16.42\\
+\hline
+\end{tabular}
+\caption{Bits are per base-case tick. Success counts use all 2,048 trials.
+Joint counts and effort sums use the intersection of successes with the
+original. The common mean uses the same 1,484 trials completed by all seven
+methods. Effort is in N$^2$\,s.}
+\label{tab:force-effort}
+\end{table}
+
+Selecting the helper and optimizing the joint lift saved $0.586$
+N$^2$\,s per jointly successful trial (paired 95\% interval
+$[0.518,0.655]$) at unchanged payload. The success difference was
+$0.54$ percentage points $[-0.03,1.10]$. Adding a second helper saved
+$1.289$ N$^2$\,s $[1.179,1.399]$ relative to the original.
+Across all trials the mean per-handle force magnitude before clipping
+was $0.277$ N originally, $0.273$ N with selected links, $0.266$ N
+with two helpers and $0.185$ N for the tree. The noise-only objective
+increased effort. The tree retained a substantial physical advantage
+even on the common successful subset.

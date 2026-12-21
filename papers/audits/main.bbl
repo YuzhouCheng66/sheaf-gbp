@@ -1,0 +1,201 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2020)Agarwal, Agarwal, Khanna, and Patil]{agarwal2020}
+Arpit Agarwal, Shivani Agarwal, Sanjeev Khanna, and Prathamesh Patil.
+\newblock Rank aggregation from pairwise comparisons in the presence of
+  adversarial corruptions.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pages 85--95, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/agarwal20a.html}.
+
+\bibitem[{Beijing Academy of Artificial Intelligence}(n.d.)]{bge}
+{Beijing Academy of Artificial Intelligence}.
+\newblock {BGE} reranker base.
+\newblock \url{https://huggingface.co/BAAI/bge-reranker-base}, n.d.
+\newblock Model revision \texttt{2cfc18c9}.
+
+\bibitem[Butler et~al.(2010)Butler, Mao, and Graham]{butler2010}
+Steve Butler, Jia Mao, and Ron Graham.
+\newblock How to play the {Majority} game with a liar.
+\newblock \emph{Discrete Mathematics}, 310\penalty0 (3):\penalty0 622--629,
+  2010.
+\newblock \doi{10.1016/j.disc.2009.05.011}.
+\newblock URL \url{https://doi.org/10.1016/j.disc.2009.05.011}.
+
+\bibitem[Chen et~al.(2018)Chen, Wang, Charles, and Papailiopoulos]{draco2018}
+Lingjiao Chen, Hongyi Wang, Zachary Charles, and Dimitris Papailiopoulos.
+\newblock {DRACO}: {Byzantine}-resilient distributed training via redundant
+  gradients.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research},
+  pages 903--912, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/chen18l.html}.
+
+\bibitem[Costa et~al.(2011)Costa, Pasin, Bessani, and Correia]{costa2011}
+Pedro Costa, Marcelo Pasin, Alysson~N. Bessani, and Miguel Correia.
+\newblock {Byzantine} fault-tolerant {MapReduce}: Faults are not just crashes.
+\newblock In \emph{IEEE Third International Conference on Cloud Computing
+  Technology and Science}, pages 32--39, 2011.
+\newblock URL
+  \url{https://www.di.fc.ul.pt/~bessani/publications/cloudcom11-bftmr.pdf}.
+
+\bibitem[DePavia et~al.(2024)DePavia, {Medrano Mart{\'i}n del Campo}, and
+  Tani]{depavia2024}
+Adela~Frances DePavia, Olga {Medrano Mart{\'i}n del Campo}, and Erasmo Tani.
+\newblock Optimal algorithms for learning partitions with faulty oracles.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, 2024.
+\newblock \doi{10.52202/079017-0639}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/240d297094fc76d1e7aa27b01f221b00-Abstract-Conference.html}.
+
+\bibitem[Dhagat et~al.(1992)Dhagat, G{\'a}cs, and Winkler]{dg1992}
+Aditi Dhagat, P{\'e}ter G{\'a}cs, and Peter Winkler.
+\newblock On playing ``twenty questions'' with a liar.
+\newblock In \emph{Proceedings of the Third Annual ACM-SIAM Symposium on
+  Discrete Algorithms}, pages 16--22, 1992.
+\newblock URL \url{https://cs-web.bu.edu/faculty/gacs/papers/liars.pdf}.
+
+\bibitem[Duncan and Kileel(2026)]{dk2026}
+Adriana~L. Duncan and Joe Kileel.
+\newblock Higher-order group synchronization.
+\newblock \emph{Research in the Mathematical Sciences}, 13:\penalty0 48, 2026.
+\newblock \doi{10.1007/s40687-026-00627-w}.
+\newblock URL \url{https://doi.org/10.1007/s40687-026-00627-w}.
+
+\bibitem[Fawzi et~al.(2014)Fawzi, Tabuada, and Diggavi]{fawzi2014}
+Hamza Fawzi, Paulo Tabuada, and Suhas Diggavi.
+\newblock Secure estimation and control for cyber-physical systems under
+  adversarial attacks.
+\newblock \emph{IEEE Transactions on Automatic Control}, 59\penalty0
+  (6):\penalty0 1454--1467, 2014.
+\newblock \doi{10.1109/TAC.2014.2303233}.
+\newblock URL \url{https://arxiv.org/abs/1205.5073}.
+
+\bibitem[Hansen and Ghrist(2019)]{atlasSheaf}
+Jakob Hansen and Robert Ghrist.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 3:\penalty0
+  315--358, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+
+\bibitem[Hofmeister et~al.(2025)Hofmeister, Ma{\ss}ny, Yaakobi, and
+  Bitar]{hofmeister2025}
+Christoph Hofmeister, Luis Ma{\ss}ny, Eitan Yaakobi, and Rawad Bitar.
+\newblock {Byzantine}-resilient gradient coding through local gradient
+  computations.
+\newblock \emph{IEEE Transactions on Information Theory}, 71\penalty0
+  (4):\penalty0 3142--3156, 2025.
+\newblock \doi{10.1109/TIT.2025.3542896}.
+\newblock URL \url{https://arxiv.org/abs/2401.02380}.
+
+\bibitem[Jackson et~al.(n.d.)]{audioFSDD}
+Zohar Jackson et~al.
+\newblock Free spoken digit dataset ({FSDD}).
+\newblock \url{https://github.com/Jakobovski/free-spoken-digit-dataset}, n.d.
+\newblock Snapshot \texttt{26eb9aaf76e8}, official test recordings, CC BY-SA
+  4.0.
+
+\bibitem[Jain et~al.(2024)Jain, Ma{\ss}ny, Hofmeister, Yaakobi, and
+  Bitar]{jain2024}
+Shreyas Jain, Luis Ma{\ss}ny, Christoph Hofmeister, Eitan Yaakobi, and Rawad
+  Bitar.
+\newblock Interactive {Byzantine}-resilient gradient coding for general data
+  assignments.
+\newblock In \emph{IEEE International Symposium on Information Theory}, pages
+  3273--3278, 2024.
+\newblock \doi{10.1109/ISIT57864.2024.10619596}.
+\newblock URL \url{https://arxiv.org/abs/2401.16915}.
+
+\bibitem[Jiang et~al.(2011)Jiang, Lim, Yao, and Ye]{atlasHodge}
+Xiaoye Jiang, Lek-Heng Lim, Yuan Yao, and Yinyu Ye.
+\newblock Statistical ranking and combinatorial {Hodge} theory.
+\newblock \emph{Mathematical Programming}, 127:\penalty0 203--244, 2011.
+\newblock \doi{10.1007/s10107-010-0419-x}.
+
+\bibitem[Knapp and Carter(1976)]{audioKnapp}
+Charles~H. Knapp and G.~Clifford Carter.
+\newblock The generalized correlation method for estimation of time delay.
+\newblock \emph{IEEE Transactions on Acoustics, Speech, and Signal Processing},
+  24\penalty0 (4):\penalty0 320--327, 1976.
+\newblock \doi{10.1109/TASSP.1976.1162830}.
+
+\bibitem[Konstantinidis and Ramamoorthy(2021)]{byzshield2021}
+Konstantinos Konstantinidis and Aditya Ramamoorthy.
+\newblock {ByzShield}: An efficient and robust system for distributed training.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~3,
+  2021.
+\newblock URL
+  \url{https://proceedings.mlsys.org/paper_files/paper/2021/hash/d0b9a3081f811b2a307c38ad457a487c-Abstract.html}.
+
+\bibitem[Malioutov et~al.(2006)Malioutov, Johnson, and Willsky]{atlasGBP}
+Dmitry~M. Malioutov, Jason~K. Johnson, and Alan~S. Willsky.
+\newblock Walk-sums and belief propagation in {Gaussian} graphical models.
+\newblock \emph{Journal of Machine Learning Research}, 7:\penalty0 2031--2064,
+  2006.
+\newblock URL \url{https://www.jmlr.org/papers/v7/malioutov06a.html}.
+
+\bibitem[Ortiz et~al.(2021)Ortiz, Evans, and Davison]{ortiz2021}
+Joseph Ortiz, Talfan Evans, and Andrew~J. Davison.
+\newblock A visual introduction to {Gaussian} belief propagation.
+\newblock \emph{arXiv preprint arXiv:2107.02308}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.02308}.
+
+\bibitem[Pelc(1987)]{pelc1987}
+Andrzej Pelc.
+\newblock Solution of {Ulam}'s problem on searching with a lie.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 44:\penalty0
+  129--140, 1987.
+\newblock \doi{10.1016/0097-3165(87)90065-3}.
+\newblock URL \url{https://doi.org/10.1016/0097-3165(87)90065-3}.
+
+\bibitem[Robertson and Zaragoza(2009)]{bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 3\penalty0
+  (4):\penalty0 333--389, 2009.
+\newblock \doi{10.1561/1500000019}.
+
+\bibitem[{Sentence Transformers}(n.d.)]{mini}
+{Sentence Transformers}.
+\newblock {MS MARCO MiniLM-L6-v2} cross-encoder.
+\newblock \url{https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2},
+  n.d.
+\newblock Model revision \texttt{233902d2}.
+
+\bibitem[Thakur et~al.(2021)Thakur, Reimers, R{\"u}ckl{\'e}, Srivastava, and
+  Gurevych]{beir}
+Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and
+  Iryna Gurevych.
+\newblock {BEIR}: A heterogenous benchmark for zero-shot evaluation of
+  information retrieval models.
+\newblock In \emph{NeurIPS Datasets and Benchmarks}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2104.08663}.
+
+\bibitem[Velasco et~al.(2016)Velasco, Pizarro, Macias-Guarasa, and
+  Asaei]{audioVelasco}
+Jose Velasco, Daniel Pizarro, Javier Macias-Guarasa, and Afsaneh Asaei.
+\newblock {TDOA} matrices: Algebraic properties and their application to robust
+  denoising with missing data.
+\newblock \emph{IEEE Transactions on Signal Processing}, 64\penalty0 (20),
+  2016.
+\newblock \doi{10.1109/TSP.2016.2593690}.
+\newblock \url{https://arxiv.org/abs/1601.04485}.
+
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and
+  Manning]{hotpot}
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan
+  Salakhutdinov, and Christopher~D. Manning.
+\newblock {HotpotQA}: A dataset for diverse, explainable multi-hop question
+  answering.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}, pages 2369--2380, 2018.
+\newblock URL \url{https://aclanthology.org/D18-1259/}.
+
+\end{thebibliography}

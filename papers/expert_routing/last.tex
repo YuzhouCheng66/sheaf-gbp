@@ -1,0 +1,74 @@
+\subsection{A final evaluation with the rule chosen in advance}
+\label{sec:last}
+The first two protocols favor the guarantee grid. Its conservative
+query rate motivates a new test of first discovery. We locked this
+choice, the same score, the $0.1\%$ tolerance, tie convention and
+seed before opening all 21,015 remaining questions in the hash order.
+We include a retrospective comparison on all 9,825 eligible 2Wiki
+development questions. We physically execute ten strategies in three
+rotations of service order with the same thread and recomputation
+conventions. Each method uses fresh scores, with 20 warmup questions
+per method. This experiment is a follow-up to the previous studies,
+not another independent domain.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Independent physical invocations for each strategy. EM,
+calls, changes $Y$, online seconds and active p95 (ms) refer to the
+named seed, with timing medians over three rotations. Skip and
+credit integrate over coins for randomized methods. Skip, credit,
+EM and net elapsed savings in percent. External BB requires 32,768
+prior calls. Local only and external BB have no pointwise protection.}
+\label{tab:last}
+\begin{tabular}{llrrrrrrrr}\toprule
+Set & Method & EM & Calls & $Y$ & Skip & Credit & s & Net & p95\\\midrule
+\tablerows{tables/last}
+\bottomrule\end{tabular}
+\end{table}
+
+On the final slice, 89 proposals disagree against a budget of 21.
+The named first-discovery rule calls the expert 3,091 times and
+changes eight answers. Four repair an expert error and three introduce
+one. The remaining change substitutes one wrong answer for another.
+The route returns 20,919 correct against 20,918 for the full service.
+Median elapsed time falls from 74.69 to 29.89 seconds.
+The local shortcut costs about 19 seconds but exceeds the budget.
+BB is faster online at 20.15 seconds with 11 changes. Charging its
+prior paired work adds 148.40 seconds for first use. These estimates
+apply to this service and batch size. No monetary conversion is assumed.
+
+On development data the local model differs on 128 pairs against a
+budget of nine. BB exceeds that budget with 16 changes. Our named
+first-discovery service changes one answer and saves about 38\% of
+elapsed time, below the 40\% engineering target. Giving the cold
+projection the same joint gap matches the joint policy's decisions.
+A stable score using only endpoint information also recovers almost
+all its expected saving. Realized clocks can obscure this fact.
+The saturated and stable versions differ by about 20 percentage
+points in expected skips on development data, yet the saturated
+version happens to use fewer calls on this seed.
+
+\subsection{Accounting for the effect of order}
+\begin{table}[ht]
+\centering\small
+\caption{Fixed vector of 232 disagreements on the 65,536-question
+slice. All entries in percent. Loss is the gap in credit to the
+best order, and Head is the contribution of the first five
+disagreements to that gap. The random row integrates over all
+permutations. The best and worst rows use hidden labels.}
+\label{tab:inv}
+\begin{tabular}{llrrrrrr}\toprule
+Rule & Order & AUC & Skip & Credit & Head & Loss & Breach\\\midrule
+\tablerows{tables/inv}
+\bottomrule\end{tabular}
+\end{table}
+Equation~\eqref{eq:inv} separates the loss due to ranking from the
+choice of audit rate. With first discovery, the first disagreement
+comes after 61,443 agreements. Even perfect ordering would improve
+credit by only 1.75 points, while ranking the errors first reduces
+credit to .026\%. With the grid, even perfect ordering cannot overcome
+the 30.10\% initial query probability. In a different intervention,
+keeping cold predictions fixed and using their saturated gap instead
+of the stable outside mass raises ordering loss from 1.75 to 6.22
+points. The contribution from just the first five disagreements
+increases from .74 to 5.21 points. No retraining is involved.

@@ -1,0 +1,306 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arora et~al.(2023)Arora, Eyuboglu, Timalsina, Johnson, Poli, Zou,
+  Rudra, and R{\'e}]{brZoology}
+Simran Arora, Sabri Eyuboglu, Aman Timalsina, Isys Johnson, Michael Poli, James
+  Zou, Atri Rudra, and Christopher R{\'e}.
+\newblock Zoology: Measuring and improving recall in efficient language models.
+\newblock \emph{arXiv preprint arXiv:2312.04927}, 2023.
+\newblock \doi{10.48550/arXiv.2312.04927}.
+
+\bibitem[Atserias and Kolaitis(2020)]{brConsistency}
+Albert Atserias and Phokion~G. Kolaitis.
+\newblock Consistency, acyclicity, and positive semirings.
+\newblock \emph{arXiv preprint arXiv:2009.09488}, 2020.
+\newblock \doi{10.48550/arXiv.2009.09488}.
+
+\bibitem[Bacellar(2026)]{relayBridge}
+Andre Bacellar.
+\newblock {BridgeRAG}: Training-free bridge-conditioned retrieval for multi-hop
+  question answering.
+\newblock arXiv:2604.03384v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.03384v2}.
+
+\bibitem[{Beijing Academy of Artificial Intelligence}(n.d.)]{bge}
+{Beijing Academy of Artificial Intelligence}.
+\newblock {BGE} reranker base.
+\newblock \url{https://huggingface.co/BAAI/bge-reranker-base}, n.d.
+\newblock Model revision \texttt{2cfc18c9}.
+
+\bibitem[Bilous et~al.(2026)Bilous, Lytvyn, Pukach, and Rybchak]{relayContext}
+Andriy Bilous, Vasyl Lytvyn, Petro Pukach, and Zoriana Rybchak.
+\newblock Context selection as a partial order: A {Blackwell} framework and
+  verified {LLM} evidence.
+\newblock \emph{Machine Learning and Knowledge Extraction}, 8\penalty0
+  (10):\penalty0 336, 2026.
+\newblock \doi{10.3390/make8100336}.
+\newblock URL \url{https://www.mdpi.com/2504-4990/8/10/336}.
+
+\bibitem[Broder et~al.(2000)Broder, Charikar, Frieze, and
+  Mitzenmacher]{brMinwise}
+Andrei~Z. Broder, Moses Charikar, Alan~M. Frieze, and Michael Mitzenmacher.
+\newblock Min-wise independent permutations.
+\newblock \emph{Journal of Computer and System Sciences}, 60\penalty0
+  (3):\penalty0 630--659, 2000.
+\newblock \doi{10.1006/jcss.1999.1690}.
+
+\bibitem[Dou et~al.(2026)Dou, Lian, and Li]{rtDou}
+Yifan Dou, Shikan Lian, and Shibo Li.
+\newblock Conformal cascade: Distribution-free accuracy guarantees for
+  multi-tier {LLM} inference.
+\newblock arXiv:2607.25018v3, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.25018v3}.
+
+\bibitem[Dua et~al.(2021)Dua, Nogueira~dos Santos, Ng, Athiwaratkun, Xiang,
+  Gardner, and Singh]{relayPair}
+Dheeru Dua, Cicero Nogueira~dos Santos, Patrick Ng, Ben Athiwaratkun, Bing
+  Xiang, Matt Gardner, and Sameer Singh.
+\newblock Generative context pair selection for multi-hop question answering.
+\newblock In \emph{EMNLP}, 2021.
+\newblock \doi{10.18653/v1/2021.emnlp-main.561}.
+\newblock URL \url{https://aclanthology.org/2021.emnlp-main.561/}.
+
+\bibitem[Fang et~al.(2020)Fang, Sun, Gan, Pillai, Wang, and Liu]{relayHGN}
+Yuwei Fang, Siqi Sun, Zhe Gan, Rohit Pillai, Shuohang Wang, and Jingjing Liu.
+\newblock Hierarchical graph network for multi-hop question answering.
+\newblock In \emph{EMNLP}, 2020.
+\newblock \doi{10.18653/v1/2020.emnlp-main.710}.
+\newblock URL \url{https://aclanthology.org/2020.emnlp-main.710/}.
+
+\bibitem[Felzenszwalb and Huttenlocher(2012)]{brTransform}
+Pedro~F. Felzenszwalb and Daniel~P. Huttenlocher.
+\newblock Distance transforms of sampled functions.
+\newblock \emph{Theory of Computing}, 8:\penalty0 415--428, 2012.
+\newblock URL \url{https://zesty.cs.uchicago.edu/articles/v008a019/}.
+
+\bibitem[Friedman(2001)]{relFriedman}
+Jerome~H. Friedman.
+\newblock Greedy function approximation: A gradient boosting machine.
+\newblock \emph{The Annals of Statistics}, 29\penalty0 (5):\penalty0
+  1189--1232, 2001.
+\newblock \doi{10.1214/aos/1013203451}.
+
+\bibitem[Gebhart et~al.(2023)Gebhart, Hansen, and Schrater]{relayKnowledge}
+Thomas Gebhart, Jakob Hansen, and Paul Schrater.
+\newblock Knowledge sheaves: A sheaf-theoretic framework for knowledge graph
+  embedding.
+\newblock In \emph{International Conference on Artificial Intelligence and
+  Statistics}, volume 206 of \emph{Proceedings of Machine Learning Research},
+  pages 9094--9116, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v206/gebhart23a.html}.
+
+\bibitem[Goodfellow et~al.(2013)Goodfellow, Warde-Farley, Mirza, Courville, and
+  Bengio]{brMaxout}
+Ian Goodfellow, David Warde-Farley, Mehdi Mirza, Aaron Courville, and Yoshua
+  Bengio.
+\newblock Maxout networks.
+\newblock In \emph{Proceedings of the 30th International Conference on Machine
+  Learning}, volume~28 of \emph{Proceedings of Machine Learning Research},
+  pages 1319--1327, 2013.
+\newblock URL \url{https://proceedings.mlr.press/v28/goodfellow13.html}.
+
+\bibitem[Guti{\'e}rrez et~al.(2025)Guti{\'e}rrez, Shu, Qi, Zhou, and
+  Su]{relayHippo}
+Bernal~Jim{\'e}nez Guti{\'e}rrez, Yiheng Shu, Weijian Qi, Sizhe Zhou, and
+  Yu~Su.
+\newblock From {RAG} to memory: Non-parametric continual learning for large
+  language models.
+\newblock In \emph{International Conference on Machine Learning}, volume 267 of
+  \emph{Proceedings of Machine Learning Research}, pages 21497--21515, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/gutierrez25a.html}.
+
+\bibitem[Hansen and Ghrist(2019)]{brHansenGhrist}
+Jakob Hansen and Robert Ghrist.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+
+\bibitem[Hu et~al.(2026)Hu, Zhou, Zhu, and Liang]{rtHu}
+Yusheng Hu, Zhiyuan Zhou, Yongfeng Zhu, and Kewei Liang.
+\newblock Exact finite-population sequential auditing for selective release
+  from model-proposed candidate sets.
+\newblock \emph{Mathematics}, 14\penalty0 (18):\penalty0 3427, 2026.
+\newblock \doi{10.3390/math14183427}.
+\newblock URL \url{https://www.mdpi.com/2227-7390/14/18/3427}.
+
+\bibitem[Huang et~al.(2025)Huang, Long, and Luo]{relayPEI}
+Guangming Huang, Yunfei Long, and Cunjin Luo.
+\newblock Improving multi-hop question answering with prompting explicit and
+  implicit knowledge aligned human reading comprehension.
+\newblock \emph{International Journal of Machine Learning and Cybernetics},
+  2025.
+\newblock \doi{10.1007/s13042-025-02712-y}.
+\newblock URL \url{https://doi.org/10.1007/s13042-025-02712-y}.
+\newblock Published online.
+
+\bibitem[Joswig and Loho(2016)]{brJoswigLoho}
+Michael Joswig and Georg Loho.
+\newblock Weighted digraphs and tropical cones.
+\newblock \emph{Linear Algebra and its Applications}, 501:\penalty0 304--343,
+  2016.
+\newblock \doi{10.1016/j.laa.2016.02.027}.
+
+\bibitem[Kang et~al.(2020)Kang, Gan, Bailis, Hashimoto, and Zaharia]{rtSUPG}
+Daniel Kang, Edward Gan, Peter Bailis, Tatsunori Hashimoto, and Matei Zaharia.
+\newblock Approximate selection with guarantees using proxies.
+\newblock \emph{Proceedings of the VLDB Endowment}, 13\penalty0 (11):\penalty0
+  1990--2003, 2020.
+\newblock \doi{10.14778/3407790.3407804}.
+\newblock URL \url{https://www.vldb.org/pvldb/vol13/p1990-kang.pdf}.
+
+\bibitem[Kschischang et~al.(2001)Kschischang, Frey, and Loeliger]{brKFL}
+Frank~R. Kschischang, Brendan~J. Frey, and Hans-Andrea Loeliger.
+\newblock Factor graphs and the sum-product algorithm.
+\newblock \emph{IEEE Transactions on Information Theory}, 47\penalty0
+  (2):\penalty0 498--519, 2001.
+\newblock \doi{10.1109/18.910572}.
+
+\bibitem[Lin and Tran(2019)]{brLinTran}
+Bo~Lin and Ngoc~Mai Tran.
+\newblock Two-player incentive compatible outcome functions are affine
+  maximizers.
+\newblock \emph{Linear Algebra and its Applications}, 578:\penalty0 133--152,
+  2019.
+\newblock \doi{10.1016/j.laa.2019.04.027}.
+
+\bibitem[Malioutov et~al.(2006)Malioutov, Johnson, and Willsky]{atlasGBP}
+Dmitry~M. Malioutov, Jason~K. Johnson, and Alan~S. Willsky.
+\newblock Walk-sums and belief propagation in {Gaussian} graphical models.
+\newblock \emph{Journal of Machine Learning Research}, 7:\penalty0 2031--2064,
+  2006.
+\newblock URL \url{https://www.jmlr.org/papers/v7/malioutov06a.html}.
+
+\bibitem[{NIST/SEMATECH}(n.d.)]{rtNIST}
+{NIST/SEMATECH}.
+\newblock Lot acceptance sampling, section 6.2.1.1.
+\newblock e-Handbook of Statistical Methods, n.d.
+\newblock URL
+  \url{https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc211.htm}.
+
+\bibitem[O'Neill(2025)]{rtONeill}
+Ben O'Neill.
+\newblock The distribution of order statistics under sampling without
+  replacement.
+\newblock \emph{Journal of Statistical Theory and Applications}, 24:\penalty0
+  663--698, 2025.
+\newblock \doi{10.1007/s44199-025-00125-y}.
+\newblock URL
+  \url{https://link.springer.com/article/10.1007/s44199-025-00125-y}.
+
+\bibitem[{Qwen Team}(2024)]{relayQwenReader}
+{Qwen Team}.
+\newblock {Qwen2.5-1.5B-Instruct}, 2024.
+\newblock URL
+  \url{https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306}.
+\newblock Model revision 989aa798.
+
+\bibitem[{Sentence Transformers}(n.d.)]{mini}
+{Sentence Transformers}.
+\newblock {MS MARCO MiniLM-L6-v2} cross-encoder.
+\newblock \url{https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2},
+  n.d.
+\newblock Model revision \texttt{233902d2}.
+
+\bibitem[Stanley(2006)]{brStanley}
+Richard~P. Stanley.
+\newblock Increasing and decreasing subsequences and their variants.
+\newblock In \emph{Proceedings of the International Congress of Mathematicians,
+  Madrid}, 2006.
+\newblock URL \url{https://math.mit.edu/~rstan/papers/ids.pdf}.
+
+\bibitem[Sun et~al.(2026)Sun, Wang, Liu, Huang, Pei, and Long]{rtSun}
+Yuxia Sun, Jiahuang Wang, Haoting Liu, Zhiwei Huang, Tingrui Pei, and Saiqin
+  Long.
+\newblock Compositional conformal risk control for multi-stage {LLM} cascades.
+\newblock arXiv:2611.11114v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.11114v1}.
+
+\bibitem[Tong et~al.(2018)Tong, Feng, and Li]{rtTong}
+Xin Tong, Yang Feng, and Jingyi~Jessica Li.
+\newblock {Neyman--Pearson} classification algorithms and {NP} receiver
+  operating characteristics.
+\newblock \emph{Science Advances}, 4\penalty0 (2):\penalty0 eaao1659, 2018.
+\newblock \doi{10.1126/sciadv.aao1659}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC5804623/}.
+
+\bibitem[Uddin and Bauer(2026)]{rtUddin}
+Iqtedar Uddin and Andr{\'e} Bauer.
+\newblock Conformal {LLM} routing with distribution-free safety guarantees.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics (Volume 4: Student Research Workshop)}, pages
+  791--799, 2026.
+\newblock \doi{10.18653/v1/2026.acl-srw.70}.
+\newblock URL \url{https://aclanthology.org/2026.acl-srw.70/}.
+
+\bibitem[Wang and Wu(2026)]{relayPAGR}
+Xingting Wang and Min Wu.
+\newblock {PAGR}: Proof-carrying algebraic-geometric retrieval: A quiver-,
+  provenance-, and sheaf-theoretic framework for grounded {LLM} retrieval.
+\newblock arXiv:2609.06127, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.06127}.
+
+\bibitem[Weiss and Freeman(2001)]{relWeiss}
+Yair Weiss and William~T. Freeman.
+\newblock Correctness of belief propagation in {Gaussian} graphical models of
+  arbitrary topology.
+\newblock \emph{Neural Computation}, 13\penalty0 (10):\penalty0 2173--2200,
+  2001.
+\newblock \doi{10.1162/089976601750541769}.
+
+\bibitem[Wilks(1941)]{rtWilks}
+S.~S. Wilks.
+\newblock Determination of sample sizes for setting tolerance limits.
+\newblock \emph{The Annals of Mathematical Statistics}, 12\penalty0
+  (1):\penalty0 91--96, 1941.
+\newblock \doi{10.1214/aoms/1177731788}.
+\newblock URL \url{https://doi.org/10.1214/aoms/1177731788}.
+
+\bibitem[Wu et~al.(2024)Wu, Yang, Ji, Huang, Karlsson, and
+  Okumura]{relayGenDec}
+Jian Wu, Linyi Yang, Yuliang Ji, Wenhao Huang, B{\"o}rje~F. Karlsson, and
+  Manabu Okumura.
+\newblock {GenDec}: A robust generative question-decomposition method for
+  multi-hop reasoning.
+\newblock arXiv:2402.11166, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.11166}.
+
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and
+  Manning]{relayHotpot}
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan
+  Salakhutdinov, and Christopher~D. Manning.
+\newblock {HotpotQA}: A dataset for diverse, explainable multi-hop question
+  answering.
+\newblock In \emph{EMNLP}, pages 2369--2380, 2018.
+\newblock \doi{10.18653/v1/D18-1259}.
+\newblock URL \url{https://aclanthology.org/D18-1259/}.
+
+\bibitem[Zhang et~al.(2024{\natexlab{a}})Zhang, Zhang, Zhang, Yong, and
+  Huang]{relayBeam}
+Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Liu Yong, and Shen Huang.
+\newblock End-to-end beam retrieval for multi-hop question answering.
+\newblock In \emph{NAACL-HLT}, pages 1718--1731, 2024{\natexlab{a}}.
+\newblock \doi{10.18653/v1/2024.naacl-long.96}.
+\newblock URL \url{https://aclanthology.org/2024.naacl-long.96/}.
+
+\bibitem[Zhang et~al.(2024{\natexlab{b}})Zhang, Zhang, Zhang, Yong, and
+  Huang]{relayBeamArchive}
+Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Liu Yong, and Shen Huang.
+\newblock Beam retrieval: Released {HotpotQA} passage predictions,
+  2024{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/canghongjian/beam_retriever/tree/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval}.
+\newblock Repository revision 902980bf.
+
+\bibitem[Zhu et~al.(2025)Zhu, Xie, Liu, Li, and Hu]{relayKG}
+Xiangrong Zhu, Yuexiang Xie, Yi~Liu, Yaliang Li, and Wei Hu.
+\newblock Knowledge graph-guided retrieval augmented generation.
+\newblock In \emph{NAACL-HLT}, 2025.
+\newblock \doi{10.18653/v1/2025.naacl-long.449}.
+\newblock URL \url{https://aclanthology.org/2025.naacl-long.449/}.
+
+\end{thebibliography}

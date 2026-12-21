@@ -1,0 +1,62 @@
+\section{Gaussian projection of pair scores}
+\label{sec:brTilt}
+
+\begin{proposition}[Exact recovery of a maximizing pair]
+\label{prop:brTilt}
+Let $n\ge3$ and let $z_{ij}=z_{ji}$ be finite logits on all unordered
+pairs of distinct vertices. Put $s_i=\sum_{j\ne i}z_{ij}$ and
+$Z=\sum_{i<j}z_{ij}$. The equal-variance Gaussian fit and its residual obey
+\[
+ x=\mathop{\arg\min}_{u\in\mathbb R^n}\sum_{i<j}(u_i+u_j-z_{ij})^2,
+ \qquad x_i=\frac{s_i-Z/(n-1)}{n-2},\qquad
+ e_{ij}=z_{ij}-x_i-x_j,\quad \sum_{j\ne i}e_{ij}=0 .
+\]
+The two largest row sums maximize the fitted pair score.
+The logits are additive exactly when
+$z_{ik}-z_{jk}=z_{i\ell}-z_{j\ell}$ for all distinct $i,j,k,\ell$.
+A fitted winner $\{a,b\}$ maximizes the original logits if and only if
+\begin{equation}
+\label{eq:brTiltGap}
+ (x_a+x_b)-(x_i+x_j)\ \ge\ e_{ij}-e_{ab}
+ \qquad\text{for every competing pair }\{i,j\}.
+\end{equation}
+Strict inequalities characterize a unique win. For
+$x_{(1)}\ge x_{(2)}\ge\cdots$, a sufficient condition is
+$x_{(2)}-x_{(3)}>2\|e\|_\infty$.
+
+For a unique best logit $z_*$ with gap $\delta$ to the runner-up, fit
+$z'_{ij}=\exp((z_{ij}-z_*)/T)$, $T>0$. The top two vertices recover
+the best pair if $\delta>T\log(n-2)$. For $n\ge4$ equality suffices in
+exact arithmetic and the threshold is sharp.
+\end{proposition}
+
+\begin{proof}
+The design $B$ maps $u$ to $(u_i+u_j)_{i<j}$. The normal matrix
+$B^\top B=(n-2)I+\mathbf1\mathbf1^\top$ is positive definite.
+Summing $B^\top Bx=s$ gives $\sum_i x_i=Z/(n-1)$, proving the formula,
+the ranking and $B^\top e=0$, hence orthogonality to all additive scores.
+Additivity implies the stated difference identities. Conversely, averaging
+the common difference over $k\notin\{i,j\}$ gives
+$(s_i-s_j)/(n-2)=x_i-x_j$. Thus each residual column is constant off
+the diagonal and sums to zero. This also covers $n=3$, where the condition
+is vacuous. Substitution gives \eqref{eq:brTiltGap}, and the smallest fitted
+gap is $x_{(2)}-x_{(3)}$.
+
+Compare an endpoint $a$ of the true best pair with any outsider $k$.
+Their shared entry cancels. The remaining $n-2$ terms of row $a$ include
+one unit and $n-3$ positive terms. The corresponding sum for $k$ is at most
+$(n-2)e^{-\delta/T}$. This proves the claim for both endpoints, including
+every $\delta>0$ at $n=3$. For sharpness take $n\ge4$, $z_{12}=0$,
+$z_{3j}=-\delta$ for $j\notin\{2,3\}$, and all other entries $-M$,
+$M>\delta$. The transformed row difference
+$s'_2-s'_3=1+(n-3)e^{-M/T}-(n-2)e^{-\delta/T}$ is negative for large
+enough $M$ whenever $0<\delta<T\log(n-2)$.
+\end{proof}
+
+\paragraph{Boundary of the comparison.}
+Centering controls exponential overflow. Underflow and rounding can erase
+strict margins at the threshold. With error at most $\eta$ per row, a measured
+gap above $2\eta$ certifies the ordering. Unrestricted joint preprocessing
+could mark one maximizing edge by one and all others by zero. The Gaussian
+fit then returns its endpoints, but preprocessing already solved the task.
+Dense projection and direct maximization both take $\Theta(n^2)$ work.

@@ -1,0 +1,304 @@
+\section{Polynomial rigidity and the first gain}
+
+\subsection{Coordinates for the proof}
+
+Represent \(W\) in an orthonormal basis. Fix any finite list of target laws. Choose finitely many anchor laws whose projected profiles have zero in the interior of their convex hull, for example small positive and negative coordinate perturbations. Give the targets small strictly positive mass, compensating with positive anchor weights to keep profile zero. This is possible by interiority. Use the affine coordinates of this mixture simplex, regardless of whether the laws are affinely independent as measures. The map to \(V\) is surjective as an affine map. Complete its entries to affine coordinates \((V,z)\), with an open box about \((0,0)\) of feasible mixtures.
+
+For each sequence of mixture labels of the first \(t-1\) i.i.d. items, integrate out the complete item arrays and the policy randomness. The resulting expected \(p_t\) for this sequence does not depend on the mixture weights. The product probabilities of labels are monomials of degree \(t-1\). Consequently \(h=X^{-1}(\mathbb E p_t-D)\) is a \(W\)-valued polynomial of degree at most \(t-1\), and \(G_j=v_j^\top h\) has degree at most \(t\). This also holds if past arrays are fully revealed. For cumulative gains replace \(h\) by the sum of the corresponding polynomials. This reduction needs the current item independent of the action.
+
+\subsection{Dependence zeros and degree}
+
+Substitute \(v_l=-\sum_{i\ne l}\alpha_i v_i\) into the gain polynomials. For positive coefficients, small other columns and small \(z\), the nonnegative gains have \(G_l+\sum_{i\ne l}\alpha_iG_i=0\). Every substituted polynomial therefore vanishes on an open set of the free variables, hence identically, for every real coefficient vector. Any dependency permits such a substitution for at least one column. The identity extends to all mixtures, including every target law. For \(k=1\) this says the gain is zero at the zero column. If \(d<k\), an open set of profiles has columns spanning \(W\). All gains vanish there, hence \(h=0\) there and identically. For \(d=0\) this is immediate.
+
+Vanishing whenever column \(l\) is zero removes every term independent of that column. Nonnegativity on the open box forces every partial derivative in that column to vanish there at zero column, for arbitrary small values of the other coordinates. Thus every monomial linear in that column vanishes too. Repeating for every column forces total degree at least \(2k\) for a nonzero gain. This proves necessity in Theorem 1. For \(t<2k\) with \(d>k\) we infer zero gains, without inferring zero action change. Sufficiency follows by the bounded independent-factor estimator in Section 3. Its expected drift uses only independence across observations, never between objectives on the same observation.
+
+\subsection{Why a volume is forced}
+
+At \(t=2k\) a nonzero gain has degree exactly two in each column and no dependence on \(z\). Nonnegativity extends to the entire matrix space by scaling into the open box. For \(i\ne l\) consider adding \(s v_i\) to \(v_l\). The coefficient of \(s^2\) vanishes by the dependence identity at repeated columns. An affine function nonnegative for every real \(s\) is constant. Column scalings multiply the gain by the square of the scale. Since additions and scalings generate the invertible matrices (a swap is three additions and a sign change), \(G_j(VB)=\det(B)^2G_j(V)\). Divide by \(\det(V^\top V)\) to obtain a function only of the column span. A common anchor simplex containing any two targets ensures the same ratio for those targets on the same span. This proves Theorem 2. The constants may differ by objective. In a basis of \(W\) when \(d=k\), the expected shift is itself forced to equal \(V\operatorname{adj}(V^\top V)c\), by inversion on nonsingular matrices followed by polynomial continuation.
+
+\subsection{Near dependence at later rounds}
+
+Suppose every profile in a closed Frobenius ball of radius \(r>0\) about zero is attainable. For a full-rank profile with smallest singular value \(\sigma\), let \(u,w\) be corresponding left and right singular vectors. Choose a law \(Q\) with profile \(-r u w^\top\). Along \((1-z)R+zQ\) the profile loses rank at \(z_*=\sigma/(\sigma+r)\). For exact protection the gain polynomial \(F(z)\) has \(F(z_*)=F'(z_*)=0\). Condition on the number of labels \(Q\) among all \(t\) items including the current one. Its Bernstein coefficients are in \([-1,1]\), because they are conditional expectations of a difference of bounded rewards. Differentiating twice gives a degree-\((t-2)\) Bernstein average of second differences times \(t(t-1)\). Its magnitude is at most \(4t(t-1)\). Thus
+\[
+ 0\le G_j(t;R)\le\min\{1,\,2t(t-1)(\sigma/(\sigma+r))^2\}.
+\]
+The \(t=1\) case follows directly. This bound can be loose. It establishes quadratic suppression close to dependence for each fixed time.
+
+\subsection{What repeated adaptation can guarantee}
+
+At block \(s\), denote the positive current action by \(x_s\) and use the estimator in Section 3 with baseline \(x_s\), \(\delta=1/(2B)\). Put \(M=[\mu_1,\ldots,\mu_k]\), \(X_s=\operatorname{diag}(x_s)\), and \(V_s=P_s X_s M\) for \(P_s=\operatorname{proj}_{\ker AX_s}\). The conditional expected gain of the update is \(\delta\det(V_s^\top V_s)\) per objective, so the sum of its expectations over all blocks is at most one. On any action subset \(J\), define \(D_J=\det(M_J^\top\Pi_{\ker A_J}M_J)\), restricting columns of \(A\) and rows of \(M\). For any vector \(b\),
+\[
+ \|V_s b\|=\min_\theta\|X_s(Mb-A^\top\theta)\|
+ \ge\min_{i\in J}x_{s,i}\ \|\Pi_{\ker A_J}M_J b\|.
+\]
+The positive-semidefinite order and determinant monotonicity bound the expected number of blocks with \(\min_{i\in J}x_{s,i}\ge\tau>0\) by \(1/(\delta\tau^{2k}D_J)\) whenever \(D_J>0\). Taking rational thresholds and finitely many supports shows that almost surely every accumulation point has dependent projected means on its support. This does not imply Pareto optimality. Aligned objectives can stall at an inferior distribution.
+
+\section{How long must a tolerant policy wait?}
+
+\subsection{Lower bound}
+
+Reorder columns so that \(v_k=\sum_{i<k}\alpha_i v_i\) at \(R\). Choose \(a>0\) small and by richness take a law \(Q\) with columns \(a v_i\) for \(i<k\) and \(-a\sum_{i<k}v_i\) for the last. At \((1-s)R+sQ\) there is a vanishing linear combination with coefficients
+\[
+ \beta_i(s)=\frac{sa-(1-s)\alpha_i}{1-s+sa},\quad i<k,\qquad \beta_k=1 .
+\]
+On some closed \([s_0,1]\) with \(0<s_0<1\) all coefficients are bounded between positive constants \(b,B'\). Since \(\beta_i(1)=1\), choose \(b\le1\le B'\). Thus \(-\varepsilon\le G_j\le(k-1)B'\varepsilon/b\) there. Let \(C=\max(1,(k-1)B'/b)\).
+
+Rescale the interval to \([-1,1]\) and interpolate at the \(t+1\) nodes \(\cos(i\pi/t)\). At the point corresponding to zero, all Lagrange coefficients alternate in sign up to a common factor, by the product formula. Their absolute sum equals the magnitude of the interpolating polynomial with values \((-1)^i\), namely the Chebyshev polynomial \(T_t\). Hence
+\[
+ |G_j(t;R)|\le C\varepsilon T_t((1+s_0)/(1-s_0))
+ \le C\varepsilon \left(\frac{1+\sqrt{s_0}}{1-\sqrt{s_0}}\right)^t .
+\]
+Any fixed positive gain requires logarithmically many rounds. The bound itself needs no common-improvement assumption.
+
+\subsection{Upper bound without knowing a good action}
+
+Let \(\kappa=1/\min_e D_e\). After \(n\) baseline pulls estimate \(\mu_{ej}\) by the mean of \(\mathbf{1}\{E=e\}r^j_E/D_e\). By Hoeffding and a union bound all coordinates are within
+\[
+ w_n=\kappa\sqrt{\log(2mk/\varepsilon)/(2n)}
+\]
+of their means with probability at least \(1-\varepsilon\). Every gap is uniformly accurate to \(2w_n\), since \(\|q-D\|_1\le2\). Solve the linear program maximizing \(u\) over \(q\in\mathcal D\) with \((q-D)^\top\widehat\mu_j\ge u\) for every \(j\). Use a fixed tie rule. Commit if \(u\ge2w_n\), otherwise keep \(D\). No adverse decision costs more than one in any coordinate. Expected shortfall is at most \(\varepsilon\) per round. On the good event, if \(g_*\ge4w_n\) the policy commits with all true gains at least \(g_*-4w_n\). Choosing \(w_n\le(g_*-g)/8\) gives expected gains at least \(g\) for small enough \(\varepsilon\).
+
+The policy at a chosen pilot length does not use \(g_*\). One may dispense even with choosing that length. Continue drawing from the baseline while undecided, testing at \(n=2^l\) with failure allocations \(\varepsilon/[(l+1)(l+2)]\), \(l\ge0\). At the first acceptance commit if the estimated minimum is at least \(6w_n\) at that allocation. On the simultaneous good event this yields at least half of \(g_*\) whenever accepted, since \(g_*\le u+2w_n\). Acceptance occurs by the first test with \(8w_n\le g_*\), which takes \(O_R(\log(1/\varepsilon))\) baseline samples for fixed \(R\). This version guarantees constant gain without knowing any margin. The guarantee is evaluated at the deterministic round immediately after the indicated sufficient stage, even when the actual commitment occurred earlier. The fixed-length argument establishes the sharper statement for every fixed target in Theorem 3.
+
+To see why testing pure actions alone is inadequate, use a three-arm simplex with uniform baseline and means \((1,0,.4),(0,1,.4),(.5,.5,.4)\) across arms for three objectives. Their projected columns are dependent. Equal mass on the first two arms improves all three, but no pure action does.
+
+\subsection{A sharp one-sided pilot tradeoff}
+
+Independently round each pilot reward to a bit of the same mean. Adopt \(A\) only if every bit is one on sampled \(A\)-edges and zero on sampled \(B\)-edges. At the displayed aligned law in Section 4 every check passes. If some objective has mean on \(A\) lower than on \(B\) by \(d\), a single check for that channel passes with probability \((1-d)/2\). The expected loss is at most \(d[(1-d)/2]^n/2\), maximized at \(d=1/(n+1)\).
+
+For necessity keep the same scores and mix the aligned item with a second item having \(\ell=(0,1,1,0)\), giving this second item mass \((1+d)/2\). Delay reward is reversed there. If every pilot came from the original item, any rule achieving full gain on the aligned law must adopt \(A\) almost surely. The other histories cannot compensate because final mass on \(A\) is at least \(1/2\). The same expression lower bounds expected loss. This establishes the exact minimax value in this restricted experiment, including for randomized policies.
+
+\section{Four-model implementation and validation}
+
+\input{protocol}
+
+\subsection{Cubic construction}
+
+For baseline matching \(M\), write \(a_s=L e_M(2r^1-1)\), \(b_s=L e_M(2r^2-1)\) for observations on pull \(s\), with means \(v,w\). Symmetrize the following vector over permutations of the three independent pulls,
+\[
+ a_1\langle b_2,b_3\rangle-b_1\langle a_2,b_3\rangle
+ +b_1\langle a_2,a_3\rangle-a_1\langle b_2,a_3\rangle .
+\]
+Call the result \(U\). Its entries sum to zero, and the expectation is \(H([v,w])\). For a fixed triple of sampled matchings this vector is multi-affine in the six reward coordinates. Its smallest possible entry occurs at a binary corner. Integer enumeration over \(12^3=1,728\) triples, replacing \(L\) by \(3L\) and summing the six orders, gives minimum \(-72\). Undoing the scaling gives \(-72/(6\cdot27)=-4/9\). Hence \(\pi=\mathbf{1}/3+3U/4\) is feasible. Since \(La=3v/2,\ Lb=3w/2\), each expected reward improvement is \(9D_*/8\). Independent rounding coins conditional on a row and edge preserve this expectation by multi-affinity. For a check approaching alignment, \(a=\mathbf{1}/2+(u,-u,0)\), \(b=a+(z,z,-2z)\) give \(D_*=64u^2z^2/27\), including zero for \(z=0\). This analytic and rational check replaces a simulation of rotations.
+
+The scalar comparison uses \(\pi=\mathbf{1}/3+L e_M(2\rho-1)/2\). Its expectation shifts by \(L(a+b/2)/(3\cdot1.5)\). The oracle maximizes the smaller of two affine reductions over the matching simplex. Test all vertices and intersections of the equality line with simplex edges. A linear maximum on either clipped polygon occurs at one of those points. These are reference quantities, never training signals.
+
+\subsection{Independent validation with bounded expected shortfall}
+
+Use \(m_0\) baseline observations to estimate each matching's two rewards by adding one unit to its sum and two to its count. Subtract the respective average across matchings and nominate the matching with highest minimum centered value, breaking ties by order. On each fresh baseline observation and for each channel, draw a success bit with probability \(r\) if the nominated matching was sampled, \(3/4-r/2\) otherwise. Conditional on the nomination, a channel with advantage \(\Delta\) over the baseline has i.i.d. bits of mean \(1/2+\Delta/2\), by averaging over the three possible matchings. Accept if both success counts reach \(h\). For a disadvantage \(0\le d\le2/3\) on either channel, the loss on that channel is bounded by
+\[
+ d\Pr\{\operatorname{Bin}(m_0,(1-d)/2)\ge h\}.
+\]
+The joint event is contained in the marginal event. Independence between channels is unnecessary. Cover the interval by 4,096 equal subintervals, bounding the first factor at each right endpoint and the tail at each left endpoint. Use the smallest \(h\) with all these products at most the tolerance. For \(10^{-2},10^{-3},10^{-4}\) this gives thresholds \(11,13,14\) at \(m_0=16\) and \(85,93,99\) at \(m_0=166\). The proof concerns the conservative grid envelope. The initial computation used floating-point tails. We certified all six thresholds and rejected their predecessors using integer arithmetic with binomial denominator \(12288^{m_0}\) and grid endpoints \(i/6144\).
+
+\begin{table}[t]
+\centering\small
+\caption{Four-model results by task. Reductions are in units of $10^{-6}$. Each row comprises all 495 panels.}
+\label{tab:t3}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Task & Rows & Cubic MSE & Losses (MSE / wait) & Test (MSE / wait) & Accepted \\
+\midrule
+ARC Challenge & 500 & .0090 & 149 / 112 & 22.70 / 401.43 & 15.46\% \\
+CommonsenseQA & 50 & .0558 & 46 / 206 & 1.44 / 9.97 & .51\% \\
+HellaSwag & 50 & .2534 & 80 / 127 & 2.20 / 50.34 & .70\% \\
+MMLU & 500 & .0642 & 70 / 217 & 109.86 / 308.27 & 16.96\% \\
+MMLU-Pro & 500 & .3627 & 45 / 197 & 287.45 / 696.63 & 19.77\% \\
+OpenBookQA & 500 & .0070 & 134 / 169 & 28.44 / 274.69 & 14.81\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:t3} reports reductions in units of \(10^{-6}\). Each row averages 495 subsets. The last two columns use random seed \(136000000+1000j+h'\) with task index \(j\) in sorted order and lexicographic subset index \(h'\), both zero-based. Task sizes and task identity are confounded. Rare acceptances and the use of shared endpoints preclude a population-level significance statement. Every strategy queries exactly two model reports per item, including testing. The cubic requires one three-sample calculation per held design. The validation gate stores three pairs of sums and counts plus two counters. We have no production throughput or latency measurements.
+
+\section{Exact four-pull policies and upper certificates}
+
+\subsection{Why the discrete optimization is exact}
+
+Let \(i=1,2,3\) index matchings. For the lower bound (achievability), independently round both rewards to bits given a sampled pair. Each matching produces an i.i.d. response in \(\{-1,1\}^2\) after converting bits to signs, conditional on selecting that matching before the item. Use any policy verified for \textbf{all} such conditional response distributions. It preserves gains for the original means because the rounding preserves both means.
+
+For the converse restrict to binary score and duration arrays. In each channel choose either a constant vector or one of three two-against-two partitions, indexed by the matching with equal endpoints. Choose the two latent categories jointly with any strictly positive \(4\times4\) probability matrix. Then flip each entire channel independently using a fair coin. Observing a chosen edge reveals just its two bits plus uniform orientations independent of the latent categories, which the policy could generate internally. Neither orientation nor the identity of the edge within a matching provides extra information. Let \(A_i(s)\) denote the score disagreement bit for category \(s\), and \(B_i(t)\) the duration agreement bit for category \(t\). In each channel the constant function and its three bits form a basis of functions on four points. For the score bits the nonconstant rows give the invertible matrix \(\mathbf{1}\mathbf{1}^\top-I\), with the constant category giving zeros. Complementation gives the duration basis. Their tensor products imply independence of the ten functions
+\[
+ 1,\ A_i,\ B_i,\ A_i B_i\quad (i=1,2,3).
+\]
+Thus the nine response moments have a full-dimensional attainable open set. Write them as \(x_i,y_i,z_i\) for the means of the first sign, second sign and their product. Response \((s,t)\) after choosing \(i\) has probability
+\[
+ f_{ist}=(1+s x_i+t y_i+st z_i)/4 .
+\]
+Here \(x=2a-\mathbf{1},\ y=2b-\mathbf{1}\). Any feedback policy on this family induces a randomized policy on these observations. A preplanned schedule remains preplanned after integrating out independent orientation coins.
+
+At rounds one to three, exact protection forces the expected action to be uniform on the open full-rank set, by Theorem 1 and dimension two. At round four its expected action is forced by Theorem 2 to be
+\[
+ \mathbf{1}/3+(2/3)V\operatorname{adj}(V^\top V)c,\qquad
+ V=[Cx/9,Cy/9],\qquad C=3I-\mathbf{1}\mathbf{1}^\top .
+\]
+In fact \(V^\top(\mathbb E\pi-\mathbf{1}/3)=2D_*c/3\), and the left-hand linear map is invertible on the centered plane for full rank. Both expressions are polynomial identities in the nine moments. They therefore hold throughout the product of the three four-outcome simplexes. This justifies the artificial table in Section 5. The converse addresses exactly the stated pair-only feedback model. Arbitrary additional feedback could break the reduction.
+
+\subsection{A small finite certificate}
+
+Let \(h\) be a sorted multiset of observations \(e=(i,s,t)\), including the sampled matching. For \(|h|=0,1,2,3\), let \(X_{hi}\ge0\) be the sum over its ordered histories of the product of the policy's action probabilities including next choice \(i\), with response probabilities factored out. There are \(1+12+78+364=455\) histories in this representation. The flow equations are
+\[
+ \sum_i X_{\varnothing i}=1,\qquad
+ \sum_i X_{hi}=\sum_{e\in\operatorname{distinct}(h)} X_{h\setminus\{e\},i(e)} .
+\]
+Each last observation is counted once per distinct value. Its possible earlier orders are already counted at the parent. Conversely, normalize each row to obtain next-action probabilities, choosing uniform at zero rows. Induction gives precisely this flow for every response model, including for policies that originally depended on history order. Expected next mass on \(i\) after \(r\) observations is \(\sum_{|h|=r}X_{hi}\prod_{e\in h}f_e\).
+
+Impose the identities in D.1 by matching coefficients in the first two action coordinates, the third following by normalization. Add \(c_1,c_2\ge0\). For uniform independent pilots equate all three entries in each row before the third response. For preplanned pilots let \(g\) replace every sign pair of \(h\) by \((-1,-1)\) without changing matching indices. For \(1\le |h|\le2\) require
+\[
+ X_{hi}=X_{gi}\frac{\prod_j n_j!}{\prod_e n_e!},
+\]
+where \(n_j\) counts occurrences of matching \(j\) and \(n_e\) counts occurrences of observation \(e\). For a fixed ordered matching sequence this ratio counts the assignments of observed signs compatible with the multiset. It is independent of that order. Conversely these equations make the normalized pilot actions depend on matching counts alone, so they can all be sampled in advance. An adaptive pilot needs neither restriction.
+
+The evidence contains the linear systems, the numerical solver outputs and an independent standard-library rational verifier, \textbf{cert.py}. For each class write the integer coefficient equations as \(Fq=b\), \(q=(X,c)\ge0\), after clearing denominators. The verifier checks a feasible \(q\) with both coefficients equal to \(c_*\), and an unrestricted dual vector \(z\) with \(F^\top z\le(0,\ldots,0,-1,-1)^\top\) and \(b^\top z=-2c_*\). Thus \(c_1+c_2\le2c_*\) by multiplication, proving optimality. Each entry in Table~\ref{tab:t4} is checked as a rational by exact equality or order, irrespective of how it was found.
+
+\begin{table}[t]
+\centering\small
+\caption{Rational certificates for the fourth-round common gain.}
+\label{tab:t4}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Pilot class & Equations & Maximum sum & Common coefficient \\
+\midrule
+Uniform independent & 1,077 & \(27/8\) & \(27/16\) \\
+Preplanned & 1,270 & \(243/64\) & \(243/128\) \\
+Adaptive & 1,027 & \(81/16\) & \(81/32\) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the preplanned and adaptive systems the checker includes two first-choice equations \(3X_{\varnothing i}=1\) for \(i=1,2\), the third following from the flow constraint. These two rows were added in certification after the numerical search. Both recorded primal solutions already satisfy them exactly, and extending either dual by two zeros preserves its bound. For independent uniform pilots this constraint follows directly from the fixed row equalities. We also check the decoded first action and the two illustrative adaptive histories in Section 5.
+
+The adaptive policy achieves the same optimal common coefficient as when earlier protection is dropped, by the artificial-table upper bound. This statement concerns protection of the fourth round itself. The terminal pilot can be held thereafter, although this need not be optimal at later times.
+
+\section{Full-horizon checks}
+
+\subsection{Repeated updates with conditional gains}
+
+Hold current matching distribution \(q\) fixed for a block of three independent batches of \(b=1\) or \(4\) pulls. Start at uniform. In C.1 replace each signed vector by its batch average after dividing each observation by \(3q_M\). It remains unbiased for the \textbf{same} \(v,w\) regardless of \(q\). For \(m=\min_i q_i\), update by \(q^+=q+\delta U\) with \(\delta=(3/8)(3m)^4\). Each negative component of \(U\) has magnitude at most \(4/[9(3m)^3]\) by trilinearity, averaging and the corner bound. Thus \(q_i^+\ge m/2\). The conditional expected reward increment is \(1.5\delta D_*\) per channel. A final incomplete block just uses the current distribution.
+
+For a block ending at \(s<N\) its contribution to the horizon average in expectation is the expectation of \((1-s/N)1.5\delta_sD_*\), by telescoping and conditioning. We sum these known conditional increments on sampled histories, using population moments \textbf{only at evaluation}. This estimates the same mean as scoring realized action distributions but with much less noise in these runs. The unweighted sum estimates the last-round gain. Each panel uses 64 trajectories with common random streams for comparing batch sizes. The exposure constraints hold throughout.
+
+\begin{table}[t]
+\centering\small
+\caption{Repeated protected updates. Reductions are in units of $10^{-6}$. Standard errors describe simulation noise.}
+\label{tab:t5}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Horizon & Batch & Panels & Mean MSE & Last MSE & Direct estimate $\pm$ SE \\
+\midrule
+50 & 1 & 990 & .350 & .621 & 2.646 $\pm$ 2.676 \\
+50 & 4 & 990 & .120 & .294 & .370 $\pm$ .215 \\
+500 & 1 & 1,980 & 1.183 & 1.907 & 1.234 $\pm$ 3.631 \\
+500 & 4 & 1,980 & .955 & 1.847 & .918 $\pm$ .548 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+All reductions in Table~\ref{tab:t5} are in \(10^{-6}\) units. Wait reductions from the conditional calculation are twice the MSE entries. Across 2,970 panels the conditional mean estimates are .9055 $\pm$ .0031 and .6767 $\pm$ .0005 for batch sizes one and four. Simulation standard errors combine independent seed streams across the fixed panel list. They exclude task sampling uncertainty. Horizon and task identity are confounded. The all-policy bound of A.4 is weak here. In matching coordinates an attainable radius is \(2/(3\sqrt6)\), since the projected binary partitions in each channel contain a scaled equilateral triangle of this inradius and the channels can be chosen independently. The bound averaged across panels in reward units at rounds 5, 10 and the final round is .0499, .1845 and .8791, respectively, capped at one. It does not certify small late gains.
+
+\subsection{Mixed nomination}
+
+On precisely the histories of C.2, maximize the minimum estimated reward improvement over the whole triangle using the vertex and crossing test. Break ties by the fixed candidate order. For a proposed distribution \(q\) use success probability \(1/2+(3q_M-1)(r-1/2)/2\) on the validation pull. It lies in \([0,1]\) and has expectation \(1/2+\Delta(q)/2\). The earlier envelope applies. This is an independent validation variant of max-min selection. Its guarantee does not require a uniform confidence interval over nominees.
+
+\begin{table}[t]
+\centering\small
+\caption{Mixed proposals at the same validation thresholds. Reductions are in units of $10^{-6}$.}
+\label{tab:t6}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Tolerance & Accepted & Mixed & Mean MSE & Mean wait \\
+\midrule
+.0001 & 9 & 3 & .014 & .406 \\
+.001 & 689 & 435 & 2.132 & 11.335 \\
+.01 & 22,790 & 15,175 & 39.097 & 250.074 \\
+No test & 190,080 & 129,601 & 80.860 & 1,594.105 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:t6} uses the units and horizons of Section 5. The larger feasible set helps the estimated max-min criterion. It need not improve either out-of-sample metric individually. The test uses the same finite-sample envelope for every proposal and does not adjust for its actual range. All full-horizon extensions were designed after the first comparisons. They address behavior on the same populations, without establishing an optimal learning curve.
+
+\section{Exact protection can approach the oracle}
+
+\input{notation}
+
+\subsection{Target and gap}
+
+Let \(\mathcal H=\{h\in W:h_i\ge-1\}\), \(R=\max_{h\in\mathcal H}\|h\|_2\), finite since \(D\) is positive. Write
+\[
+ f(V,h)=\min_j(V^\top h)_j,\quad
+ g_*(V)=\max_{h\in\mathcal H} f(V,h),\quad
+ \mathcal V_t(\mathbb P)=\sup_{\text{universally protected policies through }t}\min_j G_j(t;\mathbb P).
+\]
+Here the minimum is \textbf{outside} the expectation. Since the expected distribution is feasible, \(\mathcal V_t\le g_*\). A full column rank profile has \(g_*>0\) by taking a small positive multiple of \(V(V^\top V)^{-1}\mathbf{1}\). For any dependent profile Theorem 1 already gives \(\mathcal V_t=0\), regardless of the oracle. We now prove Theorem 6 for full rank. The proof works with the same unrestricted reward model as Theorem 1. In fact \(d(V)\ge d_0\) alone ensures \(g_*\ge\sqrt{d_0}/k^{k/2}\). The unit ball in \(W\) is feasible, and normalizing the displayed direction gives at least \(\sigma_{\min}(V)/\sqrt k\). Every singular value is at most \(\sqrt k\). Here \(d(V)\) denotes the Gram determinant, distinct from the dimension \(d\).
+
+\subsection{Constructing a protected approximation}
+
+Draw \(2n\) independent pilot actions from \(D\). Let a sample be the matrix \(Z\) whose columns are \(P e_E r_E^j\). Its column norms are at most one and \(\mathbb E Z=V\). Use \(\|Y\|_*=\max_j\|Y_j\|_2\) for the maximum column norm. On the first half form the mean \(\widehat V\) and use the linear program maximizing \(f(\widehat V,h)\) over \(\mathcal H\), breaking ties deterministically. Hold its solution \(h\) fixed throughout the remaining construction.
+
+Define \(s=2k\), assume \(n>s\), and set
+\[
+ d(Y)=\det(Y^\top Y),\qquad M(Y)=Y\operatorname{adj}(Y^\top Y),\qquad
+ b(U)=\frac{\operatorname{clip}(f(U,h)/\tau,0,1)}{\max(d(U),\lambda)}
+\]
+for positive \(\tau,\lambda\le1\). For a validation matrix \(U\) consider the degree-\(s\) polynomial in \(Y\)
+\[
+ B(Y;U)=b(U)\{d(Y)h+M(Y)(U-Y)^\top h\}.
+\]
+Two identities explain its design,
+\[
+ V^\top B(V;U)=d(V)b(U)U^\top h\ge0,\qquad
+ B(U;U)=d(U)b(U)h\in[0,h],
+\]
+where \([0,h]\) denotes the line segment. The first uses the adjugate identity. The second says that when plug-in and validation estimates coincide, the adjustment is a feasible shrinkage of the proposed action.
+
+For each ordered tuple of \(s\) distinct second-half indices, use the mean \(U\) of the other \(n-s\) samples. In the determinant and cofactor expansions of \(B\), replace occurrences of \(Y\) in each monomial by successive \textbf{distinct} tuple entries, taking arguments of inner products separately. Use a fixed order and ignore surplus entries. In particular the degree-\(s-1\) term containing \(U^\top h\) uses only the first \(s-1\) entries. Average these estimates over all ordered tuples to obtain \(L\). All terms lie in \(W\). Conditional on the first half and on the complement of any tuple, its estimator has mean \(B(V;U)\). Hence \(V^\top\mathbb E[L\mid h]\ge0\) even though the tuples overlap. We still need feasibility on every history. Clipping individual outputs here could spoil the expectation identity.
+
+\subsection{A deterministic correction for feasibility}
+
+Let \(W_0\) be the overall mean on the second half. With \(K=k!\), set
+\[
+ C=(1+2k)KR,\qquad J=R/(\lambda\tau)+2kK/\lambda^2,\qquad
+ \delta_n=\frac{2s(CJ+kKR/\lambda)+Cs(s-1)/\lambda}{n}.
+\]
+Then \(\|L-B(W_0;W_0)\|_2\le\delta_n\) deterministically.
+
+To prove this, expand the determinant as \(K\) products of \(k\) inner products of unit-bounded vectors. Telescoping gives Lipschitz constant \(2kK\) in maximum column norm. Each column of the expanded \(M\) has \(k(k-1)!=K\) terms of norm at most one. Thus the lifted polynomial inside braces has norm at most \(C\), with Lipschitz constant \(kKR\) in the argument \(U\) when tuple entries are held fixed. The scalar factor is bounded by \(1/\lambda\) with Lipschitz constant \(J\). Writing \(W_0=(1-s/n)U+(s/n)\bar Z_{\mathrm{tuple}}\) gives \(\|U-W_0\|_*\le2s/n\). Thus replacing the complement mean by \(W_0\) everywhere costs at most \(2s(CJ+kKR/\lambda)/n\).
+
+Next compare the distinct tuples to independent draws of indices with replacement from the same finite list. A collision occurs with probability at most \(s(s-1)/(2n)\). Each lifted vector has norm at most \(C/\lambda\). Conditional on no collision the ordered tuples have the original distribution. The change of mean is at most \(Cs(s-1)/(n\lambda)\). The factor of two in the difference bound cancels the factor of one half in the collision probability. The with-replacement expectation is exactly \(B(W_0;W_0)\) by multilinearity. This proves the bound.
+
+The learner uses \(D+XL/(1+\delta_n)\) from the next round onward. The norm here is the Euclidean norm in action coordinates, bounding the absolute error in every coordinate. Since the segment from zero to \(h\) is feasible, every coordinate of \(L\) is at least \(-1-\delta_n\), so the decision is feasible. Division by this deterministic number, independent of validation data, preserves simultaneous protection. Every pilot round has zero gain and holding the decision preserves all expected gains. The construction is universal for each sample size. It needs no access to the law or to a lower bound on the singular values.
+
+\subsection{Upper rate}
+
+Take \(\lambda=\tau=n^{-1/4}\) so \(\delta_n=O_{k,R}(n^{-1/2})\). Each half-mean has expected squared error in maximum column norm at most \(k/n\), by independence. For every training history,
+\[
+ f(V,h)\ge g_*(V)-2R\|\widehat V-V\|_* .
+\]
+If \(d(V)\ge d_0>0\) and \(g_*(V)\ge g_0>0\), then outside an event of probability \(O_{d_0,g_0,k,R}(1/n)\) both sample means are close enough to \(V\) that \(d(W_0)\ge d_0/2\) and \(f(W_0,h)\ge g_0/2\). This follows from the displayed bound, the determinant Lipschitz bound and Markov's inequality at fixed positive radii. For sufficiently large \(n\) both gates saturate there, giving \(B(W_0;W_0)=h\). On this event the final normalized adjustment differs from \(h\) by at most \((1+R)\delta_n\) in norm. On its complement any two feasible actions differ in expected reward by at most one. Taking expectations yields
+\[
+ \min_j G_j(2n+1)\ \ge\ g_*(V)-O_{d_0,g_0,k,R}(n^{-1/2}) .
+\]
+For any deterministic target time take \(n=\lfloor(t-1)/2\rfloor\), using the baseline if \(n\le s\). This is a family of horizon-dependent policies. For a cumulative horizon \(T\), using \(n\) of order \(T^{2/3}\) and then holding the adjustment costs at most \(2n g_*+O(T/\sqrt n)\) in the gap between \(Tg_*\) and the smallest cumulative expected gain, for sufficiently large \(T\). We do not prove cumulative optimality. A horizon-free version marks each round \(r\) independently as a baseline pilot with probability \(r^{-1/3}\). On unmarked rounds use F.2--3 on the first even number of past marked pilots, discarding at most one, and ignore all exploitation data. Use the baseline when too few pilots are available. Conditional on the mark sequence the pilot data are i.i.d., so protection persists. The number of preceding marks is of order \(r^{2/3}\) except with exponentially small probability in \(r^{2/3}\) by a Chernoff bound. Counting pilot probability gives per-round deficit \(O(r^{-1/3})\) and cumulative deficit \(O(T^{2/3})\) on the same conditioned sets.
+
+Direct enumeration takes \(O(n^{2k})\) tuples. One can independently round each reward to a bit of the same mean. There are then at most \(m2^k\) possible sample matrices. Aggregate the ordered tuples by their types, multiplying each sequence by the product of falling factorials of the type counts and dividing by \((n)_s\). The complement mean depends only on the omitted types. This is linear in \(n\) for fixed \(m,k\) apart from arithmetic precision, with a potentially enormous constant. This loop uses up to \((m2^k)^{2k}\) ordered type strings. Subsampling a few tuples has no general feasibility guarantee. These proofs give a rate and an existence construction. The constants, including the inverse determinant threshold, can be prohibitive. The repeated cubic policy tested in Appendix E is a different algorithm.
+
+\textbf{Pointwise envelope.} Consider the family of policies indexed by \emph{fixed} proposals \(h\in\mathcal H\) instead of learning a proposal. Fix thresholds \(\lambda=\min(1,d_0/2)\), \(\tau=\min(1,g_0/2)\). Each policy protects all laws, even if its proposal is poor. In evaluating the supremum separately at each target law, take its oracle proposal in this family. Now \(\delta_n=O(1/n)\), the probability of a nonsaturating validation gate is \(O(1/n)\), and no training error enters. Consequently \(0\le g_*-\mathcal V_t=O(1/t)\) uniformly on this conditioned set. This envelope argument does not provide a single oracle-free learner achieving that rate.
+
+\subsection{A matching worst-case rate on well-conditioned profiles}
+
+This is a uniform lower bound, not a pointwise lower bound at each fixed population. Use an ordinary simplex of \(k+2\) actions, uniform \(D\), and independent Bernoulli rewards. Even reveal all past action rewards. On the first two actions objective one has respective means \(5/8+\xi,5/8-\xi\), and all other objectives have mean \(7/8\). On the remaining \(k\) actions objective one has mean \(1/4\). Each other objective has mean \(1/4\) there except for a distinct one of the last \(k-1\) actions on which it has mean \(3/8\) (for \(k=1\) there are no other objectives). Compare the two signs of \(\xi\).
+
+At zero perturbation the centered columns are independent. Indeed subtracting the first of the remaining rows from each later one isolates each objective except the first, and contrasting the first pair with this row identifies objective one. The first objective limits the oracle, which selects the better of the first pair. For \(k\ge2\) the gain in each other objective at those actions exceeds the unperturbed first gain by \((k/4-1/8)/(k+2)>0\). Thus for small \(|\xi|\) the determinant and common margin stay bounded away from zero and the oracle remains limited by objective one. The surrounding class can be all laws of reward arrays.
+
+Let \(|\xi|=1/(32\sqrt t)\). Only two Bernoulli coordinates change between the two laws. The elementary bound \(\mathrm{KL}(p\|q)\le(p-q)^2/[q(1-q)]\) for Bernoulli parameters gives total divergence through \(t-1\) full past items at most \(64t\xi^2\). Pinsker's inequality bounds the total variation by less than \(1/2\). The sum over the two laws of the probabilities of missing their respective best actions is at least one minus total variation, since the two best actions are distinct. Missing costs at least \(2|\xi|\) in objective one. Hence for at least one law the deficit from the common oracle value is at least \(|\xi|/2\), even without protection. The pair of laws may depend on \(t\). More precisely, for a fixed conditioned set \(\mathcal C\) containing these pairs at all sufficiently large \(t\), the result is
+\[
+ \inf_{\pi}\sup_{\mathbb P\in\mathcal C}
+ \left[g_*(\mathbb P)-\min_jG_j^\pi(t;\mathbb P)\right]
+ \ \ge\ 1/(64\sqrt t),
+\]
+where \(\pi\) is one learner for both laws. This lower bound does not apply to the pointwise envelope. Together with F.4 this gives the worst-case \(t^{-1/2}\) rate on a fixed well-conditioned subclass of this simplex. We make no such lower-bound claim for each graph or for the four-panel replay.

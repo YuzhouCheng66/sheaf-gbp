@@ -1,0 +1,89 @@
+\section{Detail within a count}\label{app:analysis}
+\subsection{Training and transmission}
+
+For fixed training data and form, let $x,y$ be observed and target rows. Partition inputs by group and key sign. Write $N$ for the matrix of class indicators divided by each class's square-root size, $P=NN^\top$, and $m$ for the training center of the inputs. If $X$ is the input matrix centered at $m$ and $E$ consists of target residuals from the fixed, unclipped Gaussian readout, the additional raw slope is
+\[
+ (X^\top X+n\lambda I)^{-1}X^\top E .
+\]
+Count ridge replaces $X$ by $XN$ and maps coefficients back with $N$. Add the correction at the same center and clip the result. The grid is $\{\infty,10,1,.1,.01,.001,.0001\}$, with infinity giving no update. Select the minimum mean clipped validation loss over four folds, repeating the base fit and question selection in each training split. When forecasting instead of fitting the final predictor, each of four validation folds is held out in turn and the other three supply an inner three-fold search. 
+
+Let the fitted raw predictor before clipping be $f=h+xW$. Set $W_\perp=(I-P)W$, $g_0=h+xPW$, and $g_u=g_0+mW_\perp$. Then $g_0$ preserves the raw intercept, while $g_u$ agrees with $f$ at $m$. Both need only the counts. Predictor $u$ uses $g_u$ after clipping. Even at the same ridge penalty, $u$ need not coincide with the separately fitted count predictor. For example, writing $Z=XN$, $D=X(I-P)$ and $A=Z^\top Z+n\lambda I$, the count-coordinate correction in the joint fit is
+\[
+ A^{-1}Z^\top E-A^{-1}Z^\top D W_\perp .
+\]
+This follows from the count block of the normal equations because the baseline slope is already in the count span. The second term is available from raw training alone.
+
+\subsection{A fixed-model bound under arbitrary rearrangements}
+
+For the location of the $k$ ones in a class of size $m_0$, uniform random placement has covariance
+$k(m_0-k)(I-\one\one^\top/m_0)/(m_0(m_0-1))$. This follows by counting the inclusion probability of any pair. For a singleton the covariance is zero. With independent uniform placements across classes conditional on the counts and targets, $d=xW_\perp$ has mean zero. Using $q$ target bits, its mean squared norm per target is
+\[
+ V=\frac1q\sum_{a:m_a>1}\frac{k_a(m_a-k_a)}{m_a(m_a-1)}
+ \|W_{\perp,a}\|_F^2 ,
+\]
+where $a$ indexes classes and the matrix subscript selects their rows. The expected \emph{unclipped} advantage of raw over $g_0$ equals $-V$. The ratios of observed mean squared norms to the mean formula were 1.128 on SSES and 1.150 on English. We had predicted SSES inside $[0.8,1.25]$ and English outside it. A ratio near one cannot identify exchangeability or establish that location has no predictive value.
+
+This post hoc bound uses test labels to check whether any arrangement could repay the price. Write $\mathcal X_i$ for the box $[0,1]^p$ restricted to the observed counts in each class for row $i$, where here $p$ is input width. On this set put
+\[
+ T_j(x)=(1-2y_j)(g_{0j}-y_j+(xW_\perp)_j),\qquad H_j=\max_{x\in\mathcal X_i} T_j(x).
+\]
+Because $y_j$ is binary, its clipped squared loss equals $[T_j(x)]_0^1$ squared. Each $H_j$ is obtained by sorting coefficients within classes. Define $z_j=1$ for $H_j\le1$ and $z_j=1/(H_j+\sqrt{H_j^2-1})$ otherwise. Use
+\[
+ \phi_j(t)=
+ \begin{cases}
+    \max(t,0)^2,&t\le z_j,\\
+    2z_jt-z_j^2,&t>z_j,
+ \end{cases}
+ \qquad \Phi_i(x)=q^{-1}\sum_j\phi_j(T_j(x)).
+\]
+\begin{proposition}
+For any finite nonempty set $\mathcal V_i\subseteq\mathcal X_i$, the clipped raw loss under every valid rearrangement is at least
+\[
+ b_i=\max\left(0,\ \max_{v\in\mathcal V_i}\left[\Phi_i(v)+\min_{x\in\mathcal X_i}\nabla\Phi_i(v)^\top(x-v)\right]\right),
+\]
+where the last product denotes the Euclidean inner product. For any fixed count predictor $g$, the average advantage of raw over $g$ is therefore at most the mean of $\ell(g,y_i)-b_i$, holding each count and target fixed.
+\end{proposition}
+\begin{proof}
+The tangent at $z_j$ is below the positive-part square. When $H_j>1$ it passes through $(H_j,1)$, so on the saturated segment it remains below one. Thus $\Phi_i$ is a differentiable convex lower bound, and every supporting plane is valid. The minimum of each plane over the box with fixed counts is attained by choosing the $k_a$ smallest coefficients per class. This assignment is feasible and exchanging any inverted pair cannot increase the objective. Taking the largest of the lower bounds proves the claim.
+\end{proof}
+We start from class means and move toward the minimizing binary assignment at step $t$ by the fraction $2/(t+2)$, for $t=0,\ldots,31$. Every iterate gives a valid supporting plane irrespective of convergence. With a $10^{-10}$ numerical margin this rules out a gain over $c$ of 0.001 in 11/73 SSES blocks and 47/68 English blocks. Of these, 4 and 24 have nonzero within-class detail slopes, respectively. English has one positive and three negative positions per question. Cycling the negative positions on three questions enumerates all legal patterns in 27 evaluations per row, counting repetitions uniformly. The exact maxima give the same exclusion decisions. These empirical bounds depend on the fitted raw model and observed targets.
+
+\subsection{Language model controls and storage}
+
+Training and test assignments were shared across tasks. Each uploader supplied at most eight models in one block. Positive encoding denotes correctness on the shorter five items of each group, and negative encoding reverses the correctness bit on the remaining five. Decoding predictions by the same reversal preserves Brier loss. We select eight of 16 candidate groups and use 16 other groups as targets. We reuse the question list for every same-form control. Random grouping gives raw advantages over count ridge of 3.323 and 1.908 in scaled units. The training interval was indecisive for the latter.
+
+In an exploratory analysis the training-weighted rank-eight slope gives 88.792 and 127.682 and shrinks the readout from 103,680 to 16,640 bytes. It still consumes 80 response bits versus 48 for the counts. For $L^\top L=X^\top X/n+.01I$, the rank-$k$ approximation $L^{-1}(LW)_k$ minimizes $\|L(W'-W)\|_F^2$ by truncated SVD. At $k=8$ it requires $8(80k+160k+160)=16{,}640$ bytes. For 64 models, ARC and GSM8K readout times fall from 112 to 63 and 106 to 63 $\mu$s respectively. On ARC, calibrated matrix factorization outperforms this approximation by 1.323 scaled units, adjusted interval $[0.580,2.067]$ across eight contrasts. Selecting by posterior expected 2PL Fisher information yields 90.481 and 127.029 in a separate exploratory check.
+
+\subsection{Computational costs}
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Archive & Method & Brier $\times 10^3$ & Bits & Bytes & One ($\mu$s) & Batch ($\mu$s)\\
+\midrule
+IPIP & Sheaf GBP, 36 &176.372 &36 &23,680 &7.20 &81.3\\
+& Sheaf GBP, 40 &175.538 &40 &26,240 &7.23 &81.7\\
+& Joint calibration, 40 &184.389 &40 &26,288 &32.95 &166.4\\
+SSES & Sheaf GBP &171.882 &18.29 &4,032 &12.15 &60.6\\
+& Two-direction OAS &173.665 &18.52 &4,032 &12.33 &61.1\\
+& Joint calibration &174.529 &32 &14,832 &32.60 &122.9\\
+English & Sheaf GBP &59.584 &9 &896 &12.26 &28.7\\
+& Two-direction OAS &60.639 &9 &896 &12.25 &28.9\\
+& Joint calibration &59.937 &12 &1,712 &31.98 &62.1\\
+\midrule
+ARC & Count ridge &91.718 &48 &21,760 &11.65 &82.1\\
+& Raw ridge &88.793 &80 &103,680 &9.66 &113.8\\
+& Calibrated factorization &87.469 &80 &16,656 &35.82 &143.4\\
+& Adaptive 2PL &90.474 &80 &64,200 &5,545 &200,738\\
+GSM8K & Count ridge &129.616 &48 &21,760 &11.68 &79.1\\
+& Raw ridge &127.748 &80 &103,680 &9.84 &111.0\\
+& Calibrated factorization &127.562 &80 &16,656 &35.64 &139.7\\
+& Adaptive 2PL &127.017 &80 &64,200 &5,609 &172,207\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bits measure the nominal binary answer payload. Bytes refer to cached numerical parameters. Times are medians for one case and a batch of 128 respondents or 64 models. We use the original timing runs for the main methods here. The direct Gaussian equivalence check in the main text and the later rank test above use separate runs. Joint calibration denotes matrix factorization with two score corrections on its own form. In the model tasks the calibrated method uses a single score correction on the same prompts as ridge. Adaptive 2PL chooses 80 prompts sequentially. The archived answers incur no generation or network latency. These measurements cannot establish monetary savings or speedups for live evaluation.
+
+The two tabular foundation models were run separately per target. Median sums of prediction times over targets for a batch of 128 were 571 and 260 seconds on SSES and 49 and 23 seconds on English for TabPFN and TabICL respectively. These sums measure the cost of our CPU implementation across many independent classifiers. They are neither wall times on parallel hardware nor lower bounds on a joint predictor.

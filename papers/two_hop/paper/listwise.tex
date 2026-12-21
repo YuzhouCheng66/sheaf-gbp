@@ -1,0 +1,177 @@
+\section{Listwise evidence selection without injected faults}
+\label{app:listwise}
+
+\paragraph{Question and split.}
+Does a language model assign an article the same score up to an
+additive shift as the other articles in its prompt change?
+We replicated the earlier 128-question diagnostic on the first
+384 distinct normalized questions of the fresh test panel. The
+earlier questions were excluded before selection. All rankings below
+use the same ten documents per question and the same frozen
+Qwen2.5-0.5B-Instruct checkpoint. We made no changes to its scores
+to simulate faults. The task is to select the two supporting articles.
+A correct selection need not lead a reader to a correct answer.
+
+\paragraph{Service.}
+Each prompt gives the question and, for each displayed candidate,
+a letter, the title and at most twelve initial whitespace-delimited
+words of the body. It asks which article provides the best evidence.
+We apply the checkpoint's chat template and read logits for the
+single-token letters at the next position. We obtain all displayed
+scores in one pass. A second position in the predicted pair comes
+from the ranking, without generating another token. Inference receives
+only questions and documents. We save the predicted pairs before
+opening the evaluation keys. The numerical traces contain positions,
+letter logits, lengths and durations, without question text, article
+text or generated answers.
+
+\paragraph{Small menus.}
+Assign the ten documents, in the supplied shuffled order, to the
+lexicographically ordered edges of the complete graph on five vertices.
+Each of the five prompts displays the four documents incident to one
+vertex in increasing index order. Each document appears twice. For
+the resulting array $y$, ordinary Gaussian inference minimizes
+\[
+ \sum_a\sum_{i\in S_a} (y_{ai}-x_i-h_a)^2,\qquad x_0=0 .
+\]
+The nuisance term $h_a$ absorbs the prompt's common logit shift.
+Trim fits all five single omissions and selects the smallest residual
+on retained entries. The slot model adds a shared coefficient for
+each display position within a question, with the first coefficient
+zero. Plurality counts local winners. Borda gives three through zero
+points in descending order. Reciprocal rank fusion (RRF) adds
+$1/(60+j)$ for one-based local rank $j$. We also move the first
+two documents of each prompt to the end, align logits by document
+identity, and fit the rotated and the two-order mean reports. A
+separate sliding window starts at positions $6,4,2,0$ in that order,
+using zero-based indices. After each prompt it sorts the current
+four-document window in place. This uses letter scores throughout.
+We break score ties by the smaller shuffled index.
+
+\paragraph{Full menus.}
+We score the complete ten-document list once, after a five-position
+rotation, and over all ten cyclic rotations. The latter places each
+article in every slot once and retains the cyclic order of its
+neighbors. It does not average over all $10!$ permutations. For
+two or ten rotations we align by article and compare mean logits
+with rank fusion. For ten rotations we also sum Borda points
+from nine to zero.
+
+\paragraph{When can an exact check answer?}
+Round each of the initial twenty logits to the nearest multiple
+of $1/128$. For each single omitted prompt, integrate the remaining
+differences with $x_0=0$, rejecting inconsistent cycles and merging
+duplicate solutions. A unique solution fixes the selected pair.
+Two solutions can differ only at one document after translation.
+Indeed, deleting both candidate omissions leaves three mutually
+intersecting stars covering all but at most the edge joining the two
+omitted vertices. A third solution differing at another document
+would violate the same pairwise property. The disputed document has
+two incident reports, at least one of which must agree, so there are
+at most two possible values. With two candidates we query the disputed
+document against a fixed reference. Each explanation has already
+used its one allowed disagreement and must agree exactly with the
+fresh contrast. If the list is empty before or after this query,
+the exact rule abstains. We use ordinary GBP as a forced fallback,
+with abstentions counted separately.
+
+\paragraph{A continuous diagnostic.}
+Let $\epsilon_1$ be the minimum, after omitting one prompt, of the
+largest absolute deviation from any reported within-prompt difference.
+For the shared article $i$ of prompts $a,b$ put $d_{ab}=y_{ai}-y_{bi}$.
+The statistic has the finite expression
+\[
+ \epsilon_1 =
+ \min_{v}\ \max_{C\subseteq K_5\setminus\{v\}}
+ \frac{1}{|C|}\left|\sum_{(a,b)\in C} d_{ab}\right|,
+\]
+where $C$ ranges over simple cycles, oriented in either direction.
+To see this, the residuals $y_{ai}-x_i$ in a retained prompt
+must lie in an interval of width $\epsilon$. Calling its midpoint
+$h_a$ gives $|d_{ab}-h_a+h_b|\le\epsilon$. Conversely, given these
+inequalities, choose $x_i$ halfway between the two origin-adjusted
+reports for a shared article, or use its lone report when one prompt
+was deleted. The resulting within-prompt contrast errors are at most
+$\epsilon$. The origin inequalities form a system of difference
+constraints. Summing around cycles gives necessity, and shortest
+path distances from a common source provide feasible origins whenever
+there is no negative cycle. This gives the expression above. We also
+compute $\epsilon_0$ without deletion. On the integer grid we check
+that $\epsilon_1=0$ agrees exactly with the propagation test.
+
+\paragraph{Costs and uncertainty.}
+The CPU job used 32 workers with two threads each, float32 and batch
+size one. Two synthetic prompts warmed each worker. We cyclically
+interleaved five groups of prompts by query index and appended
+the eight additional full-list rotations. We count a prompt at
+its full input length plus one scored output position. Shared
+measurements are charged in full to each policy. Serial time sums
+tokenization, forward inference and letter scoring for every prompt
+used by a policy. It excludes model loading, offline aggregation,
+network delay and scheduler time. Calls that could run concurrently
+are still added. We use 5,000 paired question bootstrap resamples
+with seed 584813. Intervals are descriptive, conditional on the
+checkpoint and the candidate assignment, with no multiplicity
+correction. Repeated prompt orders are dependent measurements.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Listwise selection on 384 fresh questions from panel A.
+The Pairs column counts questions with both gold articles. Recall is the mean
+fraction of the two gold articles selected. Items include repeated
+displays. Tokens and seconds are per-question means. The sliding
+window requires four sequential waves. All other rows used one wave.
+The audit row gives the forced fallback on all 384 questions.}
+\label{tab:listwise}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Pairs & Recall & Calls & Items & Tokens & Seconds \\
+\midrule
+Star GBP                & 61 & .474 & 5 & 20 & 875.5 & 3.78 \\
+Trim one star           & 61 & .453 & 5 & 20 & 875.5 & 3.78 \\
+Plurality               & 50 & .423 & 5 & 20 & 875.5 & 3.78 \\
+Borda                   & 64 & .451 & 5 & 20 & 875.5 & 3.78 \\
+RRF                     & 62 & .453 & 5 & 20 & 875.5 & 3.78 \\
+Slot fit                & 37 & .378 & 5 & 20 & 875.5 & 3.78 \\
+Audit with GBP fallback & 61 & .474 & 5 & 20 & 875.5 & 3.78 \\
+Star GBP, half-turn     & 59 & .466 & 5 & 20 & 875.5 & 3.78 \\
+Star GBP, two orders    & 81 & .509 & 10 & 40 & 1,751.0 & 7.56 \\
+Sliding window          & 60 & .443 & 4 & 16 & 701.5 & 3.02 \\
+\midrule
+Full list               & 17 & .255 & 1 & 10 & 344.7 & 1.31 \\
+Full list, half-turn    & 22 & .290 & 1 & 10 & 344.7 & 1.31 \\
+Mean, two orders        & 31 & .345 & 2 & 20 & 689.5 & 2.62 \\
+RRF, two orders         & 28 & .358 & 2 & 20 & 689.5 & 2.62 \\
+Mean, ten orders        & 50 & .453 & 10 & 100 & 3,447.4 & 13.10 \\
+RRF, ten orders         & 47 & .436 & 10 & 100 & 3,447.4 & 13.10 \\
+Borda, ten orders       & 49 & .436 & 10 & 100 & 3,447.4 & 13.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Failure of the exact model.}
+No question in Table~\ref{tab:listwise} admitted a common score
+after one deletion, on either
+raw or rounded logits. The median $\epsilon_0$ was .937 logit units.
+The median $\epsilon_1$ was .407, with quartiles .276 and .562.
+Every $\epsilon_1$ exceeded $1/128$. The exact audit abstained on
+all 384 questions and requested no fresh pairs. Conditional accuracy
+on accepted cases is therefore undefined. A half-turn changed 919
+of 1,920 local winners, 299 of 384 star GBP pairs and all 384
+full-list pairs. The ten rotations yielded a median of nine distinct
+pairs per question. This reproduces the earlier failure of a fixed
+underlying score under these prompt conditions.
+
+\paragraph{Does averaging help?}
+Averaging two star orders improved exact selection from 61 to 81
+questions, correcting 35 decisions and losing 15. The gain was
+5.21 percentage points with a paired 95\% interval of $[1.82,8.85]$,
+at twice the logical token count. The sliding window selected 60
+pairs correctly, one fewer than single-order GBP, with a difference
+of $-0.26$ points $[-4.95,4.17]$. Its earlier numerical lead did
+not recur. Even the strongest listed prompt method trailed full-text
+BM25 (111), BGE (269) and the trained joint selector (364) on these
+same questions. These comparisons include differences in passage
+length, supervision and scoring model. They isolate no single cause.

@@ -1,0 +1,89 @@
+\section{Structural checks and controlled perturbations}\label{sec:sim}
+
+\paragraph{Exact tests and floating-point checks.}
+We enumerated all $3^6$ ways of omitting or orienting each unordered
+pair on four labels. The 624 connected graphs agreed on the distance
+from the level formula and the first rank loss under deletions.
+The former uses integer witnesses, while the latter uses a numerical
+eigenvalue check. Of the 64 tournaments, the 16 source or sink designs
+with a directed triangle have distance three and smallest clean
+information eigenvalue two. The others have distance two, with smallest
+clean eigenvalues $2/3$ or $10/3$ (24 each).
+Among the $\binom{12}{8}=495$ sets of eight distinct ordered pairs,
+six maximize the worst eigenvalue after two erasures, at $4/3$. They
+use a doubled matching and an oriented square. We independently
+checked the flow certificates with rational arithmetic on these six
+designs and on circular constructions from four through 24 labels.
+
+For each $3\le K\le12$, we built a Latin square by repeated minimum
+cost assignment with seeded independent uniform costs on unused
+column--symbol pairs. The first completed square at each order passed
+the triple connectivity test. We checked every subset of at least two
+surviving rows, both by connected components for triples and larger
+subsets and by the eigenvalue of the residualized design. The results
+illustrate why clean precision cannot stand in for robustness.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+$K$ & 3&4&5&6&7&8&9&10&11&12\\
+\midrule
+Cyclic $d_{\rm pos}$ &1&2&3&3&5&4&6&5&9&6\\
+Selected $d_{\rm pos}$ &1&2&3&4&5&6&7&8&9&10\\
+Selected $\gamma_{K-3}$ &1.50&1.33&.70&.61&.19&.21&.18&.10&.13&.23\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Simulated comparisons.}
+We sampled 4,096 independent standard normal score vectors centered
+across labels, a standard normal position effect per item and independent
+Gaussian noise with standard deviation $.1$ per pair. In a separate
+stress, one uniformly sampled edge received an additive error of
+magnitude ten opposite the sign of the true difference. This stress
+uses latent information. The joint rule fits a shared offset, while
+the trimmed rule jointly fits after deleting the one call giving
+least residual sum of squares on the rest.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{No outlier}&\multicolumn{3}{c}{One outlier}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Design & LS & Joint & Trimmed & LS & Joint & Trimmed\\
+\midrule
+Directed ring & .0030 & .0030 & -- & 7.812 & 7.812 & --\\
+One reversal & .3151 & .0060 & -- & 8.125 & 15.446 & --\\
+Alternating & .2525 & -- & -- & 8.067 & -- & --\\
+Source and triangle & .1885 & .0024 & .0061 & 3.301 & 4.188 & .0043\\
+Eight calls & .0014 & .0014 & .0025 & 1.816 & 1.816 & .0018\\
+\bottomrule
+\end{tabular}
+\caption{Mean squared error per label on simulated four-label
+comparisons. Dashes indicate lack of identifiability for the joint
+fit or for its candidate subsets. The eight-call design uses one
+of the six tied schedules. Trimming is unconditional.}
+\label{tab:synthetic}
+\end{table}
+
+In Table~\ref{tab:synthetic}, fitting the bias repairs most of the
+effect of one reversal on clean reports. The same change increases
+error under the outlier. In both four-call identifiable designs the
+joint model uses all four observation dimensions. There is no remaining
+residual with which to find a fault. At higher redundancy, deleting
+a report helps under the stress and costs precision without it.
+
+\paragraph{Simulated lists.}
+For Figure~\ref{fig:latin}, use 4,096 independent draws of centered
+standard normal label scores and centered standard normal slot effects,
+with Gaussian coordinate noise of standard deviation $.05$ before
+centering. Pair the draws across the two designs. For each triple of
+retained calls take the minimum-norm solution after removing the common
+slot vector. On the two parity triples the cyclic and selected designs
+gave mean squared errors $.16869$ and $.00134$, with correct winners
+$71.29\%$ and $97.23\%$. Over all 20 triples the errors were $.01803$
+and $.00131$, with correct winners $94.66\%$ and $97.37\%$.
+Here the data follow the fitted model by construction. The following
+experiments use trained scores.

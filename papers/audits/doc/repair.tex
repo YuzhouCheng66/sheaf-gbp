@@ -1,0 +1,115 @@
+\section{Learning which observation to check}
+\label{sec:repair}
+The exact decoder uses equality. What should replace equality when
+even honest workers disagree? We derive two rules for $q$ rows and
+$q$ columns, $q\ge3$, and one arbitrary packet. The second survives
+a failure of the first. The Gaussian criterion here is a working
+loss. In particular, time lags estimated against a common reference
+can have correlated errors.
+
+Arrange the observations into arrays $A$ from row packets and $B$
+from column packets. Let $J=\mathbf1\mathbf1^\top/q$, $P=I-J$ and
+$M=P(A-B)P$. The centered Gaussian estimate and its residual sum
+of squares are
+\begin{equation}\label{eq:full}
+ X=N(A,B)=\tfrac12(AP+PB+JAP+PBJ),\qquad J_*=\tfrac12\|M\|_F^2.
+\end{equation}
+The normal operator is $LZ=ZP+PZ$. Substitution gives the normal
+equation $LX=AP+PB$, and residuals $M/2$ and $-M/2$.
+Every entry of $M$ averages four-term cycle discrepancies. This
+explains the specific use of the incidence structure. It removes
+both sets of unknown origins without discarding information about
+which measurement to check.
+
+\subsection{A single displaced entry}
+For a matrix unit $E_u=e_i e_j^\top$ at $u=(i,j)$, a row displacement
+$hE_u$ or column displacement $-hE_u$ produces the same discrepancy
+$hPE_uP$. Put $\alpha=1-1/q$. Choose $u$ maximizing $|M_u|$ and set
+$\widehat h=M_u/\alpha^2$. This profiles out the location and size
+of a single shift under isotropic Gaussian noise. Indeed minimizing
+$\|M-hPE_uP\|_F^2$ uses
+$\langle M,PE_uP\rangle=M_u$ and $\|PE_uP\|_F^2=\alpha^2$
+for every $u$. For zero discrepancy return $X$.
+Otherwise compare the two explanations
+\[
+ N(A-\widehat h E_u,B),\qquad N(A,B+\widehat h E_u).
+\]
+They differ by $\widehat h E_u$ modulo an overall constant. Query the
+contrast of $u$ with $v=(i+1,j+1)$ using cyclic indices, and choose
+the closer prediction. At this contrast, the ordinary fit is exactly
+the midpoint, since
+$N(E_u,0)=(e_i+\mathbf1/q)(Pe_j)^\top/2$ has contrast $1/2$
+between $u$ and $v$. Other contrasts need not have this property.
+
+\begin{proposition}[A sufficient signal level]\label{prop:cell}
+Assume each unperturbed packet, including the new one, differs from
+the latent restriction by oscillation at most $\epsilon$. If one
+initial packet has an additional displacement of size
+$|h|>8(q-1)\epsilon/(q-2)$ at one item, the rule identifies the
+item and the affected packet, and returns error of oscillation at
+most $5\epsilon$.
+\end{proposition}
+\begin{proof}
+Centering the row errors within rows bounds each entry by
+$\alpha\epsilon$. Centering again across rows bounds entries by
+$2\alpha^2\epsilon$. The columns obey the transposed calculation.
+Thus the perturbation of $M$ is bounded entrywise by
+$4\alpha^2\epsilon$. The gap between the largest absolute entry of
+$hPE_uP$ and the next is $|h|\alpha(\alpha-1/q)$, larger than twice
+that bound. Hence $u$ is identified and $|\widehat h-h|\le4\epsilon$
+using signed $h$ in the row convention.
+
+On unperturbed data the first two terms of~\eqref{eq:full} have
+error oscillations at most $2\alpha\epsilon$ each. The two averaging
+terms have oscillation at most $\epsilon$ each, since they average
+within-packet differences. Including the factor $1/2$ gives
+$(2\alpha+1)\epsilon$. The new observation therefore lies on the
+correct side of the midpoint since $|h|/2>(2\alpha+2)\epsilon$,
+and $\widehat h$ has the correct sign. The residual shift contributes
+at most $4\epsilon(1+1/q)/2$ by the displayed response to $E_u$.
+Adding the bounds gives $5\epsilon$.
+\end{proof}
+
+\subsection{An arbitrary damaged packet}
+Two opposite shifts within a packet can defeat the preceding rule.
+Instead consider every deletion $a$ of a row or column. Write
+$X_a,J_a,L_a$ for its fit, squared residual sum and normal operator.
+Return $X$ if $J_*=0$. Otherwise take the two smallest $J_a$ with
+stable ties. Query the pair attaining the largest difference between
+their predicted contrasts, found by taking extrema of the difference
+array. Use a fixed pair if the fits coincide. For contrast $b$ with
+entries $+1,-1$ and observation $v$, compute
+\begin{equation}\label{eq:profile}
+ J_a^+=J_a+\frac{(v-\langle b,X_a\rangle)^2}
+                       {2+\langle b,L_a^\dagger b\rangle}.
+\end{equation}
+Return the updated Gaussian fit for the smallest $J_a^+$ among
+\emph{all} deletions. This is a profile least-squares estimator.
+The factor two follows from centering a two-item packet. We call
+this rule \emph{profile} below.
+
+\begin{theorem}[Exactness of profile]\label{thm:profile}
+For the exact one-fault oracle this procedure attains both minima in
+Theorem~\ref{thm:square} for $t=1$. Including selection and refitting,
+it needs $O(K)$ arithmetic operations and memory.
+\end{theorem}
+\begin{proof}
+Deleting any one packet leaves all items connected. Thus if all
+reports agree, deleting the actual fault if needed shows that the
+common solution is true. Otherwise the single fault has already
+occurred and the fresh pair is honest. The true deletion gives zero
+loss before and after the query. Distinct zero-loss deletions must
+give distinct solutions, since the same solution would fit the union
+of the two retained sets, which is the full family. There are at
+most two solutions by the two-direction argument of
+Theorem~\ref{thm:square}. If two are present the selected contrast
+separates them. No positive loss can turn into zero by
+\eqref{eq:profile}. The time and storage bounds follow from the
+explicit formulas of Appendix~\ref{sec:district-linear}.
+\end{proof}
+
+With noisy honest packets the rule can trust a faulty second call,
+discard an honest packet or select a poor contrast. It has no
+worst-case noise guarantee here. Sections~\ref{sec:district-noise}
+and \ref{sec:diameter} give separate algorithms when a reliable
+error bound is available.

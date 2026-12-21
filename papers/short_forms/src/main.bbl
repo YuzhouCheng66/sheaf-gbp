@@ -1,0 +1,215 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belkin et~al.(2020)Belkin, Hsu, and Xu]{belkin2020}
+Belkin, M., Hsu, D., and Xu, J.
+\newblock Two models of double descent for weak features.
+\newblock \emph{SIAM Journal on Mathematics of Data Science}, 2020.
+\newblock \doi{10.1137/20M1336072}.
+\newblock URL \url{https://arxiv.org/abs/1903.07571}.
+
+\bibitem[Birnbaum(1968)]{birnbaum1968}
+Birnbaum, A.
+\newblock Some latent trait models and their use in inferring an examinee's
+  ability.
+\newblock In Lord, F.~M. and Novick, M.~R. (eds.), \emph{Statistical Theories
+  of Mental Test Scores}, pp.\  397--479. Addison-Wesley, Reading, MA, 1968.
+\newblock URL \url{https://www.ncbi.nlm.nih.gov/nlmcatalog/141772}.
+
+\bibitem[Bodnar et~al.(2022)Bodnar, Di~Giovanni, Chamberlain, Li{\'o}, and
+  Bronstein]{bodnar2022}
+Bodnar, C., Di~Giovanni, F., Chamberlain, B., Li{\'o}, P., and Bronstein, M.
+\newblock Neural sheaf diffusion: A topological perspective on heterophily and
+  oversmoothing in {GNNs}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/75c45fca2aa416ada062b26cc4fb7641-Abstract-Conference.html}.
+
+\bibitem[Chen et~al.(2010)Chen, Wiesel, Eldar, and Hero]{chen2010}
+Chen, Y., Wiesel, A., Eldar, Y.~C., and Hero, III, A.~O.
+\newblock Shrinkage algorithms for {MMSE} covariance estimation.
+\newblock \emph{IEEE Transactions on Signal Processing}, 58\penalty0
+  (10):\penalty0 5016--5029, 2010.
+\newblock \doi{10.1109/TSP.2010.2053029}.
+\newblock URL \url{https://doi.org/10.1109/TSP.2010.2053029}.
+
+\bibitem[Hansen \& Ghrist(2019)Hansen and Ghrist]{hansen2019}
+Hansen, J. and Ghrist, R.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 3:\penalty0
+  315--358, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+\newblock URL \url{https://doi.org/10.1007/s41468-019-00038-7}.
+
+\bibitem[Hartshorne(2018)]{englishdata}
+Hartshorne, J.
+\newblock Data: A critical period for second language acquisition: Evidence
+  from 2/3 million {English} speakers.
+\newblock Open Science Framework, 2018.
+\newblock URL \url{https://osf.io/pyb8s/}.
+\newblock Original responses in compiled.csv, licensed under {CC BY 4.0}.
+
+\bibitem[Hartshorne et~al.(2018)Hartshorne, Tenenbaum, and
+  Pinker]{hartshorne2018}
+Hartshorne, J.~K., Tenenbaum, J.~B., and Pinker, S.
+\newblock A critical period for second language acquisition: Evidence from 2/3
+  million {English} speakers.
+\newblock \emph{Cognition}, 177:\penalty0 263--277, 2018.
+\newblock \doi{10.1016/j.cognition.2018.04.007}.
+\newblock URL \url{https://doi.org/10.1016/j.cognition.2018.04.007}.
+
+\bibitem[Hollmann et~al.(2025)Hollmann, M{\"u}ller, Purucker, Krishnakumar,
+  K{\"o}rfer, Hoo, Schirrmeister, and Hutter]{hollmann2025}
+Hollmann, N., M{\"u}ller, S., Purucker, L., Krishnakumar, A., K{\"o}rfer, M.,
+  Hoo, S.~B., Schirrmeister, R.~T., and Hutter, F.
+\newblock Accurate predictions on small data with a tabular foundation model.
+\newblock \emph{Nature}, 637:\penalty0 319--326, 2025.
+\newblock \doi{10.1038/s41586-024-08328-6}.
+\newblock URL \url{https://doi.org/10.1038/s41586-024-08328-6}.
+
+\bibitem[{IEA}(2019)]{timss}
+{IEA}.
+\newblock {TIMSS} 2019 international database, 2019.
+\newblock URL \url{https://timss2019.org/international-database/}.
+
+\bibitem[{International Personality Item Pool}(n.d.)]{ipipkey}
+{International Personality Item Pool}.
+\newblock The items in the 16 preliminary {IPIP} scales measuring constructs
+  similar to those in {Cattell}'s 16 personality factor questionnaire ({16PF}),
+  n.d.
+\newblock URL \url{https://www.ipip.ori.org/new16PFKey.htm}.
+
+\bibitem[Kipnis(2024)]{metabenchdata}
+Kipnis, A.
+\newblock {metabench} -- paper data.
+\newblock Zenodo, 2024.
+\newblock URL \url{https://zenodo.org/records/12819251}.
+
+\bibitem[Kipnis et~al.(2025)Kipnis, Voudouris, Schulze~Buschoff, and
+  Schulz]{metabench2025}
+Kipnis, A., Voudouris, K., Schulze~Buschoff, L.~M., and Schulz, E.
+\newblock {metabench} -- a sparse benchmark of reasoning and knowledge in large
+  language models.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2407.12844}.
+
+\bibitem[Lewenberg et~al.(2017)Lewenberg, Bachrach, Paquet, and
+  Rosenschein]{lewenberg2017}
+Lewenberg, Y., Bachrach, Y., Paquet, U., and Rosenschein, J.~S.
+\newblock Knowing what to ask: A {Bayesian} active learning approach to the
+  surveying problem.
+\newblock In \emph{Proceedings of the Thirty-First AAAI Conference on
+  Artificial Intelligence}, 2017.
+\newblock \doi{10.1609/aaai.v31i1.10730}.
+\newblock URL \url{https://doi.org/10.1609/aaai.v31i1.10730}.
+
+\bibitem[Li et~al.(2026)Li, Tang, Chen, Cheng, Metoyer, Hua, and
+  Chawla]{atlas2026}
+Li, P., Tang, X., Chen, S., Cheng, Y., Metoyer, R., Hua, T., and Chawla, N.~V.
+\newblock Adaptive testing for {LLM} evaluation: A psychometric alternative to
+  static benchmarks.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306, pp.\  70246--70269. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/li26fx.html}.
+
+\bibitem[Li et~al.(2025)Li, Ma, Ballesteros, Benajiba, and Horwood]{aea2025}
+Li, Y., Ma, J., Ballesteros, M., Benajiba, Y., and Horwood, G.
+\newblock Active evaluation acquisition for efficient {LLM} benchmarking.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267, pp.\  35581--35602. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/li25bp.html}.
+
+\bibitem[Maia~Polo et~al.(2024)Maia~Polo, Weber, Choshen, Sun, Xu, and
+  Yurochkin]{tinybench2024}
+Maia~Polo, F., Weber, L., Choshen, L., Sun, Y., Xu, G., and Yurochkin, M.
+\newblock {tinyBenchmarks}: Evaluating {LLMs} with fewer examples.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235, pp.\  34303--34326. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/maia-polo24a.html}.
+
+\bibitem[{OECD}(2018)]{talis}
+{OECD}.
+\newblock {TALIS} 2018 database, 2018.
+\newblock URL
+  \url{https://www.oecd.org/en/data/datasets/talis-2018-database.html}.
+
+\bibitem[{OECD}(2021{\natexlab{a}})]{oecd2019}
+{OECD}.
+\newblock {SSES} 2019 database.
+\newblock Survey on Social and Emotional Skills, Round 1, student data,
+  2021{\natexlab{a}}.
+\newblock URL
+  \url{https://www.oecd.org/en/data/datasets/SSES-Round-1-Database.html}.
+\newblock Public release of 14 April 2021.
+
+\bibitem[{OECD}(2021{\natexlab{b}})]{oecdkey}
+{OECD}.
+\newblock Survey on social and emotional skills 2019: Student questionnaire
+  codebook, 2021{\natexlab{b}}.
+\newblock URL
+  \url{https://webfs.oecd.org/sses/01_SSES_MS19_INT_Codebook_ST_210414_Public.pdf}.
+\newblock Public student file, response codes and reverse scoring flags on
+  pp.~4--9.
+
+\bibitem[{Open-Source Psychometrics Project}(2014)]{ipip16}
+{Open-Source Psychometrics Project}.
+\newblock Raw data from online personality tests, 2014.
+\newblock URL \url{https://openpsychometrics.org/_rawdata/}.
+\newblock {16PF.zip}, 14 May 2014, 163 items from the {International
+  Personality Item Pool}.
+
+\bibitem[Ortiz et~al.(2021)Ortiz, Evans, and Davison]{ortiz2021}
+Ortiz, J., Evans, T., and Davison, A.~J.
+\newblock A visual introduction to {Gaussian} belief propagation.
+\newblock \emph{arXiv preprint arXiv:2107.02308}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.02308}.
+
+\bibitem[Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush, and
+  Gulin]{catboost2018}
+Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A.~V., and Gulin, A.
+\newblock {CatBoost}: Unbiased boosting with categorical features.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}.
+
+\bibitem[Qu et~al.(2026)Qu, Holzm{\"u}ller, Varoquaux, and Le~Morvan]{qu2026}
+Qu, J., Holzm{\"u}ller, D., Varoquaux, G., and Le~Morvan, M.
+\newblock {TabICLv2}: A better, faster, scalable, and open tabular foundation
+  model.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306, pp.\  102477--102555. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/qu26a.html}.
+
+\bibitem[Weiss \& Freeman(2001)Weiss and Freeman]{weiss2001}
+Weiss, Y. and Freeman, W.~T.
+\newblock Correctness of belief propagation in {Gaussian} graphical models of
+  arbitrary topology.
+\newblock \emph{Neural Computation}, 13\penalty0 (10):\penalty0 2173--2200,
+  2001.
+\newblock \doi{10.1162/089976601750541769}.
+\newblock URL \url{https://doi.org/10.1162/089976601750541769}.
+
+\bibitem[Yarkoni(2010)]{yarkoni2010}
+Yarkoni, T.
+\newblock The abbreviation of personality, or how to measure 200 personality
+  scales with 200 items.
+\newblock \emph{Journal of Research in Personality}, 44\penalty0 (2):\penalty0
+  180--198, 2010.
+\newblock \doi{10.1016/j.jrp.2010.01.002}.
+\newblock URL \url{https://doi.org/10.1016/j.jrp.2010.01.002}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Taylor, Cobb, and Sekhon]{zhang2020}
+Zhang, C., Taylor, S.~J., Cobb, C., and Sekhon, J.
+\newblock Active matrix factorization for surveys.
+\newblock \emph{The Annals of Applied Statistics}, 14\penalty0 (3):\penalty0
+  1182--1206, 2020.
+\newblock \doi{10.1214/20-AOAS1322}.
+\newblock URL \url{https://doi.org/10.1214/20-AOAS1322}.
+
+\end{thebibliography}

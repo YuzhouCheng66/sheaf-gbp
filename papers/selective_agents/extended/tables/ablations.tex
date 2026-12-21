@@ -1,0 +1,15 @@
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{Accuracy (\%) on each first-160 subset. All smaller and all larger keep the policy fixed but replace both roles with a single checkpoint. No evidence keeps just the peer proposal alongside the question. The final two columns count changed decisions on the \emph{entire} panel after removing the peer message or the retrieval focus.}
+\label{tab:field-abl}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Panel & All smaller & All larger & Mixed & No evidence & No peer & No focus \\
+\midrule
+QASC S & 57.50 & 70.62 & 66.25 & 65.62 & 85 & 14 \\
+QASC L & 70.62 & 80.62 & 78.75 & 76.25 & 44 & 12 \\
+OpenBook S & 51.25 & 73.12 & 65.00 & 64.38 & 48 & 8 \\
+OpenBook L & 72.50 & 86.88 & 84.38 & 85.00 & 23 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,168 @@
+\section{Designing reports under an unknown position effect}\label{sec:position}
+
+Suppose each packet is an ordered list of $r\ge2$ distinct labels.
+In display coordinates $R_a x$ selects the list and subtracts its
+mean. Now allow an arbitrary centered slot vector $b\in Q([r])$
+shared by the lists for this item. It can change with the item. Let
+$T_a b=b$ in display coordinates, transporting to label coordinates
+when taking overlaps. With equal metrics the model is
+\begin{equation}\label{eq:slot}
+ y=Rx+Tb+e,\qquad
+ E_I=I_{Y_I}-T_I T_I^\dagger,\qquad
+ G_I=R_I^*E_I R_I .
+\end{equation}
+These are additional linear factors of a Gaussian model if $e$ is
+Gaussian. The conclusions below about identifiability need no noise
+law. An arbitrary effect for every list and slot would confound every
+score. Conditional rankings can violate the shared additive assumption.
+
+\paragraph{Where the common effect can be seen.}
+For connected coverage, $x$ and $b$ are jointly identifiable from
+clean reports exactly when
+\[
+  \ker(\delta T)\longrightarrow H^1(N;\mathbb R),\qquad
+  v\longmapsto\partial(Tv)
+  \quad\text{is injective}.
+\]
+Indeed, the kernel of this map consists of $v$ with $Tv\in RX$ by
+Theorem~\ref{thm:atlas-gluing}. Only effects invisible on overlaps
+enter the period test. For pairs on a simple cycle all intersections
+are singletons. A period can measure an order effect. By contrast,
+the four triples on four labels have a nerve equal to the boundary of a
+tetrahedron. Here $H^1=0$ and any identifiable order effect must be
+visible on overlaps.
+
+\begin{proposition}[Distance with unknown slots]\label{prop:pos}
+Write $\|\cdot\|_{0,\mathrm{blk}}$ for the number of nonzero packets.
+With the minimum eigenvalue taken on $X$,
+\begin{align*}
+ d_{\rm pos}
+ &=\min_{x\ne0,\,b}\|Rx+Tb\|_{0,\mathrm{blk}}
+ =\min\{|D|:\lambda_{\min}(G_{[m]\setminus D})=0\},\\
+ \gamma_q&=\min_{|D|\le q}\lambda_{\min}(G_{[m]\setminus D}).
+\end{align*}
+Uniform label recovery is possible exactly for $q=s+2t<d_{\rm pos}$
+in the noiseless model. With honest Euclidean error at most $\epsilon$
+in total, the worst feasible diameter of the label score is
+$2\epsilon/\sqrt{\gamma_q}$ below this threshold and unbounded otherwise.
+\end{proposition}
+\begin{proof}
+For fixed $x$ and surviving rows $I$, minimizing
+$\|R_Ix+T_Ib\|^2$ over $b$ gives $\langle x,G_Ix\rangle$.
+Thus a vanishing eigenvalue is equivalent to two distinct label scores
+being indistinguishable on $I$ for some slot vectors.
+For any two explanations retain the common honest rows, subtract and
+project. At most $s+2t$ rows are lost and the projected difference has
+norm at most $2\epsilon$. For sharpness choose a worst deletion set,
+a unit minimizing label direction and a minimizing slot adjustment on
+the surviving rows. Use their scaled midpoint observations there and
+split the other rows between erasures and the two corruption sets as
+in Theorem~\ref{thm:atlas-trim}. Scaling by
+$2\epsilon/\sqrt{\gamma_q}$ attains the bound when positive, and
+arbitrary scaling is possible for a null direction.
+\end{proof}
+When fitting on candidate retained sets, one must recompute the
+projection $E_I$ after each deletion. Deleting rows of an already
+projected system mixes in the deleted observations.
+
+\paragraph{Clean orthogonality.}
+With $n_{ij}$ the number of times label $i$ appears in slot $j$,
+$R^*Tb=(n_{ij})b$ on centered slots. Thus least squares ignoring
+$b$ eliminates its influence for connected coverage exactly when each
+label occurs equally often in each slot. This balance is possible for
+a given uniform cover precisely when every label degree is divisible by
+$r$. Split each label into clones of degree $r$, assigning each incident
+edge to one clone. The resulting regular bipartite incidence graph
+between clones and lists decomposes into $r$ perfect matchings.
+Indeed, degree counting gives Hall's condition, and deleting a matching
+preserves regularity. Use the matching colors as slots.
+
+\subsection{Optimal call counts for directed comparisons}\label{sec:pair}
+A pair packet consists of the first logit minus the second. We use its
+scalar difference as a unit of measurement, so the squared Euclidean
+norm is twice the centered two-coordinate norm. Write $B$ for the
+oriented incidence matrix with row $e_i^\top-e_j^\top$ when $i$
+is displayed first. With scalar position effect $b$ the noiseless
+measurements are
+\[
+ y=Bx+b\mathbf 1 .
+\]
+A balanced orientation has $B^\top\mathbf 1=0$, equivalently equal
+in-degree and out-degree at every label. This is the familiar
+orthogonality condition \citep{atlasDesign}. Distinguish it from
+balance of a gain graph, where one tests the signed sum around each
+cycle \citep{atlasZaslavsky,atlasTanigawa}.
+
+\begin{lemma}[Unit steps]\label{lem:unit}
+If $d$ is the undirected cut distance, counting multiplicity, then
+\[
+ d_{\rm pos}=\min\left\{d,\ m-
+   \max_{\ell\in\{0,\ldots,K-1\}^K}
+   \#\{i\to j:\ell_i-\ell_j=1\}\right\}.
+\]
+For a balanced orientation $d_{\rm pos}\ge \lceil d/2\rceil$.
+\end{lemma}
+\begin{proof}
+The case $b=0$ gives $d$. Otherwise divide $x$ by $-b$. The
+satisfied edges prescribe unit increments and have integral relative
+levels on each connected component. Shifting its minimum to zero
+produces levels bounded by its number of vertices minus one, without
+breaking any satisfied edge. Conversely center the maximizing levels.
+When there is at least one edge the optimum satisfies at least one
+edge and so uses nonconstant levels. On a balanced graph every edge
+entering the highest level set fails, and there are at least
+$\lceil d/2\rceil$ such edges.
+\end{proof}
+
+\input{paper/drawing}
+The formula is also the rank-loss criterion for the matrix $[B,\mathbf1]$
+of a lift matroid when it has full column rank after anchoring. If the
+unanchored label model on $X$ is already confounded with the offset,
+our distance is zero. On a directed ring $d=2$ but $d_{\rm pos}=1$.
+A consistent orientation makes the ordinary score estimate insensitive
+to $b$, while losing even one report can destroy identifiability.
+
+\begin{theorem}[Call budget, distance and conditioning]\label{thm:budget}
+For $K\ge4$, among balanced orientations with $d_{\rm pos}\ge K-1$,
+the least number of calls is
+\[
+ m_* = K\left\lceil (K-1)/2\right\rceil.
+\]
+For odd $K$, orient all pairs as a regular tournament. For even $K$,
+choose a perfect matching and show each of its pairs in both orders.
+Orient the remaining edges by Euler circuits. These designs have
+$d_{\rm pos}=d=K-1$ for odd $K$ and $d_{\rm pos}=d=K$ for even $K$.
+They also maximize the smallest clean eigenvalue of $G$ over all
+pair designs at this budget, with value $K$.
+\end{theorem}
+\begin{proof}
+Each degree must be even and at least $K-1$, proving the budget bound.
+The constructions are balanced. A regular tournament is obtained by
+orienting each vertex toward the next $(K-1)/2$ labels on a circle.
+Singleton cuts give the stated ordinary distances, since any
+nonsingleton cut with two or more vertices on each side has at least
+$2(K-2)$ edges. Satisfied unit steps form a bipartite graph by parity
+of levels, and at most one direction of any matched pair is satisfied.
+There are at most $\lfloor K^2/4\rfloor$ such edges. Subtracting this
+from $m_*$ gives at least the stated cut distance for both parities.
+Apply Lemma~\ref{lem:unit}.
+
+For the constructed designs $G=B^\top B$ on $X$, equal to $K I_X$
+plus the Laplacian of the added matching in the even case. This latter
+term has a zero direction in $X$. For competing designs $G\preceq
+B^\top B$. In the odd case the average nonconstant eigenvalue of
+$B^\top B$ is $K$. In the even case the average degree is $K$.
+A vertex of degree at most $K-1$ gives Rayleigh quotient at most $K$
+on its centered indicator. Otherwise every degree is $K$. A missing
+pair $i,j$ gives quotient $K$ on $e_i-e_j$, and if no pair is missing
+the surplus edges form a perfect matching.
+\end{proof}
+
+Without the balance requirement the minimum for distance at least
+$K-1$ is $\binom K2$, by degree counting. For $K\ge5$ every tournament
+attains it by the same bipartite bound. For $K=4$ use a source and a
+directed triangle. A satisfiable unit-step subgraph with four edges
+would be a complete bipartite graph on two pairs. The source would force
+the two opposite vertices to have equal level, while the fourth vertex
+sits between those two in the directed triangle. This is impossible.
+

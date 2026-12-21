@@ -1,0 +1,96 @@
+\subsection{Predicting unseen views of handwritten numerals}\label{sec:mfeat}
+
+Do different recipients benefit from different linear statistics on measured data
+without a Gaussian modeling assumption? UCI Multiple Features
+\citep{priorMfeat} contains six aligned descriptors of each of 2,000
+handwritten numerals. The dimensions are 216 (profile correlations),
+76 (Fourier), 64 (Karhunen--Loève), 6 (morphology), 240 (pixel averages)
+and 47 (Zernike). We use each descriptor in turn as the observed center of
+a star. Each of its five neighbors asks for one of the other descriptors and
+has no side information. This gives 30 ordered prediction tasks using the
+actual measured features. All views come from the same image.
+
+\paragraph{Fitting the maps.}
+We split each digit class into 120 training, 40 validation and 40 test
+images, keeping all six views together. We standardize coordinates using
+training moments and divide each target view by the square root of its
+dimension, so that squared error gives equal weight to each view. For
+source matrix $X$ and concatenated targets $Y=[Y_1\ \cdots\ Y_5]$,
+with rows indexing images, write $B=[B_1\ \cdots\ B_5]$. We minimize
+\[
+ n^{-1}\|Y-XB\|_F^2+\lambda\|B\|_F^2.
+\]
+A repeated linear statistic of dimension $b$ with linear decoders is
+equivalent to $\operatorname{rank}B\le b$, by a rank factorization of
+$B$. Directed linear encoders impose $\operatorname{rank}B_j\le b$
+separately. Let $S=X^\top X/n+\lambda I$ and
+$T=S^{-1/2}X^\top Y/n$. Completing the square leaves
+$\|S^{1/2}B-T\|_F^2$ plus a constant. Thus the two exact training
+solutions truncate the singular value decomposition of $T$ jointly or
+blockwise, then multiply by $S^{-1/2}$ \citep{priorRRR}. We select one
+$\lambda$ per source, method and budget by validation error over powers
+of ten from $10^{-6}$ to $10^2$. We keep the corresponding training fit.
+
+\paragraph{Realization as a Gaussian sheaf.}
+Clamp the center at $x$. For $A_j=B_j^\top$, let the columns of $U_j$
+form an orthonormal basis for the range of $A_j$. Use restrictions
+$U_j^\top A_j$ and $U_j^\top$ at the center and leaf, respectively.
+The edge has unit precision. Give the orthogonal complement at the leaf a
+unit Gaussian penalty. The total energy at leaf $j$ is
+\[
+ \tfrac12\|U_j^\top z_j-U_j^\top A_jx\|^2+
+ \tfrac12\|(I-U_jU_j^\top)z_j\|^2
+ =\tfrac12\|z_j-A_jx\|^2 .
+\]
+The unary penalty alone can be singular, while the conditional precision
+is the identity. One projected message yields the fitted mean. The shared
+fit factors all $A_j$ through the same linear encoder. This construction
+realizes a prediction rule and makes no claim of calibrated Gaussian noise.
+A conventional factor graph using these maps gives the identical predictor.
+
+\begin{table}[t]
+\centering
+\caption{Mean standardized test error over six sources and five destinations,
+averaged by image. $C_k$ repeats a common rank-$k$ statistic, $E_b$ uses
+directed statistics and PCA sends the leading $b$ source components with
+ridge decoders. $C_{5b}$ matches the total allocated dimension of $E_b$ on a
+native broadcast medium. $C_{b+1}$ was added after the primary analysis.
+The final column gives $C_b-E_b$ on unseen digit classes.}
+\label{tab:mfeat}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rccccccl}
+\hline
+$b$ & PCA & $C_b$ & $E_b$ & $C_{b+1}$ & $C_{5b}$ &
+95\% interval for $C_b-E_b$ & Shift \\
+\hline
+1 & .9445 & .8687 & .8203 & .8049 & .6933 & $[.0432,.0537]$ & $-.0010$ \\
+2 & .8993 & .8049 & .7430 & .7512 & .6213 & $[.0561,.0678]$ & $.0330$ \\
+4 & .8177 & .7167 & .6667 & .6933 & .5828 & $[.0454,.0550]$ & $.0298$ \\
+8 & .7318 & .6396 & .6129 & .6291 & .5634 & $[.0239,.0295]$ & $.0265$ \\
+16 & .6629 & .5932 & .5812 & .5902 & .5577 & $[.0107,.0133]$ & $.0095$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Results and limits.}
+Table~\ref{tab:mfeat} counts allocated real coordinates with fixed public
+maps, allowing padding when the rank cap exceeds a view's dimension.
+Training means and unrestricted ridge score 1.0112 and 0.5578.
+At $b=2$, directed messages improve 29 of 30 tasks and reduce average
+test error by 0.0619. Intervals use 5,000 class-stratified paired
+resamples of the 400 test images, keeping all predictions for one image
+together. They condition on the fitted models and are pointwise.
+In the exploratory comparison with a larger repeated message,
+$E_4$ sends 20 coordinates across five links and scores 0.6667,
+while $C_5$ sends 25 and scores 0.6933. The comparison reverses for
+$E_1$ against $C_2$. Native broadcast of $5b$ common coordinates gives
+lower error than $E_b$ at every tested budget.
+
+For distribution shift we hold out each consecutive digit pair
+$(0,1),\ldots,(8,9)$ in turn, with 150 training and 50 validation
+images per remaining class. Pooling the five held-out pairs gives a near tie
+at rank one and reduces the rank-two advantage to
+0.0330. This tests the allocation of linear statistics across prediction
+tasks. It provides no independent evidence that one inference algorithm
+outperforms another on a fixed Gaussian model.

@@ -1,0 +1,60 @@
+\section{Conclusions and limitations}
+The decision to keep joint evidence and the decision to check a
+prediction have distinct costs. With fixed Gaussian factors there
+is no algorithmic separation from ordinary GBP. Retaining a shared
+key can change a prediction, and discarding joint information can
+force more queries even when marginal probabilities are correct.
+On the retrieval tasks a numerically stable cold Gaussian projection
+usually retains enough information. The stronger empirical claim is
+about how much one can save with a useful ranking and a specified
+fidelity contract.
+
+For two known candidate disagreement patterns, a signal matters
+only if the patterns favor conflicting orders. With several possible
+tables, minimizing the regret over signature blocks can outperform
+even the most favorable tie resolution of a marginal ranking. Fitted
+rules face a further cost. A changed order without correctly linked
+evidence can destroy more value than the linked evidence restores.
+Paired historical responses let us measure this effect and estimate an
+intervention curve. They do not guarantee accurate transfer.
+A cap on rank advancement bounds the loss in expected credit against
+the original order even when that estimate fails.
+
+For fixed batches, independent auditing combines a small implementation
+with a law-independent tail bound. Rank-one fixed-size sampling is
+competitive, and using a smaller risk allowance can improve credit.
+When confidence order survives transfer, both can reduce service work.
+When order fails, a valid audit can cost more than full inference.
+An external rank threshold can be cheaper still under exchangeability,
+especially after the paired calibration cost has been amortized.
+The limiting factor is often the expense of obtaining reliable
+information about agreement in the incoming population.
+
+\paragraph{Scope and impact.}
+The primary empirical task is exact support recovery from short supplied pools.
+There is no guarantee of correctness, fairness or robustness to a
+model that can observe the router's next coin. A weak expert's mistakes
+can be preserved, and an aggregate budget can concentrate harm on
+one subgroup. A downstream model may also change its answer without
+a change of retrieved set. Independent subgroup guarantees require
+separate budgets and risk allocation. Deterministic retrieval lets us
+check a fixed-vector claim. Stochastic services require a well-defined
+potential response for each request that does not depend on the audit
+seed. System-level effects such as GPU batching, waiting for the
+ranking, retries and energy use can alter the economics. A reduction
+in expert invocations does not imply the same reduction in money,
+carbon, or interactive latency.
+
+\paragraph{Status of the evidence.}
+The controlled and prospective CPU comparisons include full
+policy execution. The prospective evidence for starting a trained
+router comes from one internal HotpotQA holdout and one reference.
+We have no independent cross-domain replication of that decision.
+The live neural retrieval comparisons use measured per-request GPU
+work and batch replay. The in-domain external predictions are quality
+references without timings. We do not count absent MuSiQue live
+measurements, or a fused neural deployment
+as evidence. Our measured CPU reader runs are combined with earlier
+retrieval traces. Reading reduces projected savings substantially. The language-agent appendix uses previously generated
+decisions. Protocols and code distinguish frozen tests, follow-ups and
+post hoc explanations.

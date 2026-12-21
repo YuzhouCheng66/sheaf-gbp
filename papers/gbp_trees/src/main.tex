@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{amsmath,mathtools,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{xurl}
+\pdfstringdefDisableCommands{\def\\{ }}
+\usepackage[preprint]{icml2027}
+\definecolor{ink}{HTML}{19395A}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{rust}{HTML}{A24925}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\setlength{\emergencystretch}{1.25em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\icmltitlerunning{What Gaussian Messages Miss on Binary Trees}
+\makeatletter
+\def\icmlcorrespondingauthor@text{withheld for review}
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{What Gaussian Messages Miss on Binary Trees\\Sparse Tests and Low-Degree Prediction}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Affiliation withheld}
+\icmlkeywords{Gaussian belief propagation, binary trees, low-degree estimation, model calibration}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\hypersetup{pdfsubject={Low-degree prediction and calibration on binary trees}}
+\begin{abstract}
+An affine predictor can miss nonlinear information that is easy to detect
+but hard to represent with a few interactions. We characterize this gap
+for a finite binary tree with noisy leaf reports. A linear number of
+specified pair and triple moments detects every direction of the
+posterior omitted by moment-matched Gaussian belief propagation. On a
+star with $m$ reports of squared reliability $O(1/m)$ and
+fixed positive total signal, any $o(m^3)$ individual monomials
+capture vanishing gain. One weighted aggregate attains the
+optimal limiting cubic gain. With unknown signs, an order-$m$
+label budget can be necessary and sufficient to beat the best
+affine rule by a constant.
+We count the minimum number
+of shared polynomial features, bound their worst relative loss at finite
+noise, and give a sharp range of exponents for downstream scores.
+When labels change within the reference correction space, the smaller
+dictionary has the same cubic approximation error and lower estimation
+variance. Controlled shifts recover the predicted reversals outside
+that space. Phrase annotations illustrate how dependence between
+siblings can change the sign of an improvement.
+\end{abstract}
+
+\input{core}
+\input{evidence}
+
+\bibliographystyle{icml2027}
+\bibliography{spectrum,projection,sst,other}
+\clearpage
+\onecolumn
+\appendix
+\setcounter{theorem}{0}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+\input{spectrum}
+\input{projection}
+\input{crossover}
+\input{numerical}
+\input{label}
+\input{sst}
+\input{mismatch}
+\end{document}
+
+
+

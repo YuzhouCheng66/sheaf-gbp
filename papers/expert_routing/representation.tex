@@ -1,0 +1,151 @@
+\section{From a restriction map to the value of a query}
+\label{sec:representation}
+
+\paragraph{The Gaussian case.}
+On a graph, let $x_i\in\mathbb R^{d_i}$ and let each endpoint of
+$e=ij$ supply a linear restriction $R_{ie}:\mathbb R^{d_i}\to
+\mathbb R^{r_e}$. The sheaf coboundary has blocks
+$(\partial x)_e=R_{ie}x_i-R_{je}x_j$. For positive definite precision
+blocks $W_e$, Gaussian observations of these differences and a
+positive definite prior precision $\Lambda$ give the normal equations
+\[
+  (\Lambda+\partial^\top W\partial)x=\Lambda\mu+\partial^\top Wb.
+\]
+Here $b$ stacks the observed differences and $\mu$ is the prior mean.
+An ordinary Gaussian factor with design $[R_{ie},-R_{je}]$ gives
+exactly the same potential. Identical schedules and initializations
+then give identical Gaussian messages by induction, even with different
+restrictions. This statement requires the same factorization and does
+not guarantee convergence. If every map is $R$ on a common space, the
+difference is $R(x_i-x_j)$. The kernel of $R$ is invisible to those
+comparisons. If $R$ is the identity, this is ordinary difference smoothing.
+
+\paragraph{The extension studied here.}
+We allow a finite set of local choices instead of a single vector.
+For a question, let $I,J$ denote document roles. Let $Z$ be a vocabulary
+of keys. Left incidences $D_L\subseteq I\times Z$ might record mentions
+in text, and right incidences $D_R\subseteq J\times Z$ record titles.
+The two restriction maps send an incidence to its key. We use the set-valued analogue of
+the cellular convention of \citet{brHansenGhrist}. A section is a compatible choice on both sides,
+\[
+ D_L\times_Z D_R=\{(i,z,j):(i,z)\in D_L,\ (j,z)\in D_R\}.
+\]
+Both maps have the same formula. Their domains and the equality they
+enforce carry information. Replacing $Z$ by a singleton and forgetting
+the old keys removes this test. For a score $a_{iz}+b_{jz}$, two maximum
+scores per key per side suffice to recover a best section with $i\ne j$.
+Each opposite choice forbids at most one document. This takes expected
+linear work in the number of incidences with hashing. A discrete
+max-sum factorization implements the same computation \citep{brKFL}.
+Our learned scores $z_{ij}$ also include unrestricted pair features
+and can return pairs with no exact match. We enumerate every pair.
+
+We use the name \emph{Sheaf GBP} for the research framework linking
+the choice of shared information to Gaussian inference and its extensions.
+In the experiment the section features, Gaussian projection, and
+query rule are separable. In particular the discrete pair decoder is
+max-sum. The audit can wrap any decoder.
+
+\subsection{An information loss with an explicit query price}
+Suppose a local agent sends summaries of a symmetric table on $n$ documents.
+In channel $k$ the values $h_k(z_{ij})$ are modeled as independent Gaussian observations with means $x_i+x_j$, common variance and a flat prior on $x$. With $s_{ik}=\sum_{j\ne i}h_k(z_{ij})$ and $n\ge3$,
+the fitted means are
+\[
+ x_{ik}=\frac{s_{ik}-\sum_v s_{vk}/(2(n-1))}{n-2}.
+\]
+Indeed the design normal matrix is $(n-2)I+\mathbf1\mathbf1^\top$.
+Thus all fitted means are equivalent to the row sums. The receiver may
+use arbitrary postprocessing of all channels. The sender has committed
+to continuous, edge-independent scalar transforms before seeing the
+table. There is no other access to it. The expert returns its unique
+maximizing edge.
+
+\begin{theorem}[Identical Gaussian summaries, different query requirements]
+\label{thm:representation}
+For any $d$ such channels, $m\ge2$ and $n\ge m+d+1$, there exist
+$m$ tables giving identical summaries and $m$ distinct winning edges.
+Consider $N$ independent uniform draws of these tables with unit query
+cost, conditional on no further distinguishing information. Then
+\[
+ V_{\rm summaries}\le\min\{N,\;q/(1-1/m)\},\qquad
+ V_{\rm joint}\ge N\alpha^{1/q}.
+\]
+The first bound allows arbitrary adaptive querying, even without
+validity. The second is attained as a lower guarantee by a valid rule
+given the identities of the winning edges.
+\end{theorem}
+
+\begin{proof}
+Write $h=(h_1,\ldots,h_d)$. There are two strictly sorted lists of
+the same length at most $d+1$ with equal sums of $h$ but different
+maxima. This is the max obstruction for sum decompositions
+\citep[Lemma 17 and Theorem 14]{acWagstaff}. For clarity, on the open set of strictly increasing
+$(d+1)$-tuples in an interval, the continuous sum cannot be injective.
+Appending a zero coordinate would contradict invariance of domain.
+Take a collision and remove all shared entries. The remaining nonempty
+lists have different maxima. Call the list with larger maximum $A$
+and the other $D$.
+
+Choose $m$ candidate vertices and one \emph{shared} auxiliary vertex
+per list position. Assign list $A$ as the edges from a special
+candidate to these auxiliaries, in decreasing order. All other
+candidates use $D$ in decreasing order. All unspecified edges receive
+a common lower score. Each candidate has the same summary in all
+worlds. Each auxiliary sees a permutation of the same list of edge
+scores. This holds even if the receiver also knows the global multiset.
+The unique winning edge connects the special vertex to the first auxiliary.
+Its identity determines the world.
+
+Given the summaries and every other row's answers, any prediction
+has mismatch probability at least $1-1/m$. Apply
+Theorem~\ref{thm:value} with these lower bounds. Retaining the winner
+allows the rule in Theorem~\ref{thm:acStages} with $K=1$ and
+$\rho_0=\alpha^{1/q}$ to run without a disagreement, as claimed.
+\end{proof}
+
+\paragraph{How many channels suffice?}
+Taking $m=2$ shows that universal exact decoding needs $d\ge n-2$.
+Conversely $n-1$ power sums per row suffice in exact arithmetic.
+Newton's identities determine the monic polynomial whose roots are the
+incident scores. The largest root across rows occurs at the two winning
+endpoints. This nearly linear requirement in $n$ concerns a specific
+compression. A sender allowed to select the winner first needs only an
+edge identifier. No bound here separates two implementations with the
+same information, or charges for computing and transmitting that
+identifier. For fixed $q$ and $\alpha$ the difference in credited savings grows
+linearly in $N$. Even raw savings differ by at least
+$(\alpha^{1/q}-\alpha)N-q/(1-1/m)$ since at most $\alpha N$ can be
+lost in credit under validity. This latter comparison is informative
+asymptotically for $q>1$. A sharper upper bound on summary-based
+credit is $\max_{s\le N}s\Pr(\mathrm{Bin}(s,1-1/m)<q)$, by conditioning
+on the transcript and number skipped. If $q/N$ tends
+to a positive constant, the first bound can also grow linearly.
+
+\paragraph{How large can the gap between the best two logits be?}
+For the single channel $h(z)=e^{z/T}$ put $L=n-2$. With two candidates,
+take the weaker list of transformed scores to be $L$ ones, the stronger
+one to have first entry $e^{\Delta/T}$ and all other entries
+$(L-e^{\Delta/T})/(L-1)$. This realizes every margin
+$0<\Delta<T\log L$. The shared low edges can be made smaller still.
+Conversely, above this threshold both true endpoints have larger row
+sums than any outsider. Cancel their common edge with the outsider
+in each comparison. A unit contribution from the centered best logit
+beats at most $L e^{-\Delta/T}$ on the other side. At equality and
+$n\ge4$ additional positive terms give strict separation. Thus this
+one-channel margin threshold is sharp even allowing arbitrary decoding.
+
+For several channels $h_k(z)=e^{kz/T}$, $1\le k\le d$, let $L=d+1$.
+Apply the cosine construction of
+\citet[Theorem 3.7 and Lemma 3.8]{acMoments}, with an affine rescaling.
+Use the two lists of positive values of $e^{z/T}$ given by
+$1+\gamma\cos(2\pi j/L+\theta)$, $0\le j<L$, with
+$\theta=0,\pi/L$ and $0<\gamma<1$. Their first $d$ power sums
+agree since all nonconstant Fourier modes of order below $L$ sum to
+zero. The first list has a unique maximum. The resulting logit gap is
+\[
+ T\log\frac{1+\gamma}{1+\gamma\cos(\pi/L)}.
+\]
+This construction illustrates the resolution issue for moment summaries
+\citep{acMoments}. It promises no margin uniform in the chosen channels.
+The empirical check below counts losses within margin strata. Natural
+scores need not resemble this construction.

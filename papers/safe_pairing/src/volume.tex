@@ -1,0 +1,24 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\begin{scope}[shift={(.28,.22)}]
+\draw[fill=lake!14,draw=lake!55] (0,0)--(1.65,0)--(2.48,1.42)--(.83,1.42)--cycle;
+\draw[-{Stealth},ink,very thick] (0,0)--(1.65,0) node[below] {$v_1$};
+\draw[-{Stealth},lake,very thick] (0,0)--(.83,1.42) node[above] {$v_2$};
+\draw[clay] (.47,0) arc[start angle=0,end angle=60,radius=.47];
+\node[text=clay] at (.67,.34) {$\theta$};
+\node[text=ink] at (1.37,.86) {$\sqrt{\det G}$};
+\end{scope}
+\begin{scope}[shift={(3.69,.22)},x=3.77cm,y=1.42cm]
+\draw[draw=linegray,dashed] (0,1)--(1,1) (.5,0)--(.5,1);
+\draw[ink] (0,1.08)--(0,0)--(1,0);
+\draw[lake,line width=1.25pt] plot[domain=0:1,samples=60] (\x,{sin(180*\x)^2});
+\foreach \p/\t in {0/0,.5/90,1/180}{\node[below] at (\p,0) {$\t^\circ$};}
+\foreach \p in {0,1}{\fill[clay] (\p,0) circle (1.45pt);}
+\node[above,text=lake] at (.5,1) {$\sin^2\theta$};
+\node[left,text=ink] at (0,1) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{For two objectives, $\det G$ for $G=V^\top V$ is squared area. At fixed column norms and span, every protected fourth-round gain is proportional to $\sin^2\theta$. Both alignment and opposition force zero.}
+\label{fig:volume}
+\end{figure}

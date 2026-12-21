@@ -1,0 +1,35 @@
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{Free answer generation on a fresh set of 640 questions. Titles and sentences give coverage of \emph{all} reference titles and all complete supporting sentences respectively. First four metrics in percent. The final columns show means per question.}
+\label{tab:field-routed}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & EM & F1 & Titles & Sentences & Calls & Tokens \\
+\midrule
+One article & 35.00 & 44.35 & 0.00 & 0.00 & 2.00 & 278.9 \\
+Two articles & 35.47 & 46.69 & 26.88 & 17.81 & 3.00 & 418.7 \\
+Central top four & 42.03 & 53.68 & 72.66 & 48.28 & 2.00 & 506.0 \\
+Question overlap & 33.44 & 43.06 & 44.53 & 29.69 & 1.00 & 364.6 \\
+Question and excerpt overlap & 38.91 & 50.61 & 65.47 & 43.44 & 3.00 & 565.1 \\
+All ten & 40.62 & 52.22 & 100.00 & 64.06 & 1.00 & 828.4 \\
+\midrule
+Independent second lookup & 39.53 & 50.87 & 63.12 & 42.03 & 7.00 & 1207.9 \\
+Independent, reordered & 38.59 & 50.44 & 63.12 & 42.03 & 7.00 & 1200.9 \\
+Peer-guided second lookup & 38.75 & 50.46 & 58.59 & 39.53 & 7.00 & 1389.1 \\
+Critique and synthesis & 26.72 & 35.18 & 58.59 & 39.53 & 8.00 & 1824.7 \\
+\midrule
+Two per directory & 40.47 & 52.11 & 62.50 & 40.94 & 3.00 & 565.6 \\
+Relative to first choices & 38.91 & 50.81 & 57.19 & 37.50 & 3.00 & 567.2 \\
+No bridge & 39.69 & 51.46 & 65.47 & 42.50 & 5.00 & 1058.3 \\
+Without peer excerpt & 40.94 & 52.04 & 69.53 & 45.16 & 5.00 & 917.9 \\
+Per-title mean & 41.72 & 53.28 & 69.69 & 45.78 & 5.00 & 1074.4 \\
+Tied leader prior & 38.75 & 50.20 & 61.41 & 40.47 & 5.00 & 1075.2 \\
+\midrule
+Unbounded GBP & 40.62 & 52.04 & 71.56 & 46.72 & 5.00 & 1074.3 \\
+Cap 1 & 41.09 & 52.82 & 66.25 & 42.97 & 5.00 & 1073.7 \\
+Cap 4 & 40.31 & 52.23 & 72.66 & 47.19 & 5.00 & 1073.8 \\
+Full bounded GBP & 41.25 & 52.95 & 68.59 & 44.38 & 5.00 & 1073.9 \\
+Selective bounded GBP & 41.25 & 52.95 & 68.59 & 44.38 & 4.68 & 993.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

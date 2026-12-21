@@ -1,0 +1,75 @@
+\section{Does selecting evidence help a language model?}
+\label{sec:answer}
+We ran a frozen Qwen2.5-1.5B-Instruct reader on the first 384
+questions of each panel, with the question first. The reader
+uses greedy decoding, at most twelve generated tokens and the
+same article order for every selector. Appendix~\ref{app:relayreader}
+specifies how we share identical calls and charge each policy.
+The initial configuration required 1,970 distinct prompts on A and
+1,576 on B. All 14,208 logical requests across these two panels
+were checked against their saved prompt tokens and rescored.
+The official answer metrics apply to the final text, independently
+of paragraph recovery.
+
+\begin{table}[ht]
+\centering\small
+\caption{Correct answers out of 384 and token F1 in percent on each
+panel. Work columns give mean reader tokens (input plus generated),
+sum of independently timed selector and reader stages in ms, and
+total expert requests. A superscript $+$ means all expert retrieval
+time is missing. The gold control supplies labels.}
+\label{tab:qa}
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{A}&\multicolumn{5}{c}{B}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Method &Hits& F1&Tokens&ms&Calls&Hits& F1&Tokens&ms&Calls\\
+\midrule
+No text&49&18.45&65&96.17&0&42&15.98&64&87.11&0\\
+All ten&70&25.49&1,458&101.53&0&75&25.82&1,444&97.89&0\\
+BM25&95&34.35&325&91.46&0&94&33.19&320&85.83&0\\
+MiniLM&98&36.69&293&98.83&0&--&--&--&--&--\\
+BGE&119&40.80&297&112.67&0&--&--&--&--&--\\
+BGE expanded&124&42.45&289&135.91&0&--&--&--&--&--\\
+Document&125&44.14&282&91.63&0&137&46.02&289&89.71&0\\
+PageRank&126&44.47&282&92.14&0&143&47.84&291&89.65&0\\
+Gaussian, raw&132&45.58&285&94.93&0&133&45.35&292&92.59&0\\
+Gaussian, $T=1$&135&47.18&283&94.88&0&147&50.31&289&91.81&0\\
+\textbf{Joint}&136&47.27&283&94.97&0&147&50.31&289&91.89&0\\
+\midrule
+Beam archive&139&48.48&282&$88.68^+$&384&146&49.91&288&$86.79^+$&384\\
+Joint + gate&138&48.22&282&$94.32^+$&103&148&50.44&288&$92.74^+$&106\\
+Gold pair&140&48.57&281&89.08&0&147&50.22&288&87.13&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Quality, time and workload.}
+Compared with reading ten articles, joint selection gains 17.19 and
+18.75 points in answer EM and saves about 81\% and 80\% of reader
+tokens. The corresponding reductions in the sum of stage times are
+only 6.55 and 6.00 ms. The short-answer reader accounts for most of the time in the joint system.
+On A it improves over frozen BGE by 4.43 points (1.56 to 7.29), with
+17.70 fewer ms of serial work (15.36 to 19.95). It avoids an average
+of 1,594 non-padding BGE positions and reduces the reader sequence by
+14 tokens. These are different tokenizers. The joint configuration
+adds 5.64 ms of CPU work and requires labeled training. BM25 and
+the trained document selector finish faster than the joint system.
+
+\paragraph{A ceiling imposed by the reader.}
+The joint method gains 11 and ten answers over the document scorer.
+Relative to raw Gaussian projection it wins 16 and loses 12 on A,
+then wins 20 and loses six on B. The respective paired intervals for
+the change in EM are $[-1.56,3.65]$ and $[1.04,6.25]$ points.
+The cold transformed Gaussian fit yields the same answer scores as
+the joint selector on both panels. On B the joint model gives the
+reader both gold articles 353 times, compared with 371 for the Beam
+archive. Their final answers differ in correctness on only five
+questions, three in favor of the joint model and two against.
+Even supplying the gold pair leaves 237 of the 384 questions without
+an exact answer. These measurements do not establish an answer-quality
+advantage over the supervised expert.
+
+\input{paper/order}
+\input{paper/device}

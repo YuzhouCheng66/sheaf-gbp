@@ -1,0 +1,32 @@
+\begin{table}[ht]
+\centering\small
+\caption{Answers when the question follows the articles. Each panel has
+384 questions. Columns give correct answers, mean serial milliseconds,
+mean reader tokens and total expert calls. Superscript $+$ omits expert
+retrieval time. On A, MiniLM, BGE and expanded BGE use an additional
+1,446, 1,594 and 3,404 non-padding encoder positions per question.}
+\label{tab:after}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{A}&\multicolumn{4}{c}{B}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method &Hits&ms&Tokens&Calls&Hits&ms&Tokens&Calls\\
+\midrule
+All ten &131&103.84&1,458&0&140&103.43&1,444&0\\
+BM25 &103&90.23&325&0&102&91.15&320&0\\
+MiniLM &111&98.41&293&0&--&--&--&--\\
+BGE &134&115.25&297&0&--&--&--&--\\
+BGE expanded &149&137.63&290&0&--&--&--&--\\
+Document &159&94.91&282&0&171&91.98&289&0\\
+PageRank &157&95.31&282&0&175&91.90&291&0\\
+Gaussian, raw &163&97.52&286&0&162&96.11&292&0\\
+Gaussian, $T=1$ &176&98.66&283&0&184&96.16&289&0\\
+Gaussian, $T=.1$ &176&98.66&283&0&184&96.46&289&0\\
+\textbf{Joint} &176&98.65&283&0&184&96.45&289&0\\
+\midrule
+Joint + gate &177&$98.55^+$&282&103&187&$96.09^+$&288&106\\
+Beam archive &178&$92.85^+$&282&384&187&$90.03^+$&288&384\\
+\bottomrule
+\end{tabular}
+\end{table}

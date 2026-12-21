@@ -1,0 +1,189 @@
+\section{Estimating the covariance and selecting questions}
+\label{app:est}
+
+\subsection{Local moments and the two changes of coordinates}
+
+Let $Y_{ig}\in\mathbb R^{m_g}$ be the observed column of responses in group $g$ for training case $i$,
+with $p=\sum_g m_g$, $m_g\geq 3$, and $n\geq 2$ complete training cases.
+Write $\bar Y_g=n^{-1}\sum_iY_{ig}$ and let $D_g$ have rows $(Y_{ig}-\bar Y_g)^\top$.
+The training covariance uses this empirical centering. For prediction we center a new response
+$Y_g$ as $X_g=Y_g-\mu_g$, using the smoothed means below.
+For clarity, suppress $g$ on individual coordinates $j$ within one group. For binary data set
+\[
+ \mu_j=\frac{1+\sum_iY_{ij}}{n+2},
+ \qquad v_j=\mu_j(1-\mu_j).
+\]
+For the five-level sensitivity analysis use
+$\mu_j=(6+\sum_i Y_{ij})/(n+2)$ and
+$v_j=(22+\sum_iY_{ij}^2)/(n+2)-\mu_j^2$.
+These moments add two observations' worth of mass from the uniform distribution on
+$\{1,\ldots,5\}$.
+
+\paragraph{Local covariance.}
+Let $m=m_g$, $s_j\in\{-1,1\}$ be the item key, and
+$d_j$ be column $j$ of $D_g$. Write $[x]_{a}^{b}=\min\{b,\max\{a,x\}\}$.
+Compute the average signed correlation of each item with the others and a common loading scale,
+\[
+ e_j=\frac{s_jd_j}{\max\{\|d_j\|_2,10^{-8}\}},
+ \qquad h_j=\frac{1}{m-1}\sum_{k\ne j}e_j^\top e_k,
+ \qquad r=\left[\frac{1}{m}\sum_j h_j\right]_{.02}^{.75}.
+\]
+Set $t=n/(n+128)$ and define
+\[
+ b_j=(1-t)\sqrt r+
+ t\left[\sqrt r+\frac{m-1}{m-2}\frac{h_j-r}{\sqrt r}\right]_{.05}^{.94},
+ \qquad \ell_j=s_j\sqrt{v_j}\,b_j .
+\]
+The local estimate combines the empirical covariance with a diagonal plus rank-one matrix,
+\begin{equation}
+ K_g=\frac{D_g^\top D_g+64\left\{
+  \operatorname{diag}\big((v_j-\ell_j^2)_{j=1}^{m}\big)+\ell\ell^\top
+ \right\}}{n+64}.
+ \label{eq:est-local}
+\end{equation}
+Both components use training responses. The number $64$ sets the relative weight of the
+structured estimate and is held fixed across tasks.
+
+\paragraph{Restriction and estimation coordinates.}
+Let $\operatorname{chol}(M)$ denote the lower triangular factor $L$ with $LL^\top=M$
+and positive diagonal. Form $Q_g=[s_g,\mathbf 1]$ in that order, dropping the second column
+if all keys have the same sign. With $r_g$ retained columns, set
+\[
+ H_g=Q_g\operatorname{chol}(Q_g^\top K_g Q_g)^{-\top},
+ \qquad B_g=K_g H_g,\qquad
+ H_g^\top K_g H_g=I_{r_g}.
+\]
+The restriction sends $H_g^\top X_g$. To estimate correlations across groups, form a second,
+regularized set of coordinates from the training sample,
+\[
+ V_g=D_gH_g,\qquad
+ Z_g=V_g\operatorname{chol}\left(n^{-1}V_g^\top V_g+10^{-4}I_{r_g}\right)^{-\top}.
+\]
+This second transformation is confined to fitting the cross-group moments.
+The readout still uses $H_g$ and $B_g$.
+
+\subsection{Channel-specific shrinkage and positive definiteness}
+
+For training case $i$, collect the first coordinate of each $Z_g$ in a column $x_i$
+and the second coordinate of each two-dimensional group in a column $z_i$.
+Let $\operatorname{off}$ set entries indexed by the same group to zero, also for rectangular arrays.
+Define
+\[
+ R_{i1}=\operatorname{off}(x_i x_i^\top),\qquad
+ R_{i2}=\operatorname{off}(z_i z_i^\top),\qquad
+ R_{i3}=\sqrt{2}\,\operatorname{off}(x_i z_i^\top).
+\]
+The factor $\sqrt{2}$ accounts for both orientations of the mixed block in a squared Frobenius norm.
+Let $\Pi_1$ average simultaneous row and column permutations of groups within each supplied
+domain, with one domain when none is specified. Let $\Pi_2$ average over all permutations
+of the groups with two coordinates. Set $\Pi_3=0$. Write
+$E_{ij}=(I-\Pi_j)R_{ij}$, with bars denoting averages over $i$. For $j=1,2,3$ use
+\[
+ S_j=\|\bar E_j\|_F^2,\qquad
+ N_j=\frac{\sum_i\|E_{ij}-\bar E_j\|_F^2}{n(n-1)},\qquad
+ w_j=\left[1-\frac{N_j}{\max\{S_j,10^{-14}\}}\right]_0^1.
+\]
+The noise estimate $N_j$ is a plug-in statistic. Training cases share fitted centering and
+whitening, so the calculation alone gives no unbiasedness guarantee.
+The pooled control uses the same projections with one weight
+$[1-\sum_j N_j/\max\{\sum_j S_j,10^{-14}\}]_0^1$.
+
+In first-then-second channel order define
+\[
+ F=I+\Pi_1\bar R_1+w_1\bar E_1,\qquad
+ D=I+\Pi_2\bar R_2+w_2\bar E_2,\qquad
+ O=w_3\bar E_3/\sqrt{2}.
+\]
+With $L_F=\operatorname{chol}(F)$ and $L_D=\operatorname{chol}(D)$, set
+\[
+ \tau=\frac{1}{\max\{1,\|L_F^{-1}O L_D^{-\top}\|_2\}},
+ \qquad
+ C_{\rm ch}=.02I+.98
+ \begin{pmatrix} F&\tau O\\ \tau O^\top&D\end{pmatrix}.
+\]
+Here the matrix norm is the largest singular value. If no second coordinates remain, omit
+the second and mixed blocks. Permute $C_{\rm ch}$ back to group order to obtain $C$.
+Use block diagonal matrices $K,H,B$ with blocks $K_g,H_g,B_g$ and set
+\[
+ \Sigma=K+B(C-I)B^\top .
+\]
+
+\paragraph{Positive definiteness.}
+All required Cholesky factors exist. Moreover, $C\succeq .02I$,
+$\Sigma\succeq .02K\succ0$, and $\Sigma_{gg}=K_g$ for every $g$.
+\begin{proof}
+Smoothing gives $v_j>0$, and $0<b_j\leq .94$ gives $v_j-\ell_j^2>0$.
+Thus \eqref{eq:est-local} is positive definite. The retained columns of $Q_g$ are independent.
+The first Cholesky factor therefore exists, and the ridge ensures existence of the second.
+Writing $L_g=\operatorname{chol}(V_g^\top V_g/n+10^{-4}I)$ gives
+\[
+ I-Z_g^\top Z_g/n=10^{-4}L_g^{-1}L_g^{-\top}\succ0 .
+\]
+Consequently, the joint empirical Gram matrix of all columns of the $Z_g$, divided by $n$,
+becomes positive definite upon replacing every within-group diagonal block by the identity.
+Its two channel principal submatrices are $I+\bar R_1$ and $I+\bar R_2$.
+A permutation conjugation preserves positive definiteness, as does its average.
+Each of $F$ and $D$ is a convex combination of such a principal submatrix and its permutation
+average. Hence $L_F$ and $L_D$ exist whenever the corresponding blocks are present.
+
+Congruence by $\operatorname{diag}(L_F^{-1},L_D^{-1})$ transforms the block matrix
+inside $C_{\rm ch}$ to one with identity diagonal blocks and upper cross block
+$W=\tau L_F^{-1}O L_D^{-\top}$. Its Schur complement $I-W^\top W$ is positive semidefinite
+because $\|W\|_2\leq1$. Adding the identity component gives $C\succeq .02I$.
+Each $C_{gg}=I_{r_g}$ since the mixed entries within a group were set to zero and
+the other two blocks have unit diagonals. This gives $\Sigma_{gg}=K_g$.
+Finally $U=K^{1/2}H$ has orthonormal columns, so
+\[
+ K^{-1/2}\Sigma K^{-1/2}=I-UU^\top+UCU^\top
+ \succeq I-UU^\top+.02UU^\top\succeq .02 I .
+\]
+The same argument omits the mixed-block step if there are no second coordinates.
+\end{proof}
+
+\subsection{Fixed-budget greedy selection}
+
+The candidate set and target set $T$ are disjoint. Let $A$ denote the units already selected.
+At a given step write $S$ for the conditional covariance of remaining candidate variables
+and $J$ for their conditional cross-covariance with the target items.
+For a candidate unit $b$, select a maximizer of
+\[
+ \Delta_b=\operatorname{tr}(J_b^\top S_{bb}^{-1}J_b).
+\]
+This is the trace reduction in the Gaussian target covariance from conditioning on $b$.
+If $R$ denotes the remaining candidate indices after removing $b$, update
+\[
+ S\ \leftarrow\ S_{RR}-S_{Rb}S_{bb}^{-1}S_{bR},
+ \qquad
+ J\ \leftarrow\ J_R-S_{Rb}S_{bb}^{-1}J_b .
+\]
+The algorithm takes the first maximizer in candidate order and repeats until the budget is
+exhausted. It uses no observed test answers to choose the form. The trace criterion precedes
+clipping and does not imply global optimality of the selected subset.
+
+\paragraph{Partial groups in the 16-factor inventory.}
+Each group has five candidate and five target items. With candidate item indices $L$, initialize
+$S=\Sigma_{LL}$ and $J=\Sigma_{LT}$. Each $b$ is a single item, giving
+$\Delta_b=\|J_b\|_2^2/S_{bb}$. The two budgets take the first 36 or 40 items from the same
+ordering. For the selected items the predicted column before clipping is
+\[
+ \mu_T+\Sigma_{TA}\Sigma_{AA}^{-1}X_A .
+\]
+Asked and target items share groups, so within-group residuals can carry predictive information.
+Two counts per group need not suffice in this design.
+
+\paragraph{Whole groups.}
+When $L$ and $T$ consist of disjoint whole groups, subscripts on $C$ index all retained
+coordinates of the indicated groups. Initialize $S=C_{LL}$ and $J=C_{LT}B_T^\top$.
+Each $b$ contains all retained coordinates of a candidate group.
+Under the fitted Gaussian model the residual $X_g-B_gH_g^\top X_g$ is uncorrelated with
+every shared coordinate and with all responses outside its group, as follows by substituting
+$\Sigma$. Gaussianity makes it independent of those variables jointly. Thus revealing a whole
+group has exactly the same target covariance reduction as revealing its shared coordinates.
+The conditional mean before clipping is
+\[
+ \mu_T+B_T C_{TA}C_{AA}^{-1}H_A^\top X_A .
+\]
+For binary responses, the two counts of ones among positive- and negative-key items determine
+the signed sum and the total sum, hence the centered restriction. A single count suffices
+when only one key sign occurs. In both designs the final prediction clips each coordinate
+to the response range.

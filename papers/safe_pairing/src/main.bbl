@@ -1,0 +1,112 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aso \& Kimura(1979)Aso and Kimura]{aso1979expediency}
+Aso, H. and Kimura, M.
+\newblock Absolute expediency of learning automata.
+\newblock \emph{Information Sciences}, 17\penalty0 (2):\penalty0 91--112, 1979.
+\newblock \doi{10.1016/0020-0255(79)90034-3}.
+
+\bibitem[Berger \& Hsu(1996)Berger and Hsu]{berger1996bioequivalence}
+Berger, R.~L. and Hsu, J.~C.
+\newblock Bioequivalence trials, intersection--union tests and equivalence
+  confidence sets.
+\newblock \emph{Statistical Science}, 11\penalty0 (4):\penalty0 283--319, 1996.
+\newblock With discussion.
+
+\bibitem[Deville \& Till{\'e}(2004)Deville and Till{\'e}]{deville2004cube}
+Deville, J.-C. and Till{\'e}, Y.
+\newblock Efficient balanced sampling: The cube method.
+\newblock \emph{Biometrika}, 91\penalty0 (4):\penalty0 893--912, 2004.
+\newblock \doi{10.1093/biomet/91.4.893}.
+
+\bibitem[Feng et~al.(2026)Feng, Yu, Zhang, Dai, Yuan, Lei, Zhang, Zhu, Yue,
+  Xuan, Liu, and You]{feng2026llmrouter}
+Feng, T., Yu, F., Zhang, H., Dai, Z., Yuan, L., Lei, Z., Zhang, W., Zhu, K.,
+  Yue, H., Xuan, K., Liu, G., and You, J.
+\newblock {LLMRouter}: Unified infrastructure for developing, evaluating, and
+  deploying {LLM} routers.
+\newblock arXiv preprint arXiv:2608.06867, 2026.
+
+\bibitem[Hoeffding(1948)]{hoeffding1948}
+Hoeffding, W.
+\newblock A class of statistics with asymptotically normal distribution.
+\newblock \emph{The Annals of Mathematical Statistics}, 19\penalty0
+  (3):\penalty0 293--325, 1948.
+
+\bibitem[Kasy(2014)]{kasy2014decision}
+Kasy, M.
+\newblock Lecture notes on statistical decision theory.
+\newblock Econ 2110, Harvard University, 2014.
+\newblock URL
+  \url{https://scholar.harvard.edu/sites/scholar.harvard.edu/files/kasy/files/decisiontheory_0.pdf}.
+
+\bibitem[Korolyuk(n.d.)]{korolyukU}
+Korolyuk, V.~S.
+\newblock {U}-statistic.
+\newblock Encyclopedia of Mathematics, n.d.
+\newblock URL \url{https://encyclopediaofmath.org/wiki/U-statistic}.
+\newblock Online adaptation, revision 49059.
+
+\bibitem[Lehmann(1952)]{lehmann1952testing}
+Lehmann, E.~L.
+\newblock Testing multiparameter hypotheses.
+\newblock \emph{The Annals of Mathematical Statistics}, 23\penalty0
+  (4):\penalty0 541--552, 1952.
+\newblock URL \url{https://www.jstor.org/stable/2236579}.
+
+\bibitem[Lehmann(1959)]{lehmann1959testing}
+Lehmann, E.~L.
+\newblock \emph{Testing Statistical Hypotheses}.
+\newblock John Wiley \& Sons, New York, 1959.
+\newblock Chapter 4, Problem 7.
+
+\bibitem[Miles \& Chambaz(2026)Miles and Chambaz]{miles2026optimal}
+Miles, C.~H. and Chambaz, A.
+\newblock Optimal tests of the composite null hypothesis arising in mediation
+  analysis.
+\newblock \emph{Journal of the American Statistical Association}, 2026.
+\newblock \doi{10.1080/01621459.2026.2707661}.
+\newblock Preprint arXiv:2107.07575.
+
+\bibitem[Nacu \& Peres(2005)Nacu and Peres]{nacu2005fast}
+Nacu, {\c S}. and Peres, Y.
+\newblock Fast simulation of new coins from old.
+\newblock \emph{The Annals of Applied Probability}, 15\penalty0 (1A):\penalty0
+  93--115, 2005.
+\newblock \doi{10.1214/105051604000000549}.
+
+\bibitem[Sener \& Koltun(2018)Sener and Koltun]{sener2018multitask}
+Sener, O. and Koltun, V.
+\newblock Multi-task learning as multi-objective optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~31. Curran Associates, Inc., 2018.
+
+\bibitem[{ulab-ai}(2026)]{xroutebench2026}
+{ulab-ai}.
+\newblock {xRouteBench}.
+\newblock Hugging Face Datasets, 2026.
+\newblock URL \url{https://huggingface.co/datasets/ulab-ai/xRouteBench}.
+\newblock Dataset revision \texttt{ea4b6e1b29d9}.
+
+\bibitem[Wu et~al.(2016)Wu, Shariff, Lattimore, and
+  Szepesv{\'a}ri]{wu2016conservative}
+Wu, Y., Shariff, R., Lattimore, T., and Szepesv{\'a}ri, C.
+\newblock Conservative bandits.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, volume~48 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1254--1262. PMLR, 2016.
+\newblock URL \url{https://proceedings.mlr.press/v48/wu16.html}.
+
+\bibitem[Xue et~al.(2026)Xue, He, Liu, Cheng, Zhao, and Zhang]{xue2026safe}
+Xue, B., He, M., Liu, Y., Cheng, J., Zhao, Z., and Zhang, Q.
+\newblock Safe multi-objective linear bandits with hierarchical preferences.
+\newblock In \emph{Proceedings of the Thirty-Fifth International Joint
+  Conference on Artificial Intelligence}, pp.\  2418--2426, 2026.
+\newblock \doi{10.24963/ijcai.2026/269}.
+
+\end{thebibliography}

@@ -1,0 +1,33 @@
+\begin{proposition}[Why rank-one sampling nearly ties]\label{prop:near}
+Set $\rho=\alpha^{1/q}$ and let $a$ be the least fixed sample
+size for which $\binom{N-q}a/\binom Na\le\alpha$. Assume $q\le N/2$
+and $a\le N-q$. On every ordered binary vector, the difference in
+expected credited savings between rank-one Batch PI and independent
+first discovery, divided by total positive cost, is at most
+\[
+ 2(q+1)\left[\frac1N+\frac{a q}{N(N-q)}\right]
+       =O_\alpha(q/N).
+\]
+\end{proposition}
+\begin{proof}
+For an arbitrary set of $s$ positions the chance of no probe is
+$g(s)=\rho^s$ or $g(s)=\binom{N-s}{a}/\binom Na$, respectively.
+Consider a row with mismatch indicator $D_i$ after $j$ mismatches.
+Its skip probability is $g(j+1)$. If the vector has fewer than
+$q$ mismatches, credit equals skip probability. Otherwise it is
+zero for $j\ge q$. For $j<q$ subtract the joint probability of
+skipping the row and avoiding the first $q$ mismatches. This gives
+$g(j+1)-g(q+1-D_i)$.
+
+Minimality and products of the sampling fractions imply
+$1-a/(N-q+1)\le\rho<1-(a-1)/N$.
+Each of the first $q+1$ factors $1-a/(N-i)$ differs from $\rho$
+by at most the bracket in the display. Telescope both products and
+average over the costs. Finally $a\le\lceil N(1-\rho)\rceil$
+and $1-\rho\le\log(1/\alpha)/q$.
+\end{proof}
+The bound concerns the asymptotic scale. Exact integration gives the
+much smaller differences in our tables, even when the realized numbers of
+calls for two different random masks are far apart. It gives no
+one-sided preference. The improvement studied here is a change
+in the information supplied to a router, available to both designs.

@@ -1,5 +1,9 @@
 # 观测和通信预算下的高斯置信传播
 
+**[论文、PDF、LaTeX 与实验对照表](../papers/README.zh-CN.md)** · [可筛选目录](../papers/catalog.csv)
+
+[树上推断](../papers/gbp_trees/README.md) · [非线性谱](../papers/spectrum/README.md) · [短问卷](../papers/short_forms/README.md) · [模型与 Agent](../papers/ml_agents/README.md) · [图重连](../papers/graph_rewiring/README.md) · [机器人](../papers/sheaf_robotics/README.md) · [双目标配对](../papers/safe_pairing/README.md)
+
 [English](MAINLINE.md) · [一键离线核验](check_mainline.py) · [文件清单](mainline.sha256) · [前期双跳检索](relay/README.zh-CN.md) · [相对评分与审计](README.zh-CN.md)
 
 **预算有限时，该问谁，信息走哪条路，每个接收者需要什么？** 普通高斯置信传播（GBP）负责给定因子后的推断。重连改变通信路径。Sheaf 的限制映射决定每条边比较或传递哪些坐标。如果普通向量 GBP 使用相同的高斯因子，两者可以得到相同的估计。因此每组实验都需要分清收益来自采集策略、消息表示、图结构还是求解器。

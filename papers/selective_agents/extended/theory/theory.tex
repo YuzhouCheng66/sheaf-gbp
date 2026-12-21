@@ -1,0 +1,313 @@
+\section{Local score charts and robust reconstruction}\label{sec:atlas-theory}
+
+Let $V=[K]$ be a set of $K\ge 2$ labels. Expert $a\in[m]$ reports
+scores on a known nonempty set $S_a\subseteq V$. These sets cover $V$.
+Repeated sets are allowed and count as distinct packets. An additive
+offset within a packet is unobservable. For a nonempty $S$ identify
+\[
+ Q(S)=\mathbb R^S/\langle\mathbf 1\rangle
+ \quad\text{with}\quad
+ \{u\in\mathbb R^S:\mathbf 1^\top u=0\}.
+\]
+Restriction to $T\subseteq S$, $T\ne\varnothing$, means selecting
+the entries in $T$ and subtracting their mean. Denote it by $r^S_T$.
+These maps compose because centering removes the earlier offset.
+Put $X=Q(V)$, $Y=\bigoplus_{a=1}^m Q(S_a)$, $R_a=r^V_{S_a}$ and
+$Rx=(R_a x)_a$. The subspace $\mathcal C=R X$ consists of the packets
+induced by a single global score. This model assumes common labels and
+units. Different temperatures or label-specific biases can violate it.
+
+\subsection{An obstruction to gluing}
+
+The nerve $N$ has one vertex per expert and a simplex for each nonempty
+collection of experts with nonempty common intersection. Its graph
+$N^{(1)}$ carries a comparison sheaf $\mathcal F$ with vertex spaces
+$Q(S_a)$, edge spaces $Q(S_{ab})$ for $S_{ab}=S_a\cap S_b\ne\varnothing$,
+and the restriction maps above. Using one orientation per edge, set
+\[
+ (\delta y)_{ab}=r^{S_b}_{S_{ab}}y_b-r^{S_a}_{S_{ab}}y_a,
+ \qquad Z=H^0(N^{(1)};\mathcal F)=\ker\delta.
+\]
+Certainly $\mathcal C\subseteq Z$. The following statement identifies
+the gap. Write $c$ for the number of components of $N$ and
+$\beta_1=\dim H^1(N;\mathbb R)$. Here $H^1$ is ordinary simplicial
+cohomology of the full nerve. It consists of antisymmetric edge values
+$c_{ab}$ with $c_{ab}+c_{bd}+c_{da}=0$ on every filled triangle,
+modulo differences $u_b-u_a$.
+
+\begin{theorem}[Compatibility and global scores]\label{thm:atlas-gluing}
+There is an exact sequence
+\[
+ 0\longrightarrow H^0(N;\mathbb R)/\langle\mathbf 1\rangle
+ \longrightarrow X\xrightarrow{R} Z
+ \xrightarrow{\partial} H^1(N;\mathbb R)\longrightarrow 0.
+\]
+In particular $\dim Z=K-c+\beta_1$. Pairwise comparisons suffice for
+existence of a global score for every compatible packet vector exactly
+when $\beta_1=0$. Such a score, when it exists, is unique in $X$ exactly
+when $c=1$.
+\end{theorem}
+\begin{proof}
+All experts containing a given label span a simplex. Thus each label
+belongs to one nerve component. Assigning a constant to the labels of
+each component and centering globally embeds the leftmost quotient in
+$X$. Its image is $\ker R$, since a vector in that kernel is constant
+on each $S_a$ and the constants agree across intersecting sets.
+
+For $y\in Z$, choose lifts $\widetilde y_a\in\mathbb R^{S_a}$. On
+$S_{ab}$ the difference $\widetilde y_b-\widetilde y_a$ is a constant
+$c_{ab}$. Evaluating at any common label of three experts proves the
+triangle identity. Changing lifts adds a difference $u_b-u_a$, so
+$\partial y=[c]$ is well defined and linear. If this class vanishes,
+subtract the offsets $u_a$ from the lifts. They then agree as actual
+numbers on every intersection, giving a score on $V$ that can be
+centered globally. Conversely, restrictions of one score have lifts
+with all $c_{ab}=0$.
+
+To realize any cocycle $c$, choose one expert $a(j)$ containing each
+label $j$. Set $c_{aa}=0$ and
+$\widetilde y_a(j)=c_{a(j),a}$ for $j\in S_a$. For $j\in S_{ab}$
+the simplex containing $a(j),a,b$ gives
+$c_{a(j),b}-c_{a(j),a}=c_{ab}$, also when two indices coincide.
+The classes of these lifts therefore map to $[c]$. Exactness gives the
+dimension formula.
+\end{proof}
+
+\paragraph{A cycle missed by every comparison.}
+Let the ordered charts be $(1,2),(2,3),(3,1)$, each reporting
+$(-1/2,1/2)$. All intersections are singletons, so $\delta=0$.
+The three desired score increments sum to $3$ around the cycle,
+whereas increments of a global score telescope to zero. Equivalently
+the offset period $c_{12}+c_{23}+c_{31}$ is $-3$. The nerve has no
+filled triangle. Replacing each label by two copies with equal scores
+gives the same obstruction with two-label overlaps and nonzero
+comparison maps. In general the period test sums offsets around cycles
+modulo filled triangles. A triangle in the overlap graph alone need
+not be filled. The exact sequence uses every nonempty overlap, even
+those carrying a zero-dimensional quotient.
+
+\subsection{Distance to the global score model}
+
+Give each centered chart a fixed positive definite metric $W_a$ and
+write $W=\bigoplus_a W_a$, $\|y\|_W^2=\langle y,Wy\rangle$.
+All adjoints below use the Euclidean centered coordinates.
+For $I\subseteq[m]$, write $R_I,W_I$ for the corresponding blocks and
+$L_I=R_I^* W_I R_I$. Put $L=L_{[m]}$. A least-squares reconstruction
+and its residual operator are
+\[
+ \widehat x=L^\dagger R^*Wy,\qquad
+ A=I_Y-RL^\dagger R^*W.
+\]
+The dagger denotes the Moore--Penrose inverse. We call $Ay$ the
+syndrome because adding any globally induced packet vector leaves it
+unchanged.
+
+\begin{proposition}[Two parts of the syndrome]\label{prop:atlas-syndrome}
+Let $P_Z$ denote the $W$-orthogonal projector onto $Z$. For
+$\alpha\in H^1(N;\mathbb R)$ define
+$\|\alpha\|_{\rm per}^2=\min_{z\in Z,\ \partial z=\alpha}\|z\|_W^2$.
+Then
+\begin{align*}
+ \min_{x\in X}\|y-Rx\|_W^2
+ &=\|Ay\|_W^2\\
+ &=\langle\delta y,(\delta W^{-1}\delta^*)^\dagger\delta y\rangle
+    +\|\partial P_Z y\|_{\rm per}^2 .
+\end{align*}
+The two terms are squared orthogonal components of dimensions
+$\operatorname{rank}\delta$ and $\beta_1$, respectively.
+\end{proposition}
+\begin{proof}
+Whitening by $W^{1/2}$ shows that $I_Y-A$ is the $W$-orthogonal
+projector onto $\mathcal C$. Since $\mathcal C\subseteq Z$, split
+the residual into $y-P_Zy$ and $P_Zy-(I_Y-A)y$. The first is the
+minimum-norm solution of $\delta u=\delta y$ in the $W$ metric.
+Applying the pseudoinverse to $\delta W^{-1/2}$ gives the first term.
+The second is the minimum-norm representative of the class of $P_Zy$
+modulo $\mathcal C$. Theorem~\ref{thm:atlas-gluing} identifies this
+quotient with $H^1(N;\mathbb R)$.
+\end{proof}
+
+For independent centered Gaussian errors with chart covariances
+$W_a^{-1}$ around $Rx$, the terms have independent chi-squared laws
+with those degrees of freedom, by orthogonal projection of whitened
+noise. This calibration requires the stated noise law. In the three-label
+cycle with unit weights, $R^*y=0$ and the entire squared residual $3/2$
+comes from the period term.
+
+\subsection{Arbitrary errors in whole expert packets}
+
+For $\varnothing\ne U\subsetneq V$, count an expert once if its chart
+meets both $U$ and $V\setminus U$. Define
+\[
+ d=\min_{\varnothing\ne U\subsetneq V}
+       \#\{a:0<|S_a\cap U|<|S_a|\}.
+\]
+An erasure has a known position. A corrupted packet may take any value
+in its prescribed chart and its position is unknown. The chart sets,
+label identities and metrics are fixed independently of these changes.
+
+\begin{theorem}[Exact packet threshold]\label{thm:atlas-distance}
+The minimum number of differing blocks between $Rx$ and $Rx'$ over
+distinct $x,x'\in X$ equals $d$. Uniform exact recovery of $x$ from
+at most $s$ erasures and $t$ corrupted remaining packets is possible
+if and only if $d>s+2t$.
+\end{theorem}
+\begin{proof}
+For nonzero $h=x-x'\in X$, a threshold strictly between two consecutive
+distinct entries of $h$ gives a nontrivial cut. Every crossing expert
+observes a nonconstant restriction, hence $R_a h\ne0$. Conversely,
+centering the indicator of a minimizing cut gives exactly $d$ nonzero
+blocks. If two scores could explain the same data, they could differ
+only on the erased blocks and the union of their corruption sets.
+Conversely, if $d\le s+2t$, erase up to $s$ differing blocks and split
+the remaining differences into two groups of size at most $t$. On one
+group report the first score's packets and on the other report the
+second score's packets. Either score explains the resulting data.
+\end{proof}
+
+In particular $d=0$ for disconnected coverage, since the target fixes
+only one global offset. For $d>0$, every nonzero corruption on fewer
+than $d$ packets changes the syndrome. Under this same assumption
+$d>0$, unique identification of all
+corruptions of size at most $t$ without erasures is possible exactly
+when $2t<d$, by applying the same argument to differences of errors.
+A large chart can support many pairwise comparisons while costing just
+one adversarial replacement.
+
+\subsection{Stability after deleting experts}
+
+For integers $q\ge0$ set
+\[
+ \mu_q=\min_{D\subseteq[m],\ |D|\le q}
+      \lambda_{\min}(L_{[m]\setminus D}\vert_X).
+\]
+Thus $\mu_q>0$ exactly when $q<d$, by
+Theorem~\ref{thm:atlas-distance} and positive definiteness on each
+chart. With $W_a=w_a I$, the quadratic form is
+\[
+ \langle h,L_I h\rangle
+ =\sum_{a\in I}\frac{w_a}{|S_a|}
+     \sum_{\{i,j\}\subseteq S_a}(h_i-h_j)^2 .
+\]
+This is a weighted graph Laplacian on labels. Deleting one expert
+removes its entire clique contribution, including every edge it supplied.
+
+For $q<d$, the syndrome of any error $e$ supported on $D$, $|D|\le q$,
+satisfies
+\begin{equation}\label{eq:atlas-detect}
+ \|Ae\|_W^2\ \ge \left(\inf_{0\ne h\in X}
+  \frac{\langle h,L_{[m]\setminus D}h\rangle}{\langle h,Lh\rangle}\right)
+  \|e\|_W^2
+ \ \ge\ \frac{\mu_q}{\lambda_{\max}(L)}\|e\|_W^2 .
+\end{equation}
+Indeed the norm of the projection onto $\mathcal C$ is the supremum
+of $|\langle e,WRh\rangle|/\|Rh\|_W$. Cauchy--Schwarz on $D$ bounds
+the numerator by $\|e\|_W\|R_Dh\|_{W_D}$. Subtracting the squared
+projection norm gives the result. The first constant is sharp when
+the blocks on $D$ have positive total dimension. Take a minimizing
+$h$ for that ratio and set $e_D=R_D h$, $e_{D^c}=0$. The numerator
+in Cauchy--Schwarz then attains its bound. This $e$ is nonzero since
+a positive-dimensional chart can see some global score variation.
+
+Let $E$ denote the erased set, $|E|\le s$, and
+$\mathcal O=[m]\setminus E$. For a candidate score $z$ define
+\[
+ F_t(z)=\min_{I\subseteq\mathcal O,\ |\mathcal O\setminus I|\le t}
+             \|y_I-R_I z\|_{W_I},
+ \qquad
+ \mathcal B_\epsilon(y,E)=\{z\in X:F_t(z)\le\epsilon\}.
+\]
+Here $\epsilon\ge0$ bounds the total weighted norm of honest errors.
+A global least-trimmed estimate minimizes $F_t$ over $X$.
+
+\begin{theorem}[Sharp ambiguity under honest noise]\label{thm:atlas-trim}
+Put $q=s+2t$. If $\mu_q>0$, then
+\[
+ \sup_{E,y:\ |E|\le s,\ \mathcal B_\epsilon(y,E)\ne\varnothing}
+      \operatorname{diam}_2\mathcal B_\epsilon(y,E)
+       =\frac{2\epsilon}{\sqrt{\mu_q}} .
+\]
+For every true score $x\in\mathcal B_\epsilon(y,E)$ and candidate $z$,
+\[
+ \|z-x\|_2\le\frac{F_t(z)+\epsilon}{\sqrt{\mu_q}} .
+\]
+In particular any global least-trimmed estimate has error at most
+$2\epsilon/\sqrt{\mu_q}$. If $\mu_q=0$, the worst feasible diameter
+is infinite even at $\epsilon=0$.
+\end{theorem}
+\begin{proof}
+Intersect minimizing inlier sets for $x$ and $z$. At most $q$ experts
+are missing from this intersection $I$. Thus
+$\sqrt{\mu_q}\|z-x\|_2\le\|R_I(z-x)\|_{W_I}
+\le F_t(z)+\epsilon$. This also bounds the feasible diameter. A global
+minimizer exists by comparing the least-squares minima on finitely many
+subsets.
+
+For sharpness take a minimizing deletion $D$ and a unit eigenvector
+$h\in X$ of its surviving operator for $\mu_q$. Partition $D$ into
+$E,T_+,T_-$ of sizes at most $s,t,t$, respectively. Set
+$x_\pm=\pm r h$ with $r=\epsilon/\sqrt{\mu_q}$. Erase $E$, send zero
+on $[m]\setminus D$, and send $R_a x_\mp$ on $T_\pm$. For $x_\pm$,
+discard $T_\pm$. The remaining residual norm is $r\sqrt{\mu_q}$,
+so both scores are feasible. If $\mu_q=0$ choose any $r>0$ instead.
+\end{proof}
+
+The two indistinguishable scores force worst-case error at least half
+the displayed diameter for any decoder. The trimming guarantee concerns
+a global optimum. Enumerating the inlier sets or the deletions defining
+$\mu_q$ can be expensive. An approximate solver can use the bound
+with its achieved $F_t(z)$ when an honest noise budget and a positive
+spectral lower bound are justified.
+
+\begin{corollary}[Certifying a score difference]\label{cor:atlas-margin}
+For $b=e_i-e_j$ with $i\ne j$ define
+\[
+ \kappa_b=\max_{|D|\le q}
+     \sqrt{b^\top L_{[m]\setminus D}^{\dagger} b},
+\]
+assigning $+\infty$ to a term if $b$ is not orthogonal to that
+operator's kernel. For finite $\kappa_b$, any feasible $x$ and
+candidate $z$ satisfy
+\[
+ |b^\top(z-x)|\le \kappa_b\big(F_t(z)+\epsilon\big).
+\]
+The worst feasible diameter of $b^\top x$ is exactly
+$2\epsilon\kappa_b$ in this case. An infinite $\kappa_b$ gives
+unbounded ambiguity even at zero noise.
+\end{corollary}
+\begin{proof}
+On the common inliers $I$, Cauchy--Schwarz gives
+$|b^\top h|\le \sqrt{b^\top L_I^\dagger b}\,\|R_I h\|_{W_I}$
+for $h=z-x$. For sharpness choose a maximizing $D$ and repeat the
+two-score construction with
+$x_\pm=\pm\epsilon L_{[m]\setminus D}^{\dagger}b/\kappa_b$.
+In the infinite case use opposite multiples of a surviving kernel
+vector with nonzero contrast.
+\end{proof}
+
+For scalar chart weights the squared constant is the largest
+effective resistance between $i$ and $j$ after the permitted deletions.
+If $z_i-z_j>\kappa_{e_i-e_j}(F_t(z)+\epsilon)$ for every $j\ne i$
+with all constants finite, then $i$ wins for every feasible score.
+This certifies the winner of the score model under its assumed error
+budget. It does not test the budget itself.
+
+\paragraph{Small checks.}
+We verified the sequence dimensions, syndrome decomposition and cut
+threshold on five covers, including a disconnected cover and a filled
+triangle. Duplicating each of the three experts in the cycle example
+gives $d=4$ and, for unit metrics, $\mu_3\simeq0.633975$.
+For each of the 30 ordered choices of one erasure and one corruption,
+we tested one seeded score and replacement. Exhaustive trimming
+recovered all 30 scores to tolerance $10^{-9}$ without honest noise.
+At $\epsilon=1/8$ the two-score construction attained separation
+$0.313982$ to six decimals, and the contrast constants were all
+$\sqrt{3}$ to numerical precision. These are finite checks of the
+algebra.
+
+The nerve describes precisely which compatible chart assignments glue.
+Once $R$ is fixed, projection, block distance and trimming are linear
+estimation and coding arguments. They apply equally to an ordinary
+factor implementation of the same restrictions. Neither vanishing
+periods nor small residuals establish that the induced score predicts
+the correct label.

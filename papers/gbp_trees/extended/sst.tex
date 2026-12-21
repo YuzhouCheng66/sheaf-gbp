@@ -1,0 +1,229 @@
+\section{Phrase labels on a known tree}
+\label{ss:study}
+
+Does a syntactic tree tell us which reports to pool, and does it
+also describe their conditional independence?  We can ask both
+questions on the Stanford Sentiment Treebank
+\citep{ssSocher2013,ssArchive}.  We supply four human annotations
+for disjoint phrases in left-to-right order.  The task is to recover
+the sentiments of the two parent phrases and their union.  The
+predictors see only these bits and positions.  This is annotation
+completion, with no access to words, spans or continuous ratings.
+Text classification scores on the same corpus address a different task.
+
+\subsection{Selection, training and paired inference}
+\label{ss:protocol}
+
+We fixed the extraction and comparison protocol before retrieving
+the trees.  In each sentence we take the first complete depth-two
+fragment in breadth-first, left-to-right order.  The four bottom
+nodes may themselves have descendants.  The selected root need not
+be the sentence root.  The official training, development and test
+splits contain $8{,}544$, $1{,}101$ and $2{,}210$ trees.  Of these,
+$7{,}921$, $1{,}032$ and $2{,}077$ supply a fragment.  We retain all
+training cases.  We exclude each subsequent case if any target's
+lowercased token sequence occurred at any node of an earlier split,
+leaving 843 development and $1{,}687$ test cases.  The retained test
+roots are distinct.  Reports may repeat.  Among all eligible test
+reports, $52.7\%$ occurred in earlier splits.  Selection uses no
+polarity information.  We encode positive or very positive as one
+and the other three labels as zero, retaining neutral annotations.
+The secondary analysis instead codes the two negative categories as one.
+
+For each of 32 training permutations (seeds $723016$ through $723047$),
+we fit on nested prefixes of 64 and 256 sentences.  We fit once on
+all $7{,}921$ training sentences.  Each test sentence contributes the mean
+of three binary Brier losses.  We average \emph{losses} over fits
+within each test sentence before taking paired differences $D_i$.
+For the six prespecified primary contrasts at each training size
+we use Bonferroni intervals
+\[
+ \overline D\ \pm\ t_{1686,\,1-0.05/12}\,
+       s_D/\sqrt{1687},\qquad t_{1686,\,1-0.05/12}\simeq 2.6414 .
+\]
+The intervals target 95\% simultaneous coverage, treating sentences as
+independent conditional on the fitted predictors.  They exclude uncertainty from
+drawing a new training corpus.  The adjustment applies separately at
+each size.  Other risk comparisons are descriptive.
+
+\paragraph{Equal evidence, different restrictions.}
+From four bits $z$ we form the sibling counts
+$(z_1+z_2,z_3+z_4)$, the crossed counts $(z_1+z_3,z_2+z_4)$,
+or the grand total $\sum_i z_i$.  We fit least squares directly
+on each representation and on raw bits.  The saturated supervised
+tables estimate each target separately in each cell by
+$(s+1)/(N+2)$ for $s$ successes among $N$ training observations.
+Ridge and logistic fits choose a penalty in $\{1/8,1,8,64\}$ by
+four-fold training Brier loss.  All predictions are clipped to
+$[0,1]$.  The logistic fit uses penalty selection only, with no separate
+recalibration step.
+
+The fitted tree uses a root marginal and independent child transitions
+given each parent.  Each empirical joint table receives total
+pseudocount two, spread uniformly before conditioning.  We enumerate
+the 128 assignments to compute the exact binary BP prediction $B$
+and its moment-matched Gaussian prediction $G$.  Under this same
+fitted law, $C$ conditions on the two sibling counts and $H$ fits
+an affine function of them.  In particular $G$ and $H$ use model
+moments, while $A_r$ and $A_s$ use empirical moments directly.
+As a diagnostic we also replace each product of two child transitions
+by one ordered joint conditional table for the children given their
+parent.  This preserves left and right positions at every branch.
+
+\begin{table}[tbp]
+\centering
+\caption{Positive annotation completion. All entries are multiplied by
+$10^3$. The first three columns give mean test Brier scores by training
+size. The remaining columns give full-training Brier scores by target
+and pooled ten-bin calibration error. Parents are averaged.}
+\label{ss:scores}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & 64 & 256 & 7,921 & Root & Parents & ECE \\
+\midrule
+Prior & 231.37 & 228.94 & 228.07 & 244.86 & 219.67 & 16.86 \\
+Raw affine $A_r$ & 138.10 & 129.12 & 126.53 & 143.27 & 118.15 & 49.26 \\
+Sibling affine $A_s$ & 132.36 & 127.94 & 126.66 & 143.17 & 118.40 & 48.97 \\
+Crossed affine $A_x$ & 158.06 & 153.04 & 151.44 & 148.05 & 153.14 & 39.73 \\
+Total affine $A_t$ & 155.25 & 153.01 & 152.05 & 148.23 & 153.96 & 37.36 \\
+Raw ridge & 139.56 & 129.20 & 126.53 & 143.28 & 118.15 & 49.28 \\
+Raw logistic & 139.02 & 127.94 & 124.54 & 140.92 & 116.34 & 31.97 \\
+Sibling logistic & 132.59 & 126.41 & 124.59 & 140.80 & 116.49 & 32.20 \\
+Raw cells $S_r$ & 145.52 & 130.58 & 123.77 & 139.35 & 115.98 & 24.08 \\
+Sibling cells $S_s$ & 136.10 & 127.49 & 123.96 & 139.43 & 116.23 & 25.07 \\
+Tree BP $B$ & 145.55 & 137.47 & 134.71 & 159.98 & 122.08 & 97.71 \\
+Tree GaBP $G$ & 149.12 & 141.87 & 139.38 & 165.32 & 126.40 & 113.78 \\
+Tree count $C$ & 140.83 & 136.56 & 134.87 & 159.79 & 122.42 & 98.28 \\
+Tree count affine $H$ & 144.88 & 141.41 & 140.09 & 165.73 & 127.27 & 117.54 \\
+Ordered sibling factors & 135.87 & 128.96 & 126.84 & 148.35 & 116.09 & 45.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Six prespecified paired Brier differences at each training
+size, in units of $10^{-3}$, with family-adjusted intervals. Negative
+values favor the first method. Symbols refer to Table~\ref{ss:scores}.}
+\label{ss:intervals}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & 64 & 256 & 7,921 \\
+\midrule
+$A_s-A_r$ & $-5.74\,[-6.45,-5.03]$ & $-1.19\,[-1.59,-0.79]$ & $0.13\,[-0.29,0.55]$ \\
+$A_s-A_x$ & $-25.71\,[-29.86,-21.55]$ & $-25.10\,[-29.50,-20.70]$ & $-24.78\,[-29.24,-20.32]$ \\
+$A_s-A_t$ & $-22.90\,[-27.01,-18.78]$ & $-25.07\,[-29.49,-20.66]$ & $-25.39\,[-29.86,-20.92]$ \\
+$B-G$ & $-3.57\,[-4.44,-2.70]$ & $-4.40\,[-5.36,-3.45]$ & $-4.67\,[-5.67,-3.66]$ \\
+$S_r-A_r$ & $7.42\,[4.30,10.55]$ & $1.46\,[-0.53,3.45]$ & $-2.76\,[-4.04,-1.48]$ \\
+$S_s-S_r$ & $-9.42\,[-11.27,-7.57]$ & $-3.09\,[-4.01,-2.18]$ & $0.19\,[-0.28,0.67]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What pooling preserves}
+\label{ss:pool}
+
+The sibling and crossed representations both have nine states.
+The advantage of the sibling partition persists across training sizes
+(Tables~\ref{ss:scores} and~\ref{ss:intervals}).  At full training,
+replacing crossed by sibling counts reduces the parents' mean Brier
+score by $0.03474$ and the root's by $0.00487$.  Thus the main
+beneficiaries are precisely the two phrases whose descendants stay
+together.  One total count also loses that distinction.
+
+Against raw reports the conclusion depends on training size.
+At 64 observations, pooling lowers Brier loss by $0.00574$ for
+affine fits and $0.00942$ for saturated tables.  At full training,
+the intervals for both comparisons contain zero.  This pattern is
+consistent with lower estimation variance in nine cells than in
+sixteen.  It cannot establish population sufficiency of counts.
+The saturated raw predictor itself goes from losing to raw affine
+at 64 to winning at full training.  On all $2{,}077$ eligible test
+sentences its full-training score is $0.12035$, compared with
+$0.12060$ for sibling cells and $0.12310$ for raw affine.  With
+negative coding on the filtered sample the raw and sibling tables
+score $0.13286$ and $0.13285$ at full training, versus $0.14976$
+and $0.14299$ at 64.
+
+\paragraph{Calibration and cost.}
+The archived \texttt{cal} column in \texttt{crown-sst.csv} computes
+mean absolute prediction error.  For example, this is $0.25661$ for
+full-training raw cells.  We take calibration from
+\texttt{crown-calibration.csv}, which sums signed residuals within
+each of ten equal-width probability bins before taking absolute
+values, then divides the total by the number of predictions.  This
+pools targets within each fit and can hide opposing biases.  The
+prior illustrates why calibration alone is insufficient.  Its low
+calibration error coexists with the highest Brier loss.
+
+At three double-precision probabilities per state, the raw, sibling
+and total lookup tables require 384, 216 and 120 bytes.  Both 16 and
+nine states require four bits for a fixed-length message.  Full-training
+raw and sibling cell tables took $2.53$ and $2.56$ ms to fit.
+Batched lookup took about 15 ns per sentence for both, the median of
+31 trials on precomputed indices.  Table storage falls by $43.75\%$.
+These measurements show little difference in lookup time and exclude
+annotation, indexing and text processing.
+
+\subsection{Why the tree forecast misses}
+\label{ss:diagnosis}
+
+We test the separator assumptions on the filtered test cases under
+positive coding.
+For each of seven triples we compute empirical conditional mutual
+information and permute one variable within levels of the conditioning
+variable 1,999 times.  We use the plus-one permutation probability
+and multiply by seven, capped at one.  Siblings conditional on their
+parent yield $0.01260$ nats at the root and $0.05049,0.05455$ nats
+at the two lower splits, each with adjusted $p=0.0035$.
+For the root versus each report conditional on the intervening
+parent the adjusted probabilities in report order are
+$0.1575,0.4620,0.0035,0.0035$.  Thus even allowing dependent siblings
+leaves evidence against separation through the right parent.
+
+With identical raw evidence the ordered sibling model lowers
+full-training loss from $0.13471$ to $0.12684$.  The saturated raw
+table reaches $0.12377$.  The remaining gap is concentrated at the root,
+where the sibling model scores $0.14835$ against $0.13935$ for raw
+cells.  The parent averages differ by only $0.00011$.  Changing the conditional model matters more here than the
+$0.00467$ gain from computing exact binary predictions instead of
+matched Gaussian means on the independent-child tree.
+
+\begin{table}[tbp]
+\centering
+\caption{Excess Brier loss against raw binary tree BP ($10^{-3}$).
+Each pair contrasts the fitted tree's own prediction with the measured
+test difference on the same fits.}
+\label{ss:forecast}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r rr rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{$G-B$} & \multicolumn{2}{c}{$C-B$}
+& \multicolumn{2}{c}{$H-B$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$n$ & Fitted & Test & Fitted & Test & Fitted & Test \\
+\midrule
+64 & $0.767$ & $3.568$ & $3.742$ & $-4.719$ & $4.669$ & $-0.667$ \\
+256 & $0.636$ & $4.404$ & $1.204$ & $-0.906$ & $1.929$ & $3.943$ \\
+7921 & $0.616$ & $4.666$ & $0.228$ & $0.164$ & $0.942$ & $5.382$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{ss:forecast} compares two different expectations.  For
+a prediction $f$, the training-only forecast averages
+$\|f(z)-B(z)\|^2/3$ under the fitted report law.  On test cases the
+loss difference also contains the term
+$2(f(z)-B(z))^\top(B(z)-y)/3$, whose expectation vanishes under
+the fitted law.  The archived forecasts concern squared loss and
+omit a separate train-likelihood comparison.  At 64 examples the forecast even reverses the sign
+of the effect of conditioning on counts.  At full training the
+observed Gaussian penalty is about $7.6$ times its forecast.
+The data support using the tree to choose groups while questioning
+its probability model.  These measured gaps combine estimation and
+misspecification and do not isolate either contribution.

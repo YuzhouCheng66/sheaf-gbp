@@ -1,0 +1,109 @@
+\section{Introduction}
+A ranking server may only reveal scores normalized within the current
+request. An acoustic worker may return only delays relative to one of
+its microphones. A simple way to put such reports on a common scale is
+to repeat one reference in every group. It occupies a slot that could
+have been used for a new item. There is a second difficulty. Two
+workers who disagree about an item can each be exactly consistent
+with everything else we know. Averaging them can give a value both
+workers would reject.
+
+We ask how much information must be purchased to recover from $t$
+arbitrary replies. A packet contains a bounded number of items and
+has one unknown additive origin. A new measurement remains subject
+to the same global fault budget. We charge calls, total appearances of
+items and sequential rounds. This allows a direct comparison of
+redundant fixed queries, deferred replication and targeted checks.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.7cm,>=Latex,font=\small]
+\foreach \z/\name in {0/Row reports,5/Column reports}{
+  \begin{scope}[xshift=\z cm]
+  \node[font=\small\bfseries,text=navy] at (1,2.85) {\name};
+  \foreach \i in {0,1,2}{
+    \ifnum\z=0
+       \draw[line width=9pt,teal!15,line cap=round] (0,\i)--(2,\i);
+    \else
+       \draw[line width=9pt,teal!15,line cap=round] (\i,0)--(\i,2);
+    \fi
+  }
+  \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\fill[navy] (\i,\j) circle (2pt);}}
+  \fill[rust] (1,1) circle (3.8pt);
+  \node[text=stone] at (1,-.75) {3 packets};
+  \end{scope}}
+\draw[->,stone] (2.7,1) -- (5.6,1) node[midway,above,font=\footnotesize]{same items};
+\begin{scope}[xshift=10cm]
+  \node[font=\small\bfseries,text=navy] at (1,2.85) {Check a pair};
+  \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\fill[navy] (\i,\j) circle (2pt);}}
+  \draw[teal,very thick] (1,1)--(2,0);
+  \fill[rust] (1,1) circle (3.8pt);
+  \draw[teal,thick] (2,0) circle (4pt);
+  \node[text=stone] at (1,-.75) {1 packet};
+\end{scope}
+\draw[->,stone] (9.2,1)--(12,1) node[midway,above,font=\footnotesize]{if ambiguous};
+\end{tikzpicture}
+\caption{One fault among nine items. The rows and columns are queried
+together. Removing two reports can leave the center unobserved, but
+cannot isolate a second item. If two explanations survive, a single
+difference with the center separates them. The center stands for
+whichever item is disputed.}\label{fig:grid}
+\end{figure}
+
+The name \emph{Sheaf GBP} has sometimes suggested that the Gaussian
+message itself carries the advantage. In the linear model of
+Section~\ref{sec:model}, ordinary Gaussian belief propagation on the
+same factors is equivalent. Instead, the restriction maps tell us
+which changes in global state are invisible to each worker.
+The decisive property of our construction is that after removing the
+reports contested by two explanations, at most one coordinate can
+remain unidentifiable. We can find that coordinate without knowing
+which worker erred. This is stronger than calling a generic early
+stopping rule on fixed observations.
+
+\paragraph{Results.}
+For $K=q^2$ items, capacity $q$ and $1\le t\le q$ with $q\ge3$
+a prime power, two rounds suffice to attain the adaptive lower bounds
+on both charges, even when compared with algorithms asked only for
+the winner. The decoder takes linear time for fixed $t$.
+Appendices~\ref{sec:rectangles} and \ref{sec:district-pairs}
+extend the result to rectangular families and give a separate exact
+law for pair-only reports with one fault. With bounded noise we
+give a computationally inexpensive recovery bound and a second
+estimator preserving the optimal item count. For a noisy square we
+also derive a linear-time profile estimator using a Gaussian fit
+for each possible packet deletion.
+
+Our empirical questions are deliberately distinct. Can the procedure
+preserve a given ranker under damaged reports? Can it improve actual
+timing estimates in noisy channels? Can a listwise language model
+even be described by a single vector of scores? We find exact
+preservation in the first setting, a trade-off between accuracy and
+work in the second, and a measurable violation of the model in the
+third. We report all three and revisit previous experiments in
+Appendix~\ref{app:historicledger}.
+
+\paragraph{Relation to other methods.}
+Cellular sheaves \cite{atlasSheaf}, Hodge ranking \cite{atlasHodge}
+and higher-order synchronization \cite{dk2026} already provide
+language for local measurements, inconsistent cycles and group
+actions. The latter includes the observation model here. A packet
+fault can change many differences at once, which distinguishes the
+budget from counting individual corrupted comparisons
+\cite{agarwal2020}. Sparse secure estimation gives the underlying
+fixed-design distance test \cite{fawzi2014}.
+
+There are also direct precedents for the design ingredients.
+The assignment by affine lines appears in distributed learning
+through Latin squares \cite{byzshield2021}. Replication and
+disagreement-triggered execution are established controls
+\cite{draco2018,costa2011}. Interactive gradient coding can combine
+reduced replication with trusted computations at a server
+\cite{jain2024,hofmeister2025}. We must recover individual relative
+scores and pay for fallible verification. The adversary switching
+at the last under-observed item has a precursor in independent
+bit queries with lies \cite{dg1992}. Our contribution concerns
+their combination under the quotient observation constraint.
+In particular, the same construction attains the two costs jointly,
+without trusted recomputation or a repeated anchor. We do not
+claim priority for these ingredients separately.

@@ -1,0 +1,135 @@
+\clearpage
+\subsection{The exact value of information under a rank constraint}
+\label{sec:windowdp}
+Use the two residual tables of Theorem~\ref{thm:contrast}.
+An admissible order of the $L$ rows serves baseline rank $i$ at
+a position $t\ge i-w$.
+With $R_z(\sigma)=V_z^*-V_z(\sigma)$, let
+\[
+ F_w(p)=\min_{\sigma\ {\rm admissible}}
+ \{(1-p)R_0(\sigma)+p R_1(\sigma)\},\qquad
+ O_w=F_w(p)-(1-p)F_w(0)-pF_w(1).
+\]
+At prior $\Pr(Z=1)=p$, $O_w$ values state disclosure over the best
+static order under the same constraint.
+
+\begin{theorem}[Two tables with bounded advancement]\label{thm:windowdp}
+For fixed $p$, $F_w(p)$ is computable in $O(L(w+1))$ time and
+$O(w+1)$ auxiliary space. For a transcript with state-conditional
+masses $p_z(y)$ and posterior $p_Y$, the optimal gain is
+\begin{equation}\label{eq:windowvalue}
+ F_w(p)-\E F_w(p_Y)=O_w S_w,\qquad
+ 0\le S_w\le\tfrac12\sum_y |p_0(y)-p_1(y)|.
+\end{equation}
+If $O_w=0$ take $S_w=0$. Otherwise $S_w$ is an explicit weighted
+average of the separabilities in Theorem~\ref{thm:contrast}.
+\end{theorem}
+\begin{proof}
+Modify an optimal order from left to right. If a $00$ row is
+available, \emph{insert} it now, shifting the intervening rows
+one position later. Delays are feasible. The inserted agreement
+has weakly fewer preceding errors in both states, and the shifted
+rows have unchanged error counts.
+
+Otherwise, if $11$ is next but a different type $z$ is available,
+\emph{swap} that later row with $11$. Advancing $z$ is feasible by
+availability, and $11$ moves later. Each intervening agreement loses
+one preceding error and gains at most one. Wherever $z$ agrees, it
+crosses at least one error. Row $11$ never agrees. Thus neither
+operation increases regret in either state. Within each type restore
+baseline order without changing payoffs. The smaller rank in any
+inverted pair was eligible when the larger one was served.
+
+After $t$ outputs let $A_{ab}$ count type $ab$ among the first
+$\min(L,t+w)$ baseline rows. The numbers of $00$ and $11$ served are
+\[
+ a=\min(t,A_{00}),\qquad d=[t-(A_{00}+A_{01}+A_{10})]_+ .
+\]
+Both follow by induction since $00$ has first priority, $11$ last,
+and at most one new row arrives per step.
+Put $s=t-a-d$. The number $x$ of $01$ rows served lies between
+$\max(0,s-A_{10})$ and $\min(s,A_{01})$. At most $w$ available
+rows remain, so there are at most $w+1$ candidate counts.
+
+Keep the least regret for each $x$, starting at zero with $t=x=0$.
+Try each available next type $ij$ respecting the priorities. The
+extra regret from that row is
+\[
+ \rho[(1-p)(1-i)G(d+s-x)+p(1-j)G(d+x)] .
+\]
+Increment $x$ only for $01$. These counts determine all future
+choices and costs. Keep two rolling layers. Each error count trails
+its available prefix total by at most $w$, so keep its last $w+1$
+values of $\rho^{\min(x,q)}$, updating one per new prefix error.
+
+\clearpage
+As a finite minimum of affine losses, $F_w$ is concave and piecewise
+linear. Let $c_b$ be its slope drop at interior breakpoint $b$.
+Since $T_b(p)=\min\{(1-p)b,p(1-b)\}$ has unit slope drop at $b$
+and vanishes at both endpoints, $O_w=\sum_b c_bT_b(p)$.
+The endpoint chord cancels by $\E p_Y=p$. Bayes' rule gives
+\[
+ T_b(p)-\E T_b(p_Y)=
+ T_b(p)-\sum_y\min\{(1-p)b\,p_0(y),p(1-b)p_1(y)\}.
+\]
+This is $T_b(p) S_{\tau}$ with $\tau=((1-p)b,p(1-b))$. For
+$O_w>0$ use weights $c_b T_b(p)/O_w$. Each separability obeys the
+stated bound. Evaluating $F_w$ at the prior and posterior probabilities
+suffices without enumerating breakpoints.
+\end{proof}
+
+\paragraph{A bridge to a fitted rule.}
+Let $R_b$ be the baseline's expected residual regret and
+$C=V_{\rm base}-V_{\rm removed}$ its signed loss from paying for
+probes $P$ and removing them without reordering. Any fitted
+admissible order $\hat\sigma(Y)$ using only the transcript, fixed
+inputs and independent coins incurs nonnegative excess
+$E_w=\E[R_Z(\hat\sigma(Y))-F_w(p_Y)]$. Thus
+\begin{equation}\label{eq:bridge}
+ V_{\rm fit}-V_{\rm base}
+   =-C+[R_b-F_w(p)]+O_wS_w-E_w .
+\end{equation}
+The bracket is nonnegative. Deleting other rows cannot reduce a
+row's credit and each probe originally earned at most $\rho$
+(Appendix~\ref{sec:capdata}). Together with \eqref{eq:inv}, where
+the inversion weights sum to at most $1-\rho^q$, this gives
+\[
+ V_{\rm fit}-V_{\rm base}\ge
+ -\rho |P|+\max\{-\rho(1-\rho^q)w,\ O_w S_w-E_w\}.
+\]
+The first branch is a pointwise safeguard. The second is an oracle
+bound. With unknown tables the router cannot evaluate it to decide
+whether to deploy. If only the posterior is fitted, optimize the
+known tables at $\hat p_Y$, resolving endpoint ties by continuity
+from the interior. Then
+$E_w\le(\sum_b c_b)\E|\hat p_Y-p_Y|$. Indeed the chosen affine
+loss supports $F_w$ at $\hat p_Y$. Each crossed slope drop adds at
+most $c_b|\hat p_Y-p_Y|$ to its excess at $p_Y$.
+
+\paragraph{Finite checks.}
+Over 1,344 settings through seven rows with six weight vectors each,
+1,047,208 admissible orders give optima within $4\times10^{-15}$
+calls of the program by direct enumeration (Appendix~\ref{sec:sigtest}).
+The code precomputes $G$ for all $L+1$ counts.
+
+On 2Wiki take two equiprobable tables, baseline decreasing joint gap,
+$q=14$ and $\alpha=.05$. Pay the first input row with different
+disagreement bits. Flip its report to the ranker with probability $e$.
+Entries give optimal gains over the best constrained static order
+in points of the original 2,600 rows. Both remove the paid row.
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}\toprule
+Tables & $e$ & $w=129$ & 259 & 649 & 1,299 & 2,599\\\midrule
+Beam, archive &0&0&0&.11&.12&.12\\
+BGE, document &0&.64&1.91&5.27&5.86&5.58\\
+ &.10&0&.78&3.87&4.50&4.28\\
+ &.25&0&0&1.76&2.47&2.33\\
+\bottomrule\end{tabular}
+\end{center}
+For Beam versus archive, $u=8,v=525$ and both noisy channels
+give zero gain at these widths. For BGE versus document,
+$u=378,v=502$. Here $O_w$ falls at the final step because
+the informed optimum stays at 45.32\% while the static optimum
+rises from 39.46 to 39.74\%. Enlarging the action set helps both
+policies weakly. Their difference need not increase.

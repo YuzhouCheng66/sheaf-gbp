@@ -1,0 +1,233 @@
+\section{Two guarantees for deferring retrieval to an expert}
+\label{sec:rtTheory}
+For each question a frozen local retriever supplies a pair $L$ and a finite
+margin $M$. Larger margins favor local acceptance. A joint selector uses the
+gap between its two highest pair scores. A selector returning the two
+highest-ranked documents uses the gap between ranks two and three. The
+expert supplies a pair $E$ in the same canonical order. Neither guarantee
+requires the margin to be a probability or the expert to be correct. Both
+use a strict test $M>t$. Their targets and sources of randomness differ.
+
+\subsection{A labeled holdout from the same population}
+\label{sec:rtIID}
+Let $G$ be the gold pair. Define $W=M$ when $L\ne G$ and $W=-\infty$
+otherwise. For a fixed threshold $t$, define the population probability
+\[
+ R(t)=\Pr(M>t,\ L\ne G)=\Pr(W>t).
+\]
+This counts mistakes on locally accepted examples per incoming question.
+For a given calibration sample it averages over a fresh example, without
+conditioning on local acceptance.
+
+\begin{theorem}[One-sided tolerance limit]
+\label{thm:rtIID}
+Fix the retriever and margin independently of an i.i.d.\ labeled calibration
+sample of size $n$. Suppose future observations are independent draws from
+the same law. For $0<\epsilon,\alpha<1$ take the largest $1\le k\le n$ with
+\[
+ \Pr\{\operatorname{Bin}(n,\epsilon)\le k-1\}\le\alpha.
+\]
+Use the $k$th largest calibration $W$ as $t$, taking $t=+\infty$ if no
+rank qualifies. Then $\Pr_{\rm cal}\{R(t)>\epsilon\}\le\alpha$.
+On the complementary event the routed retriever's population error on
+exact pairs exceeds the expert's by at most $\epsilon$.
+\end{theorem}
+
+\begin{proof}
+The fallback always defers. Otherwise write $F$ for the distribution
+function of $W$, including its atom at $-\infty$. Generate each calibration
+score by applying the generalized inverse of $F$ to an independent uniform
+variable on $(0,1)$. For the $k$th largest such variable $U_{[k]}$,
+$F(t)\ge U_{[k]}$. Thus $R(t)>\epsilon$ requires
+$U_{[k]}<1-\epsilon$, which has the stated binomial probability.
+The bound is attained, for example, when $\Pr(L\ne G)>\epsilon$ and the
+margin conditional on a mistake is continuous. In that case the atom at
+$-\infty$ lies entirely below the target quantile. For a routed output $H$,
+\[
+ \mathbf1\{H\ne G\}-\mathbf1\{E\ne G\}
+ \le\mathbf1\{M>t,\ L\ne G\},
+\]
+which proves the excess-error statement.
+\end{proof}
+
+At $n=1500$, $\epsilon=0.005$ and $\alpha=0.05$ the rank is three.
+Fewer than three mistakes put $t$ at $-\infty$. The result gives no
+bound of $\epsilon$ on $\Pr(L\ne G\mid M>t)$, no bound on reader error,
+and no transfer to a shifted population. Using a training holdout to set
+the threshold and replaying it on a benchmark split does not establish
+that those populations coincide.
+
+\subsection{A random audit of a fixed batch without gold labels}
+\label{sec:rtBatch}
+Fix all $N$ triples $(L_i,E_i,M_i)$ before sampling. The expert's potential
+outputs are fixed but may be unobserved. Put $d_i=\mathbf1\{L_i\ne E_i\}$
+and $D=\sum_i d_i$. Fix integers $1\le a<N$ and $0\le B<N$ and a failure
+probability $0<\alpha<1$. Write $F_{N,r,a}(h)$ for the probability that
+a uniform sample of $a$ items without replacement from $N$ items contains
+at most $h$ of $r$ marked items. Write $f_{N,r,a}(h)$ for the corresponding
+point probability. In particular $F_{N,r,a}(h)=0$ for $h<0$.
+
+\begin{theorem}[Budget for changed expert outputs]
+\label{thm:rtBatch}
+Choose the largest $1\le k\le\min(a,N-B)$ satisfying
+\begin{equation}
+\label{eq:rtCut}
+ F_{N,B+k,a}(k-1)\le\alpha.
+\end{equation}
+If no rank qualifies, use the expert on the entire batch. Otherwise draw a
+uniform $a$-subset $S$ and request the expert on all of $S$. Set $t$ to
+the $k$th largest audited disagreement margin, padding the sample with
+$-\infty$ for each agreement. In particular $t=-\infty$ if fewer than
+$k$ audited items disagree. Use the local result on
+$U=\{i\notin S:M_i>t\}$ and the expert everywhere else. The number
+$Y=\sum_{i\in U}d_i$ of outputs changed relative to always using the expert
+satisfies
+\[
+ \Pr_S\{Y>B\}\le F_{N,B+k,a}(k-1)
+\]
+for any admissible positive rank. Probability is over the audit alone.
+\end{theorem}
+
+\begin{proof}
+For analysis only, order all disagreements by decreasing margin, with a
+fixed tie order, then append all agreements. Let $q=B+k$ and count the
+audited records in the first $q$ positions. This count $H_q$ has distribution
+function $F_{N,q,a}$. We show that $H_q\ge k$ implies $Y\le B$.
+
+If $D\ge q$, the prefix contains only disagreements. At least $k$ of
+them are audited, so every disagreement outside the prefix has margin
+at most $t$. Strict acceptance leaves at most $q-H_q\le B$ changes
+inside the prefix. If $D<q$, the prefix contains every disagreement
+and $q-D$ agreements. At least $H_q-(q-D)$ disagreements were audited.
+Even accepting every unaudited item, as happens when $t=-\infty$, changes
+at most $D-[H_q-(q-D)]=q-H_q\le B$ outputs.
+
+Conversely, if $D\ge q$ and the $q$th disagreement has strictly larger
+margin than every later disagreement, then $H_q<k$ makes every unaudited
+prefix item pass. There are at least $B+1$ of them. This gives equality
+in the probability bound, including the case $D=q$. The rank choice is
+therefore sharp for this family of rules over unrestricted fixed batches.
+\end{proof}
+
+For $N=2600$, $a=910$, $B=13$ and $\alpha=0.05$, the selected rank is
+three. The bound is $0.0446143$ and the next rank gives $0.1020343$.
+Increasing $k$ by one extends the prefix by one and increases the
+allowed audit count by one, so the lower-tail event can only expand.
+Each guarantee here concerns one prespecified rule. Selecting among
+several rules after inspecting their audits requires separate justification.
+
+\paragraph{Transfer to a common reader.}
+For each question let $\ell_i(P)\in[0,1]$ be the loss produced from pair
+$P$ by any fixed deterministic reader with identical input formatting,
+passage order and context in both runs. The reader acts separately on each
+item. With $H_i$ the routed pair,
+\[
+ \left|\frac1N\sum_{i=1}^N\big(\ell_i(H_i)-\ell_i(E_i)\big)\right|
+ \le \frac1N\sum_{i=1}^N\mathbf1\{H_i\ne E_i\}=\frac{Y}{N}.
+\]
+Thus the same audit event controls the absolute change in each such
+batch-average loss by $B/N$, simultaneously. It gives no absolute quality
+guarantee on the expert or on future batches. A changed question can have
+unit loss difference. Shared conversational state across questions can
+invalidate the argument.
+
+\subsection{Exact replay calculations, including ties}
+\label{sec:rtReplay}
+The following calculations require the archived expert outputs on the
+whole batch. The deployed decision uses only the audit before deferrals.
+Assume $k\ge1$ and write
+$r_i=\#\{j\ne i:d_j=1,\ M_j\ge M_i\}$. Then
+\begin{equation}
+\label{eq:rtSkip}
+ p_i=\Pr_S(i\in U)=\frac{N-a}{N}F_{N-1,r_i,a}(k-1),
+ \qquad
+ \mathbb E_S\sum_{i\in U}w_i=\sum_i p_i w_i .
+\end{equation}
+Indeed, conditional on $i\notin S$, the audit is uniform over the other
+$N-1$ items. To pass, fewer than $k$ audited disagreements can have margin
+\emph{at least} $M_i$. The second identity is linearity for fixed weights.
+Taking $w_i=1$, $d_i$, or the difference of local and expert correctness indicators
+gives expected skips, changes, or net gain in correct answers.
+
+\paragraph{What ranking can improve.}
+If disagreement margins are distinct, their $r_i$ values are precisely
+$0,\ldots,D-1$. Consequently, at fixed $D$ the expected number of changes
+is invariant to the ranking. Expected skips improve by placing agreements
+above disagreements. Even with ties,
+\[
+ \mathbb E_S Y\le\frac{k(N-a)}{a+1}.
+\]
+Indeed, let $J$ be the position of the $k$th audited item in the full
+ordered list used in the proof. A change must precede $J$, so $Y\le J-k$.
+The $N-a$ unaudited positions form $a+1$ gaps around the sampled positions.
+Every composition into these nonnegative gap lengths corresponds to one
+sample, so the gaps have equal means and the first $k$ sum to $J-k$.
+For distinct disagreement margins equality holds sample by sample whenever
+$J\le D$. Thus the gap in the expectation bound is then at most
+$(N-a)F_{N,D,a}(k-1)$. The bound itself is $5070/911$ at the stated
+batch settings.
+
+\paragraph{Exact probability of exceeding the budget.}
+In the disagreement list let $\mathcal C$ contain zero and the cumulative
+lengths at the ends of all equal-margin groups, including $D$. Write $H_c$
+for the audit count in the first $c$ positions. Then
+\begin{equation}
+\label{eq:rtTies}
+ \{Y>B\}=\bigcup_{c\in\mathcal C}
+ \{H_c\le k-1,\ c-H_c\ge B+1\}.
+\end{equation}
+For $c>0$, every margin in the prefix is strictly above $t$ exactly when
+$H_c<k$. Conversely, the disagreements strictly above $t$ form a whole
+prefix ending at a group boundary. This proves \eqref{eq:rtTies}, even
+when the threshold is $-\infty$.
+
+For $c<q=B+k$, the second inequality implies the first and becomes easier
+as $c$ increases. For $c\ge q$, the first implies the second and becomes
+harder. If $D<q$, the exact probability is $F_{N,D,a}(D-B-1)$. Otherwise
+put $u=\max\{c\in\mathcal C:c<q\}$ and $v=\min\{c\in\mathcal C:c\ge q\}$.
+Only two prefixes matter, giving
+\begin{align}
+ \Pr_S(Y>B)
+ &=\Pr_S(H_u\le u-B-1\ \text{or}\ H_v\le k-1) \notag\\
+ &= F_{N,u,a}(u-B-1)+
+ \sum_{h=\max(0,u-B)}^{k-1} f_{N,u,a}(h)
+ F_{N-u,v-u,a-h}(k-1-h).
+\label{eq:rtExact}
+\end{align}
+Omit terms with zero point probability. Conditional on $H_u=h$, the
+remaining $a-h$ draws are uniform outside the first $u$ positions, proving
+the second line. When $v=q$ this reduces to the bound in
+\eqref{eq:rtCut}. A tied group crossing $q$ can make that bound conservative.
+
+\paragraph{Charging the audit and matching request counts.}
+For $s=|U|$, the first stage costs $a$ expert requests. The second costs
+$N-a-s$ because audited results are reused. The total is $N-s$. If each
+request costs $c$ in common units and all extra local work costs $C$,
+the saving against always calling the expert is $sc-C$. Two sequential
+expert stages can add latency even with fewer requests. A replay of
+archived outputs measures logical requests and leaves service latency unknown.
+For a fresh uniform choice of $s$ local items from the entire batch,
+each item has inclusion probability $s/N$. This separate comparator has
+the same number of expert requests. Its expected changes and total loss are
+\[
+ \frac{sD}{N},\qquad
+ \sum_i\ell_i(E_i)+\frac{s}{N}\sum_i\big(\ell_i(L_i)-\ell_i(E_i)\big).
+\]
+It need not share the realized audit mask or have the same local overhead.
+If the mask is fixed and only the remaining items are randomized, the
+correction term instead uses $s/(N-a)$ and a sum over $i\notin S$.
+
+\paragraph{Statistical precedents.}
+The labeled rule applies classical tolerance limits \citep{rtWilks} to a
+score padded on correct cases. Related threshold calibration uses held-out
+class scores \citep{rtTong}. The fixed-batch argument uses the same sampling
+law as lot acceptance and finite-population order statistics
+\citep{rtNIST,rtONeill}. Sequential release audits of fixed candidate sets
+also use exact hypergeometric calculations \citep{rtHu}. SUPG uses sampled
+oracle decisions and proxy scores to target selection precision or recall
+\citep{rtSUPG}. In language-model cascades, prior work uses singleton
+conformal sets for acceptance \citep{rtDou}, studies violations among
+routed queries \citep{rtUddin}, or controls expected contributions from
+accepted errors across stages \citep{rtSun}. Here the audit sets a cutoff
+for a frozen ranking and budgets changes relative to an expert on one batch.
+Any retriever supplying a margin can use these procedures.

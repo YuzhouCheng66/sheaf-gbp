@@ -1,0 +1,253 @@
+\section{How much expert work can any router save?}
+\label{sec:acquire}
+A router sees a fixed batch of $N$ questions. It can ask for expert output
+$E_i$ at cost $c_i>0$, or use a local answer from a nonempty menu
+$\mathcal L_i$. This finite menu can include several retrieval methods. The
+expert may return any vector in $\prod_i\mathcal Y_i$. All side information,
+including menus and costs, stays fixed when we vary $E$. One query reveals
+only that item's output. We use the expert on queried items and write $U$
+for those never queried. For integral $0\le B<N$ and $0<\alpha<1$, require
+\begin{equation}
+\label{eq:acContract}
+ \Pr_E(Y>B)\le\alpha\quad\text{for every }E,\qquad
+ Y=\sum_{i\in U}\mathbf 1\{L_i\ne E_i\},\quad L_i\in\mathcal L_i .
+\end{equation}
+Probability is over the router's coins. Any fixed per-item loss in $[0,1]$
+changes in batch average by at most $Y/N$ relative to using the expert
+everywhere. For exact-match error this worst-case implication is reversible when
+the router has no access to ground truth. Requiring the same upper tail
+for the increase in the number of mistakes for every possible truth
+vector implies \eqref{eq:acContract}, simply by setting the truth
+equal to the expert on every item. A mistaken expert can still be
+reproduced faithfully.
+The objective is expected expert work saved, $\mathbb E_E c(U)$ with
+$c(S)=\sum_{i\in S}c_i$. Net savings subtract all additional work,
+including scoring the menu. Additive costs describe serial service.
+
+\subsection{An exact benchmark for adaptive querying}
+For this subsection assume each $\mathcal Y_i$ contains at least one
+answer outside $\mathcal L_i$. This allows an adversary to force a
+disagreement on a chosen row. Put $q=B+1$.
+
+\begin{theorem}[Pointwise frontier]\label{thm:acLP}
+Fix a reference vector $E^0$. Let $A=\{i:E^0_i\in\mathcal L_i\}$,
+$D=[N]\setminus A$. Over all adaptive routers satisfying
+\eqref{eq:acContract}, the maximum expected saving on $E^0$ is
+\begin{equation}
+\label{eq:acLP}
+ \max_{\mu}\ \mathbb E_{\mu} c(U)
+ \quad\text{subject to}\quad
+ \Pr_{\mu}(T\subseteq U,\ |U\cap D|+|T|>B)\le\alpha
+ \quad (T\subseteq A,\ |T|\le q),
+\end{equation}
+where $\mu$ ranges over distributions on subsets of $[N]$.
+\end{theorem}
+\begin{proof}
+Use the law of $U$ on $E^0$. For any $T$ in the constraints change
+each answer there to one outside its menu. Couple the runs with the same
+randomness. If $T\subseteq U$ in the reference run, induction on queries
+gives identical transcripts. Every skipped item of $D\cup T$ then
+disagrees on the modified input, proving necessity, including $T=\varnothing$.
+
+Conversely, hard-code the reference, sample $U$ from a feasible law
+and query $U^c$. On observing any departure from $E^0$ query the rest.
+Otherwise use $E^0$ on $U\cap A$ and any local answer on $U\cap D$.
+For any input let $T$ be the set of changes on $A$. Failure requires
+$T\subseteq U$ and $|U\cap D|+|T|>B$. If $|T|>q$, use any fixed
+$q$-subset of $T$ in \eqref{eq:acLP}. The procedure attains its objective
+on $E^0$, and the finite linear program has an optimum.
+\end{proof}
+
+Different references can require different routers. The frontier is an
+oracle benchmark. For unit costs, average the law over permutations within
+$A,D$. With $v=|U\cap A|$ and $z=|U\cap D|$, the constraints reduce to
+\[
+ \mathbb E\left[\mathbf1\{z+t>B\}
+ \binom vt\big/\binom{|A|}t\right]\le\alpha,\qquad
+ 0\le t\le\min(q,|A|).
+\]
+Equal-cost strata give products of these inclusion ratios on $A$.
+
+For $A=[N]$ and unit costs write $f(v)=\binom vq$, $b=\alpha f(N)$
+and take the largest $m$ with $f(m)\le b$. The exact optimum is
+\[
+ m+\lambda,\qquad \lambda=\frac{b-f(m)}{f(m+1)-f(m)} .
+\]
+Indeed $\mathbb E f(v)\le b$ and $f$ has nondecreasing forward
+differences $\binom{v}{q-1}$, so the line through $m,m+1$ minorizes
+$f$ on the integers. Choose a uniform tentative skip set of size $m+1$
+with probability $\lambda$, of size $m$ otherwise. Check its complement
+and revert to full review on any discrepancy from the prespecified local
+list. On exact agreement the expected saving is $m+\lambda$.
+Every $q$-set is contained with probability $b/f(N)=\alpha$, so
+exactly $q$ discrepancies exhaust the risk budget. Using the integer
+$m$ alone would leave slack whenever $\lambda>0$.
+
+For $N=3,B=1,\alpha=1/3$, when $A=[3]$ the condition is
+$\mathbb E\binom{v}{2}\le1$. The optimum is two, attained by a
+uniform pair since $v\le 1+\binom{v}{2}$. When $D=[3]$ the optimum
+drops to $5/3$, attained by skipping three with probability $1/3$
+and one otherwise. The menu assumption matters. With one binary
+question, both labels available, $B=0$ and $\alpha<1/2$, guessing
+uniformly with probability $2\alpha$ and querying otherwise is valid.
+
+\begin{proposition}[Heterogeneous costs]\label{prop:acCost}
+Write $\rho_*=\alpha^{1/q}$, $C=\sum_i c_i$ and $c_{\max}=\max_i c_i$.
+For every valid router and every fixed batch,
+\[
+ \mathbb E_E c(U)\le \rho_* C+(1-\rho_*)B c_{\max}
+ \le \rho_* C+\log(1/\alpha)c_{\max}.
+\]
+\end{proposition}
+\begin{proof}
+Every $q$-set $R$ has $\Pr(R\subseteq U)\le\alpha$ by taking
+$T=R\cap A$ in \eqref{eq:acLP}, with reference $E$. For a fixed set
+$S$ of size $n>B$, sum over its $q$-sets. With $V=|U\cap S|$,
+\[
+ \mathbb E\left[\left(\frac{(V-B)_+}{n-B}\right)^q\right]
+ \le\mathbb E\left[\binom Vq\big/\binom nq\right]\le\alpha .
+\]
+The first inequality compares each factor $(V-j)/(n-j)$ for $V>B$
+with its smallest value at $j=B$. Jensen gives
+$\mathbb E V\le \rho_*n+(1-\rho_*)B$, also trivial for $n\le B$.
+Integrate over $S=\{i:c_i>x\}$ for $0\le x\le c_{\max}$ and use
+$1-e^{-u}\le u$. Keeping $\min(n,B)$ in place of $B$ above tightens
+$B c_{\max}$ to the sum of the $B$ largest costs.
+\end{proof}
+
+\paragraph{Unrestricted local answers.}
+Even if a menu exhausts its alphabet, suppose row $i$ admits $m_i\ge2$
+expert answers. On a fixed $q$-set $R$, independently redraw each
+expert answer uniformly over these possibilities. On $R\subseteq U$,
+the same coupling preserves the transcript and predictions for every
+redraw. All $q$ predictions then disagree with probability at least
+$\prod_{i\in R}(1-1/m_i)$. Averaging the guarantee over redraws gives
+$\Pr_E(R\subseteq U)\le\alpha/\prod_{i\in R}(1-1/m_i)$. The first cost
+bound therefore holds with $\rho_*$ replaced by
+$\min\{1,\rho_* /(1-1/\min_i m_i)\}$. The deterministic perturbation
+gives the tighter bound whenever every menu omits an answer.
+
+\subsection{Auditing more often after an observed disagreement}
+Choose $K\ge 1$ and fix skip probabilities
+$0\le\rho_j<1$ for $0\le j<K$. Start at $j=0$. Before each fresh
+coin, choose an unprocessed row and commit a local answer. Both choices
+may depend on all previous observations. With probability $\rho_j$
+use that answer. Otherwise query and use the expert, incrementing $j$
+only on disagreement. At $j=K$ query every remaining item.
+The next result needs no restriction on the menus.
+
+\begin{theorem}[Exact risk and work]\label{thm:acStages}
+Let $G_j$ be independent with
+$\Pr(G_j=g)=(1-\rho_j)\rho_j^g$ for integers $g\ge0$. Then
+\begin{equation}
+\label{eq:acTail}
+ \Pr_E(Y>B)\le\Pr\left(\sum_{j=0}^{K-1}G_j>B\right).
+\end{equation}
+For a fixed list with $d$ disagreements the exact probability is the
+right side with $K$ replaced by $\min\{K,(d-B)_+\}$. In particular
+the bound is attained whenever $d\ge B+K$.
+For a fixed order and answers, let $r_i$ count
+disagreements strictly before $i$, whether audited or not. Define the
+$K\times K$ matrix $Q$ by $Q_{jj}=\rho_j$,
+$Q_{j,j+1}=1-\rho_j$ for $j+1<K$, and zeros elsewhere.
+For $\boldsymbol\rho=(\rho_0,\ldots,\rho_{K-1})^\top$ and the
+first basis vector $e_0$,
+\begin{equation}
+\label{eq:acWork}
+ \mathbb E_E c(U)=\sum_i c_i s(r_i),\qquad
+ s(r)=e_0^\top Q^r\boldsymbol\rho .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Couple the independent coins to separate streams for agreements and
+disagreements at each stage. The current type is determined before
+its coin, so this has the original law even for adaptive choices.
+Only the disagreement stream advances the stage. Its skips before the
+first query number $G_j$, possibly censored at batch end. In an infinite
+stream either the $(B+1)$st skip or the $K$th query occurs by disagreement
+$B+K$. In a list with $d>B$ disagreements, the $(B+1)$st skip
+must have at most $d-B-1$ preceding queries in this stream.
+Thus only its first $\min(K,d-B)$ stages can realize the event.
+When $d\le B$ failure is impossible. In fixed order, agreement
+steps leave the stage unchanged. Each disagreement advances the
+distribution over surviving stages by $Q$, proving \eqref{eq:acWork}.
+\end{proof}
+
+Compute the tail in $O(K(B+1))$ time. Starting from unit mass at zero,
+update the mass function through index $B$ by
+$h_{\rm new}(t)=(1-\rho_j)h_{\rm old}(t)+\rho_j h_{\rm new}(t-1)$
+with zero value at $-1$. Subtract the final sum from one. Equal rates
+give the binomial lower tail at $K-1$ with $B+K$ trials and query
+probability $1-\rho_0$. For $K=1,\rho_0=\rho_*$ the bound is $\alpha$.
+On a perfect list this saves $\rho_* C$, within $\log(1/\alpha)c_{\max}$
+of the adaptive frontier under the menu assumption. For an imperfect
+list the additional shortfall is at most
+$\rho_*\sum_i c_i(1-\rho_*^{r_i})$. Under a domain shift this term
+can consume nearly the entire perfect-list saving. The risk proof
+survives any fixed shift. It does not cover inspecting the current coin
+before choosing a prediction or fitting rates to the same audit outcomes.
+
+\subsection{Two design choices with different assumptions}
+\begin{proposition}[Order of the rates]\label{prop:acShape}
+For fixed predictions and order put $w_r=\sum_{i:r_i=r}c_i$ for
+$r\ge0$. If $w_r$ is nonincreasing, arranging a given multiset of
+rates in nonincreasing order maximizes savings at unchanged risk bound.
+Under the same assumption and $K\ge2$, every common rate in $(0,1)$ admits a strictly better
+nonconstant schedule at the same bound.
+\end{proposition}
+\begin{proof}
+Set $T_j=\sum_{h<j}(1+G_h)$ for $1\le j\le K$. On disagreement
+$r+1$ we skip exactly when $T_K>r$ and no $T_j$ equals $r+1$.
+Thus savings are
+$\sum_r w_r\Pr(T_K>r)-\sum_{j=1}^K\mathbb E w_{T_j-1}$.
+Swapping neighboring rates leaves all these time laws unchanged except
+the time ending the first of the two stages. Putting the larger rate
+first makes that time stochastically larger, reducing its penalty.
+
+At a common rate $x$, perturb the first two rates to $x+\delta,x-\delta$.
+All terms except $-\mathbb E w_{G_0}$ have zero first derivative by
+symmetry, including the tail. The remaining derivative at zero is
+$\sum_{r\ge1}r x^{r-1}(w_{r-1}-w_r)>0$ by finite support and $w_0>0$.
+The tail has positive partial derivative in either rate, as seen by
+conditioning on the other terms summing to at most $B$. Hence a common
+$O(\delta^2)$ shift of the first two rates restores the exact tail by the
+implicit function theorem. Sorting preserves the strict improvement.
+\end{proof}
+
+\begin{proposition}[Order of the questions]\label{prop:acOrder}
+Suppose, solely to optimize work, the $E_i$ are independent given
+the side information, with known laws. Fix nonincreasing rates and
+precomputed menus. Choose each answer to minimize its disagreement
+probability $p_i$, then sort by increasing $p_i/c_i$. This maximizes
+expected savings over all adaptive choices of rows and local answers
+in the stage protocol.
+\end{proposition}
+\begin{proof}
+Starting at stage $h$, the skip function $s_h(r)=e_h^\top Q^r
+\boldsymbol\rho$ decreases weakly with $r$, since stages only advance.
+In a fixed list lowering $p_i$ preserves the current skip probability
+and weakly improves every later one. For adjacent rows $i,j$ with
+$r$ previous disagreements, the expected advantage of $i,j$ over
+$j,i$ is $(c_i p_j-c_j p_i)(s_h(r)-s_h(r+1))$. Later rows see the
+same disagreement count. Thus the same fixed list is optimal for
+every starting stage. Induct on the remaining list size, starting
+with one. After any first choice, independence preserves the laws on
+the remaining rows. By induction their optimal continuation can be
+the same sorted list for every observation and resulting stage.
+The initial decision therefore reduces to the fixed-list comparison.
+\end{proof}
+Estimated probabilities can replace the unknown laws. Poor estimates
+or dependence can cost savings without invalidating \eqref{eq:acTail}.
+
+\paragraph{Relation to prior work.}
+The all-compatible case of \eqref{eq:acLP} is a subset inspection
+program \cite{riskAslam08}. Homogeneous audit sizing and
+instance-specific verification have substantial precedents
+\cite{riskAslam07,riskGouleakis}. The extra constraints describe
+unavoidable local errors under partial release. Prior work studies
+fixed candidate release under sequential sampling \cite{riskHu} and
+mistakes versus abstentions with feedback only on abstention
+\cite{riskGangrade}. We couple a fixed-batch tail to exact cost and
+the effect of changing the audit rate after each discovery. Ratio
+ordering has parallels in sequential testing \cite{riskTan}. The
+commitment assumption also matters in audits of agents \cite{riskZhu}.

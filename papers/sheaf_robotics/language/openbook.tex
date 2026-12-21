@@ -1,0 +1,57 @@
+\subsection{Transfer from paragraphs to short facts}\label{sec:ob}
+
+To check whether the change survives a shift in the evidence, we used
+all 500 official OpenBookQA test items with their supplied facts
+\citep{generalOB}. Before viewing these outcomes, we fixed the SciQ
+coefficients, gains, levels and basis. We constructed the same
+three-holder problem using one fact and two training distractors from
+1,294 unique training facts, retaining the SciQ rarity weights. The
+language model remained frozen. This is an intervention on the
+distributed information available at inference. It is not the
+standard closed-book benchmark.
+
+\begin{table}[htbp]\centering\small
+\caption{Unchanged SciQ policies under a change of task. The
+uncalibrated MC baseline has no extra open prompt. The two-gain
+decoder uses the original SciQ validation choices. The text size
+column here refers to OpenBookQA.}
+\label{tab:ob}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Bytes & SciQ (\%) & OpenBookQA (\%) \\\midrule
+MC only & 0 & 71.9 & 43.8\\
+Both local prompts & 0 & 76.6 & 44.4\\
+Original residual signs & 116 & 86.3 & 43.2\\
+Two-gain residual signs & 116 & 90.2 & 40.4\\
+Two-gain transformed signs & 36 & 88.6 & 41.0\\
+Equal full residuals, two gains & 5,376 & 87.8 & 41.4\\
+Soft full residuals, two gains & 5,379 & 91.2 & 44.0\\
+Selected dense residual, two gains & 1,796 & 91.1 & 46.2\\
+Single vocabulary ID, two gains & 7 & 88.4 & 45.6\\
+Eight hashes, two gains & 12 & 89.6 & 46.0\\
+Disclosed query, int8 & 25 & 91.1 & 46.0\\
+Selected text & 56.8 & 93.0 & 58.6\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The selector recovered the supplied fact in 303 of 500 cases. The
+sign packet with two gains lost four points against combining both
+local prompts, with a paired interval of $[-7.8,0.0]$ points.
+Relative to selected dense residuals the gap was $-5.8$ points
+$[-8.6,-2.8]$. Most importantly, the selected text was shorter on
+average and yielded 91 more correct predictions. A scheme designed to
+compress a long passage can lose on both accuracy and bytes as the
+evidence changes. The eight-bit disclosed-query result also fell
+substantially behind text. Greater rate on exactly those three
+contrasts cannot fix a poor choice of observable.
+
+The 500 test rows include 498 distinct question strings and 417
+distinct supplied facts. As a sensitivity analysis we joined rows
+sharing either a question or a fact, including transitive links.
+Resampling the resulting 416 components together with their sizes
+5,000 times gave intervals $[-7.8,-0.2]$ and $[-8.8,-2.8]$ for the
+two-gain sign differences from the local combination and selected
+dense residual, respectively. We retain the question-level estimates
+above as the original analysis.
+

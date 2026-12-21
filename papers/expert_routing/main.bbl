@@ -1,0 +1,375 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agrawal et~al.(2010)Agrawal, Ding, Saberi, and Ye]{acCorrelation}
+Shipra Agrawal, Yichuan Ding, Amin Saberi, and Yinyu Ye.
+\newblock Correlation robust stochastic optimization.
+\newblock In \emph{ACM-SIAM Symposium on Discrete Algorithms}, 2010.
+
+\bibitem[Anari et~al.(2018)Anari, Gharan, Saberi, and Srivastava]{acMoments}
+Nima Anari, Shayan~Oveis Gharan, Amin Saberi, and Nikhil Srivastava.
+\newblock Approximating the largest root and applications to interlacing
+  families.
+\newblock In \emph{ACM-SIAM Symposium on Discrete Algorithms}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1704.03892}.
+
+\bibitem[Angelopoulos et~al.(2024)Angelopoulos, Bates, Fisch, Lei, and
+  Schuster]{fieldCRC}
+Anastasios~N. Angelopoulos, Stephen Bates, Adam Fisch, Lihua Lei, and Tal
+  Schuster.
+\newblock Conformal risk control.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=33XGfHLtZg}.
+
+\bibitem[Aslam et~al.(2007)Aslam, Popa, and Rivest]{riskAslam07}
+Javed~A. Aslam, Raluca~A. Popa, and Ronald~L. Rivest.
+\newblock On estimating the size and confidence of a statistical audit.
+\newblock In \emph{2007 USENIX/ACCURATE Electronic Voting Technology Workshop},
+  2007.
+\newblock URL
+  \url{https://www.usenix.org/legacy/event/evt07/tech/full_papers/aslam/aslam_html/index.html}.
+
+\bibitem[Aslam et~al.(2008)Aslam, Popa, and Rivest]{riskAslam08}
+Javed~A. Aslam, Raluca~A. Popa, and Ronald~L. Rivest.
+\newblock On auditing elections when precincts have different sizes.
+\newblock In \emph{2008 USENIX/ACCURATE Electronic Voting Technology Workshop},
+  2008.
+\newblock URL
+  \url{https://www.usenix.org/legacy/event/evt08/tech/full_papers/aslam/aslam_html/}.
+
+\bibitem[Bacellar(2026)]{relayGate}
+Andre Bacellar.
+\newblock Per-query gating of {LLM} rerankers for multi-hop retrieval.
+\newblock arXiv:2609.22880, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.22880}.
+
+\bibitem[Barman et~al.(2021)Barman, Fawzi, and Ferm{\'e}]{acBarman}
+Siddharth Barman, Omar Fawzi, and Paul Ferm{\'e}.
+\newblock Tight approximation guarantees for concave coverage problems.
+\newblock In \emph{STACS}, 2021.
+\newblock \doi{10.4230/LIPIcs.STACS.2021.9}.
+
+\bibitem[Bart{\'o}k et~al.(2011)Bart{\'o}k, P{\'a}l, and
+  Szepesv{\'a}ri]{riskBartok}
+G{\'a}bor Bart{\'o}k, D{\'a}vid P{\'a}l, and Csaba Szepesv{\'a}ri.
+\newblock Minimax regret of finite partial-monitoring games in stochastic
+  environments.
+\newblock In \emph{Proceedings of the 24th Annual Conference on Learning
+  Theory}, volume~19 of \emph{Proceedings of Machine Learning Research}, pages
+  133--154, 2011.
+\newblock URL \url{https://proceedings.mlr.press/v19/bartok11a.html}.
+
+\bibitem[{Beijing Academy of Artificial Intelligence}(n.d.)]{bge}
+{Beijing Academy of Artificial Intelligence}.
+\newblock {BGE} reranker base.
+\newblock \url{https://huggingface.co/BAAI/bge-reranker-base}, n.d.
+\newblock Model revision \texttt{2cfc18c9}.
+
+\bibitem[Bhattacharyya(1943)]{groupBhatt}
+A.~Bhattacharyya.
+\newblock On a measure of divergence between two statistical populations
+  defined by their probability distributions.
+\newblock \emph{Bulletin of the Calcutta Mathematical Society}, 35:\penalty0
+  99--109, 1943.
+
+\bibitem[Bodnar et~al.(2022)Bodnar, Di~Giovanni, Chamberlain, Liò, and
+  Bronstein]{nsd}
+Cristian Bodnar, Francesco Di~Giovanni, Benjamin~Paul Chamberlain, Pietro Liò,
+  and Michael~M. Bronstein.
+\newblock Neural sheaf diffusion: A topological perspective on heterophily and
+  oversmoothing in {GNNs}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem[Chepuri and Leus(2016)]{groupSensors}
+Sundeep~Prabhakar Chepuri and Geert Leus.
+\newblock Sparse sensing for distributed detection.
+\newblock \emph{IEEE Transactions on Signal Processing}, 64\penalty0
+  (6):\penalty0 1446--1460, 2016.
+\newblock \doi{10.1109/TSP.2015.2491890}.
+\newblock URL \url{https://doi.org/10.1109/TSP.2015.2491890}.
+
+\bibitem[Dembczy{\'n}ski et~al.(2012)Dembczy{\'n}ski, Waegeman, Cheng, and
+  H{\"u}llermeier]{acLabel}
+Krzysztof Dembczy{\'n}ski, Willem Waegeman, Weiwei Cheng, and Eyke
+  H{\"u}llermeier.
+\newblock On label dependence and loss minimization in multi-label
+  classification.
+\newblock \emph{Machine Learning}, 88:\penalty0 5--45, 2012.
+\newblock \doi{10.1007/s10994-012-5285-8}.
+
+\bibitem[Duan et~al.(2020)Duan, Ramdas, and Wasserman]{unmask}
+Boyan Duan, Aaditya Ramdas, and Larry Wasserman.
+\newblock Familywise error rate control by interactive unmasking.
+\newblock In \emph{ICML}, pages 2720--2729, 2020.
+
+\bibitem[Gangrade et~al.(2021)Gangrade, Kag, Cutkosky, and
+  Saligrama]{riskGangrade}
+Aditya Gangrade, Anil Kag, Ashok Cutkosky, and Venkatesh Saligrama.
+\newblock Online selective classification with limited feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.14243}.
+
+\bibitem[Gouleakis et~al.(2018)Gouleakis, Tzamos, and
+  Zampetakis]{riskGouleakis}
+Themis Gouleakis, Christos Tzamos, and Manolis Zampetakis.
+\newblock Certified computation from unreliable datasets.
+\newblock In \emph{Proceedings of the 31st Conference on Learning Theory},
+  volume~75 of \emph{Proceedings of Machine Learning Research}, pages
+  3271--3294, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v75/gouleakis18a.html}.
+
+\bibitem[Hansen and Ghrist(2019)]{brHansenGhrist}
+Jakob Hansen and Robert Ghrist.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+
+\bibitem[Ho et~al.(2020)Ho, Duong~Nguyen, Sugawara, and Aizawa]{fieldWiki}
+Xanh Ho, Anh-Khoa Duong~Nguyen, Saku Sugawara, and Akiko Aizawa.
+\newblock Constructing a multi-hop {QA} dataset for comprehensive evaluation of
+  reasoning steps.
+\newblock In \emph{Proceedings of the 28th International Conference on
+  Computational Linguistics}, pages 6609--6625, 2020.
+\newblock \doi{10.18653/v1/2020.coling-main.580}.
+\newblock URL \url{https://aclanthology.org/2020.coling-main.580/}.
+
+\bibitem[Hong et~al.(2020)Hong, Kveton, Zaheer, Chow, Ahmed, and
+  Boutilier]{groupLatent}
+Joey Hong, Branislav Kveton, Manzil Zaheer, Yinlam Chow, Amr Ahmed, and Craig
+  Boutilier.
+\newblock Latent bandits revisited.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pages 13423--13433, 2020.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2020/file/9b7c8d13e4b2f08895fb7bcead930b46-Paper.pdf}.
+
+\bibitem[Houlsby et~al.(2011)Houlsby, Husz{\'a}r, Ghahramani, and
+  Lengyel]{groupBALD}
+Neil Houlsby, Ferenc Husz{\'a}r, Zoubin Ghahramani, and M{\'a}t{\'e} Lengyel.
+\newblock {Bayesian} active learning for classification and preference
+  learning.
+\newblock arXiv:1112.5745, 2011.
+\newblock URL \url{https://arxiv.org/abs/1112.5745}.
+
+\bibitem[Hu et~al.(2026)Hu, Zhou, Zhu, and Liang]{riskHu}
+Yusheng Hu, Zhiyuan Zhou, Yongfeng Zhu, and Kewei Liang.
+\newblock Exact finite-population sequential auditing for selective release
+  from model-proposed candidate sets.
+\newblock \emph{Mathematics}, 14\penalty0 (18):\penalty0 3427, 2026.
+\newblock \doi{10.3390/math14183427}.
+\newblock URL \url{https://www.mdpi.com/2227-7390/14/18/3427}.
+
+\bibitem[Janson and Su(2015)]{knock}
+Lucas Janson and Weijie Su.
+\newblock Familywise error rate control via knockoffs.
+\newblock arXiv:1505.06549v3, 2015.
+
+\bibitem[Jitkrittum et~al.(2023)Jitkrittum, Gupta, Menon, Narasimhan, Rawat,
+  and Kumar]{fieldDeferral}
+Wittawat Jitkrittum, Neha Gupta, Aditya~K. Menon, Harikrishna Narasimhan, Ankit
+  Rawat, and Sanjiv Kumar.
+\newblock When does confidence-based cascade deferral suffice?
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+\newblock \doi{10.52202/075280-0431}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1f09e1ee5035a4c3fe38a5681cae5815-Abstract-Conference.html}.
+
+\bibitem[Kailath(1967)]{groupKailath}
+Thomas Kailath.
+\newblock The divergence and {Bhattacharyya} distance measures in signal
+  selection.
+\newblock \emph{IEEE Transactions on Communication Technology}, 15\penalty0
+  (1):\penalty0 52--60, 1967.
+\newblock \doi{10.1109/TCOM.1967.1089532}.
+\newblock URL \url{https://doi.org/10.1109/TCOM.1967.1089532}.
+
+\bibitem[Kaufmann et~al.(2016)Kaufmann, Capp{\'e}, and Garivier]{riskKaufmann}
+Emilie Kaufmann, Olivier Capp{\'e}, and Aur{\'e}lien Garivier.
+\newblock On the complexity of best-arm identification in multi-armed bandit
+  models.
+\newblock \emph{Journal of Machine Learning Research}, 17\penalty0
+  (1):\penalty0 1--42, 2016.
+\newblock URL \url{https://jmlr.org/papers/v17/kaufman16a.html}.
+
+\bibitem[Kirsch et~al.(2019)Kirsch, van Amersfoort, and Gal]{groupBatchBALD}
+Andreas Kirsch, Joost van Amersfoort, and Yarin Gal.
+\newblock {BatchBALD}: Efficient and diverse batch acquisition for deep
+  {Bayesian} active learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2019/file/95323660ed2124450caaac2c46b5ed90-Paper.pdf}.
+
+\bibitem[Kool et~al.(2020)Kool, van Hoof, and Welling]{koolrace}
+Wouter Kool, Herke van Hoof, and Max Welling.
+\newblock Ancestral {Gumbel}-top-$k$ sampling for sampling without replacement.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (47):\penalty0 1--36, 2020.
+
+\bibitem[Krause and Guestrin(2009)]{groupVOI}
+Andreas Krause and Carlos Guestrin.
+\newblock Optimal value of information in graphical models.
+\newblock \emph{Journal of Artificial Intelligence Research}, 35:\penalty0
+  557--591, 2009.
+\newblock \doi{10.1613/jair.2737}.
+\newblock URL \url{https://jair.org/index.php/jair/article/view/10616}.
+
+\bibitem[Kschischang et~al.(2001)Kschischang, Frey, and Loeliger]{brKFL}
+Frank~R. Kschischang, Brendan~J. Frey, and Hans-Andrea Loeliger.
+\newblock Factor graphs and the sum-product algorithm.
+\newblock \emph{IEEE Transactions on Information Theory}, 47\penalty0
+  (2):\penalty0 498--519, 2001.
+\newblock \doi{10.1109/18.910572}.
+
+\bibitem[Lee et~al.(2025)Lee, Tchetgen~Tchetgen, and Dobriban]{batchPI}
+Yonghoon Lee, Eric Tchetgen~Tchetgen, and Edgar Dobriban.
+\newblock Batch predictive inference.
+\newblock arXiv:2409.13990v5, 2025.
+
+\bibitem[Li et~al.(2026{\natexlab{a}})Li, Xu, Xu, Chiu, Huang, Chen, and
+  Shi]{fieldBellman}
+Xueyang Li, Naihao Xu, Gelei Xu, Ching-Hao Chiu, Kun Huang, Danny~Z. Chen, and
+  Yiyu Shi.
+\newblock Trajectory-cost optimization for multi-stage {LLM} routing with
+  finite-sample deployment guarantees.
+\newblock arXiv:2612.02027, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2612.02027}.
+
+\bibitem[Li et~al.(2026{\natexlab{b}})Li, Xu, and Zhao]{fieldFactor}
+Yijia Li, Maochao Xu, and Peng Zhao.
+\newblock {FactorRoute}: Cost-aware conformal routing of large language models.
+\newblock arXiv:2612.12473, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2612.12473}.
+
+\bibitem[Overman and Bayati(2025)]{fieldArbitrage}
+William Overman and Mohsen Bayati.
+\newblock Conformal arbitrage: Risk-controlled balancing of competing
+  objectives in language models.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock \doi{10.52202/085713-2364}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/65a655c5a267f678fd3e897e4137ef53-Abstract-Conference.html}.
+
+\bibitem[Pona et~al.(2026)Pona, Kazemi, Hosseini, Du, Watson, Simeone, and
+  Paoletti]{fieldCTD}
+Edoardo Pona, Milad Kazemi, Mehran Hosseini, Yali Du, David Watson, Osvaldo
+  Simeone, and Nicola Paoletti.
+\newblock Calibrate-then-delegate: Safety monitoring with risk and budget
+  guarantees via model cascades.
+\newblock arXiv:2604.14251v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.14251v2}.
+
+\bibitem[{Qwen Team}(2024)]{smallreader}
+{Qwen Team}.
+\newblock {Qwen2.5-0.5B-Instruct}.
+\newblock \url{https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct}, 2024.
+
+\bibitem[Song and Lee(2026)]{fieldSet}
+Mooho Song and Jay-Yoon Lee.
+\newblock Scoring a set, not summing passage scores: Effective and efficient
+  set retrieval.
+\newblock arXiv:2607.05712v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.05712v2}.
+
+\bibitem[Sorokin et~al.(2026)Sorokin, Buzun, Anokhin, Inozemcev, Vedernikov,
+  Anokhin, Burtsev, Trushkov, Yin, and Burnaev]{fieldQRAG}
+Artyom Sorokin, Nazar Buzun, Alexander Anokhin, Oleg Inozemcev, Egor
+  Vedernikov, Petr Anokhin, Mikhail Burtsev, Alexey Trushkov, Wenshuai Yin, and
+  Evgeny Burnaev.
+\newblock {Q-RAG}: Long context multi-step retrieval via value-based embedder
+  training.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2511.07328}.
+
+\bibitem[Tan et~al.(2024)Tan, Xu, and Nagarajan]{riskTan}
+Rayen Tan, Alex Xu, and Viswanath Nagarajan.
+\newblock A general framework for sequential batch-testing.
+\newblock Optimization Online, June 21 preprint, 2024.
+\newblock URL
+  \url{https://optimization-online.org/wp-content/uploads/2024/06/sequential_batch_testing.pdf}.
+
+\bibitem[Trivedi et~al.(2022)Trivedi, Balasubramanian, Khot, and
+  Sabharwal]{fieldMus}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {MuSiQue}: Multihop questions via single-hop question composition.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  10:\penalty0 539--554, 2022.
+\newblock \doi{10.1162/tacl_a_00475}.
+\newblock URL \url{https://aclanthology.org/2022.tacl-1.31/}.
+
+\bibitem[Valkanas et~al.(2025)Valkanas, Pal, Rumiantsev, Zhang, and
+  Coates]{fieldCThree}
+Antonios Valkanas, Soumyasundar Pal, Pavel Rumiantsev, Yingxue Zhang, and Mark
+  Coates.
+\newblock {C3PO}: Optimized large language model cascades with probabilistic
+  cost constraints for reasoning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock \doi{10.52202/085713-2832}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/79f03e5d0a6a4e34b38ddcc7dd204897-Abstract-Conference.html}.
+
+\bibitem[Wagstaff et~al.(2022)Wagstaff, Fuchs, Engelcke, Osborne, and
+  Posner]{acWagstaff}
+Edward Wagstaff, Fabian~B. Fuchs, Martin Engelcke, Michael~A. Osborne, and
+  Ingmar Posner.
+\newblock Universal approximation of functions on sets.
+\newblock \emph{Journal of Machine Learning Research}, 23\penalty0
+  (151):\penalty0 1--56, 2022.
+\newblock URL \url{https://www.jmlr.org/papers/v23/21-0730.html}.
+
+\bibitem[Waudby-Smith and Ramdas(2024)]{reservebet}
+Ian Waudby-Smith and Aaditya Ramdas.
+\newblock Estimating means of bounded random variables by betting.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 86\penalty0 (1):\penalty0 1--27, 2024.
+\newblock \doi{10.1093/jrsssb/qkad009}.
+
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and
+  Manning]{relayHotpot}
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan
+  Salakhutdinov, and Christopher~D. Manning.
+\newblock {HotpotQA}: A dataset for diverse, explainable multi-hop question
+  answering.
+\newblock In \emph{EMNLP}, pages 2369--2380, 2018.
+\newblock \doi{10.18653/v1/D18-1259}.
+\newblock URL \url{https://aclanthology.org/D18-1259/}.
+
+\bibitem[Zeighami et~al.(2025)Zeighami, Shankar, and Parameswaran]{bargain}
+Sepanta Zeighami, Shreya Shankar, and Aditya Parameswaran.
+\newblock Cut costs, not accuracy: {LLM}-powered data processing with
+  guarantees.
+\newblock arXiv:2509.02896v2, 2025.
+
+\bibitem[Zhang et~al.(2024{\natexlab{a}})Zhang, Zhang, Zhang, Yong, and
+  Huang]{relayBeam}
+Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Liu Yong, and Shen Huang.
+\newblock End-to-end beam retrieval for multi-hop question answering.
+\newblock In \emph{NAACL-HLT}, pages 1718--1731, 2024{\natexlab{a}}.
+\newblock \doi{10.18653/v1/2024.naacl-long.96}.
+\newblock URL \url{https://aclanthology.org/2024.naacl-long.96/}.
+
+\bibitem[Zhang et~al.(2024{\natexlab{b}})Zhang, Zhang, Zhang, Yong, and
+  Huang]{relayBeamArchive}
+Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Liu Yong, and Shen Huang.
+\newblock Beam retrieval: Released {HotpotQA} passage predictions,
+  2024{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/canghongjian/beam_retriever/tree/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval}.
+\newblock Repository revision 902980bf.
+
+\bibitem[Zhu et~al.(2026)Zhu, Zuo, and Sun]{riskZhu}
+Wei Zhu, Meiyun Zuo, and Huiping Sun.
+\newblock Blindfold: Keeping the audit coin secret from {LLM} agents.
+\newblock arXiv:2610.37055, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.37055}.
+
+\end{thebibliography}

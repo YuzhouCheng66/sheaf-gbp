@@ -1,0 +1,446 @@
+% !TeX program = xelatex
+% Self-contained technical report. Compile twice with XeLaTeX.
+\documentclass[UTF8,a4paper,11pt,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[width=165mm,top=24mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,booktabs,array,enumitem,fancyhdr,ragged2e}
+\usepackage{unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage[table]{xcolor}
+\usepackage{hyperref,bookmark}
+\setmainfont{LibertinusSerif-Regular.otf}[
+ BoldFont=LibertinusSerif-Bold.otf,
+ ItalicFont=LibertinusSerif-Italic.otf,
+ BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{SourceSansPro-Regular.otf}[BoldFont=SourceSansPro-Semibold.otf]
+\definecolor{Ink}{HTML}{182B3B}
+\definecolor{Blue}{HTML}{005E69}
+\definecolor{Muted}{HTML}{435C69}
+\definecolor{Stripe}{HTML}{F1F6F7}
+\definecolor{Pale}{HTML}{B8CED2}
+\hypersetup{unicode,colorlinks=true,linkcolor=Blue,urlcolor=Blue,pdftitle={把图重连成树能缓解 over-squashing 吗？},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{Blue}GBP\quad / \quad GRAPH REWIRING}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}图重连与过压缩}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}TECHNICAL REPORT\quad / \quad 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Blue}\thepage}
+\renewcommand{\headrule}{\color{Pale}\hrule width\headwidth height0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.55em,topsep=3pt,parsep=2pt,itemsep=5pt}
+\setlist[enumerate]{label=\textcolor{Blue}{\bfseries\arabic*.}}
+\setlist[itemize]{label=\textcolor{Blue}{\small\textbullet}}
+\ctexset{
+ section={format=\raggedright\fontsize{15}{20}\selectfont\sffamily\bfseries\color{Blue},beforeskip=8pt,afterskip=4pt},
+ subsection={format=\raggedright\fontsize{12.4}{16}\selectfont\sffamily\bfseries\color{Ink},beforeskip=6pt,afterskip=2pt}}
+\raggedbottom
+\newcommand\subline[1]{{\color{Blue}\sffamily\bfseries\small #1\par}}
+\newcommand\reporttitle[2]{%
+  {\sffamily\bfseries\fontsize{22}{29}\selectfont #1\par}
+  \subline{#2}\vspace{3pt}}
+\newcommand\rowhead[1]{{\sffamily\bfseries\color{Blue}#1}}
+\newcommand\tabletitle[2]{\par\smallskip
+  {\small\sffamily\bfseries\textcolor{Blue}{表 #1}\quad #2\par}\nobreak}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Z}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\begin{document}
+\color{Ink}
+\fontsize{10.5}{16.4}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\reporttitle{把图重连成树能缓解 over-squashing 吗？}{Imperial CX3 实测\quad / \quad 2026 年 12 月 20 日}
+
+主问题是多个接收端能否同时恢复各自需要的远端信息。比较三种改动，也分别检查换图、换推断器、增加通信容量的贡献。主协议先于本轮拟合写定。追加路网布局、宽度和早停对照由初步结果触发，均为探索性证据。
+
+\section*{结论先行}
+
+\textbf{可以缓解，但靠的是把通信能力分配给任务真正要求的方向。} 单靠删边成树几乎不改变 16 路配对误差。训练中找到正确的远端连接后，单棵树能让收敛式 GBP 既准又省消息。相同连接给普通 GBP 只传一轮，或交给简单的线性消息传递，精度还能更高。若只希望找回一份共享信息，原图反而最合适。
+
+\tabletitle{1}{三类结构的收益与限制}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{25.20mm}Y{45.67mm}Y{44.10mm}Y{42.52mm}@{}}
+\toprule
+\rowhead{方向} & \rowhead{有效的地方} & \rowhead{失效或代价} & \rowhead{研究判断} \\
+\midrule
+任务感知单树 & 独立配对的测试 MSE 从 0.94960 降到 0.00297，每帧 122 个标量 & 打乱监督快捷边后回到 0.92856。共享总和任务上从近零变成 0.79094 & 适合作为稀疏的高斯求解方案，监督选边必须单独计功 \\
+四棵树学习融合 & 四源混合从单树 0.46424 降至 0.13456。两个路网远端布局均优于单树 & 消息量增至 4 倍，训练能访问更多候选源。相同四源直接回归很强 & 三个方向中最值得继续验证，优先研究每增加一个方向的边际收益 \\
+树加低秩修正 & 可按弦边数调节模型。PeMS04 固定走廊加 4 条弦边得 0.87978 & 16 路配对只加 4 条时仍为 0.76082。加到 16 条时需集中收发，换算成原图传输很贵 & 适合少量增量边、需解给定高斯模型时，尚无跨任务普遍优势 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\textbf{如何读数。} MSE 越小越好。主合成任务的数字取 8 个种子的均值，神经诊断使用前三个。两个路网各有 1 个固定布局，另加 12 个远端和 12 个近端布局。与神经模型逐一比较时只用双方都跑过的前三组。下文单独报告每个口径。一次运行包含不同的模型和控制，记录数不能当作独立统计样本。
+
+\section*{1　效果与归因}
+
+训练集内按源和目标的绝对相关系数为每个目标排出源的顺序。选第一名得到 \(m\) 条快捷边。单树强制保留这些边，随后按固定的随机顺序用原始边补成一棵树。全图加边对照保留全部原始边再加完全相同的快捷边。四树分别保留第一至第四名，用逐目标岭回归融合各树输出。低秩修正从无监督生成树出发，按相关置信度从第一名的边中取前 \(k\) 条。所有排序只接触训练数据，但确实使用了目标监督。
+
+\newpage
+
+\subsection*{1.1　三个信号任务共用图和难度参数}
+
+每个任务均有 16 个源和 16 个目标。配对任务要传 16 个独立量。四源混合把置换后连续四个分量按 \((0.7,0.5,0.4,0.3)\) 归一化后循环加权。共享任务让所有目标恢复 \(\sum_i x_i/\sqrt{16}\)。约零指 MSE 小于 \(10^{-10}\)。
+
+\tabletitle{2}{三类任务的测试 MSE，8 个种子}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{77.17mm}Z{26.77mm}Z{26.77mm}Z{26.77mm}@{}}
+\toprule
+\rowhead{传播方法} & \rowhead{独立配对} & \rowhead{四源混合} & \rowhead{共享总和} \\
+\midrule
+原图普通 GBP & 0.94960 & 0.78621 & \(\approx 0\) \\
+原图按需求路径频次删边成树 & 0.94960 & 0.78621 & 0.47871 \\
+FoSR 加边 + GBP & 0.93921 & 0.83450 & 0.22305 \\
+贪心降低总有效电阻 + GBP & 0.93881 & 0.81324 & 0.14699 \\
+原图 + 同样快捷边，收敛 GBP & 0.00885 & 0.37783 & 0.52835 \\
+原图 + 同样快捷边，验证集选早停 & \(\approx 0\) & 0.37677 & 0.69473 \\
+单棵任务树 GBP & 0.00297 & 0.46424 & 0.79094 \\
+四棵任务树等权平均 & 0.54802 & 0.44779 & 0.58362 \\
+四棵任务树学习融合 & 0.00227 & 0.13456 & 0.32666 \\
+树 + 4 条任务弦边 & 0.76082 & 0.78655 & 0.65016 \\
+树 + 16 条任务弦边 & 0.00546 & 0.41634 & 0.77668 \\
+单棵任务树 + 线性 MPNN & \(\approx 0\) & 0.25383 & 0.50585 \\
+原图 + 同样快捷边，线性 MPNN & \(\approx 0\) & 0.20045 & 0.00507 \\
+每个目标取相同的前四个源直接回归 & \(\approx 0\) & \(\approx 0\) & 0.76496 \\
+所有源集中岭回归 & \(\approx 0\) & \(\approx 0\) & \(\approx 0\) \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\textbf{为何一轮就够？} 初始消息为零，只有源点带输入。配对任务加边以后，每个接收端恰好邻接一个源。第一次同步 GBP 更新产生的目标读数形如 \(z_j^{(1)}=c_j x_{\pi(j)}\)，其中 \(c_j\ne0\) 由图和精度决定。训练时的逐点斜率能消掉这个系数。8 个种子中，原图加快捷边和单树的验证集都选第一轮。它们在做提前预测，尚未求出收敛的高斯后验。对应的直接单源回归只用 16 个标量，同样近零误差。
+
+\textbf{其他反证。} 普通随机生成树得到 0.94800，原图随机加 16 条边为 0.93386。无监督的四棵树学习融合可降至 0.76467。把监督单树的 16 条源端打乱，响应仍满秩，误差却升至 0.92856。训练后偷偷把每个目标改为索取前一目标的信号，原图 GBP 为 0.94931，任务单树变为 1.9742。这些现象把容量和任务对齐分开了。固定配对的新信号泛化没有保证新配对也有效。
+
+\tabletitle{3}{独立源数量与测试 MSE}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{77.17mm}Z{26.77mm}Z{26.77mm}Z{26.77mm}@{}}
+\toprule
+\rowhead{独立源数} & \rowhead{8} & \rowhead{16} & \rowhead{32} \\
+\midrule
+原图 GBP & 0.88764 & 0.94960 & 0.97781 \\
+单棵任务树 & 0.00276 & 0.00297 & 0.00307 \\
+四棵任务树学习融合 & 0.00162 & 0.00227 & 0.00280 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\newpage
+
+\subsection*{1.2　对齐前三个种子，再比较神经网络和不同重连方式}
+
+下表是独立配对 MSE，网络为残差式均值 GraphSAGE，宽 16、深 9，带训练节点坐标。线性 MPNN 用 1 到 9 步随机游走及逐目标学习的读出。每一列都给不同的传播规则相同的图。
+
+\tabletitle{4}{相同图上的三种传播规则，3 个种子}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{48.80mm}Z{15.25mm}Z{15.25mm}Z{19.82mm}Z{19.82mm}Z{33.55mm}@{}}
+\toprule
+\rowhead{传播规则} & \rowhead{原图} & \rowhead{FoSR} & \rowhead{总电阻贪心} & \rowhead{任务单树} & \rowhead{原图加同样任务边} \\
+\midrule
+普通 GBP 至收敛或树上精确求解 & 0.94523 & 0.90817 & 0.91455 & 0.00318 & 0.00908 \\
+线性 MPNN & 0.94520 & 0.55134 & 0.43049 & \(\approx 0\) & \(\approx 0\) \\
+残差 GraphSAGE & 1.0048 & 0.87266 & 0.78532 & 0.00198 & 0.00062 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\href{https://github.com/kedar2/FoSR/blob/1a7360c2c77c42624bdc7ffef1490a2eb0a8afd0/preprocessing/fosr.py#L58-L87}{FoSR 作者实现}的移位迭代和\href{https://proceedings.mlr.press/v202/black23a.html}{基于有效电阻的重连思路}用于选边。后者每次穷举非边，选择总有效电阻下降最多的一条。两者及随机加边都各加 \(m\) 条，没有监督配对信息。这里更换了下游模型和任务，不能解读为复现原论文的完整训练系统或打破其基准。最公平的比较是最后两列。
+
+\section*{2　推断时间和成本}
+
+下表全部采用独立配对的\textbf{前三个种子}，与神经网络及 C++ 计时范围一致。均方误差和单帧通信取均值。构图、拟合和耗时各自取中位数。\(\mu\mathrm{s}\) 为热身后批大小 32 的单帧摊销时间。模型小、数据在缓存内，数值只能描述本实现的吞吐。
+
+\tabletitle{5}{独立配对的误差、推断时间和通信成本，3 个种子}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.55}{11.25}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{39.00mm}Z{15.00mm}Z{21.00mm}Z{15.00mm}Z{21.00mm}Z{16.50mm}Z{22.50mm}@{}}
+\toprule
+\rowhead{模型} & \rowhead{MSE} & \rowhead{图 / 拟合 ms} & \rowhead{C++ \(\mu\mathrm{s}\)} & \rowhead{Python 或 PyTorch \(\mu\mathrm{s}\)} & \rowhead{标量 / 帧} & \rowhead{原图标量跳 / 帧} \\
+\midrule
+原图收敛 GBP & .94523 & 0 / 3.79 & 1.460 & 17.30 & 3,162 & 3,162 \\
+原图早停 GBP & .94523 & 0 / 9.06 & .549 & — & 1,674 & 1,674 \\
+只删边的路径频次树 & .94523 & 2.03 / 5.06 & .029 & 11.98 & 122 & 122 \\
+FoSR + GBP & .90817 & 1.21 / 3.67 & 1.430 & 15.66 & 12,208 & 23,910 \\
+总电阻贪心 + GBP & .91455 & 2.23 / 3.88 & 1.175 & 19.46 & 11,699 & 23,506 \\
+原图加任务边 GBP & .00908 & .34 / 3.14 & .946 & 10.21 & 1,962 & 4,266 \\
+原图加任务边早停 GBP & \(\approx 0\) & .20 / 9.07 & .107 & — & 218 & 474 \\
+单树早停 GBP & \(\approx 0\) & .56 / 8.56 & .060 & — & 122 & 378 \\
+单树精确 GBP & .00318 & .76 / 4.94 & .029 & 12.28 & 122 & 378 \\
+四树学习融合 & .00237 & 2.03 / 20.66 & .146 & 50.79 & 488 & 1,512 \\
+树加 4 条弦边 & .76093 & .73 / 8.12 & .043 & 12.55 & 194 & 737 \\
+树加 16 条弦边 & .00575 & .73 / 8.52 & .072 & 12.52 & 410 & 2,521 \\
+单树线性 MPNN & \(\approx 0\) & .76 / 1.38 & .286 & 4.03 & 1,098 & 3,402 \\
+FoSR + 线性 MPNN & .55134 & 1.21 / 1.46 & .428 & 4.50 & 1,962 & 3,642 \\
+总电阻贪心 + 线性 MPNN & .43049 & 2.23 / 1.48 & .437 & 4.76 & 1,962 & 3,942 \\
+原图 GraphSAGE & 1.0048 & 0 / 1,696 & — & 97.28 & 26,784 & 26,784 \\
+FoSR + GraphSAGE & .87266 & 1.18 / 1,726 & — & 95.91 & 31,392 & 58,272 \\
+总电阻贪心 + GraphSAGE & .78532 & 2.61 / 1,695 & — & 96.83 & 31,392 & 63,072 \\
+单树 GraphSAGE & .00198 & .94 / 1,709 & — & 95.25 & 17,568 & 54,432 \\
+原图加任务边 GraphSAGE & .00062 & .39 / 1,711 & — & 92.08 & 31,392 & 68,256 \\
+直接单源回归 & \(\approx 0\) & .32 / .67 & .0044 & .26 & 16 & 144 \\
+直接四源回归 & \(\approx 0\) & .32 / .71 & .0105 & .33 & 64 & 576 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\newpage
+
+\textbf{哪些比较可以解释为改进？}
+
+\begin{enumerate}
+\item 在执行完整传播的 FP64 原生实现中，单树精确推断很省。原图收敛轮数会随种子及正则强度显著变化，8 个种子平均 5,394 个标量，前三个是 3,162。早停原图 9 轮为 1,674。高斯模型用直接解校准收敛轮数，并非最快的专用线性求解器。树上两遍消元内核与早停同步内核不同，单轮的墙钟时间可能反而更长。
+\item 单树 GBP 在 Python 中比单树线性 MPNN 慢，C++ 里顺序反过来。前者的 Python 循环有开销，后者调用优化稀疏乘法。C++ 同一编译器、同一精度、同一批大小，每个模型先与参考输出交叉检查，再测九组。没有给神经网络做同类 C++ 实现。\textbf{不能把跨语言比值当作算法加速倍数}。构图和拟合是阶段计时，含各自模型搜索或验证，排除读数据、公共预处理及部分诊断，均非端到端部署耗时。
+\item 若所有源已经在同一机器，固定线性模型可预先折叠成 \(16\times16\) 响应矩阵加截距，NumPy 单帧约 0.14 \(\mu\mathrm{s}\)，具体架构的差距大幅缩小。直接单源回归和直接四源回归无需整图遍历。
+\item 在线逻辑成本以每帧、每个方向发送的数值个数为单位。精度与固定系数可离线准备。树为 \(2(n-1)\)，同步迭代为 \(2|E|d\) 乘以消息宽度，四树分别累加。树加弦边按中心收集端点差值、逐目标发送修正的实现为 \(2(n-1)+2k+km\)。全部发送即使值为零也计，未做无关边剪枝。FP64 每个标量 8 字节，GraphSAGE FP32 为 4 字节。比如单树精确传播需 976 字节，单树 GraphSAGE 需 70,272 字节。
+\item 原图标量跳按每条虚拟边的原图最短距离折算。弦边法按基树到中心节点 0 的路径收发。直接回归按源到目标独立单播。无广播复用或拥塞排队建模。计数不包括训练时收集数据、网络报头、重传和系统常驻内存。分布式端到端时延、电耗和货币成本没有测量。
+\end{enumerate}
+
+\section*{3　真实图上的迁移}
+
+使用 \href{https://github.com/guoshnBJTU/ASTGNN/tree/9c2e19b98c4cedf1f35214d8789685b6381b3aad/data}{PeMS04 与 PeMS08 的固定数据版本} 的最大连通分量，分别保留 237/307 和 170/170 个传感器。给定 16 个传感器的\textbf{同时刻}读数，恢复另外 16 个传感器去除日周期后的流量。训练前 32 个 288 帧块，验证紧接 7 块，测试最后 14 块。仅用训练段估计分时均值和残差尺度，尺度下限为 1。训练与验证相邻，不构造跨边界的时间窗。该实验自定义了空间恢复任务，不能与官方时序预测排行榜横比。两份档案已在项目早期使用过。
+
+\newpage
+
+\subsection*{3.1　源点和目标点换位置后}
+
+固定走廊从图直径两端各选最近 16 点。后续每个路网取 12 个随机根节点种子，源组为根附近 16 点，远端目标取距源集合最远的 16 点，近端目标取最近的另 16 点。追加布局选虚拟边时排除已有的直接邻接，四源对照使用同样的候选限制。近端区域局部原始邻边仍保留在原图模型中。每个位置使用同一批时间段。固定走廊的 8 次仅改变建树等随机性，额外 12 组对布局取平均。
+
+\tabletitle{6}{两套路网上的标准化 MSE}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{43.50mm}Z{18.00mm}Z{18.00mm}Z{18.00mm}Z{18.00mm}Z{18.00mm}Z{16.50mm}@{}}
+\toprule
+\rowhead{标准化 MSE} & \rowhead{04 固定} & \rowhead{08 固定} & \rowhead{04 远} & \rowhead{08 远} & \rowhead{04 近} & \rowhead{08 近} \\
+\midrule
+原图 GBP & 1.0870 & 1.4639 & .69896 & .58115 & .69844 & .77947 \\
+FoSR + GBP & .99348 & 1.4856 & .70454 & .59914 & .69863 & .78036 \\
+总电阻贪心 + GBP & .94469 & 1.3923 & .71669 & .67493 & .69932 & .77554 \\
+同任务边原图 GBP & .89674 & 1.3477 & .56723 & .54237 & .64826 & .72743 \\
+单树 GBP & .92392 & 1.3646 & .57388 & .53267 & .67700 & .74125 \\
+四树融合 & .90914 & 1.3677 & .53627 & .49003 & .63113 & .71856 \\
+树加 4 条弦边 & .87978 & 1.4055 & .63078 & .59217 & .67517 & .77897 \\
+树加 16 条弦边 & .89407 & 1.3467 & .56206 & .54706 & .65158 & .72738 \\
+单树线性 MPNN & .91956 & 1.3640 & .52557 & .48825 & .62302 & .67437 \\
+同任务边原图线性 MPNN & .92230 & 1.3802 & .51692 & .51027 & .61008 & .66508 \\
+原图两维线性路由 & .92193 & 1.3778 & .51545 & .51873 & .61925 & .68346 \\
+直接四源回归 & .92865 & 1.3716 & .54049 & .49286 & .63349 & .70315 \\
+集中岭回归 & .92470 & 1.3373 & .50505 & .51569 & .59146 & .65178 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+固定走廊最小间距分别为 42 和 5 跳。8 层原图 MPNN 在两地只覆盖 0\% 和 6.25\% 的源目标对。\textbf{路网提升混合了缩短距离和信息容量两个因素}，严谨的容量证据来自所有配对本来就可达的合成实验。远端训练数据上，从源线性可预测的目标部分第一奇异方向平均解释 84.7\% 和 88.1\% 的能量，前四方向分别解释 99.3\% 与 99.6\%。这与低维路由有竞争力相符，无法据此确定交通因果关系。
+
+\subsection*{3.2　远端结果有多稳定？}
+
+下面取「对照 MSE 减四树 MSE」，正值表示四树更好。每个测试日先在匹配布局上平均，沿 14 天做长度 3 的循环移动块重采样，抽 5 块后截至 14 天，重复 10,000 次。方括号是逐项 95\% 分位区间，用来检查时段敏感性，没有校正多重比较，也不覆盖新城市或新布局的不确定性。
+
+\tabletitle{7}{远端布局上各对照与四树融合的 MSE 差及分位区间}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{54.40mm}Z{52.80mm}Z{52.80mm}@{}}
+\toprule
+\rowhead{对照} & \rowhead{PeMS04 远端} & \rowhead{PeMS08 远端} \\
+\midrule
+原图 GBP & +.16269 [.10152, .23105] & +.09112 [.07304, .10964] \\
+单树 GBP & +.03762 [.03012, .04547] & +.04265 [.02767, .05902] \\
+同任务边原图 GBP & +.03096 [.02044, .04279] & +.05234 [.03457, .06810] \\
+单树线性 MPNN & \(-\).01070 [\(-\).03257, .00929] & \(-\).00178 [\(-\).01540, .01260] \\
+直接四源回归 & +.00422 [\(-\).00046, .00987] & +.00284 [\(-\).00878, .01357] \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+四树相对普通 GBP 的远端降幅为 23.3\% 和 15.7\%，相对单树在两个路网各赢了 12/12 个布局。对应的原始流量 RMSE，从原图的 35.98 / 43.24 到四树的 32.30 / 40.20，直接四源是 32.66 / 40.35。四树相较直接四源只赢 8/12 和 6/12 个布局，证据不足以宣布稳定优势。
+
+\newpage
+
+\tabletitle{8}{与神经网络匹配的前三个远端布局}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{9.2}{11.899999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{83.20mm}Z{38.40mm}Z{38.40mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{PeMS04} & \rowhead{PeMS08} \\
+\midrule
+原图 GraphSAGE & 1.1749 & 1.1133 \\
+FoSR + GraphSAGE & 1.1535 & .88303 \\
+总电阻贪心 + GraphSAGE & 1.0931 & .71763 \\
+单树 GraphSAGE & .45582 & .57101 \\
+同任务边原图 GraphSAGE & .46253 & .53327 \\
+单树 GBP & .48941 & .55192 \\
+四树融合 & .44076 & .49385 \\
+单树线性 MPNN & .44101 & .48928 \\
+集中岭回归 & .43508 & .46954 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+\subsection*{3.3　路网的效率与代价}
+
+以下是 12 个远端布局的统计，斜线左右分别为 PeMS04 和 PeMS08。Python / NumPy 计时按每批 32 帧摊销，有限规模下软件差异很明显。
+
+\tabletitle{9}{远端布局的计算与通信成本，PeMS04 / PeMS08}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.28}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{35.65mm}Z{29.45mm}Z{29.45mm}Z{27.90mm}Z{32.55mm}@{}}
+\toprule
+\rowhead{方法} & \rowhead{拟合 ms} & \rowhead{推断 \(\mu\mathrm{s}\) / 帧} & \rowhead{标量数} & \rowhead{原图标量跳} \\
+\midrule
+原图 GBP & 29.65 / 31.16 & 273.8 / 326.8 & 71,633 / 93,525 & 71,633 / 93,525 \\
+单树 GBP & 17.68 / 14.51 & 40.0 / 28.6 & 472 / 338 & 1,820 / 699 \\
+四树融合 & 72.87 / 60.81 & 161.5 / 115.7 & 1,888 / 1,352 & 7,307 / 2,801 \\
+树加 16 条弦边 & 24.62 / 19.83 & 44.8 / 32.5 & 760 / 626 & 10,153 / 6,537 \\
+单树线性 MPNN & 3.25 / 3.10 & 5.30 / 4.47 & 3,776 / 2,704 & 14,556 / 5,592 \\
+直接四源回归 & 2.44 / 2.37 & .32 / .32 & 64 / 64 & 2,774 / 789 \\
+原图两维线性路由 & 3.52 / 3.46 & 3.06 / 2.60 & 179 / 148 & 179 / 148 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+在\textbf{固定走廊}的前三个种子上，还做了同一套 C++ 计时。原图 GBP 为 34.45 / 47.58 \(\mu\mathrm{s}\)，单树 .120 / .076，四树 .471 / .304，树加 16 条弦边 .158 / .115，单树线性 MPNN .936 / .980，直接四源 .010 / .010。与 12 个新布局的 Python 时间分开解读。若实际部署按单播原图跳数收费，弦边中心汇聚和虚拟快捷边未必便宜。
+
+\newpage
+
+\section*{4　为什么单纯删边无效}
+
+考虑两个深度 \(h\) 的满二叉树，根节点之间只有一条桥，每侧叶子另接一圈边。左侧 \(m=2^h\) 片叶子独立输入 \(x\sim\mathcal N(0,I_m)\)，右侧的每片叶子要找回一个输入。目标为 \(y=Px\)，\(P\) 是每个种子重抽、同次训练与测试固定的未知置换。所有源到所有目标的最短距离都是 \(D=2h+1\)。主实验 \(h=4\) 时，62 个节点、93 条边，\textbf{9 轮足够使全部源和目标相互可达}。以下讨论的容量限制在可达之后仍然存在。
+
+令 \(Q=I+\lambda L\) 为图上的高斯精度矩阵，\(L\) 为无权图 Laplacian。源点处放入线性项 \(x\)，其余节点为零，解 \(Qz=E_S x\)，在目标处读出 \(E_T^\top z\)，再用训练集为每个目标拟合斜率和截距。\(E_S,E_T\) 是把局部坐标嵌入全图的选择矩阵。树上 GBP 两遍求解，有环图预计算精度消息后迭代传均值。这里对比的每一张图都定义了自己的高斯模型。
+
+\textbf{命题 1（静态割的限制）。} 对任意正定 \(Q\)，按左右两侧分块，右侧方程直接给出
+\[
+z_R=-Q_{RR}^{-1}Q_{RL}z_L .
+\]
+
+因此从源到目标的线性响应 \(F\) 满足
+\[
+\operatorname{rank} F \leq \operatorname{rank} Q_{RL}.
+\]
+
+目标处的逐点仿射校准不会增加线性部分的秩。原图只有一条桥，任何只删边的连通树也只有这条桥。故精确求解最多能送出一个独立方向。即便把求解器换成直接分解，也受同一个界约束。这个结论不直接约束所有有限步迭代的瞬时输出。
+
+对任意确定的 \(F,b\)，独立新输入上的每目标均方误差为
+\[
+\begin{aligned}
+\mathcal R(F,b)&=m^{-1}\mathbb E\|Fx+b-Px\|^2
+=\big(\|F-P\|_F^2+\|b\|^2\big)/m
+\\ &\geq \max(0,1-r/m),\qquad r\geq \operatorname{rank} F.
+\end{aligned}
+\]
+
+最后一步因为 \(P\) 的全部奇异值都为 1，秩 \(r\) 近似至多保住 \(r\) 个方向。换成一般线性任务 \(Bx\)，相应下界为 \(\sum_{j>r}\sigma_j(B)^2/m\)。这是总体风险下界，有限测试样本的 MSE 可以有抽样波动。若所有人只要求同一份归一化总和，目标秩为 1，原桥已经足够。
+
+\begin{itemize}
+\item \textbf{单树}可以改变哪些源的方向被保留，但在原图上删边无力扩大单桥容量。额外连边会改变 \(Q_{RL}\)。跨割有多条边也可能被同一节点或同一子空间限制，边数只给上界。
+\item \textbf{四树融合}若每棵树仍然只留原桥，通过逐目标固定线性融合，秩最多为 4。每棵树各自携带监督快捷边时不再受此限制，四树共用更多监督信息。
+\item \textbf{树加弦边}从原图的一棵生成树 \(Q_0\) 出发，补 \(k\) 条单位权重的边。令 \(U\) 的列为 \(\sqrt{\lambda}(e_i-e_j)\)，就有
+\end{itemize}
+\[
+(Q_0+UU^\top)^{-1}=Q_0^{-1}
+-Q_0^{-1}U(I+U^\top Q_0^{-1}U)^{-1}U^\top Q_0^{-1}.
+\]
+
+修正项秩最多为 \(k\)，跨侧响应秩最多为 \(1+k\)。若仅补回原图同侧缺边，仍然只有一条跨侧桥。用 Woodbury 公式得到的是加边模型的精确解。
+
+\newpage
+
+\textbf{命题 2（宽度和轮数）。} 在原图上，每轮允许沿桥从左往右发 \(w\) 个实数，消息和解码均为线性，节点初态只含本地信号和固定参数。截止 \(D+\tau\) 轮时，能含有源信息且来得及抵达右侧叶子的跨桥发送只有第 \(h+1\) 至 \(h+1+\tau\) 轮，共 \(\tau+1\) 次。把这些消息拼接起来就得到整个左侧输入到右侧输出的一次线性分解，因此 \(r\le w(\tau+1)\)。对只有一条物理桥的原网络，16 个独立量若串行通过一个标量通道，至少需要 \(9+15=24\) 轮。把 16 条虚拟边直接当作同时可用的新链路，等于放宽了通信限制。
+
+这些界针对线性模型。可微非线性模型的局部 Jacobian 也会经过消息向量分解，但不能据此宣称 GraphSAGE 必须满足相同的全局 MSE 下界。这里也没有检验 oversmoothing 或独立的 Sheaf restriction map。
+
+\subsection*{4.1　把下界和实测放在一起}
+
+增加一组无新边的线性消息传递对照。训练降秩回归后，把 \(F\) 分解为两块，源节点沿原图中的广度优先树向中心累计 \(r\) 维部分和，中心再沿树分送到目标逐点解码。只沿活跃边传递。下面是 16 路配对的总体风险，即从已拟合的响应和生成任务矩阵直接算出的期望，区别于测试集抽样误差。
+
+\tabletitle{10}{单桥网络上线性路由的宽度与轮数}
+\begingroup
+\setlength{\tabcolsep}{1.25mm}
+\renewcommand{\arraystretch}{1.13}
+\fontsize{8.7}{11.399999999999999}\selectfont
+\arrayrulecolor{Pale}
+\rowcolors{2}{Stripe}{white}
+\begin{tabular}{@{}Y{57.95mm}Z{19.82mm}Z{19.82mm}Z{18.30mm}Z{18.30mm}Z{18.30mm}@{}}
+\toprule
+\rowhead{每次过桥宽度} & \rowhead{1} & \rowhead{2} & \rowhead{4} & \rowhead{8} & \rowhead{16} \\
+\midrule
+理论下界 & .93750 & .87500 & .75000 & .50000 & 0 \\
+线性路由总体 MSE & .93937 & .87676 & .75156 & .50109 & \(\approx 0\) \\
+逻辑及原图标量跳 & 61 & 122 & 244 & 488 & 976 \\
+宽度降为 1 后流水传输的轮数 & 9 & 10 & 12 & 16 & 24 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+
+收敛原图 GBP 的总体 MSE 为 .94112，接近秩一的 .93750 下界。\textbf{若不允许新边，同样发 488 个标量，四棵无监督生成树的测试 MSE 是 .76467，八维线性路由是 .50427。} 同样发 122 个标量，按路径保留的单树是 .94960，两维路由是 .88409。后者集中训练编码器和解码器，宽度也不同。相同总消息量不意味着每条边的瞬时容量相同。
+
+\subsection*{4.2　下一步的可证伪预测}
+
+建议保留单树作廉价基线，将主要投入放在\textbf{让训练数据决定需要多少个跨割方向}。若真实任务需求集中在少数方向，扩充宽度的边际收益应随谱尾衰减。若任务时变，固定监督快捷边应更易失效。这些是下一轮假设。检验时先用训练段选定候选容量，在新路网或未见时间段冻结评估，并对齐原图标量跳、同一批可见源以及同一读出容量。优先比较低维线性路由、直接稀疏回归、相同任务边上的早停 GBP 与 MPNN。现有证据能支持机制和条件边界，尚不能支持独占的 GBP 优势、普适 SOTA 或 Sheaf 结构收益。
+
+\newpage
+
+\section*{5　复现说明}
+
+\begin{itemize}
+\item 合成实验每次使用 512 / 256 / 2,048 个训练、验证和测试样本，种子为 17、41、73、101、137、173、211、257。追加路网布局用 91700–91711，近端编号另加 100000。路网训练、验证、测试各有 9,216 / 2,016 / 4,032 行。合成任务的配对统计按种子重采样。3 种子对照的区间只能作为诊断。
+\item 高斯图参数从 .05、.2、1、4 中用验证 MSE 选择。环图基于直接解检查各行的相对误差，至少迭代 \(D\) 轮，目标容差 \(10^{-8}\)，上限 512。早停补充试验另从 1 至 \(D\) 搜索，平局取早，固定 1 轮对照用 .2。原始数据中 budget\_mse 是收敛模型沿用原参数截到 \(D\) 轮，early 重新选轮数与参数。树上 rounds 是直径代理，不是实测同步轮数。离线精度已固定。
+\item GraphSAGE 使用 16 通道，160 次 AdamW 更新，批大小 32，每 20 步验证，选择验证误差最小的检查点。其路网拟合只使用 5,120 个训练行样本，图的选择则用所有训练行。其他线性方法用所有训练行。神经比较代表当前固定训练预算，未进行等预算全架构搜索。经典测试和现有方法的范围见\href{https://arxiv.org/abs/2006.05205}{原始过压缩研究}和\href{https://proceedings.mlr.press/v202/di-giovanni23a.html}{深度、宽度与图拓扑研究}。本轮双树多源问题是自定义诊断，不是上述论文的原始任务。
+\item 合计 6,256 条线性与高斯主试记录、357 次 GraphSAGE 拟合、680 条宽度控制、1,360 条早停与单步记录，共 8,653 条方法运行记录。480 条主试原生计时和 150 条早停计时对应已有运行。主试 C++ 参考输出最大绝对差 \(2.64\times10^{-8}\) 以下，早停低于 \(1.6\times10^{-15}\)。树加弦边与直接求解经校准的响应最大绝对差低于 \(1.6\times10^{-15}\)。
+\item Imperial CX3 使用 Ice Lake CPU，每个进程单线程。10 个 PBS 作业含一次失败，合计实际 CPU 时间 2,017 秒，按申请核数乘作业墙钟计 3,971 核秒。宽度试验 266062 遇到奇异训练 Gram 矩阵，266067 在无正则分支改用最小范数解并完成重跑。汇总仅纳入成功作业。失败版本和 PBS 记录一起归档。CPU 成本含公共验证和计时，没有把它换算成账单。
+\item 数据包提供固定数据源、输入摘要、方法代码、作业脚本、结果、配对分析及校验清单，不附原始传感器数据。汇总表用 all 读取所有可用重复，matched3 仅取相同前三组。native\_n 是原生计时样本数，为零表示未测。配对表中 A 的改善等于 B 的均方误差减去 A 的均方误差。
+\end{itemize}
+
+\medskip\hrule\smallskip
+{\small\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/YulinExperiments/experiments/graph_rewiring/README.md}{配套实验、数据来源与复现说明}\par}
+\end{document}

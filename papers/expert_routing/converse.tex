@@ -1,0 +1,136 @@
+\subsection{The price of knowing the order but not the probabilities}
+\label{sec:acConverse}
+
+Fix $0<\alpha<1/2$. Consider instances $I$ of
+Theorem~\ref{thm:value} with matching envelopes $\ell_i=u_i=p_i$.
+Write $F_I=F_p(q)$ and $V_I(R)=\mathbb E_I[c(U)\mathbf1\{Y<q\}]$,
+averaging over the expert law and the router's coins. A router is
+\emph{valid} if, with its supplied information held fixed, its failure
+probability is at most $\alpha$ on every deterministic expert vector.
+Let $\mathrm{OPT}_I$ be the supremum of $V_I$ over valid routers
+designed with knowledge of $I$, including its law, without seeing
+any realized expert answers for free. A rank-based router receives
+the costs, the designated local answers and the order of $p_i/c_i$,
+with fixed tie breaking. It can adapt to all paid responses.
+
+\begin{theorem}[Two minimax rates]\label{thm:acConverse}
+As $q=B+1\to\infty$, with the supremum over the above instances,
+\begin{align}
+ \sup_I\left(1-\frac{\mathrm{OPT}_I}{F_I}\right)
+   &=\Theta_\alpha(q^{-1/3}), \label{eq:acKnown}\\
+ \inf_R\sup_I\left(1-\frac{V_I(R)}{H_I}\right)
+   &=\Theta_\alpha\!\left((\log q/q)^{1/3}\right),
+   \quad H_I\in\{F_I,\mathrm{OPT}_I\}.
+ \label{eq:acUnknown}
+\end{align}
+The infimum is over valid rank-based routers. Both lower bounds
+already hold for $N=4q$, unit costs, a single local answer per
+item and independent identically distributed binary expert outputs.
+\end{theorem}
+
+\begin{proof}
+\emph{Attainable rates.}
+Write $\lambda=tq$, choose $K=\lfloor\lambda-b\sqrt{\lambda}\rfloor$
+and use the constant query probability $t$ until the $K$th observed
+disagreement. We consider $q$ large enough that $K\ge1$.
+The binomial tail in Theorem~\ref{thm:value} is at most
+$\exp(-b^2/2)$ by retaining just the first $q$ trials and applying
+the lower Chernoff bound. For $Z\sim\mathrm{Pois}(\lambda)$,
+$\mathbb E|Z-\lambda|\le\sqrt{\lambda}$ gives
+\[
+ 1-a(t,K)\le t+(b+1)/\sqrt{\lambda}+1/\lambda .
+\]
+With only the order, take $t=(\log q/q)^{1/3}$ and
+$b=\sqrt{2\log q}$. The resulting failure bound $1/q$ is eventually
+below $\alpha$, and Theorem~\ref{thm:value} gives the required rate
+against both benchmarks since $\mathrm{OPT}_I\le F_I$.
+
+With $p$ known, take $t=q^{-1/3}$ and $b=\sqrt{2\log(1/\alpha)}$.
+Run the same rule only on the sorted prefix $P$ through the first
+item reaching cumulative $p$-mass $q$, taking all items if needed.
+Query the remaining items. This fixed restriction preserves validity.
+The fractional optimum on $P$ is $F_I$, and $c(P)\le(1+1/q)F_I$.
+Indeed, if the boundary item is fractional, its value per unit mass
+is at most the average $F_I/q$ and the excess mass is at most one.
+The pre-penalty saving calculation of Theorem~\ref{thm:value} on $P$
+gives $\mathbb E_I c(U)\ge a(t,K)F_I$.
+
+The loss of utility on failed batches is now small under the specified
+law. Disabling the switch to full review can only increase $Y$.
+The resulting count is dominated by a sum of independent Bernoulli
+variables with means $(1-t)p_i$, $i\in P$, by the conditional
+upper envelope and fresh coins. Its mean is at most $(1-t)(q+1)$.
+The upper Chernoff bound therefore gives
+\[
+ \Pr_I(Y\ge q)\le \exp\!\left(-\frac{(tq-1)^2}{2q}\right).
+\]
+Subtracting at most $c(P)$ times this probability proves the upper
+bound in \eqref{eq:acKnown}. Validity on arbitrary expert vectors
+still follows from the binomial bound, independently of this estimate.
+
+\emph{A common testing experiment.}
+Take $N=4q$, each cost one and each local prediction zero.
+The expert answers are independent Bernoulli variables with common
+parameter $p$. Here $F_p(q)=\min(N,q/p)$. Consider two laws
+$p_0=1/4$ and $p_1=(1+8\varepsilon)/4$, with
+$0<\varepsilon\le1/16$. Run the \emph{same} router under both laws,
+holding every supplied input fixed. Let $M$ count distinct queried
+items and $H=\{M\le 2\varepsilon N\}$. If
+$V_0\ge(1-\varepsilon)F_{p_0}(q)$ then
+$\mathbb E_0 M\le\varepsilon N$ and $\Pr_0(H)\ge1/2$.
+
+Include the random seed in the transcript of paid queries and answers.
+Conditional on this transcript the unqueried answers retain their
+product law, because every decision depends only on the seed and
+past answers. Under law one, on $H$, the mean of the remaining
+binomial count is at least
+$(1-2\varepsilon)(1+8\varepsilon)q\ge(1+5\varepsilon)q$.
+Hence $\Pr_1(H,Y<q)\le\exp(-c\varepsilon^2q)$ for an absolute
+$c>0$. Writing $\mathrm{kl}$ for binary relative entropy with natural
+logarithms, the chain rule and data processing give
+\begin{equation}
+\label{eq:acInfo}
+ \mathrm{kl}\big(\Pr_0(H),\Pr_1(H)\big)
+ \le \mathbb E_0 M\,\mathrm{kl}(p_0,p_1)
+ \le (256/3)q\varepsilon^3 .
+\end{equation}
+Indeed only first queries contribute to transcript divergence, each
+by $\mathrm{kl}(p_0,p_1)\le(p_0-p_1)^2/[p_1(1-p_1)]$.
+This is the usual stopped change of measure \cite{riskKaufmann}.
+
+\emph{Known scale.}
+A router designed for $p_0$ must remain valid on every expert vector,
+so its failure probability averaged under law one is at most $\alpha$.
+Thus $\Pr_1(H)\le\alpha+\exp(-c\varepsilon^2q)$.
+Take $\varepsilon=d q^{-1/3}$. The left side of \eqref{eq:acInfo}
+is bounded away from zero for large $q$, by Pinsker's inequality.
+Choosing $d>0$ sufficiently small gives a contradiction. This proves
+\eqref{eq:acKnown} even if the router knows $p_0$.
+
+\emph{Unknown scale.}
+Now put $\varepsilon=d(\log q/q)^{1/3}$. Both laws give the same
+rank information. If the router also achieved
+$V_1\ge(1-\varepsilon)N/(1+8\varepsilon)$, then
+\[
+ \Pr_1(H)\le 1-V_1/N+\Pr_1(H,Y<q)
+ \le 9\varepsilon+\exp(-c\varepsilon^2q)\le10\varepsilon
+\]
+for large $q$. Binary entropy is at most $\log 2$, so the left
+side of \eqref{eq:acInfo} is at least
+$\tfrac12\log(1/(10\varepsilon))-\log 2
+=(1/6-o(1))\log q$. The right side is at most
+$(256/3)d^3\log q$, a contradiction for small $d$.
+Thus one law incurs a relative shortfall of at least $\varepsilon$
+to $F_I$. By \eqref{eq:acKnown}, on that law
+$\mathrm{OPT}_I/F_I\ge1-O_\alpha(q^{-1/3})=1-o(\varepsilon)$,
+so the shortfall to $\mathrm{OPT}_I$ is at least $\varepsilon/2$
+for large $q$.
+\end{proof}
+
+The logarithmic penalty comes from demanding high utility under
+both laws. With known scale, the second law tests only validity.
+The query trade-off has precedents in partial monitoring
+\cite{riskBartok}. Here the objective discards savings on each batch
+that exceeds its budget, and the safety condition applies separately
+to every fixed vector. These rates do not imply a large finite-sample
+ratio at the small budgets in the experiments.

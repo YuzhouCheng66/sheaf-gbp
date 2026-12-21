@@ -1,0 +1,176 @@
+\section{Retrospective evidence and a paired reanalysis}\label{app:history}
+
+\paragraph{Scope.}
+We indexed the public
+\href{https://github.com/YuzhouCheng66/sheaf-gbp-control/tree/4a45c66f271cd759d0b825aeacc019c96ee1c520}{control snapshot (4a45c66)}
+and
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/tree/e10baec6e5327a803651a3ade089793dd6f2c1a8}{research snapshot (e10baec)}.
+The accompanying ledger links each comparison to the original record.
+Its 126 entries group related arms, diagnostics, corrections and unfinished
+designs. Counts of entries have no statistical interpretation. We read the
+archived reports, checked the per-glyph audit and recomputed summaries from
+stored E7 measurements. No historical network was trained again for this
+appendix. The archive's additional evaluation panels do not constitute
+sealed tests. Paired decimals separated by a slash below follow the two
+reported training seeds.
+
+\paragraph{Control.}
+The public p4 nominal slit score was $336/338$.
+The p5 policy completed all 52 trials on the canonical T. The
+\href{https://github.com/YuzhouCheng66/sheaf-gbp-control/blob/4a45c66f271cd759d0b825aeacc019c96ee1c520/assets/multi_wall_a_z_12agent_audit.json}{three-wall audit}
+records $9/26$ successes, 17 timeouts, 12,569 contact events and zero exact
+penetrations. Contact counts repeat within episodes. A later p6 protocol
+achieved $338/338$ on both nominal grids and $1{,}456/1{,}456$ on four reused
+layouts. Replay data, headings, geometry and solver budgets changed.
+For example, a crossing rule alone repaired three of 18 impulse cases with
+weights and message budget fixed. These comparisons cannot isolate the effect of
+a restriction map.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule & Successes & Steps & Rejections & Payload (MB)\\
+\midrule
+Four rounds & 357/364 & 157,073 & 1,803 & 677.73\\
+Cover tree diameter & 359/364 & 145,017 & 1 & 710.63\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+This
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/docs/p6-original-mainline-replay-and-solver-audit.md}{fixed-weight p6 comparison}
+uses the same 364 development cases. Diameter coverage means at least
+four rounds. Weak off-tree transmissions remain charged. Both arms also
+require 1,409,408 setup bytes. Fewer physical steps thus coexisted with
+$4.85\%$ more message payload. Continuous safety checks and terminal
+success measure different outcomes.
+
+\paragraph{Mapping.}
+In the
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/claude_handoff/OVERNIGHT_REPORT_20261021.md?plain=1\#L193-L214}{D3-5 experiment},
+a frozen synthetic 2D model forwarded blocks near edge midpoints.
+A source block reached a destination only if every edge on the path
+retained it. At eight rounds, reducing the radius saved coordinates
+at a substantial loss in full-union wall F1. The fraction of
+coordinates sent excludes packet overhead.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Radius (m) & All & 15 & 12 & 10 & 8 & 6\\
+\midrule
+Coordinates sent & 1 & .93 & .77 & .62 & .44 & .27\\
+Known-pixel coverage & 1 & .97 & .86 & .73 & .58 & .43\\
+Reachable-target F1 & .916 & .900 & .873 & .847 & .814 & .787\\
+Full-union F1 & .916 & .879 & .788 & .693 & .572 & .438\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Other changes had distinct effects. Replacing summation by maximum
+precision selection added $2.2/4.5$ percentage points (pp) on synthetic
+walls. This operation changes the fusion rule. On HouseExpo, adapting the
+spatial chart and expanding training from 600 to 7,200 houses raised wall
+F1 from $.639/.654$ to $.841/.836$. Further training, width and frame
+conditioning reached $.915/.913$. Fine-tuning with 15 scanned floors
+then lost $5.37/7.40$ pp against matched continued training on a
+four-scene Replica evaluation. These are domain-specific comparisons.
+
+\paragraph{What the byte baseline changes.}
+In the $64^3$ experiment a 512-byte code was $128$ times smaller than
+a dense two-bit volume, but only about $1.9$ times smaller than a
+compressed local map. In furnished scenes, moving from 2 to 8 KiB
+increased furniture F1 from $.587/.589$ to $.679/.679$. The calibrated
+surface-F1 gains of $2.18/1.83$ pp missed the two-point criterion in
+one seed. Comparisons with a lossless baseline require an explicit
+distortion allowance.
+
+\paragraph{Reanalysis of the noisy 3D archive.}
+We used the
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/claude_handoff/analysis_20261027/g4/e7/summary.json}{E7 per-house records}
+to compare two operating points of the same frozen ternary encoder.
+The learned quadratic coupling was approximately $1{,}240$ or $1{,}358$.
+The alternative $w=4$ was selected on training houses with thresholds
+recalibrated per coupling. The two camera conditions differ in whether
+agents have relative frame error. Within each panel, we averaged paired
+differences over two training seeds and two noise draws per house.
+For each contrast we resampled eight houses with replacement within
+each of three strata, preserving all four settings of a sampled house.
+The intervals are the 2.5 and 97.5 percentiles of 20,000 such resamples.
+They describe house variation conditional on these models and noise
+draws. Selection and training variation are outside their scope.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Panel & Frames & $\Delta$ furniture F1 (pp), 95\% interval & Byte ratio\\
+\midrule
+Validation & Aligned & $+0.013\ [-0.034,\phantom{-}0.077]$ & .412--.430\\
+Additional & Aligned & $-0.070\ [-0.150,\phantom{-}0.009]$ & .455--.466\\
+Validation & Drift & $-0.570\ [-0.799,-0.346]$ & .427--.438\\
+Additional & Drift & $-0.752\ [-1.181,-0.364]$ & .463--.480\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Differences subtract the learned-coupling control from $w=4$.
+Byte ratios divide median estimated network costs within each setting
+and show the range over four settings. With aligned frames, changing
+the coupling preserved a similar score. With drift, both panels lost
+accuracy. Against the archive's separate learned readout of summed
+evidence (NET), the validation differences were $-0.478$ pp with aligned
+frames and $-1.749$ pp with drift. For aligned validation houses the archive reports
+$.114$--$.135$ times NET's estimated bytes. This convention charges a
+shared support mask once to the latent method and codes NET's sum and
+count separately. Using the archive's alternative separate-field
+estimate for the latent method raises its ratio to $.161$--$.184$.
+The claimed $0.15$ cost threshold is thus sensitive to accounting.
+
+The reported floating-point solver check
+($\leq 3.7\times 10^{-15}$ for $w=4$) applies before per-hop rounding.
+Rounding changed beliefs by $.019$--$.027$ in mean absolute value on
+aligned validation scenes.
+
+\paragraph{Why the rounded control computes a sum.}
+The archived
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/scripts/claude_v342/g4_e3l3.py\#L134-L156}{encoder}
+uses a binary observation mask $m_i$ and a ternary code $z_i$ per voxel.
+It initializes $(h_i,L_i)=(m_i z_i,m_i)$. The
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/scripts/claude_v342/g4_e3l.py\#L116-L194}{tree update}
+adds incoming messages except from the destination, adds the local
+pair, and sends the cavity total $(h,L)$ as
+\[
+  \left(\mathrm{round}\,\frac{wh}{w+L},\;
+        \mathrm{round}\,\frac{wL}{w+L}\right).
+\]
+Both quantization steps equal one. The code zeros the first entry
+when the second vanishes. For $w>1$ and integer $L\geq1$,
+$wL/(w+L)\geq w/(w+1)>1/2$, so all positive supports survive.
+For a tree with $n$ vertices let $M=n-1$. If $w>2M^2-M$,
+each directed message equals the exact integer sum on its sender's
+side. Indeed, induct from the leaves. Given exact incoming sums,
+$|h|\leq L\leq M$ and either coordinate changes by at most
+$L^2/(w+L)\leq M^2/(w+M)<1/2$ before rounding. Thus both integers
+are recovered. For the
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/scripts/claude_v342/mapping_3d_storey_data_v420.py\#L41}{eight-agent fixtures},
+the sufficient threshold is $91$. Both learned couplings exceed it.
+At $w=4$, precision two instead rounds to one. Support preservation
+therefore leaves room for substantial changes in the decoded means.
+
+\paragraph{Language tasks and negative evidence.}
+In the HotpotQA archive, adding consensus to the V1 evidence channel
+changed exact match by $-0.05/-0.25$ pp. In the four-agent L9 comparison,
+the learned unary-plus-pairwise graph scored $59.4/59.5\%$ versus
+$58.5/59.1\%$ for summed verifier scores. Additional-panel gains were
+$1.0/0.8$ pp. This missed the joint $2/1$ pp thresholds even though GBP
+agreed with a direct solve to $5\times10^{-10}$.
+A subsequent
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/blob/e10baec6e5327a803651a3ade089793dd6f2c1a8/claude_handoff/OVERNIGHT_REPORT_20261021.md?plain=1\#L7341-L7360}{reader audit}
+found all four L7 first-reader adapters unchanged from initialization.
+The verifier had trained. L7 belief results and derived candidate
+pipelines, including L9, therefore describe a fixed first reader.
+Their scores cannot support a comparison between equally trained
+communication channels.

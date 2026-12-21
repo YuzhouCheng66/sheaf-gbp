@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{Bounding revisions. Accuracy (\%) and tokens, same panels as Table~\ref{tab:field-science}. Two specialists have partial menus, even when we acquire all six calls. Rotations use complete menus and no other agent.}
+\label{tab:field-extension}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{QASC S} & \multicolumn{2}{c}{QASC L} & \multicolumn{2}{c}{OpenBook S} & \multicolumn{2}{c}{OpenBook L} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Protocol & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. & Acc. & Tok. \\
+\midrule
+Initial, raw & 69.00 & 328 & 80.00 & 328 & 71.00 & 290 & 86.20 & 290 \\
+Cap 1 & 69.88 & 419 & 80.25 & 351 & 70.20 & 390 & 86.40 & 304 \\
+Cap 2 & 70.25 & 480 & 80.38 & 372 & 69.20 & 465 & 86.60 & 322 \\
+Cap 4 & 70.25 & 580 & 81.12 & 416 & 68.80 & 561 & 86.80 & 354 \\
+Cap 2, weight 3 & 70.88 & 438 & 81.88 & 353 & 71.40 & 410 & 87.40 & 313 \\
+No cap, weight 3 & 70.12 & 760 & 83.00 & 761 & 70.20 & 690 & 88.40 & 690 \\
+\midrule
+Two specialists & 67.25 & 164 & 81.88 & 164 & 71.80 & 145 & 86.80 & 145 \\
+Two, full raw & 69.00 & 544 & 82.75 & 544 & 71.40 & 490 & 87.80 & 490 \\
+Two, full cap 2 & 69.12 & 544 & 82.38 & 544 & 72.20 & 490 & 87.40 & 490 \\
+Two, fixed order & 69.12 & 286 & 82.38 & 196 & 72.20 & 268 & 87.40 & 167 \\
+Two, selective & 69.12 & 278 & 82.38 & 193 & 72.20 & 259 & 87.40 & 166 \\
+\midrule
+Two rotations & 70.62 & 167 & 82.50 & 167 & 74.60 & 140 & 89.80 & 140 \\
+Four, cap 2 & 72.25 & 334 & 82.75 & 334 & 76.00 & 280 & 90.20 & 280 \\
+Selective rotations & 72.25 & 202 & 82.75 & 174 & 76.00 & 167 & 90.20 & 145 \\
+\bottomrule
+\end{tabular}
+\end{table}

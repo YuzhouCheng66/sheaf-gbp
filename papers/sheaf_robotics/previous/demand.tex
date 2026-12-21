@@ -1,0 +1,72 @@
+\section{Two earlier tests of recipient demand}\label{app:demand}
+
+The following data come from earlier experiments in this project.
+They illustrate two distinct ways in which the requested output can
+change the cost of inference. The common-map test and the independent
+Gaussian replication in Sections~\ref{sec:model} and \ref{sec:matching}
+also use the earlier runs. They are not additional replications.
+
+\paragraph{Local re-estimation on the sensing trees.}
+In the same six archived 3D houses, the earlier task asks each node
+to re-estimate only the cells that it observed. Each observation is a
+clean sign plus independent unit-variance Gaussian noise. The receiver
+keeps its unquantized observation and adds the reconstructed observations
+from other sensors. It divides by one plus the total observed count,
+corresponding to a zero-mean unit-precision prior. Scores average
+squared errors over the local observations within a house, then over
+16 noise draws and six houses.
+
+Cut a directed tree link. A cell needs a sum across the link only
+if there is evidence on the originating side and a request on the
+other side. Both tests use static counts. This removes 5,502,258
+of 10,408,448 active directed scalar entries. With fixed-width
+midrise quantizers on $[-4,4]$ and integer packing of partial sums,
+the pruned five-bit scheme used 3.615 MB and had error .24996.
+The unpruned three-bit sparse scheme used 5.222 MB and had error
+.25770. These totals sum dynamic bytes over six houses for one draw,
+with 863,564 additional setup bytes for either scheme. The pruned
+and unpruned answers agree at the same resolution. A conventional
+solver can make the same pruning decision. Requiring every agent to
+reconstruct the global map, as in Section~\ref{sec:maps-full}, removes
+this particular opportunity. The conditional return code addresses
+that harder demand.
+
+\paragraph{Measured descriptors and shared directions.}
+UCI Multiple Features \citep{priorMfeat} provides six descriptors
+for each of 2,000 handwritten digits. Each source view in turn
+predicts the other five, giving 30 ordered tasks. We used 120/40/40
+images per class for fitting, validation and testing, preserving all
+views of an image together. We standardized by training moments
+and weighted each target's squared error by its inverse dimension.
+Compare a shared rank-$b$ ridge predictor copied to five neighbors
+with separately restricted rank-$b$ predictions on the same five links.
+
+For source matrix $X$ and rescaled response blocks $Y_j$, put
+$T_j=(X^\top X/n+\lambda I)^{-1/2}X^\top Y_j/n$. For fixed
+$\lambda>0$, completing the ridge square reduces both fits to
+truncated singular value decompositions \citep{priorRRR}. If
+$q_b(T)$ sums the largest $b$ squared singular values, the penalized
+training loss saved per neighbor is
+\[
+ \frac15\left(\sum_{j=1}^5q_b(T_j)-q_b([T_1\ \cdots\ T_5])\right)\ge0 .
+\]
+Indeed, maximizing $\|\Pi T_j\|_F^2$ separately over rank-$b$
+orthogonal projections can only improve upon one shared projection.
+Equality means that a common maximizer exists. This is a training
+identity. The fitted map to each receiver can be factored through the
+predicted subspace, with standard Gaussian factors yielding the same
+linear response.
+
+For evaluation we chose a ridge penalty for each source, method and
+budget by validation over $10^{-6},10^{-5},\ldots,10^2$. At $b=2$,
+separate projections improved 29 of 30 tasks. Average test error
+fell from .8049 to .7430, with a paired gap interval $[.0561,.0678]$
+using 5,000 class-stratified resamples of 400 test images.
+In an exploratory comparison the directed rank-four rule used 20
+real coordinates across five links and obtained .6667, against 25
+coordinates and .6933 for the repeated rank-five rule. With native
+broadcast the same budget of 20 sufficed for a common rank-20 rule
+that obtained .5828. When holding out consecutive digit pairs in turn,
+the rank-two advantage fell to .0330 and the rank-one gap reversed
+to $-.0010$. These counts measure real dimensions on specified links.
+They do not assign a bit cost to a fitted matrix.

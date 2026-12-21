@@ -1,0 +1,49 @@
+\section{Response archives and evaluation protocols}\label{app:data}
+
+\paragraph{What a prediction represents.}
+We predict raw responses above 3 on five-point items, regardless of key, or individual marks on multiple-selection questions. We average squared errors over targets and 128 test records per block.
+
+\paragraph{Public IPIP archive.}
+The 2014 Open-Source Psychometrics Project archive contains 49,159 records on a public 163-item IPIP questionnaire distinct from the commercial instrument \citep{ipip16,ipipkey}. We kept B1--B5 and B9--B13 of scale B and all ten items per remaining scale. Of 35,569 complete records with selected answers in $\{1,\ldots,5\}$, 35,457 had distinct response vectors. Repeat respondents with different vectors may remain.
+
+After shuffling (seed 593761), we formed 64 disjoint blocks, each with four training sets of 64 and one shared test set. The primary comparison used the first training set per block and 8,192 test records overall. Each scale supplied five random candidates and five targets (seed $472510+b$ for zero-based block $b$). We asked 40 of 80 candidates or the first 36 selections. A separate mask (seed 122950) used the remaining 107 training sets of 64 and 4,033 shared test records.
+
+Column P10 lacks an item description in the archive codebook. We inferred a negative key from the published ordering. Dropping all of scale P and asking 38 items for 75 targets gave Brier loss 0.174628. The improvement over the two-channel OAS comparator was 0.001269, with adjusted interval $[0.001051,0.001486]$. With all scales, predicting the original five-point responses from 40 items gave mean squared error 0.89525. Each sensitivity analysis used a separate family of five Gaussian comparisons.
+
+\paragraph{OECD Survey on Social and Emotional Skills.}
+Of 61,010 student records from 2019, 54,050 had valid answers to all 120 items \citep{oecd2019,oecdkey}. We excluded missing or repeated composite identifiers. After shuffling schools and students within city and age cohort (seed 731411), each school contributed to one 16-person segment at most. Each block used four training and eight test segments. A cap of four blocks per stratum gave 73 blocks across ten cities (9,344 test records). Schools might recur across cohorts. We omitted survey weights. Each of five domains supplied one candidate and one target group. Three remaining groups joined the candidates (seed $931541+b$). We asked four or three eight-item groups and predicted 56 items in seven other groups.
+
+\paragraph{Which English?}
+Ten four-option multiple-selection questions had complete published keys with one positive option each, Q19--22, Q24--27 and Q29--30 \citep{hartshorne2018,englishdata}. We retained complete first attempts with unique identifiers and one non-English native language matching the recorded type. This excludes the English groups used for key calibration. Identical answer patterns were allowed. Shuffling within 26 prespecified languages (seed 731413) and retaining up to three blocks each yielded 68 blocks from 25 languages (8,704 test records). We used 64 of 256 training rows per block, reusing test rows for the 256-row sensitivity analysis. We asked three or two of six candidates (seed $941549+b$) and predicted 16 marks on the other four questions.
+
+\paragraph{Comparisons and deployment.}
+For whole groups, independent designs include a target-directed adaptation of active matrix factorization \citep{zhang2020}. Matched forms hold the selected questions fixed. Their controls include CatBoost, TabPFN v2 and TabICL v2 \citep{catboost2018,hollmann2025,qu2026}. For each foundation model we used four ensemble members per target. Constant training labels triggered add-one smoothing for 3 of 4,088 block--target pairs in the OECD data and 255 of 1,088 in English. Summed target runtimes differ from parallel wall time.
+
+IPIP blocks have equal weight. In the other tasks we average blocks within city or language, then weight the resulting units equally. Plans were frozen internally without third-party timestamping.
+
+The nominal payload for a group with $p$ positive and $q$ negative keys is $\lceil\log_2((p+1)(q+1))\rceil$ bits for both counts together, assuming a shared form and code. This excludes packet overhead. Readout storage counts numerical coefficients and intercepts, excluding fixed keys and encoder tables. Timings exclude bit packing, respondent time and network transport. The public replication tables contain aggregate results and question indices. The companion archive groups the analyses under \texttt{loom}, \texttt{pulse}, \texttt{grain} and \texttt{cal}. Numerical runs used CPUs on Imperial's cluster. Reconstruction requires the original archives.
+
+\subsection{Exploratory score calibration}\label{app:cal}
+
+We use the leading eight singular directions of twice the column-centered response matrix. For singular values $s$ and right singular vectors $V$, the covariance for prediction is $V\diag((s-\lambda)_+)V^\top+\lambda I$. We choose the penalty by four-fold validation on complementary random half-forms. For each training fold the scale is the root mean square entry of the doubled centered matrix times the sum of square roots of its dimensions, floored at $10^{-6}$. We multiply this scale by one of $\{1.25,1,.75,.5,.25\}$. Item means use add-one smoothing.
+
+For responses $x$ and key $s$ define a score $a_s(x)=s^\top(x-.5\one)/|s|$, with $|s|$ denoting the number of items. Regress the target score on the observed score with an intercept on training data. Clip the fitted score $t$ to $[-.5,.5]$. Given the clipped factorization prediction $v$, return $\clip(v+s(t-a_s(v)),0,1)$ using the target key. The mean variant uses all positive keys. The joint variant regresses the two target sign-class means on both scores and shifts each class to its predicted mean, bounded to the response range, before final clipping.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Reference & Factorization form & Uncorrected & Key & Mean & Joint\\
+\midrule
+IPIP 40 & Own &9.357&9.245&8.912&8.851\\
+        & Matched &9.161&8.894&8.457&8.206\\
+IPIP 36 & Own 40 &8.523&8.410&8.078&8.017\\
+        & Matched to 40 &8.327&8.060&7.623&7.372\\
+SSES & Own &5.673&4.277&4.370&2.647\\
+     & Matched &4.650&2.685&3.068&0.857$^*$\\
+English & Own &0.997&0.470$^*$&0.604$^*$&0.354$^*$\\
+        & Matched &1.043&0.566&0.649&0.513\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries give factorization minus Sheaf GBP in thousandths of Brier. A star marks an interval containing zero after adjustment across all 32 differences. Each column uses the same test records. On IPIP, even the smallest gain at 36 items has interval $[6.764,7.979]$. Matched forms use the full set selected by Sheaf GBP. The smallest matched gain on English is $0.513$ $[0.110,0.917]$. We stored dense coefficients in this comparison. Factorized implementations can reduce storage.

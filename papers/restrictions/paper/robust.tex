@@ -1,0 +1,50 @@
+\section{When the edge model is imperfect}\label{sec:robust}
+
+\subsection{An explicit cost for receiving the wrong sign}
+Let $r=1$ and $d=k$. At each receiving coordinate independently, replace its sign by a sign from a different, independent channel with probability $p$. The receiver knows $p$ but does not see the replacement flag. Only the marginal replacement law matters for the mean squared risk. Set $a=(1-p)\sqrt{2/\pi}$. The two sign covariances in Corollary~\ref{cor:calibratedsign} are multiplied by $1-p$ while the sign retains unit variance. The same least-squares calculation therefore gives
+\begin{equation}\label{eq:reliable}
+ \risk(p)=s/v-\delta\frac{a^2(1-c^2)}{1-a^2 c^2}.
+\end{equation}
+For $K_{k,k}$ with $\rho>0$, this beats the isotropic oracle exactly when
+\[
+ p < 1-\sqrt{\frac{\pi}{2[k(1-c^2)+c^2]}}.
+\]
+In the six-channel example this threshold is $0.45039$. Replacement by an independent sign models a specific fault. An adversarial sign, unknown reliability or a jointly permuted coordinate frame requires a different calculation.
+
+\subsection{A guarantee with correlated channels}
+Independence made the sharp comparison possible. We next allow every node to couple its local channels. The following bound also allows a stronger linear competitor that can mix channels at every vertex.
+
+\begin{theorem}[Robust one-bit separation]\label{thm:robust}
+Take $r=1$ on a $k$-regular graph properly edge-colored with $k\ge2$ colors. Let $C_0$ be the original joint latent covariance. Use a new covariance $C=(C_0^{-1}+U)^{-1}$ where $U$ is block diagonal over vertices and $0\preceq U\preceq\lambda I$. Keep the same observation noise. Put
+\[
+ t=[1+\lambda(1+\rho)]^{-1},\quad s'=s/t,\qquad
+ \delta(u)=\frac{\rho^2u^2}{(1+u)((1+u)^2-\rho^2)}.
+\]
+There exists a one-bit protocol with risk at most the unperturbed $\mathcal R_{\rm lin}$ of Corollary~\ref{cor:calibratedsign}. Every linear response commuting with all simultaneous permutations of the channels has risk at least
+\begin{equation}\label{eq:perturb}
+ t\left(\frac{s'}{1+s'}-\frac{\delta(s')}{k}\right).
+\end{equation}
+For $k=6$, $\rho=0.8$, $s=1$ and $\lambda\le0.10$ this lower bound is at least $0.44467$, strictly above the one-bit upper bound $0.44330$.
+\end{theorem}
+\begin{proof}
+From $\|C_0\|_2=1+\rho$ we obtain $tC_0\preceq C\preceq C_0$. For paired remote observation $x$ and local observation $y$ use
+\begin{equation}\label{eq:perturbed-sign}
+ a_0=\sqrt{2/\pi},\quad
+ Z=\frac{\sqrt{\var(x)}}{a_0}\sgn(x),\quad
+ b=\frac{\beta a_0^2(1-c^2)}{1-a_0^2c^2},\qquad
+ \widehat\theta=(1/v-bc)y+bZ .
+\end{equation}
+The scale uses the actual marginal variance under $C$, assumed known offline. Under $C_0$ the formula is exactly the calibrated one-bit estimate. For any centered Gaussian variable $w$ jointly normal with $x$, linear regression \citep{priorBussgang} gives $\E[wZ]=\E[wx]$. Thus $Z-x$ is uncorrelated with all latents and observations and has variance $(a_0^{-2}-1)\var(x)$. Its contribution to this output is $b^2$ times that variance. The remaining error is a fixed linear form in the latents and noise. Both variances can only decrease when $C_0$ is replaced by $C$. Cross-covariances of the quantization residuals are immaterial because each output uses one sign and we sum marginal errors.
+
+For any fixed linear response $T$ the error covariance is
+$(T-I)C(T-I)^\top+sTT^\top$. Its trace is bounded below by $t$ times the trace at $(C_0,s')$. At this latter model each vertex-pair covariance block is diagonal in channels. A response commuting with simultaneous permutations has blocks with constant diagonal and constant off-diagonal \citep{priorSets}. Thus it has the form
+\[
+ T=L_\parallel\otimes P_\parallel+L_\perp\otimes P_\perp,
+ \qquad P_\parallel=\mathbf1\mathbf1^\top/k,\quad P_\perp=I-P_\parallel .
+\]
+In the trace risk the two components separate by orthogonality. For either projector $P$, its normalized diagonal is constant, so
+$\tr(P(C_0)_{ij})/\rank P=\tr((C_0)_{ij})/k$.
+Both response matrices therefore optimize the same averaged covariance from Theorem~\ref{thm:isotropic}. This proves \eqref{eq:perturb}. Using $\lambda=0.10$ as an upper bound for the entire stated class yields $0.44467586$.
+\end{proof}
+
+The design uses the original matched partner even when other observations would help. The proof gives a sufficient range, with no assertion of optimality outside it. Appendix~\ref{sec:coupledcontrol} tests larger perturbations and compares full Gaussian updates over multiple rounds.

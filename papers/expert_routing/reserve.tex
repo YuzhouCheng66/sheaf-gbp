@@ -1,0 +1,83 @@
+\clearpage
+\section{A certificate before deploying a fitted order}
+\label{sec:reserve}
+The oracle results require known candidate vectors. A deployment
+decision should account for errors in the entire fitted policy,
+including its probe selection and ordering. We next give a finite
+population procedure requiring only one response per request in
+a random subset of batches. It assumes neither a correct likelihood
+nor any independence within or between batches. The batches must
+be fixed before randomly selecting the validation set. There is
+no protection for a different future population.
+
+\paragraph{Input.}
+Freeze $J$ policies and a static first-discovery order. The policies
+may use externally fitted, cross-validated risks, then buy probes
+in each new batch and advance residual rows at most $w_j$ ranks.
+All use the same $q,\rho$. Take $M$ batches of $N$ rows, freezing
+any pilot randomization and each potential response. For policy
+$j$ and batch $i$ let
+\[
+ d_{ij}=(V_{ij}-V_{i0})/N,\quad
+ a_j=\rho\bigl(P_j+(1-\rho^q)w_j\bigr)/N,\quad X_{ij}=d_{ij}+a_j .
+\]
+Here $P_j$ bounds the number of pilots and $0$ denotes the static
+baseline. The inversion weights through $q$ sum to $1-\rho^q$.
+The proof in Appendix~\ref{sec:capdata} gives $X_{ij}\ge0$.
+This is the step where the protection of the original ranking
+affects how much validation is needed. Every candidate has
+$d_{ij}\ge-\rho$ even without this improvement.
+
+\paragraph{Validate.}
+Shuffle the batches uniformly and pay for all answers in the first
+$m<M$. Exact integration gives all $d_{ij}$ there, even for a
+nonlinear policy that changes its order in response to pilots.
+The evaluator sees only the service actually assigned to each row.
+Use nonnegative betting products for sampling without replacement
+\citep{reservebet}. For a proposed remaining mean $b$ of $X_{\cdot j}$
+define
+\[
+ E_j(b)=\frac{1}{|\Lambda|}\sum_{\lambda\in\Lambda}
+  \prod_{i=1}^m
+ \left(1-\lambda+\lambda\,
+ \frac{(M-i+1)X_{ij}}{\sum_{t=i}^m X_{tj}+(M-m)b}\right).
+\]
+Fix $\varnothing\ne\Lambda\subset(0,1]$ finite before validation.
+For $b>0$ this is nonincreasing. Put
+$L_j=\sup\{b>0:E_j(b)>J/\delta\}-a_j$, taking the supremum of an
+empty set to be zero.
+
+\begin{theorem}[Signed gain for the remaining batches]\label{thm:reserve}
+With probability at least $1-\delta$ over the shuffle, simultaneously
+for every candidate,
+\[
+ \frac1{M-m}\sum_{i=m+1}^M d_{ij}\ \ge\ L_j .
+\]
+Choose the largest positive lower bound, falling back to the static
+order with bound zero. Independently of this event, each remaining
+batch obeys the pointwise audit guarantee with fresh audit coins.
+\end{theorem}
+
+\begin{proof}
+Evaluate the product at the actual remaining mean $b_*$.
+The denominator then equals the fixed population total of
+$X_{\cdot j}$ minus its revealed prefix through $i-1$. Dividing by
+$M-i+1$ gives the predictable conditional mean of $X_{ij}$.
+If positive, each factor has conditional mean one. If zero, all
+remaining values vanish and we may take factor one. Thus the
+mean of the products has expectation one. For $b>b_*$ every factor
+is bounded above by its counterpart at truth, including at a zero
+denominator. Markov's inequality and a union bound give the stated
+result, including $b_*=0$. Conditioning on validation and pilot
+transcripts leaves the final audit coins independent.
+\end{proof}
+\paragraph{Interpretation.}
+The tail parameter $\alpha$ controls per-batch fidelity and
+$\delta$ controls selection of a policy with misleading expected
+credit. A lower bound on credit does not bound realized time.
+The method estimates the signed gain itself. Any fitting error,
+including the excess loss in \eqref{eq:bridge}, is charged inside
+each observed contrast. It does not require recovering every
+individual risk. We apply an established betting construction to
+these nonnegative shifted contrasts. The procedure can refuse to
+switch even when a policy helps.

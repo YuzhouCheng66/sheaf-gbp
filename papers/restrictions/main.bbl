@@ -1,0 +1,293 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abelson(1980)]{priorAbelson}
+Harold Abelson.
+\newblock Lower bounds on information transfer in distributed computations.
+\newblock \emph{Journal of the ACM}, 27\penalty0 (2):\penalty0 384--392, 1980.
+\newblock \doi{10.1145/322186.322200}.
+\newblock URL \url{https://doi.org/10.1145/322186.322200}.
+
+\bibitem[Ben~Issaid et~al.(2025)Ben~Issaid, Vepakomma, and Bennis]{priorFMTL}
+Chaouki Ben~Issaid, Praneeth Vepakomma, and Mehdi Bennis.
+\newblock Tackling feature and sample heterogeneity in decentralized multi-task
+  learning: A sheaf-theoretic approach.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=JlPq0LmApB}.
+
+\bibitem[Chen et~al.(2015)Chen, Sandryhaila, Moura, and Kova{\v
+  c}evi{\'c}]{priorSignal}
+Siheng Chen, Aliaksei Sandryhaila, Jos{\'e} M.~F. Moura, and Jelena Kova{\v
+  c}evi{\'c}.
+\newblock Signal recovery on graphs: Variation minimization.
+\newblock \emph{IEEE Transactions on Signal Processing}, 63\penalty0
+  (17):\penalty0 4609--4624, 2015.
+\newblock \doi{10.1109/TSP.2015.2441042}.
+\newblock URL \url{https://arxiv.org/abs/1411.7414}.
+
+\bibitem[Ciaperoni et~al.(2022)Ciaperoni, Aslay, Gionis, and
+  Mathioudakis]{priorSteiner}
+Martino Ciaperoni, Cigdem Aslay, Aristides Gionis, and Michael Mathioudakis.
+\newblock Workload-aware materialization of junction trees.
+\newblock In \emph{International Conference on Extending Database Technology},
+  pages 65--77, 2022.
+\newblock \doi{10.5441/002/edbt.2022.06}.
+\newblock URL \url{https://arxiv.org/abs/2110.03475}.
+
+\bibitem[Cover and Thomas(1991)]{priorCover}
+Thomas~M. Cover and Joy~A. Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock Wiley, 1991.
+\newblock URL
+  \url{https://static.ias.edu/pitp/archive/2012files/Cover_and_Thomas_Chptr13.pdf}.
+
+\bibitem[Dagan and Ahmed(2021)]{priorDagFactor}
+Ofer Dagan and Nisar~R. Ahmed.
+\newblock Factor graphs for heterogeneous {Bayesian} decentralized data fusion.
+\newblock In \emph{IEEE International Conference on Information Fusion}, pages
+  1--8, 2021.
+\newblock \doi{10.23919/FUSION49465.2021.9626865}.
+\newblock URL \url{https://arxiv.org/abs/2106.13285}.
+
+\bibitem[Dagan and Ahmed(2023)]{priorDagan}
+Ofer Dagan and Nisar~R. Ahmed.
+\newblock Exact and approximate heterogeneous {Bayesian} decentralized data
+  fusion.
+\newblock \emph{IEEE Transactions on Robotics}, 39\penalty0 (2):\penalty0
+  1136--1150, 2023.
+\newblock \doi{10.1109/TRO.2022.3226115}.
+\newblock URL \url{https://arxiv.org/abs/2101.11116}.
+
+\bibitem[Demir and Bj{\"o}rnson(2021)]{priorBussgang}
+{\"O}zlem~Tu{\u g}fe Demir and Emil Bj{\"o}rnson.
+\newblock The {Bussgang} decomposition of nonlinear systems: Basic theory and
+  {MIMO} extensions.
+\newblock \emph{IEEE Signal Processing Magazine}, 38\penalty0 (1):\penalty0
+  131--136, 2021.
+\newblock \doi{10.1109/MSP.2020.3025538}.
+\newblock URL \url{https://arxiv.org/abs/2005.01597}.
+
+\bibitem[Du et~al.(2018)Du, Ma, Wu, Kar, and Moura]{priorDu}
+Jian Du, Shaodan Ma, Yik-Chung Wu, Soummya Kar, and Jos{\'e} M.~F. Moura.
+\newblock Convergence analysis of distributed inference with vector-valued
+  {Gaussian} belief propagation.
+\newblock \emph{Journal of Machine Learning Research}, 18\penalty0
+  (172):\penalty0 1--38, 2018.
+\newblock URL \url{https://www.jmlr.org/papers/v18/16-556.html}.
+
+\bibitem[Duin(1998)]{priorMfeat}
+Robert Duin.
+\newblock Multiple features.
+\newblock {UCI} Machine Learning Repository, 1998.
+\newblock URL \url{https://doi.org/10.24432/C5HC70}.
+\newblock Dataset, {CC BY} 4.0.
+
+\bibitem[Funiak(2010)]{priorFuniak}
+Stanislav Funiak.
+\newblock \emph{Graphical Models and Overlay Networks for Reasoning about Large
+  Distributed Systems}.
+\newblock PhD thesis, Carnegie Mellon University, 2010.
+\newblock URL \url{https://www.cs.cmu.edu/~sfuniak/thesis-stano.pdf}.
+\newblock CMU-RI-TR-10-39.
+
+\bibitem[Goela and Gastpar(2012)]{priorGoela}
+Naveen Goela and Michael Gastpar.
+\newblock Reduced-dimension linear transform coding of correlated signals in
+  networks.
+\newblock \emph{IEEE Transactions on Signal Processing}, 60\penalty0
+  (6):\penalty0 3174--3187, 2012.
+\newblock \doi{10.1109/TSP.2012.2188716}.
+\newblock URL \url{https://arxiv.org/abs/1202.6299}.
+
+\bibitem[Govindarajan et~al.(2025)Govindarajan, Chandrasekaran, and
+  Dewilde]{priorTQS}
+Nithin Govindarajan, Shivkumar Chandrasekaran, and Patrick Dewilde.
+\newblock Tree quasi-separable matrices: A simultaneous generalization of
+  sequentially and hierarchically semiseparable representations.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 46\penalty0
+  (2):\penalty0 1562--1586, 2025.
+\newblock \doi{10.1137/24M1682348}.
+\newblock URL \url{https://arxiv.org/abs/2402.13381}.
+
+\bibitem[Hansen and Ghrist(2019{\natexlab{a}})]{priorSheaf}
+Jakob Hansen and Robert Ghrist.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 3:\penalty0
+  315--358, 2019{\natexlab{a}}.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+\newblock URL \url{https://arxiv.org/abs/1808.01513}.
+
+\bibitem[Hansen and Ghrist(2019{\natexlab{b}})]{priorSheafLearn}
+Jakob Hansen and Robert Ghrist.
+\newblock Learning sheaf {Laplacians} from smooth signals.
+\newblock In \emph{IEEE International Conference on Acoustics, Speech and
+  Signal Processing}, pages 5446--5450, 2019{\natexlab{b}}.
+\newblock \doi{10.1109/ICASSP.2019.8683709}.
+\newblock URL
+  \url{https://www.jakobhansen.org/publications/learningsheaves.pdf}.
+
+\bibitem[Hansen and Ghrist(2019{\natexlab{c}})]{priorSheafOpt}
+Jakob Hansen and Robert Ghrist.
+\newblock Distributed optimization with sheaf homological constraints.
+\newblock In \emph{Annual Allerton Conference on Communication, Control, and
+  Computing}, pages 565--571, 2019{\natexlab{c}}.
+\newblock \doi{10.1109/ALLERTON.2019.8919796}.
+\newblock URL \url{https://www.jakobhansen.org/publications/distopt.pdf}.
+
+\bibitem[Heegard and Berger(1985)]{priorHeegard}
+Chris Heegard and Toby Berger.
+\newblock Rate distortion when side information may be absent.
+\newblock \emph{IEEE Transactions on Information Theory}, 31\penalty0
+  (6):\penalty0 727--734, 1985.
+\newblock \doi{10.1109/TIT.1985.1057103}.
+\newblock URL \url{https://doi.org/10.1109/TIT.1985.1057103}.
+
+\bibitem[Ihler et~al.(2005)Ihler, Fisher, and Willsky]{priorIhler}
+Alexander~T. Ihler, John~W. Fisher, III, and Alan~S. Willsky.
+\newblock Loopy belief propagation: Convergence and effects of message errors.
+\newblock \emph{Journal of Machine Learning Research}, 6:\penalty0 905--936,
+  2005.
+\newblock URL \url{https://www.jmlr.org/papers/v6/ihler05a.html}.
+
+\bibitem[Kschischang et~al.(2001)Kschischang, Frey, and Loeliger]{priorKFL}
+Frank~R. Kschischang, Brendan~J. Frey, and Hans-Andrea Loeliger.
+\newblock Factor graphs and the sum-product algorithm.
+\newblock \emph{IEEE Transactions on Information Theory}, 47\penalty0
+  (2):\penalty0 498--519, 2001.
+\newblock \doi{10.1109/18.910572}.
+\newblock URL \url{https://cba.mit.edu/events/03.11.ASE/docs/Loeliger.pdf}.
+
+\bibitem[Lauritzen and Spiegelhalter(1988)]{priorJunction}
+S.~L. Lauritzen and D.~J. Spiegelhalter.
+\newblock Local computations with probabilities on graphical structures and
+  their application to expert systems.
+\newblock \emph{Journal of the Royal Statistical Society, Series B
+  (Methodological)}, 50\penalty0 (2):\penalty0 157--194, 1988.
+\newblock \doi{10.1111/j.2517-6161.1988.tb01721.x}.
+\newblock URL \url{https://academic.oup.com/jrsssb/article/50/2/157/7027752}.
+
+\bibitem[Loeliger et~al.(2007)Loeliger, Dauwels, Hu, Korl, Ping, and
+  Kschischang]{priorLoeliger}
+Hans-Andrea Loeliger, Justin Dauwels, Junli Hu, Sascha Korl, Li~Ping, and
+  Frank~R. Kschischang.
+\newblock The factor graph approach to model-based signal processing.
+\newblock \emph{Proceedings of the IEEE}, 95\penalty0 (6):\penalty0 1295--1322,
+  2007.
+\newblock \doi{10.1109/JPROC.2007.896497}.
+\newblock URL
+  \url{https://people.ee.ethz.ch/~loeliger/localpapers/FactorGraphsProcIEEE2007.pdf}.
+
+\bibitem[MacKinlay et~al.(2025)MacKinlay, Tsuchida, Pagendam, and
+  Kuhnert]{priorEnsemble}
+Dan MacKinlay, Russell Tsuchida, Daniel Pagendam, and Petra Kuhnert.
+\newblock {Gaussian} ensemble belief propagation for efficient inference in
+  high-dimensional, black-box systems.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2402.08193}.
+
+\bibitem[Mukherjee and Zhu(2011)]{priorRRR}
+Ashin Mukherjee and Ji~Zhu.
+\newblock Reduced rank ridge regression and its kernel extensions.
+\newblock \emph{Statistical Analysis and Data Mining}, 4\penalty0 (6):\penalty0
+  612--622, 2011.
+\newblock \doi{10.1002/sam.10138}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3444519/}.
+
+\bibitem[Pu et~al.(2015)Pu, Zeilinger, and Jones]{priorPu}
+Ye~Pu, Melanie~N. Zeilinger, and Colin~N. Jones.
+\newblock Quantization design for distributed optimization.
+\newblock arXiv:1504.02317, 2015.
+\newblock URL \url{https://arxiv.org/abs/1504.02317}.
+
+\bibitem[Schizas et~al.(2007)Schizas, Giannakis, and Luo]{priorSchizas}
+Ioannis~D. Schizas, Georgios~B. Giannakis, and Zhi-Quan Luo.
+\newblock Distributed estimation using reduced-dimensionality sensor
+  observations.
+\newblock \emph{IEEE Transactions on Signal Processing}, 55\penalty0
+  (8):\penalty0 4284--4299, 2007.
+\newblock \doi{10.1109/TSP.2007.895987}.
+\newblock URL \url{https://doi.org/10.1109/TSP.2007.895987}.
+
+\bibitem[Shlezinger et~al.(2019)Shlezinger, Eldar, and Rodrigues]{priorTask}
+Nir Shlezinger, Yonina~C. Eldar, and Miguel R.~D. Rodrigues.
+\newblock Hardware-limited task-based quantization.
+\newblock \emph{IEEE Transactions on Signal Processing}, 67\penalty0
+  (20):\penalty0 5223--5238, 2019.
+\newblock \doi{10.1109/TSP.2019.2935864}.
+\newblock URL \url{https://arxiv.org/abs/1807.08305}.
+
+\bibitem[Spantini et~al.(2017)Spantini, Cui, Willcox, Tenorio, and
+  Marzouk]{priorSpantini}
+Alessio Spantini, Tiangang Cui, Karen Willcox, Luis Tenorio, and Youssef
+  Marzouk.
+\newblock Goal-oriented optimal approximations of {Bayesian} linear inverse
+  problems.
+\newblock \emph{SIAM Journal on Scientific Computing}, 39\penalty0
+  (5):\penalty0 S167--S196, 2017.
+\newblock \doi{10.1137/16M1082123}.
+\newblock URL \url{https://arxiv.org/abs/1607.01881}.
+
+\bibitem[Strang and Nguyen(2004)]{priorNullity}
+Gilbert Strang and Tri Nguyen.
+\newblock The interplay of ranks of submatrices.
+\newblock \emph{SIAM Review}, 46\penalty0 (4):\penalty0 637--646, 2004.
+\newblock \doi{10.1137/S0036144503434381}.
+\newblock URL \url{https://math.mit.edu/~gs/papers/bands.pdf}.
+
+\bibitem[ter Horst et~al.(2026)ter Horst, Mahadevan, and
+  Zambrano]{priorCategorical}
+Enrique ter Horst, Sridhar Mahadevan, and Juan~Diego Zambrano.
+\newblock Categorical belief propagation: Sheaf-theoretic inference via descent
+  and holonomy.
+\newblock arXiv:2601.04456, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.04456}.
+
+\bibitem[Thanou et~al.(2012)Thanou, Kokiopoulou, and
+  Frossard]{priorProgressive}
+Dorina Thanou, Effrosyni Kokiopoulou, and Pascal Frossard.
+\newblock Progressive quantization in distributed average consensus.
+\newblock arXiv:1105.1074v2, 2012.
+\newblock URL \url{https://arxiv.org/abs/1105.1074}.
+
+\bibitem[Trinh et~al.(2018)Trinh, Nguyen, Lim, and Ahn]{priorMatrix}
+Minh~Hoang Trinh, Chuong~Van Nguyen, Young-Hun Lim, and Hyo-Sung Ahn.
+\newblock Matrix-weighted consensus and its applications.
+\newblock \emph{Automatica}, 89:\penalty0 415--419, 2018.
+\newblock \doi{10.1016/j.automatica.2017.12.024}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0005109817306118}.
+
+\bibitem[Wyner(1978)]{priorWynerGeneral}
+Aaron~D. Wyner.
+\newblock The rate-distortion function for source coding with side information
+  at the decoder---{II}: General sources.
+\newblock \emph{Information and Control}, 38\penalty0 (1):\penalty0 60--80,
+  1978.
+\newblock \doi{10.1016/S0019-9958(78)90034-7}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0019995878900347}.
+
+\bibitem[Wyner and Ziv(1976)]{priorWynerZiv}
+Aaron~D. Wyner and Jacob Ziv.
+\newblock The rate-distortion function for source coding with side information
+  at the decoder.
+\newblock \emph{IEEE Transactions on Information Theory}, 22\penalty0
+  (1):\penalty0 1--10, 1976.
+\newblock \doi{10.1109/TIT.1976.1055508}.
+\newblock URL
+  \url{https://web.mit.edu/6.962/www/www_fall_2001/kusuma/wynerziv.pdf}.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, P{\'o}czos,
+  Salakhutdinov, and Smola]{priorSets}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnab{\'a}s P{\'o}czos,
+  Ruslan Salakhutdinov, and Alexander Smola.
+\newblock Deep sets.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL \url{https://arxiv.org/abs/1703.06114}.
+
+\end{thebibliography}

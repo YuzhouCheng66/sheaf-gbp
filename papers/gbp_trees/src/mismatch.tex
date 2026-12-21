@@ -1,0 +1,233 @@
+\section{When exact inference under a fitted law increases test loss}
+\label{mm:section}
+
+The fitted law in the phrase experiment assigns a nonnegative value
+to its own nonlinear correction.  Test performance depends on the
+direction of that correction as well as its size.  We derive a sign
+criterion using moments of clean annotations, then examine it
+retrospectively on the same sentences.
+
+\subsection{The leading gain under a change of law}
+\label{mm:theory}
+
+Let $Q$ be the reference law and $P$ the deployment law of
+$(Y,X)\in[0,1]^q\times\{-1,1\}^m$.  Under either law, conditionally
+on $(Y,X)$, draw independent reports with
+$\Pr(W_i=w\mid Y,X)=(1+ewX_i)/2$.  For $|e|<1$, let $f_e(W)$ be the
+conditional mean of $Y$ under $Q$, and $g_e(W)$ its \emph{unclipped}
+optimal affine predictor under $Q$.  We write $\mathbb E_{P,e}$ for
+expectation including the channel.  The gain from replacing $g_e$
+by $f_e$ is
+\[
+ \Delta_P(e)=q^{-1}\mathbb E_{P,e}
+    \big[\|Y-g_e(W)\|^2-\|Y-f_e(W)\|^2\big].
+\]
+Use reference centering throughout.  Set $\mu=\mathbb E_Q X$,
+$\nu=\mathbb E_Q Y$, $x=X-\mu$, $y=Y-\nu$, and $D=\mathbb E_Q[yx^\top]$.
+For each $i<j$ define the scalar $z_{ij}$ and the columns of two
+$q\times\binom m2$ matrices by
+\begin{align*}
+ z_{ij}&=x_ix_j-\mathbb E_Q[x_ix_j],\qquad
+ A_{ij}=\mathbb E_Q[y z_{ij}],\\
+ B_{ij}&=\mathbb E_P[y z_{ij}]
+           -D_i\mathbb E_P x_j-D_j\mathbb E_P x_i .
+\end{align*}
+Here $D_i$ denotes column $i$ of $D$.
+
+\begin{proposition}[A sign criterion from clean moments]
+\label{mm:gain}
+For fixed $P,Q$ as $e\to0$,
+\begin{equation}
+ \Delta_P(e)=e^4\beta+O(e^6),\qquad
+ \beta=\frac{\langle A,2B-A\rangle_{\rm F}}q
+      =\frac{\|B\|_{\rm F}^2-\|A-B\|_{\rm F}^2}q .
+ \label{mm:beta}
+\end{equation}
+The reference coefficient is $\gamma=\|A\|_{\rm F}^2/q$.
+If $\|A-B\|_{\rm F}>\|B\|_{\rm F}$, the affine rule has lower
+deployment loss for all sufficiently small positive $e$.  Equality
+leaves the sign unresolved.
+\end{proposition}
+
+\begin{proof}
+Let $K_e=(1-e^2)I+e^2\mathbb E_Q[xx^\top]$.  Since this is the
+reference covariance of $W$, we have
+$g_e=\nu+eDK_e^{-1}(W-e\mu)$.  For $I\subseteq\{1,\ldots,m\}$ write
+$W_I=\prod_{i\in I}W_i$ and let $\Psi_I$ be its residual after affine
+projection under the reference report law.  Expanding
+\[
+ f_e(w)-\nu=
+ \frac{\mathbb E_Q[y\prod_i(1+ew_iX_i)]}
+      {\mathbb E_Q[\prod_i(1+ew_iX_i)]}
+\]
+in the monomials $w_I$ and removing the affine part gives
+$r_e=f_e-g_e=\sum_{|I|\ge2}u_I(e)\Psi_I$.  A Taylor term of degree
+$t$ in $e$ contains only monomials of degree at most $t$ and the
+same parity, because $w_i^2=1$.  Thus $u_I=O(e^{|I|})$ and direct
+division gives $u_{ij}=e^2 A_{ij}+O(e^4)$.
+
+For $s=|I|\ge2$ the subtracted affine function is
+\[
+ e^s\mathbb E_Q X_I+
+ \operatorname{Cov}_{Q,e}(W_I,W)K_e^{-1}(W-e\mu),
+ \qquad X_I=\prod_{i\in I}X_i .
+\]
+Its slope is $O(e^{s-1})$, since multiplying by one report cancels
+at most one factor.  Hence conditionally on $(Y,X)$ the channel
+means of $\Psi_I$ and $(W-e\mu)\Psi_I$ are respectively $O(e^s)$
+and $O(e^{s-1})$.  For pairs, the projection slope at coordinate $i$
+is $e\mu_j+O(e^3)$, at $j$ it is $e\mu_i+O(e^3)$, and elsewhere
+it is $O(e^3)$.  Substitution gives, with $b_i$ the $i$th coordinate
+vector,
+\begin{align*}
+ \mathbb E[\Psi_{ij}\mid Y,X]&=e^2 z_{ij}+O(e^4),\\
+ \mathbb E[(W-e\mu)\Psi_{ij}\mid Y,X]
+   &=e(b_i x_j+b_j x_i)+O(e^3).
+\end{align*}
+Consequently $\mathbb E_{P,e}[(Y-g_e)\Psi_{ij}]
+=e^2 B_{ij}+O(e^4)$.  Each larger set contributes $O(e^{2s})$
+to $\mathbb E_{P,e}[(Y-g_e)^\top r_e]$.
+
+At zero reliability the report monomials are orthonormal under the
+uniform law.  Thus the degree-four coefficient of
+$\mathbb E_{P,e}\|r_e\|^2$ is $\|A\|_{\rm F}^2$.  This expectation
+is analytic near zero and even, since replacing $(e,W)$ by $(-e,-W)$
+preserves the experiment and both predictions.  Its remainder is
+therefore $O(e^6)$.  Expanding the difference of squares proves
+\eqref{mm:beta}.  Taking $P=Q$ gives $B=A$.
+\end{proof}
+
+\subsection{A retrospective channel experiment}
+\label{mm:experiment}
+
+We reuse both polarity codings, $7{,}921$ training sentences and
+$1{,}687$ filtered test sentences.  The reference laws are the
+independent-child tree, the ordered sibling factors, and a smoothed
+empirical joint distribution on all 128 configurations.  The last
+adds $2/128$ to each joint count, which differs from adding one
+success and one failure per report cell in the earlier supervised
+table.  All three have full support, allowing evaluation at $e=1$.
+
+For each of four training folds (row index modulo four) we fit $Q$
+on the other folds and use the omitted fold's empirical law for $P$
+in \eqref{mm:beta}.  We average the four coefficients equally.
+As a numerical check, direct fold loss differences at $e=0.008$,
+divided by $e^4$, agreed with $\beta$ to within $3.6\times10^{-7}$
+in all 24 fits.  For the test sweep we refit on all training rows
+and integrate over the 16 possible reports for each test sentence.
+This removes Monte Carlo error from the added noise.  The positive
+sweep informed the design of this analysis, so agreement of signs
+is exploratory even though the coefficient estimator uses training
+data alone.
+
+\begin{table}[tbp]
+\centering
+\caption{Full conditional mean versus its own unclipped affine fit.
+For the test columns $L=10^3\Delta_P(e)/e^4$ with paired sentence
+standard error (SE), and $R=\Delta_P(e)/\Delta_Q(e)$. The training
+cross-validation column (CV) gives $10^3\overline\beta$ and
+$\overline\beta/\overline\gamma$. The signs in the first column
+identify positive and negative coding.}
+\label{mm:table}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Reference & & CV & $e=.10$ & $.25$ & $.50$ & $.75$ & $1$ \\
+\midrule
+$+$ Tree & $L$ & $-5.73$ & $-7.28$ & $-6.99$ & $-5.67$ & $-2.39$ & $4.78$ \\
+ & SE & -- & $0.58$ & $0.56$ & $0.46$ & $0.26$ & $0.39$ \\
+ & $R$ & $-3.16$ & $-4.06$ & $-4.18$ & $-4.65$ & $-4.79$ & $5.54$ \\
+$+$ Siblings & $L$ & $4.01$ & $5.50$ & $5.57$ & $5.78$ & $5.92$ & $4.91$ \\
+ & SE & -- & $0.69$ & $0.69$ & $0.68$ & $0.62$ & $0.61$ \\
+ & $R$ & $1.20$ & $1.65$ & $1.66$ & $1.70$ & $1.81$ & $2.34$ \\
+$+$ Joint & $L$ & $4.37$ & $5.70$ & $5.78$ & $6.06$ & $6.32$ & $5.57$ \\
+ & SE & -- & $0.81$ & $0.80$ & $0.76$ & $0.68$ & $0.75$ \\
+ & $R$ & $0.96$ & $1.26$ & $1.27$ & $1.32$ & $1.43$ & $1.65$ \\
+\midrule
+$-$ Tree & $L$ & $-3.96$ & $-4.20$ & $-4.14$ & $-3.72$ & $-2.15$ & $2.89$ \\
+ & SE & -- & $0.39$ & $0.39$ & $0.36$ & $0.27$ & $0.27$ \\
+ & $R$ & $-3.25$ & $-3.47$ & $-3.51$ & $-3.69$ & $-3.80$ & $6.00$ \\
+$-$ Siblings & $L$ & $3.20$ & $3.53$ & $3.57$ & $3.67$ & $3.62$ & $2.16$ \\
+ & SE & -- & $0.52$ & $0.52$ & $0.51$ & $0.48$ & $0.43$ \\
+ & $R$ & $1.23$ & $1.36$ & $1.36$ & $1.35$ & $1.32$ & $1.24$ \\
+$-$ Joint & $L$ & $3.36$ & $3.88$ & $3.91$ & $3.96$ & $3.77$ & $2.23$ \\
+ & SE & -- & $0.62$ & $0.62$ & $0.60$ & $0.52$ & $0.58$ \\
+ & $R$ & $0.95$ & $1.10$ & $1.10$ & $1.08$ & $1.02$ & $0.85$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every fold gave a negative coefficient for the independent-child
+tree and positive coefficients for the other two laws, for both
+codings.  The same signs hold at all four noisy test settings
+(Table~\ref{mm:table}).  The scale matters.  At $e=.10$ the positive
+tree's negative gain is only $-7.28\times10^{-7}$ in Brier units,
+despite a magnitude four times the fitted law's predicted benefit.
+
+At $e=1$ the independent-child tree reverses sign for both codings.
+The clean gains are $0.004780$ and $0.002889$ with the affine output
+left unclipped.  Clipping as in the preceding experiment gives
+$0.004666$ and $0.002873$, respectively.  The other laws retain
+positive gains throughout the grid.  Each contrast compares two predictions from the same fitted law.
+For example, a positive gain for a tree does not imply lower risk
+than a separately trained affine regression.  The observed reversal
+limits extrapolation of a weak-channel criterion to clean reports.
+
+\subsection{The same test on the ordered sibling model}
+\label{mm:cert}
+
+We applied the kernel test in Section~\ref{pr:sibling} to the three
+targets on each fitted law. Both polarities, all three fits and all
+five tested reliabilities had numerical rank three for the full
+residual and its cubic projection, at absolute tolerance $10^{-11}$.
+At $e=.5$, the ordered positive fit had worst relative loss $.000245$
+and a model upper bound of $.000359$. The corresponding independent
+fit had loss $.000544$ and bound $.000828$. These calculations use
+all 16 report patterns. The bound concerns only the fitted posterior.
+In the parity construction of Section~\ref{pr:sibling} with $\eta=.7$,
+the detected rank drops to two. Under a one-percent mixture at each
+family with the independent-children kernel of slopes $.6$, the cubic
+rank returns to three but at $.5$ the worst loss is $.99880$ and the
+bound is $.99933$. Positive correlation and full rank can coexist with
+almost no usable signal for a particular prediction.
+
+\subsection{A separate split for the predicted reversal}
+\label{mm:dev}
+
+The exploratory sweep on the test data also suggested a change in sign
+for the cubic approximation relative to the full posterior. Before
+scoring any development sentences we fixed four directional predictions.
+For the independent model in both polarities we expected the cubic to
+win at $.75$ and the full rule to win at one. The same $7{,}921$
+training sentences supplied the parameters. The 843 development
+sentences survived the original phrase filter. We integrated channel
+noise exactly, took each sentence's mean Brier across targets, and
+formed four paired two-sided intervals with a Bonferroni adjustment.
+
+\begin{table}[tb]
+\centering\small
+\caption{Development split replication. Gain is cubic loss minus full
+conditional loss in $10^{-6}$ Brier. Positive values favor the full rule.
+Intervals condition on the training data.}
+\label{mm:hold}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Polarity & Reliability & Cubic & Full & Gain and adjusted 95\% interval\\
+\midrule
+Positive& .75 & .194324 & .194330 & $-6.53\ [-10.05,-3.01]$\\
+Positive& 1 & .144716 & .144558 & $158.06\ [49.62,266.51]$\\
+Negative& .75 & .187280 & .187284 & $-3.59\ [-7.93,.74]$\\
+Negative& 1 & .142681 & .142653 & $27.90\ [-32.65,88.46]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The signs match in all four tests. Only the two positive-polarity
+intervals exclude zero. Both competitors already give valid
+probabilities on every pattern for these four tests. Neither needs
+clipping. The absolute reduction from the cubic is tiny, and the
+samples come from the same corpus. This supports the possibility
+of a sign reversal rather than a large practical gain. The
+fourth-order criterion \eqref{mm:beta} compares full and affine
+rules. It did not predict the cubic comparison.

@@ -1,0 +1,57 @@
+\subsection{Keeping both budgets under bounded noise}\label{sec:diameter}
+
+There is another way to spend the second round. It preserves the
+two-item size of each verification call. The price is computation.
+
+\begin{theorem}[A widest contrast]\label{thm:width}
+In the setting of Section~\ref{sec:district-noise}, a two-round
+protocol using $m+t$ packets and $(t+1)K+2t$ item evaluations achieves
+$\operatorname{osc}(\widehat x-x)\le18\epsilon$ for every $q,t$
+under consideration.
+\end{theorem}
+\begin{proof}
+Fix the first coordinate to zero. Let $F$ consist of all explanations
+fitting all but at most $t$ initial reports to oscillation tolerance
+$\epsilon$. For each choice of up to $t$ deletions the remaining lines
+cover every point and are connected. Their interval constraints bound
+every coordinate by propagation from the first coordinate. Thus $F$
+is a nonempty finite union of compact polyhedra. Write
+$\Delta_{ij}z=z_i-z_j$. Select a pair maximizing the range
+\[
+  W_{ij}=\max_{z\in F}\Delta_{ij}z-\min_{z\in F}\Delta_{ij}z .
+\]
+Ask this pair $t$ times in parallel. Let $F'$ require at most $t$
+violations in the \emph{combined} history. Return any member of $F'$.
+
+Put $B=6\epsilon$. As in the path argument above, for any two members
+of $F$ the oscillation of their difference is at most $B$ away from
+at most one exceptional point. Suppose $x,y\in F'$ have
+$\operatorname{osc}(x-y)>3B$. Let $u$ be their exception. It must be
+an extreme, and $|\Delta_{uk}(x-y)|>2B$ for \emph{every} $k\ne u$.
+
+For each $z\in F$, either $z-x$ or $z-y$ has oscillation at most $B$
+off $u$. Otherwise these two differences have exceptions $v,w$ both
+distinct from $u$. Choose $k$ outside $\{u,v,w\}$. Applying the
+triangle inequality to $\Delta_{uk}(x-z)$ and $\Delta_{uk}(z-y)$
+gives an upper bound of $2B$, a contradiction. Now any $z,z'\in F$
+have oscillation distance at most $3B$ off $u$, by passing through
+$x$ and $y$. Hence $W_{ij}\le3B$ if $i,j\ne u$. Yet
+$\max W_{ij}\ge\operatorname{osc}(x-y)>3B$, by taking the two
+extrema of $x-y$. Every maximizing pair therefore contains $u$.
+
+Each of the $t+1$ old packets containing $u$, and each of the $t$
+new ones, must violate the tolerance of at least one of $x,y$. Indeed
+joint agreement would bound some $|\Delta_{uk}(x-y)|$ by $2\epsilon$.
+This requires $2t+1$ violations across two explanations with total
+allowance $2t$. Thus $F'$ has diameter at most $3B$ and contains the
+truth.
+\end{proof}
+
+One implementation enumerates deletion sets and solves difference
+constraints for each set. For a feasible set of retained constraints,
+shortest paths give the tight directed bounds on all differences.
+Taking extremes across feasible sets gives the required ranges.
+This is polynomial for fixed $t$. We have no matching lower bound
+on the constant 18. The exact-oracle converse still applies to
+uniformly bounded recovery error on unbounded inputs by taking two
+indistinguishable scores arbitrarily far apart.

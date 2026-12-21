@@ -1,0 +1,159 @@
+% Requires shift/fieldprior.bib, amsmath, amssymb and hyperref.
+\subsection{Selective prediction with the same paid audit}
+\label{sec:selective-audit}
+
+We adapt uniform proxy threshold selection
+(\href{https://www.vldb.org/pvldb/vol13/p1990-kang.pdf}{Kang et al.,
+PVLDB 2020, Algorithm 3, U-CI-P in the SUPG study}) and multiple testing
+(\href{https://arxiv.org/abs/2110.01052v5}{Angelopoulos et al.,
+Learn then Test, 2022, Section 2.3.1 and Algorithm 1}).
+Fixed-sequence threshold calibration also appears in
+\href{https://proceedings.iclr.cc/paper_files/paper/2025/file/08dabd5345b37fffcbe335bd578b15a0-Paper-Conference.pdf}{Jung
+et al., ICLR 2025, Section 2.1} for selective evaluation of language models.
+The comparisons below use a common finite-batch disagreement loss.
+The original papers study other targets, including precision, recall,
+and agreement conditional on selection. We use a uniform sample and
+exact hypergeometric tails in place of importance sampling or asymptotic
+confidence intervals.
+
+\paragraph{Design.}
+Freeze each local output, the expert vector and the order of decreasing
+score gap, breaking ties by input index. A simple random sample of
+$a=\lceil 0.35N\rceil$ positions without replacement gets paid expert
+answers. Every position outside a chosen prefix also gets an expert
+answer, paying once for overlaps. For prefix length $t$, let $D_t$ be
+the fixed number of disagreements, $M_t$ its number of sampled positions,
+$X_t$ the observed disagreements and $Y_t=D_t-X_t$ the unobserved
+disagreements. The loss of releasing its unsampled positions is $Y_t$.
+The grid $\mathcal T=\{\lceil jN/10\rceil:1\le j\le10\}$ is fixed before
+sampling. Each grid rule can always extend its selected prefix to include
+the first $\min(B,N-a)$ unsampled positions, since this extension is used
+only when the resulting prefix contains at most $B$ unsampled positions.
+We take $B=\lfloor N/200\rfloor$ and $\alpha=0.05$. Each guarantee applies
+to one prespecified selector and rule. Comparing the outcomes of many
+rules does not certify a subsequently chosen winner.
+
+\paragraph{Residual upper limit at one fixed prefix.}
+Write $F_{s,d,m}(x)=\Pr(H\le x)$ for $H$ hypergeometric with $d$
+marked positions among $s$ and $m$ draws. Conditional on $M_t=m$,
+$X_t$ has CDF $F_{t,D_t,m}$. Increasing $d$ marks more positions
+of a fixed population, so the CDF decreases weakly. Inverting it gives
+\[
+ U_\eta(x,m)=
+ \max\{d\in\{0,\ldots,t\}:F_{t,d,m}(x)>\eta\}-x .
+\]
+Indeed $Y_t>U_\eta(X_t,m)$ implies
+$F_{t,D_t,m}(X_t)\le\eta$, which occurs with conditional probability at
+most $\eta$ by the discrete probability integral inequality.
+The test $U_\eta\le B$ is equivalent to
+\[
+ p_t^{\rm rem}=F_{t,B+1+X_t,M_t}(X_t)\le\eta,
+\]
+where the left side is zero if $B+1+X_t>t$ or $t-M_t\le B$.
+This accounts for the sampled errors already corrected by the expert.
+It bounds the joint event of passing the test and leaving too many
+errors at this fixed prefix.
+
+\paragraph{Four grid rules.}
+\emph{Bonferroni} takes the largest passing prefix with
+$\eta=\alpha/|\mathcal T|$ and defaults to zero. A union bound gives
+$\Pr(Y_{\hat t}>B)\le\alpha$. The other rules start at the smallest
+prefix and stop before the first failed test.
+
+\emph{Fixedseq} tests the fixed null $D_t\ge B+1$ by
+$F_{t,B+1,M_t}(X_t)\le\alpha$, passing automatically if $t\le B$.
+A violation requires passing the first grid point with $D_t\ge B+1$.
+This point is fixed for each population, so stochastic monotonicity and
+the one-point test suffice, even with dependent tests.
+
+\emph{Residual sequence} adjusts for a complication in using
+$p_t^{\rm rem}$ instead. The first grid point $t^*$ with $Y_t>B$ is
+random. If $X_{t^*}=x$, then $t^*$ is exactly the first grid point
+where $D_t\ge B+1+x$. Indeed at every earlier grid point we have both
+$Y_t\le B$ and $X_t\le x$. For each fixed $x$, this crossing of $D_t$
+is deterministic. At every test use
+$\eta_x=\alpha/[(x+1)(x+2)]$ for the observed $x=X_t$.
+On a violation the first bad grid point passed its test. For each
+possible $x$ the probability of this event with $X_{t^*}=x$ is at
+most $\eta_x$ by the one-point bound at its deterministic crossing.
+Summing over $x\ge0$ gives at most $\alpha$. This proof does not
+condition on a data-dependent choice of the first bad prefix.
+
+\emph{Global sequence} instead uses the unconditional distribution
+$X_t\sim{\rm Hypergeom}(N,D_t,a)$ and tests
+$F_{N,B+1+X_t,a}(X_t)\le\alpha$. For $x$ increasing by one, both
+the marked count $B+1+x$ and the cutoff $x$ increase by one. Coupling
+the samples shows that this CDF is nondecreasing in $x$.
+Thus on our panels the test passes precisely while $X_t<k_*$, with
+$k_*$ defined below. Apart from the universally safe extension, it
+rounds the corresponding rank cutoff down to the grid.
+
+\paragraph{Rank calibration.}
+The rank-$k$ rule releases all unsampled positions strictly before the
+$k$th observed disagreement, continuing to the end if there are fewer.
+Rank zero calls the expert everywhere. Let $D=D_N$ and $z=\min(D,B+k)$.
+For $k\ge1$ a breach occurs exactly when at least $B+1$ of the first
+$z$ disagreements are unsampled. In fact the race between $B+1$ missed
+and $k$ sampled disagreements is settled by disagreement $B+k$ if it
+exists. Hence the exact probability is zero for $z\le B$ and otherwise
+\[
+   F_{N,z,a}(z-B-1)\ \le\ F_{N,B+k,a}(k-1).
+\]
+The right side is sharp when $D\ge B+k$. Define $k_*$ as the largest
+positive $k\le\min(a,N-B)$ with this upper bound at most $\alpha$,
+or zero if there is none. The rule \texttt{orig} uses $k_*$.
+We also compare $k=1,2,3$ on the same sample (\texttt{audit1--3})
+and at their respective smallest valid audit sizes
+(\texttt{fixed1--3}). For a position preceded by $r$ disagreements
+the probability of release for $k\ge1$ is
+$(1-a/N)F_{N-1,r,a}(k-1)$, by conditioning on its absence from the
+audit. Summation gives exact expected releases, changes, utility and
+additive costs.
+
+\paragraph{Expected risk under conformal routing.}
+We adapt the gap threshold in Conformal Arbitrage
+\cite[Algorithm~1 and Corollary~1]{fieldArbitrage} using the bounded
+monotone loss correction in conformal risk control
+\cite[Theorem~1]{fieldCRC}.
+Our guardrail loss is one for accepting a disagreement and zero
+otherwise. Deferral returns the unrestricted expert answer. The
+criterion $(X_t+1)/(a+1)\le B/N$ gives
+$k=\lfloor(a+1)B/N\rfloor$ in the rank rule (\texttt{crc}).
+To verify the finite-batch analogue, choose one position uniformly
+from outside the audit. Conditional on its union $S$ with the audit,
+each of the $a+1$ positions is equally likely to be held out. Write
+$d(S)$ for the number of disagreements in $S$. The first $k$
+disagreements in $S$, or all of them if fewer, are precisely the
+positions contributing loss when held out. Therefore
+\[
+ \frac{\mathbb E Y}{N-a}
+ =\frac{\mathbb E\min\{k,d(S)\}}{a+1}
+ \le \frac{k}{a+1}\le\frac BN .
+\]
+We separately evaluate $\Pr(Y>B)$ using the exact rank formula. An
+expected loss constraint alone does not ensure the specified tail limit.
+
+\paragraph{Empirical controls and reporting.}
+Following the use of isotonic probability calibration by
+\href{https://doi.org/10.1145/1102351.1102430}{Niculescu-Mizil and
+Caruana, ICML 2005}, fit nondecreasing disagreement probabilities
+against rank on sampled positions. Interpolate linearly between them
+and extend by endpoint values. The smoothed alternative uses the ten
+fixed rank bins. In a bin with $x$ sampled disagreements among $m$
+samples, use $(x+1/2)/(m+1)$ with weight $m+1$ in isotonic regression.
+Both heuristics release the longest prefix whose estimated unobserved
+loss sums to at most $B$. Neither receives a distribution-free guarantee.
+The infeasible \texttt{MAX} reference uses all disagreement labels
+to identify the longest prefix with $Y_t\le B$. It bounds credited
+prefix savings for each shared audit and fixed ordering.
+
+All equal-size audits reuse the same 5,000 masks across selectors and
+rules. We report the fraction of calls avoided, the fraction credited
+after assigning zero savings on breaches, the breach frequency, and
+exact-pair accuracy against the gold support. Monte Carlo standard
+errors describe sampling of masks conditional on the fixed panel.
+Live cost projections sum the separately measured selector work and
+expert times of every paid row, including the audit. Token counts sum
+the paid expert inputs. Archived experts have only a request count.
+The recorded CPU time for simulated cutoff computation and sampling
+is separate from these projections and from measured deployment time.

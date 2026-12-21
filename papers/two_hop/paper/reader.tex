@@ -1,0 +1,65 @@
+\section{A common reader for the selected evidence}
+\label{app:relayreader}
+
+\paragraph{Question and controls.}
+We ask whether retrieving the designated evidence changes the answers
+of a fixed reader. The reader panels each contain the first 384 distinct
+normalized questions from the corresponding retrieval panel. Every selector
+commits to two articles per question before reader evaluation. We
+supply the reader with the full text of each selected article,
+including the title, even when the selector only saw a short excerpt.
+We sort the articles by their positions in the previously shuffled
+pool to remove any signal from the selector's ranking order.
+Three controls supply no articles, all ten articles, or the two gold
+articles. Only the last uses the reference evidence at inference.
+The reference answer is never supplied as a label to the reader.
+A closed-book answer can be correct, and gold evidence need not
+maximize the accuracy of a particular reader.
+
+\paragraph{Prompt and decoding.}
+We use the frozen Qwen2.5-1.5B-Instruct checkpoint
+\cite{relayQwenReader} with its chat template. The system message is
+\emph{You are a helpful assistant.} The user message begins with the
+question. Each article follows on a separate line with a vertical
+bar between the title and the body. The final line reads
+\emph{Reply with only the short answer, a name, a phrase, yes or no.
+No explanation.} We use greedy decoding, one beam and a limit of
+12 new tokens. We remove special tokens and surrounding whitespace,
+with no retry or answer extraction step. This limit can truncate
+long names and penalize a reader that adds explanations.
+
+\paragraph{Metrics.}
+Following the
+\href{https://github.com/hotpotqa/hotpot/blob/3635853403a8735609ee997664e1528f4480762a/hotpot_evaluate_v1.py}{HotpotQA evaluator}
+\cite{relayHotpot}, we lowercase, strip ASCII punctuation, remove
+the English articles \emph{a}, \emph{an} and \emph{the}, and collapse
+whitespace. Exact match compares the resulting strings. Token F1 is
+twice the multiset overlap divided by the total token count of the
+two strings, with zero for no overlap. An unequal pair receives zero
+F1 if either normalized string is \emph{yes}, \emph{no} or
+\emph{noanswer}. We also record empty generations and responses
+reaching the token limit without a terminal token. We use 5,000 paired
+bootstrap resamples of questions for percentile intervals. These
+intervals condition on the reader and timing run. They do not
+adjust for multiple comparisons.
+
+\paragraph{Reader work and elapsed time.}
+Each request runs alone on a CUDA device in bfloat16 using scaled
+dot-product attention and a key--value cache within that request.
+After four synthetic warm-up prompts, we shuffle the distinct
+document sets within each question using a fixed seed. We synchronize
+the device before starting the clock and after decoding. The measured
+interval includes prompt assembly, tokenization, computing the request
+digest, host--device transfers, generation and decoding. We exclude
+model loading, disk I/O, selector execution and evaluation. Input
+lengths include the chat template. Output counts include the terminal
+token if generated.
+
+Within a question, identical token sequences under the same model and
+decoding configuration share one response and timing observation.
+Each policy is charged the full request. Equal times for such inputs
+are a consequence of reuse. The trace distinguishes the number of
+distinct requests from the sum of policy-level charges. Reader time
+alone omits the cost of locating the evidence. Any sum of separately
+measured retrieval and reading times estimates sequential processing
+on the specified machines and excludes service orchestration.

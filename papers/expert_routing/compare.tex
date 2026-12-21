@@ -1,0 +1,212 @@
+\section{Comparison with fixed-table alternatives}
+\label{sec:bargain}
+BARGAIN-A (BA, \citealp{bargain}) and a within-table version of
+Batch PI \citep{batchPI} allow a direct comparison without external
+calibration. All use the same local model, expert and gap, and charge
+each consulted row once. The randomization and stopping criteria differ.
+
+\paragraph{What the tests certify.}
+BA tests prefixes in increasing order, stopping at the first rejection.
+Its uniform permutation induces sampling without replacement within
+each prefix. A length-$D$ prefix needs $D-B$ agreements because
+the rest will be paid. Reusing probes across prefixes is permissible
+for this fixed sequence. An unsafe release would require passing
+the first fixed prefix with more than $B$ disagreements, even if some
+of those disagreements were observed. Bounding that test by .05 suffices
+in ideal arithmetic. This sufficient test concerns all disagreements in the candidate
+prefix, including inspected ones. Both methods target missed errors
+in the final output. Neither certifies the total number of disagreements
+in the original table. The published implementation uses 20 nominal
+grid intervals with step $\lfloor N/20\rfloor$, ten rows per sampling
+step, an early rejection heuristic, NumPy \texttt{argsort} of scores followed by reversal, and an exclusive end index after success. We reproduce this
+behavior separately from a version with inclusive prefixes and stable
+ties. The grid argument in Appendix~\ref{sec:grids} concerns a restricted
+class of tests on whole prefixes. It does not attribute any measured
+difference to that mechanism alone.
+
+For Batch PI draw $a$ rows without replacement, sort the entire list
+by the frozen gap, and skip unsampled rows before the $K$th sampled
+disagreement. Break ties by row index before drawing the sample.
+For $N\ge B+K$ the exact worst-case tail is
+\[
+ \Pr\{\mathrm{Hypergeom}(N,B+K,a)<K\}.
+\]
+Failure requires at most $K-1$ sampled rows among the first $B+K$
+disagreements, with a truncation for fewer. Precisely, for $d$ actual disagreements
+and $s=\min(d,B+K)$ the exact tail is
+$\Pr\{\mathrm{Hypergeom}(N,s,a)\le s-B-1\}$.
+For fixed $K$ choose the smallest $a$ that makes this probability
+at most .05. One can generate the mask before visiting the rows.
+The number of active probes
+can be less than $a$ since every row after the trigger is paid anyway.
+In the independent audit the same prefix mechanism uses independent
+coins. To see the order-statistic convention explicitly, assign each
+disagreement its unique priority (higher first) and every agreement
+$-\infty$. For $m=N-a>B$ and $K\le a$, failure is the event that
+the unsampled $(m-B)$th smallest priority exceeds the sampled
+$(a+1-K)$th smallest. This is a one-sided Batch PI upper limit
+\citep[Section 2.3.1]{batchPI}. We pick the smallest admissible
+sample for rank one and evaluate the equivalent hypergeometric
+formula, with our own sampling and service code. If $m\le B$
+even releasing every unsampled answer is safe.
+An adaptive order that inspects the preselected sample is
+outside the scope of this fixed-order comparison.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The same fixed-table risk target. BA uses 1,024 masks per row
+of the table. First discovery integrates over its coins. Calls include
+all calibration probes. Skip, credit, breach, gold EM and net active
+time saved are percentages. Net replays the local and paid clocks
+without controller overhead. No clock is available for the archives.}
+\label{tab:bargain}
+\begin{tabular}{llrrrrrrr}\toprule
+Panel & Rule & $B$ & EM & Calls & Skip & Credit & Breach & Net\\\midrule
+\tablerows{tables/bmain}
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Which method wins?}
+First discovery saves more expected calls than BA in each row pair
+of Table~\ref{tab:bargain}. On live HotpotQA it improves credited
+savings from 27.76 to 35.09\%. On the final slice it increases
+credit from 76.75 to 79.80\%. On 65,536 questions BA wins on credit
+by .22 points despite saving fewer calls, because it almost never
+breaches on this table. For these three comparisons the Monte Carlo
+standard errors of BA credit are .36, .10 and .035 percentage
+points, respectively. A zero count in 1,024 draws still admits a
+two-sided 95\% binomial upper endpoint of .36\%. These calculations
+concern fixed data. The reference determines the meaning of a win.
+On transferred 2Wiki both controllers cost more than the live expert
+alone, which itself performs worse than the local model.
+
+Rank-one Batch PI is a particularly close competitor. For example its
+expected skip and credit on the tight batch are 93.493 and 88.744\%,
+compared with 93.491 and 88.740\% for first discovery.
+On live HotpotQA it earns 35.12\% credit. The small difference
+between sampling designs is a limit on claims of speedup.
+The benefit of a known informative order is shared by both.
+
+\input{near}
+
+\IfFileExists{tables/direct.tex}{
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Additional paired physical runs. BA upstream uses the
+authors' decision code with local and expert adapters caching each
+request once. BA fast uses the same sampling logic with cached
+all-match crossing times and cumulative counts. Its repetitions
+are paired with their own full and first-discovery runs. Calls and
+correct counts are observed, s is the median clock, and Net is the
+median percent time saved. Expected skip and credit columns contain
+the analytical independent or fixed-size results (\%).}
+\label{tab:physicalba}
+\begin{tabular}{llrrrrrrr}\toprule
+Panel & Rule & Calls & Correct & $Y$ & s & Net & Skip & Credit\\\midrule
+\tablerows{tables/direct}
+\bottomrule\end{tabular}
+\end{table}
+}{}
+\paragraph{Checking the baseline implementation.}
+At release revision \texttt{3502b1a}, the rejection and acceptance
+calculations use different denominator sequences. An initial port
+missed this detail and failed an audit-mask check. We corrected it
+before scoring. The revised implementation agrees on the probe set,
+paid set and final outputs on the first four seeds of each of five
+development panels, including the two reference types on both
+HotpotQA and 2Wiki. We keep these checks distinct from the larger
+Monte Carlo evaluation. In the physical comparison the released
+implementation itself makes decisions, with fresh local and expert
+outputs. Charging the slower reference program alone would conflate
+code optimization with the benefit of the policy.
+On the final panel BA took 94.35 seconds upstream and 35.25
+seconds with cached crossing calculations. Both called the expert
+4,563 times with one missed discrepancy. First discovery took
+29.71 and 29.88 seconds in these comparisons, respectively. Its
+3,091 calls missed eight. Rank-one Batch PI took 31.36 seconds
+and missed one. All four returned 20,919 correct pairs on these
+particular masks. The observed order in time between Batch PI and
+first discovery reverses on development data.
+
+\subsection{Small changes in the input mix}
+\label{sec:fine}
+We revisit the experiment of Section~\ref{sec:dose} with both
+within-table competitors. We also include a simple shift-aware
+strategy. When the collection label is available, process HotpotQA
+first and sort by gap within each collection. This uses the prior
+observation that agreement with the transferred expert is higher on
+HotpotQA. It is an exploratory intervention on the order. It needs
+no label from the operational batch.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.49\linewidth,height=5.3cm,xlabel={2Wiki share (\%)},xmin=0,xmax=10,ymin=0,ymax=75,
+ylabel={Breach (\%)},legend style={font=\scriptsize,at={(.02,.98)},anchor=north west},tick label style={font=\small},grid=major,grid style={black!10}]
+\addplot[rust,very thick,mark=*]table[x=x,y=bbrisk,col sep=comma]{tables/fine5.csv};
+\addlegendentry{External BB}
+\addplot[navy,mark=square*,mark size=1.2pt]table[x=x,y=bargainrisk,col sep=comma]{tables/fine5.csv};
+\addlegendentry{BA}
+\addplot[orange,thick,dashed,mark=triangle*]table[x=x,y=pirisk,col sep=comma]{tables/fine5.csv};
+\addlegendentry{Batch PI}
+\addplot[teal,thick]table[x=x,y=firstrisk,col sep=comma]{tables/fine5.csv};
+\addlegendentry{First}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=.49\linewidth,height=5.3cm,xlabel={2Wiki share (\%)},xmin=0,xmax=10,ymin=0,ymax=50,
+ylabel={Credit (\%)},tick label style={font=\small},grid=major,grid style={black!10}]
+\addplot[rust,very thick,mark=*]table[x=x,y=bbcredit,col sep=comma]{tables/fine5.csv};
+\addplot[navy,mark=square*,mark size=1.2pt]table[x=x,y=bargaincredit,col sep=comma]{tables/fine5.csv};
+\addplot[orange,thick,dashed,mark=triangle*]table[x=x,y=picredit,col sep=comma]{tables/fine5.csv};
+\addplot[teal,thick]table[x=x,y=firstcredit,col sep=comma]{tables/fine5.csv};
+\addplot[teal,thick,densely dotted,mark=diamond*]table[x=x,y=taggedcredit,col sep=comma]{tables/fine5.csv};
+\node[font=\scriptsize,teal] at (axis cs:7,30) {Source first};
+\end{axis}
+\end{tikzpicture}
+\caption{Fine-scale shift on live Beam, 1,100 questions, $B=5$.
+The same 2,000 splits are used for each rule. BA and rank-one
+Batch PI additionally draw one permutation or sample per split.
+The dotted line on the right changes only the order of the first
+discovery audit. The two first-discovery orders have identical tails.}
+\label{fig:fine}
+\end{figure}
+
+At six replacements, BB exceeds $B=5$ in 5.05\% of splits, with a
+pointwise 95\% interval of 4.13--6.10\%. At eleven replacements
+the estimate is 7.25\% (6.15--8.48\%). This locates the onset only
+approximately. Neighboring tests share draws and the intervals are
+not simultaneous. With $B=11$ the corresponding estimates are
+5.25 and 8.30\%. In contrast, the fixed-table methods retain their
+individual guarantees. First-discovery savings are capped at
+$\rho=.607$ when $B=5$, even for perfect proposals.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Changing the strategy at 10\% replacement, $B=5$.
+Cal is the number of additional calibration calls. Last three columns
+are percent net time saved after charging the calibration work once
+over the specified number of batches. A negative entry means more
+work than full service. EM, skip, credit and breach are percentages.}
+\label{tab:adaptmix}
+\begin{tabular}{lrrrrrrrr}\toprule
+Rule & Cal & Skip & Credit & EM & Breach & $h=1$ & $h=10$ & Online\\\midrule
+\tablerows{tables/mix}
+\bottomrule\end{tabular}
+\end{table}
+In Table~\ref{tab:adaptmix}, putting the source first raises credit by
+15.44 points (paired Monte Carlo SE .12 points), holding each
+disagreement vector and the audit law fixed. Reversing the groups
+eliminates almost all credit. With the same group order, the inclusive
+BA variant also improves from 6.01 to 16.40\% credit. Assigning the new
+domain directly to the expert and recalibrating BB on the remaining
+source workload is attractive if paired data are reusable. We also
+sample 1,500 calibration rows in the incoming proportions. A pooled
+BB threshold then has a low empirical breach frequency, but fixed
+stratum counts need not yield pooled exchangeability. The stratified
+alternative divides $B$ proportionally, rounding down for the new
+domain, and allocates .025 risk to each nonempty domain when both
+are present. A union bound supplies a marginal guarantee within this
+split experiment. A stratum without a feasible rank is sent directly
+to the expert, with no calibration cost. These interventions address
+different information and amortization assumptions.

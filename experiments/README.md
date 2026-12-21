@@ -1,5 +1,7 @@
 # Relative evidence across agents
 
+**[Papers, PDFs, editable LaTeX and matched experiments](../papers/README.md)** · [Catalogue](../papers/catalog.csv)
+
 **[Eight main experiment tracks](MAINLINE.md)** · [中文导览](MAINLINE.zh-CN.md) · [Offline checks](check_mainline.py)
 
 This page preserves the earlier relative-score, verification and retrieval studies.

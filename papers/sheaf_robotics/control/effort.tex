@@ -1,0 +1,55 @@
+\subsection{Optimizing the lift at fixed scalar messages}\label{sec:force-effort}
+
+The first study exposed a cost of the scalar construction. The mean
+integrated squared force was higher than for the minimum-norm tree
+allocation. The farthest-neighbor rule minimizes the norm of an individual
+force couple. Its interaction with other forces at the same handles can
+also be optimized.
+
+Write $Fy$ for the stack of local translation contributions
+$f_j^0=(G_jy_j)_{1:2}$ and $Zy$ for the stack of scalar messages
+$z_j=m_j^\top y_j$ in Proposition~\ref{prop:control-rank}. For a fixed
+set of permitted helpers per source, the lifting matrix $L$ gives a stack
+of correction forces $(F+LZ)y$. Column $j$ is supported on source $j$
+and its helpers, and must satisfy $H^\top L_{:j}=(0,0,1)^\top$.
+
+\begin{proposition}[Minimum expected squared force for fixed helpers]
+\label{prop:lift-effort}
+Suppose the centered observation vector has covariance $S\succ0$,
+all $m_j\ne0$, and each source has a distinct-position helper.
+Let $L_0$ be any feasible lift. Write each admissible perturbation as
+$\sum_\ell a_\ell d_\ell e_{j_\ell}^\top$, using a basis of the
+supported zero-wrench directions for each column. The unique lift
+minimizing $\mathbb E\|(F+LZ)y\|^2$ has coefficients $a$ solving
+\[
+ B a=-g,\qquad
+ B_{\ell r}=(d_\ell^\top d_r)(ZSZ^\top)_{j_\ell j_r},\qquad
+ g_\ell=d_\ell^\top(F+L_0Z)SZ^\top e_{j_\ell}.
+\]
+\end{proposition}
+\begin{proof}
+Expand $\|(F+LZ)S^{1/2}\|_F^2$ as a quadratic in $a$.
+Its linear term is $2g^\top a$ and its quadratic term is $a^\top B a$.
+The rows of $Z$ have disjoint source supports and are nonzero, so
+$ZS^{1/2}$ has full row rank. A nonzero supported perturbation cannot
+annihilate this product, hence $B$ is positive definite.
+\end{proof}
+
+As a simpler control, ignoring all other sources gives an explicit
+two-handle rule. For $d=c_i-c_j$ minimize
+$\mathbb E[\|f_j^0-u z_j\|^2+\|u z_j\|^2]$ subject to $d^\top u=1$.
+Completing the square projects
+$w=\operatorname{Cov}(f_j^0,z_j)/(2\operatorname{Var}z_j)$
+onto that line, giving $u=w+d(1-d^\top w)/\|d\|^2$.
+The joint rule retains cross-source terms. We also test three sweeps
+of coordinate descent over helper identities, resolving the linear system
+for each candidate. This discrete search has no global optimality guarantee.
+All such allocations have the same projection onto $\operatorname{im} H$,
+namely $H(H^\top H)^{-1}Gy$. Their excess squared norm relative to the
+minimum-norm allocation is exactly the squared norm of the component in
+$\ker H^\top$. The nominal feedforward force also lies in $\operatorname{im}H$,
+so adding it leaves this comparison unchanged for a fixed observation.
+The theorem concerns the unquantized nominal correction under the design
+covariance. Quantization, actuator saturation, disturbances and the
+closed-loop state distribution can change the ordering. Integrated squared
+force is a control-effort metric in N$^2$\,s, not mechanical energy.

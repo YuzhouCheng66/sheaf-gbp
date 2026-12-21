@@ -1,0 +1,108 @@
+\subsection{Full validation as a control}
+\label{sec:reserveemp}
+We pooled the two disjoint 21,015-row panels, 65,536-row panel and
+9,825 development examples in the version experiment. A shuffle retained
+114,688 rows in 112 batches of 1,024. These questions were used in
+earlier experiments. We froze the procedure before a new randomization,
+using the previous risks fitted on 1,500 separate paired questions.
+Two workers per batch have opposite hidden versions. We observe four
+product probes per worker and normalize the likelihoods using known
+balance. If $\ell_s$ is the fitted log likelihood ratio for worker $s$,
+its posterior weight is $\operatorname{logistic}(\ell_s-\ell_{1-s})$.
+Only the assigned answer at each request is needed.
+
+At $B=3$, $\alpha=\delta=.05$, we used 32 uniform validation batches
+with $\Lambda=\{.125,.25,.5,.75,1\}$ and all six widths below.
+Widths are rounded down as fractions of the 1,016 residual rows.
+We wrote the choices and bounds before separately scoring the
+remaining 80. The two probabilities control distinct events.
+Credit, validation gains and lower bounds are in percentage points
+of a batch. Only first discovery is covered by the selection bound.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}\toprule
+Width (\%)&Validation gain&Bound&Bound using $\rho$&Gain&Credit&Calls\\\midrule
+0&0&0&0&0&35.31&639.71\\
+2.5&.97&.44&$-9.07$&.99&36.30&629.16\\
+5&1.77&.82&$-8.45$&1.84&37.15&620.36\\
+10&2.85&1.09&$-7.64$&2.88&38.19&609.68\\
+25&3.69&.30&$-7.04$&3.74&39.05&600.92\\
+50&3.72&$-1.94$&$-7.02$&3.79&39.10&600.39\\
+100&3.72&$-6.54$&$-7.02$&3.79&39.10&600.38\\\bottomrule
+\end{tabular}
+\end{center}
+The 10\% cap maximizes the lower bound. The empirical choice of
+50\% does better here but lacks a positive certificate. In 512 more
+random splits, the protected bound always activated, the generic
+shift $\rho$ never did and no simultaneous bound failed. These
+resplits probe sensitivity on this population only. They do not
+estimate coverage on arbitrary future batches.
+
+\paragraph{Separate stress tests.}
+For $B=1,5,10$ the selected widths are 10, 10 and 5\%, with lower
+bounds .58, 1.16 and .92 points and gains 1.58, 3.26 and 2.38.
+At $B=3$ with a 10\% probability of independent version refresh,
+the 5\% window has bound .49 and gain 1.41. Redrawing every row
+leads to no switch. Each scenario is a separate confidence statement.
+
+\paragraph{Cost of complete labels.}
+Against an existing full table, the proposed order saves about
+2,402 expected calls on the remaining 80 batches. Against normal
+static operation, validation itself costs $32(1024-638.49)$ extra
+calls. The net result is about 9,934 \emph{more} calls than static
+on the 112 batches, before the common 3,000 prior calls. This
+motivates using partially observed answers.
+
+\clearpage
+\subsection{Alternative audits and the price of a census}
+First discovery and Batch PI integrate over the audit.
+BARGAIN-A uses 16 independent masks per batch, paired across the
+three orders. The reported credit is a percentage. The last column
+is the fraction of runs exceeding the budget, in percent. Pilot fees
+are included in each updated order. Validation is separate.
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Order & Audit & Credit & Calls & Support EM (\%) & Breach (\%)\\\midrule
+Static & First &35.31&639.71&97.936&5.00\\
+ & Batch PI &35.38&639.08&97.936&5.00\\
+ & BARGAIN-A &17.51&844.19&97.875&.23\\
+10\% & First &38.19&609.68&97.931&5.00\\
+ & Batch PI &38.25&609.20&97.931&4.99\\
+ & BARGAIN-A &19.09&828.29&97.872&.08\\
+50\% & First &39.10&600.39&97.931&5.00\\
+ & Batch PI &39.16&599.90&97.931&4.99\\
+ & BARGAIN-A &19.73&821.94&97.870&0\\\bottomrule
+\end{tabular}
+\end{center}
+The paired BARGAIN-A gain with a 10\% window is $1.59$ points
+(conditional Monte Carlo standard error .08). It breaches less
+often and pays for more rows. First and Batch PI are very close.
+The 10\% selection guarantee does not transfer to either alternate audit.
+
+\IfFileExists{tables/reserveclock.tex}{
+\paragraph{Measured service.}
+One fresh mask per test batch gives the following means. We rotate
+four methods on a single thread within each batch. Expert time is
+part of total time. Full validation uses separate runs on 32 batches.
+\begin{center}\input{tables/reserveclock}\end{center}
+\IfFileExists{census_time.tex}{\input{census_time}}{}
+}{}
+
+\paragraph{Can early stopping pay for full labels?}
+For each validation prefix use fixed population total $M\mu$ in
+the betting denominator, subtracting only past revealed values.
+At truth this is a nonnegative martingale. By Ville's inequality we
+can invert at every prefix and map $\mu$ to the corresponding
+remaining mean. Use the minimum of raw and credited gains, shifted
+by $\rho(P+w)/N$ since raw inversion weights can sum to one. Subtract
+the expected static skips forgone in validation from the lower
+bound on total remaining gains.
+
+We regrouped the same rows into 448 batches of 256, $B=1$, two
+probes per worker and width 25. Use a single bet $\lambda=1$ and
+stop for positive net gain or at 48 batches. Under persistence,
+after 48 batches the remaining gain has a .36 point lower bound,
+worth 366 calls against 2,410 forgone. We retain static and lose
+2,410 expected skips and 2,276 credited skips. With independent
+redraw we lose 2,424 and 2,293. Neither setting switches in 512
+additional permutations.

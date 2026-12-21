@@ -1,0 +1,119 @@
+\section{Beyond square additive designs}
+\label{sec:rectangles}
+
+\begin{theorem}[Rectangles]\label{thm:rect}
+Let $K=rs$, $3\le r\le s$. If $\mathbb Z_s$ admits $t+1$
+slopes with pairwise invertible differences, the exact optimal
+adaptive costs are $(t+1)s+t$ packets and $(t+1)K+2t$ items,
+attained in two rounds with polynomial decoding. If $2t+1$ slopes
+are available then the optimal nonadaptive costs are $(2t+1)s$
+and $(2t+1)K$. In particular the adaptive result with one fault
+holds for every such rectangle, using slopes 0 and 1.
+\end{theorem}
+\begin{proof}
+Index the items by $0\le i<r$ and $j\in\mathbb Z_s$. The parallel class
+of slope $a$ consists of $L_{a,b}=\{(i,b+ai):0\le i<r\}$, for
+$b\in\mathbb Z_s$. Distinct slopes give lines meeting at most once.
+For two fixed slopes the labels $b$ of intersecting lines differ by
+one of $0,d,\ldots,(r-1)d$, where $d$ is a unit. Relabeling by
+$d^{-1}$ gives a bipartite graph with an interval of $r$ neighbors
+on the opposite cycle at each vertex.
+
+This bipartite graph remains connected after deletion of fewer than
+$r$ vertices. Let $d_0,d_1$ count the deleted vertices on the two
+sides. If the surviving left side splits into two nonempty parts
+$A,B$ in distinct components, their original common neighbors must
+all have been deleted. A nonempty set of $a$ cyclic positions has at
+least $\min(s,a+r-1)$ neighbors, since enlarging the interval by
+one grows the union by at least one until it is full. If either
+neighborhood is full there are at least $r$ common neighbors.
+Otherwise there are at least
+$|A|+|B|+2r-2-s=2r-2-d_0>d_1$. Both cases contradict the deletion
+count. Every surviving right vertex still has a neighbor.
+
+After deleting at most $2t$ packets, the two least affected classes
+have lost at most two vertices in total. Indeed if their deletion counts are $a\le b$, then $a+tb\le2t$, which forces $a+b\le2$ for integers. They therefore
+form a connected graph by the preceding argument. Every other
+surviving packet has $r$ original neighbors in the least affected
+class and attaches to this component. Lemma~\ref{lem:list} applies.
+For $2t+1$ classes the same proof leaves all items covered.
+
+To align two lines of a conjectured intact class, use one other
+class at a time. There are $r$ paths between them that do not
+reuse \emph{any vertex of the other class} across paths. To see this,
+split each other-class vertex into an input and output joined by a
+unit-capacity arc. Direct each incidence from the first class into
+the input and from the output back to the first class, with capacity
+$r$. A cut of capacity $<r$ would disconnect the lines by deleting
+fewer than $r$ vertices. Integral max flow gives the paths, which may
+reuse lines of the conjectured class. Transport offsets along the
+paths. With $t$ other classes this gives $tr>2t$ proposals. A bad
+transverse packet affects at most one proposal for this alignment.
+For an intact class the correct offset is the strict majority. Try
+all classes and verify as in Theorem~\ref{thm:square}. For the static
+construction one may use any $t$ of the other classes for alignment.
+\end{proof}
+
+If $p$ is the smallest prime divisor of $s$, at most $p$ slopes
+can have pairwise invertible differences, by reduction modulo $p$.
+The first $p$ residues work. Thus the rectangular condition is
+explicit. For $s$ even, only $t=1$ is covered by this construction.
+The field construction of Theorem~\ref{thm:square} uses different
+arithmetic and includes a vertical direction.
+
+\paragraph{General groups.}
+For any nontrivial group $G$ let two vectors of elements be equivalent
+when they differ by a common right multiplier. Each honest packet
+specifies the orbit of $(x_i)_{i\in S}$ in $G^S/G$, represented by
+$y_S(i)=x_i g_S$. These are orbit sets, which need not be groups
+\cite{dk2026}. For full recovery the exact costs above continue to
+hold when an item evaluation returns a group element and the common
+right action is hidden. In the converse, changing just one item
+suffices. On a common surviving packet two explanations differ by
+one right multiplier. An intersection identifies the multiplier by
+cancellation. For the one-item lemma, if two deviations from a base
+are at $i$ and $j$ and they agree up to gauge outside $k$, an index
+outside all three fixes the multiplier. Distinct locations are
+therefore impossible.
+
+For computation, suppose line $T$ has already been brought to the
+reference gauge, with aligned value $z(v)$ at a shared item $v$.
+Multiply every entry of the next line $L$ on the right by
+$y_L(v)^{-1}z(v)$. Iterating gives a proposed right multiplier at
+the destination. Strict majority by equality works without ordering
+$G$. For each report through an unresolved $u$, vote with
+$y_S(u)y_S(v)^{-1}z(v)$. The adaptive argument and the cost bounds
+follow. This statement uses exact group operations and equality.
+The scalar noisy theorem below uses real medians.
+
+\section{Strong replication controls}
+\label{sec:anchor}
+Deferred replication is a serious competitor
+\cite{costa2011,draco2018,hofmeister2025}. Partition the other
+$K-1$ items around a common anchor into $b=\lceil(K-1)/(r-1)\rceil$
+blocks. Obtain $t+1$ copies of each block, normalizing at the anchor.
+At block $i$, let $d_i=t+1$ minus the largest vote count, and
+$D=\sum_i d_i\le t$. A second candidate in this block has at most
+$d_i$ votes. Its global feasibility requires
+$D-d_i+t+1-d_i\le t$, so $2d_i>D$. At most one block can be
+ambiguous.
+
+Give a candidate with $n$ votes in block $i$ weight $n-(D-d_i)$
+and discard nonpositive weights. This is one plus its remaining
+fault allowance using minimum errors elsewhere. Pick any two
+survivors and request the anchor and an item on which they disagree.
+Subtract one from every weight inconsistent with that reply. At least
+one weight decreases and the true value always survives. Total initial
+positive weight is at most $t+1$, so at most $t$ additional calls
+are required. They may be sequential. The respective worst-case
+upper bounds on calls and item evaluations are
+\[
+ (t+1)b+t,\qquad (t+1)(K-1+b)+2t .
+\]
+On a square the initial overhead is $t+1$ calls. For $r=3$,
+$t=1$, $s\to\infty$, the ratio of the new call bound to this
+control's bound tends to $2/3$. If absolute scores are permitted,
+use disjoint groups and a single item for verification. That stronger
+interface achieves the same call bound on divisible instances and
+can spend $t$ fewer evaluations. This is why restricting the interface
+matters.

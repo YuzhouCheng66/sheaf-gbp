@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 498" width="1260" height="498" font-family="Arial,Helvetica,sans-serif">
+<title>Higher average gains can still leave some histories worse off.</title>
+<rect width="1260" height="498" fill="white"/>
+<text x="30" y="35" font-size="23" fill="#24374B" text-anchor="start" font-weight="700">Higher average gains can still leave some histories worse off.</text>
+<text x="30" y="64" font-size="16" fill="#24374B" text-anchor="start" font-weight="400">Histories with higher MSE than uniform cross-group sampling (%)</text>
+<text x="66" y="99" font-size="17" fill="#24374B" text-anchor="start" font-weight="700">Existing  ·  40 tasks</text>
+<path d="M66.0 361.0 L408.0 361.0" stroke="#97A8BA" stroke-width="1"/>
+<text x="56" y="366.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">0</text>
+<path d="M66.0 321.5 L408.0 321.5" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="326.5" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">3</text>
+<path d="M66.0 282.0 L408.0 282.0" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="287.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">6</text>
+<path d="M66.0 242.5 L408.0 242.5" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="247.5" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">9</text>
+<path d="M66.0 203.0 L408.0 203.0" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="208.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">12</text>
+<path d="M66.0 163.5 L408.0 163.5" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="168.5" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">15</text>
+<path d="M66.0 124.0 L408.0 124.0" stroke="#DFE6EB" stroke-width="1"/>
+<text x="56" y="129.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">18</text>
+<text x="66.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">0</text>
+<text x="134.4" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">2</text>
+<text x="202.8" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">4</text>
+<text x="271.2" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">6</text>
+<text x="339.6" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">8</text>
+<text x="408.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">10</text>
+<circle cx="262.9764845202" cy="210.30338541666666" r="5.8" fill="#805331" stroke="white" stroke-width="1.2"><title>MOSS   5.760 / 11.45%</title></circle>
+<text x="248.97648452020002" y="214.30338541666666" font-size="13" fill="#805331" text-anchor="middle" font-weight="700">H</text>
+<circle cx="371.8000622838" cy="275.6223958333333" r="5.8" fill="#A77900" stroke="white" stroke-width="1.2"><title>Edge TS   8.942 / 6.48%</title></circle>
+<text x="371.8000622838" y="296.6223958333333" font-size="13" fill="#A77900" text-anchor="middle" font-weight="700">G</text>
+<circle cx="396.4228266378" cy="266.36458333333337" r="5.8" fill="#922951" stroke="white" stroke-width="1.2"><title>Edge UCB ¼   9.661 / 7.19%</title></circle>
+<text x="396.4228266378" y="254.36458333333337" font-size="13" fill="#922951" text-anchor="middle" font-weight="700">F</text>
+<circle cx="78.27493802088" cy="257.1067708333333" r="5.8" fill="#737D8D" stroke="white" stroke-width="1.2"><title>Schedule (6)   0.359 / 7.89%</title></circle>
+<text x="65.27493802088" y="261.1067708333333" font-size="13" fill="#737D8D" text-anchor="middle" font-weight="700">E</text>
+<circle cx="357.872851209" cy="263.79296875" r="5.8" fill="#337BAD" stroke="white" stroke-width="1.2"><title>Endpoint   8.534 / 7.38%</title></circle>
+<text x="343.872851209" y="268.79296875" font-size="13" fill="#337BAD" text-anchor="middle" font-weight="700">D</text>
+<circle cx="383.54523339900004" cy="239.61979166666669" r="5.8" fill="#5150B5" stroke="white" stroke-width="1.2"><title>Fixed ⅓   9.285 / 9.22%</title></circle>
+<text x="383.54523339900004" y="259.6197916666667" font-size="13" fill="#5150B5" text-anchor="middle" font-weight="700">C</text>
+<circle cx="325.8512785542" cy="146.01302083333334" r="5.8" fill="#C55323" stroke="white" stroke-width="1.2"><title>Matching ¼   7.598 / 16.33%</title></circle>
+<text x="325.8512785542" y="134.01302083333334" font-size="13" fill="#C55323" text-anchor="middle" font-weight="700">B</text>
+<circle cx="368.5986860232" cy="242.19140625" r="5.8" fill="#006A61" stroke="white" stroke-width="1.2"><title>Schedule (6b)   8.848 / 9.02%</title></circle>
+<text x="368.5986860232" y="230.19140625" font-size="13" fill="#006A61" text-anchor="middle" font-weight="700">A</text>
+<text x="480" y="99" font-size="17" fill="#24374B" text-anchor="start" font-weight="700">Transfer  ·  32 tasks</text>
+<path d="M480.0 361.0 L822.0 361.0" stroke="#97A8BA" stroke-width="1"/>
+<text x="470" y="366.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">0</text>
+<path d="M480.0 301.75 L822.0 301.75" stroke="#DFE6EB" stroke-width="1"/>
+<text x="470" y="306.75" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">3</text>
+<path d="M480.0 242.5 L822.0 242.5" stroke="#DFE6EB" stroke-width="1"/>
+<text x="470" y="247.5" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">6</text>
+<path d="M480.0 183.25 L822.0 183.25" stroke="#DFE6EB" stroke-width="1"/>
+<text x="470" y="188.25" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">9</text>
+<path d="M480.0 124.0 L822.0 124.0" stroke="#DFE6EB" stroke-width="1"/>
+<text x="470" y="129.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">12</text>
+<text x="480.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">0</text>
+<text x="565.5" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">6</text>
+<text x="651.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">12</text>
+<text x="736.5" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">18</text>
+<text x="822.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">24</text>
+<circle cx="704.3064654075" cy="221.16845703125" r="5.8" fill="#805331" stroke="white" stroke-width="1.2"><title>MOSS   15.741 / 7.08%</title></circle>
+<text x="690.3064654075" y="226.16845703125" font-size="13" fill="#805331" text-anchor="middle" font-weight="700">H</text>
+<circle cx="796.6577160674999" cy="318.568359375" r="5.8" fill="#A77900" stroke="white" stroke-width="1.2"><title>Edge TS   22.222 / 2.15%</title></circle>
+<text x="803.6577160674999" y="340.568359375" font-size="13" fill="#A77900" text-anchor="middle" font-weight="700">G</text>
+<circle cx="805.7256341699999" cy="308.9248046875" r="5.8" fill="#922951" stroke="white" stroke-width="1.2"><title>Edge UCB ¼   22.858 / 2.64%</title></circle>
+<text x="818.7256341699999" y="308.9248046875" font-size="13" fill="#922951" text-anchor="middle" font-weight="700">F</text>
+<circle cx="496.24684509" cy="312.7822265625" r="5.8" fill="#737D8D" stroke="white" stroke-width="1.2"><title>Schedule (6)   1.140 / 2.44%</title></circle>
+<text x="496.24684509" y="300.7822265625" font-size="13" fill="#737D8D" text-anchor="middle" font-weight="700">E</text>
+<circle cx="766.7371662" cy="300.24560546875" r="5.8" fill="#337BAD" stroke="white" stroke-width="1.2"><title>Endpoint   20.122 / 3.08%</title></circle>
+<text x="752.7371662" y="304.24560546875" font-size="13" fill="#337BAD" text-anchor="middle" font-weight="700">D</text>
+<circle cx="786.9404352975" cy="289.6376953125" r="5.8" fill="#5150B5" stroke="white" stroke-width="1.2"><title>Fixed ⅓   21.540 / 3.61%</title></circle>
+<text x="784.9404352975" y="311.6376953125" font-size="13" fill="#5150B5" text-anchor="middle" font-weight="700">C</text>
+<circle cx="739.6873030575" cy="163.307129005" r="5.8" fill="#C55323" stroke="white" stroke-width="1.2"><title>Matching ¼   18.224 / 10.01%</title></circle>
+<text x="739.6873030575" y="151.307129005" font-size="13" fill="#C55323" text-anchor="middle" font-weight="700">B</text>
+<circle cx="774.8365155075" cy="288.67333984375" r="5.8" fill="#006A61" stroke="white" stroke-width="1.2"><title>Schedule (6b)   20.690 / 3.66%</title></circle>
+<text x="774.8365155075" y="277.67333984375" font-size="13" fill="#006A61" text-anchor="middle" font-weight="700">A</text>
+<text x="894" y="99" font-size="17" fill="#24374B" text-anchor="start" font-weight="700">Follow-up  ·  38 tasks</text>
+<path d="M894.0 361.0 L1236.0 361.0" stroke="#97A8BA" stroke-width="1"/>
+<text x="884" y="366.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">0</text>
+<path d="M894.0 313.6 L1236.0 313.6" stroke="#DFE6EB" stroke-width="1"/>
+<text x="884" y="318.6" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">2</text>
+<path d="M894.0 266.2 L1236.0 266.2" stroke="#DFE6EB" stroke-width="1"/>
+<text x="884" y="271.2" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">4</text>
+<path d="M894.0 218.8 L1236.0 218.8" stroke="#DFE6EB" stroke-width="1"/>
+<text x="884" y="223.8" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">6</text>
+<path d="M894.0 171.4 L1236.0 171.4" stroke="#DFE6EB" stroke-width="1"/>
+<text x="884" y="176.4" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">8</text>
+<path d="M894.0 124.0 L1236.0 124.0" stroke="#DFE6EB" stroke-width="1"/>
+<text x="884" y="129.0" font-size="14" fill="#24374B" text-anchor="end" font-weight="400">10</text>
+<text x="894.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">0</text>
+<text x="951.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">3</text>
+<text x="1008.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">6</text>
+<text x="1065.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">9</text>
+<text x="1122.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">12</text>
+<text x="1179.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">15</text>
+<text x="1236.0" y="382" font-size="14" fill="#24374B" text-anchor="middle" font-weight="400">18</text>
+<circle cx="1113.72426975" cy="191.4358552669" r="5.8" fill="#805331" stroke="white" stroke-width="1.2"><title>MOSS   11.564 / 7.15%</title></circle>
+<text x="1099.72426975" y="196.4358552669" font-size="13" fill="#805331" text-anchor="middle" font-weight="700">H</text>
+<circle cx="1201.07465296" cy="253.8042763108" r="5.8" fill="#A77900" stroke="white" stroke-width="1.2"><title>Edge TS   16.162 / 4.52%</title></circle>
+<text x="1208.07465296" y="275.8042763108" font-size="13" fill="#A77900" text-anchor="middle" font-weight="700">G</text>
+<circle cx="1205.0365622200002" cy="244.0592105338" r="5.8" fill="#922951" stroke="white" stroke-width="1.2"><title>Edge UCB ¼   16.370 / 4.93%</title></circle>
+<text x="1219.0365622200002" y="248.0592105338" font-size="13" fill="#922951" text-anchor="middle" font-weight="700">F</text>
+<circle cx="911.3795366279" cy="246.0082236892" r="5.8" fill="#737D8D" stroke="white" stroke-width="1.2"><title>Schedule (6)   0.915 / 4.85%</title></circle>
+<text x="911.3795366279" y="234.0082236892" font-size="13" fill="#737D8D" text-anchor="middle" font-weight="700">E</text>
+<circle cx="1174.16259392" cy="267.4473684223" r="5.8" fill="#337BAD" stroke="white" stroke-width="1.2"><title>Endpoint   14.745 / 3.95%</title></circle>
+<text x="1161.16259392" y="272.4473684223" font-size="13" fill="#337BAD" text-anchor="middle" font-weight="700">D</text>
+<circle cx="1191.6915763" cy="233.3396381554" r="5.8" fill="#5150B5" stroke="white" stroke-width="1.2"><title>Fixed ⅓   15.668 / 5.39%</title></circle>
+<text x="1195.6915763" y="221.3396381554" font-size="13" fill="#5150B5" text-anchor="middle" font-weight="700">C</text>
+<circle cx="1163.0719633200001" cy="141.73601973309997" r="5.8" fill="#C55323" stroke="white" stroke-width="1.2"><title>Matching ¼   14.162 / 9.25%</title></circle>
+<text x="1163.0719633200001" y="129.73601973309997" font-size="13" fill="#C55323" text-anchor="middle" font-weight="700">B</text>
+<circle cx="1179.41186509" cy="233.3396381554" r="5.8" fill="#006A61" stroke="white" stroke-width="1.2"><title>Schedule (6b)   15.022 / 5.39%</title></circle>
+<text x="1176.41186509" y="221.3396381554" font-size="13" fill="#006A61" text-anchor="middle" font-weight="700">A</text>
+<text x="632" y="415" font-size="16" fill="#24374B" text-anchor="middle" font-weight="400">Mean reduction in MSE × 1,000</text>
+<rect x="24" y="437" width="1212" height="44" rx="5" fill="#F1F5F7"/>
+<text x="41.0" y="465" font-size="15" fill="#006A61" text-anchor="start" font-weight="700">A</text>
+<text x="58.0" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Schedule (6b)</text>
+<text x="189.75" y="465" font-size="15" fill="#C55323" text-anchor="start" font-weight="700">B</text>
+<text x="206.75" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Matching ¼</text>
+<text x="338.5" y="465" font-size="15" fill="#5150B5" text-anchor="start" font-weight="700">C</text>
+<text x="355.5" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Fixed ⅓</text>
+<text x="487.25" y="465" font-size="15" fill="#337BAD" text-anchor="start" font-weight="700">D</text>
+<text x="504.25" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Endpoint</text>
+<text x="636.0" y="465" font-size="15" fill="#737D8D" text-anchor="start" font-weight="700">E</text>
+<text x="653.0" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Schedule (6)</text>
+<text x="784.75" y="465" font-size="15" fill="#922951" text-anchor="start" font-weight="700">F</text>
+<text x="801.75" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Edge UCB ¼</text>
+<text x="933.5" y="465" font-size="15" fill="#A77900" text-anchor="start" font-weight="700">G</text>
+<text x="950.5" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">Edge TS</text>
+<text x="1082.25" y="465" font-size="15" fill="#805331" text-anchor="start" font-weight="700">H</text>
+<text x="1099.25" y="465" font-size="15" fill="#24374B" text-anchor="start" font-weight="400">MOSS</text>
+</svg>

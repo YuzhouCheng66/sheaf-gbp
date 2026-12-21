@@ -1,0 +1,148 @@
+\subsection{Can one select a good order by AUC?}
+\label{sec:head}
+Hold the joint maximum fixed on each question. We order by its
+logit gap, the log mass outside that pair, or the log sum of
+inclusion probabilities outside that pair. The two masses use
+temperatures $.1,.25,.5,1,2,4$. At each temperature these two
+scores differ by at most $\log 2$ in log units. To vary difficulty,
+we also mix the gap rank with a random permutation at eight weights
+and five seeds. No new expert labels are needed for this diagnostic.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.49\linewidth,height=5cm,xlabel={Order AUC (\%)},ylabel={Credit (\%)},grid=major,grid style={black!10},tick label style={font=\small},legend style={font=\scriptsize,at={(.03,.96)},anchor=north west}]
+\addplot[only marks,mark=*,mark size=1.45pt,teal]table[x=auc,y=v,col sep=comma]{tables/order-mix.csv};
+\addlegendentry{Mixed ranks}
+\addplot[only marks,mark=triangle*,mark size=2pt,rust]table[x=auc,y=v,col sep=comma]{tables/order-score.csv};
+\addlegendentry{Natural scores}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=.49\linewidth,height=5cm,xlabel={First five loss (points)},ylabel={Credit (\%)},grid=major,grid style={black!10},tick label style={font=\small}]
+\addplot[only marks,mark=*,mark size=1.45pt,teal]table[x=head,y=v,col sep=comma]{tables/order-mix.csv};
+\addplot[only marks,mark=triangle*,mark size=2pt,rust]table[x=head,y=v,col sep=comma]{tables/order-score.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Fifty-three orderings of the same 189 disagreements with
+live Beam on HotpotQA. First discovery uses $B=13$. On the right
+we compute the first five terms of the exact loss after observing
+the disagreements. This explanatory quantity is unavailable before
+routing and is not a proposed validation-free predictor.}
+\end{figure}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.9pt}
+\caption{Selecting a score or an audit. Rev counts strict AUC reversals
+out of 78 pairs of natural scores for first discovery. Loss is the
+cost of choosing the AUC winner, Max the worst pairwise loss, in
+credit points. Right of the bar we fix the original gap. $K$ is
+chosen by forecast. Pred and Got are predicted and observed
+credit in percent. Best selects the audit in hindsight.}
+\label{tab:ordselect}
+\begin{tabular}{lrrr|rrrrrr}\toprule
+Panel & Rev & Loss & Max & $K$ & Pred & Got & First & Grid & Best\\\midrule
+\tablerows{tables/ordselect}
+\bottomrule\end{tabular}
+\end{table}
+On Hotpot, the AUC winner uses endpoints at temperature one.
+It earns 37.27\% credit against 38.47\% for joint mass at
+temperature two. An AUC improvement of .063 points for cold
+endpoints over this latter order costs 3.22 credit points.
+On the large CPU panels the choice by AUC incurs no loss at
+the top. This is an observed boundary on the relevance of the
+inversion identity. We count AUC on the stable order, giving
+the better credit priority in a tie for best AUC. The supplement
+also gives conventional midrank AUC.
+
+\paragraph{Does an estimated scale help?}
+Fit a logistic regression of disagreement on gap using Hotpot
+A and B (3,072 paid archive decisions) or the 1,500 paired CPU
+calibration examples. Keep the target order fixed. Maximize predicted
+credit under independent Bernoulli forecasts over the grid schedule
+and the least admissible rates to 48-bit precision for $K=1,\ldots,10$,
+$16,24,32,48,64$ and the grid's $K$. The same pointwise constraint
+holds even if every forecast is wrong. The online totals in
+Table~\ref{tab:ordselect} exclude those calibration costs.
+On Hotpot the predicted mismatch count is almost exact (189.10),
+but the predicted credit exceeds the actual value by 9.74 points.
+On live 2Wiki the corresponding counts are 268.4 predicted and
+777 observed. Recalibrating on the 32,768 earlier CPU pairs still
+selects first discovery on the tight panel. This exercise compares
+estimated risks within a family of schedules. It neither implements
+an oracle with known probabilities nor demonstrates the asymptotic
+minimax gap at the tested budgets.
+
+\paragraph{Where did the forecast fail?}
+Keep the ranking and selected $(K,t)$ fixed. Let $C(P)$ be
+$100V/N$ averaged over disagreement vectors with law $P$, integrating
+out the audit coins. Define $P_0$ by the independent logistic
+forecasts. For $P_1$ add a common intercept to their logits to match
+the \emph{observed} total number of disagreements in expectation.
+For $P_2$ replace each probability by the observed frequency in its
+rank bin, retaining independence. For $P_3$ condition on the observed
+count in every bin, which permutes labels uniformly within each bin.
+Finally $P_4$ puts all mass on the observed vector. The forecast
+error is exactly $\sum_{j=1}^4[C(P_{j-1})-C(P_j)]$. To compute
+$C(P_3)$, a bin with $a$ agreements and $b$ disagreements contributes
+an expected $a/(b+1)$ agreements in each gap. The number of earlier
+disagreements at each gap is fixed. This permits exact averaging
+even though the audit can stop inside a bin.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Live panel & $K$ & Intercept & Bin rates & Fixed counts & Within-bin order & Sum\\
+\midrule
+HotpotQA &1&$-.006$&8.999&1.227&$-.479$&9.740\\
+2Wiki &2&16.335&19.981&.023&$-.264$&36.075\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are signed percentage points for 20 consecutive bins of
+130 questions each. The bin-rate term on 2Wiki remains large with
+10 or 100 bins (19.93 and 19.76 points). These are ordered,
+retrospective substitutions requiring target labels. They do not
+identify causal effects. In particular the fixed-count term measures
+one change in dependence, not all dependence in the data.
+
+The first 260 questions on 2Wiki had 51 disagreements, against
+forecasts of $.0409$ initially and $.3903$ after correcting the
+total. The ordering still improves on the $77.7$ expected under a
+uniform permutation. Yet the first 130 rows already contain 27
+disagreements, exceeding $B+K=15$. By the credit cutoff in
+Proposition~\ref{prop:inv}, restoring just those 130 labels makes
+the forecast exact irrespective of the suffix. Thus the failure can
+be located near the start of the list even when the global order is
+informative. The guarantee on missed disagreements survives.
+
+\paragraph{What unlabeled scores cannot identify.}
+This obstruction persists even with the true total count. Fix the
+same features, scores and proposals on two blocks of $n$ rows each.
+In world one exactly the first block disagrees, and in world two
+exactly the second block disagrees. Take first discovery,
+$q\le n$, $\rho=\alpha^{1/q}$. For the fixed order listing block
+one first, the two credits differ by $\rho(1-\alpha)n$ calls by
+\eqref{eq:inv}. Every predictor of this credit using just the common
+inputs therefore incurs expected absolute error at least half that
+gap in one world, by the triangle inequality.
+
+Even a randomized order, chosen before any purchase, has minimax
+regret exactly $\rho(1-\alpha)n/2$ against the better order in each
+world. To see this, fix a realization of the order and write $H_j^i$
+for the agreement count preceding disagreement $j$ in world $i$.
+For $1\le u\le q$,
+\[
+ \sum_{j=1}^u (H_j^1+H_j^2)\le u^2+u(n-u)=un .
+\]
+The first $u$ occurrences of each block contribute exactly $u^2$
+cross-block pairs. Only the block that reaches $u$ first can supply
+further predecessors of the other block's first $u$ occurrences.
+Since $h_j=(1-\rho)\rho^{j-1}$ decreases, summation by parts bounds
+the weighted sum by $n\sum_{j\le q}h_j=n(1-\alpha)$. Apply
+\eqref{eq:inv} and average the two regrets. The bound holds for
+every seed, and a fair coin choosing which entire block goes first
+attains equality in the worst world. This is a restriction on
+precommitted rankings. A single paid observation distinguishes the
+two displayed worlds and can change the order of the remaining rows.

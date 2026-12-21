@@ -1,0 +1,55 @@
+\section{Reproducibility and broader evidence}
+\label{app:repro}
+\paragraph{Earlier audit experiments.}
+The historical tables in Appendix~\ref{app:historicledger} precede
+a study of reports with missing score origins. We summarize three
+boundary cases here to explain the change in design. On 48 SciFact
+queries with one injected score shift, a selected extra measurement
+recovers all 48 clean score vectors with 52 candidate evaluations and
+72.08 ms on an L40S. Static redundancy uses 75 evaluations and
+99.62 ms with the same recovery. Ordinary Gaussian fitting with the
+same audit also recovers all 48 and takes 72.11 ms. A clean direct
+interface giving absolute scores needs only 25 evaluations.
+
+On 300 recorded speech clips with simulated channels, at 5 dB with
+a single 12-sample displacement, selecting the extra check improves
+success from 40.7\% to 77.3\% at 82 returned bytes and increases the
+mean time from 3.70 to 3.72 ms. A more expensive three-direction
+robust fit reaches 85.0\% with 120 bytes and 5.30 ms. Opposite shifts
+within a packet remove the advantage over a fixed check. Neither
+perturbation is evidence about natural language-model faults.
+
+The earlier listwise test on 128 HotpotQA questions found no exact
+solution even after deleting one packet. A sliding window selects
+both articles on 22 questions versus 14 for GBP. Both outcomes are poor.
+This observation motivated the independent listwise replication in
+Appendix~\ref{app:listwise} and our decision to model a relation explicitly.
+The repository includes the earlier study's numerical supplement,
+historical registers and separate checks. We make no claim that every
+historical task has a timing measurement or a competitive modern baseline.
+
+\paragraph{Reproduction.}
+The companion archive has separate scripts for numerical checks,
+private reconstruction of raw inputs, checkpoint inference and
+independent reader rescoring. The public inputs to the checks contain
+numerical scores, ordered measurements, label positions, aggregate hits
+and hashes. They exclude passage and answer text, generated text,
+checkpoint weights, login material and user-specific paths. A numerical
+replay cannot validate a physical clock or rerun the expert that produced
+the archive. Rebuilding from raw public sources requires their licenses
+and the versions given in the repository. The training negatives use
+NumPy's default generator with seed 142. We use hash-bound source files,
+PyTorch 2.1.2, Transformers 4.48.3 and scikit-learn 1.5.2.
+Float precision, tokenizers and stop IDs affect reproducibility.
+Individual tables refer to the runs described here.
+
+\paragraph{Research use.}
+The setting contains public encyclopedia content and benchmark labels.
+Neither a certificate of consistency nor agreement with an archived
+retriever verifies factuality. Private corpora may make even a key or a
+score sensitive. The guarantees concern the stated losses and assume
+stable experts. Model updates, changing index content and a policy that
+learns from the audit mask can invalidate a replay. Language-model tools
+assisted with drafting, code generation and critique. The evidence for
+the claims consists of the proofs, recorded outcomes and reproducible
+checks.

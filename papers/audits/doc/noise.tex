@@ -1,0 +1,152 @@
+\section{Stability with bounded errors inside honest packets}
+\label{sec:district-noise}
+
+The exact oracle can fail even on a healthy worker if local scores are
+rounded or evaluated in different batches. Here we allow a known bound on
+the error in any within-packet difference. The bound need not follow from
+the precision of the stored numbers alone.
+
+Let $K=q^2$ for a prime power $q\ge 3$, let $1\le t\le q$, and use
+$t+1$ parallel classes of affine lines on the $K$ items. There are
+$m=(t+1)q$ initial packets, each with $q$ items. For a vector $z$ write
+$\operatorname{osc}(z)=\max_i z_i-\min_i z_i$. On an honest packet $L$
+the report $y_L$ satisfies
+\[
+  \operatorname{osc}(y_L-x|_L)\le\epsilon .
+\]
+Here and below $x$ is fixed up to a common translation. The packet origin
+is arbitrary, and errors can be dependent. Up to $t$ packets over the
+entire execution may violate the bound. Every additional query counts as
+a new packet, including a repeat.
+
+\begin{lemma}[A preliminary fit]\label{lem:district-seed}
+In $O((t+1)^2q^2)$ arithmetic operations one can find $x^0$ satisfying
+$\operatorname{osc}(y_L-x^0|_L)\le 6\epsilon$ on at least $m-t$
+initial packets.
+\end{lemma}
+\begin{proof}
+For each class pick a reference line $R$. To align another line $L$ of
+that class to $R$, let $P$ range over the $tq$ transverse lines, with
+$a=L\cap P$ and $b=R\cap P$ denoting the intersection points. Add to
+every entry of $y_L$ the median of
+\[
+      y_R(b)-y_P(b)+y_P(a)-y_L(a).
+\]
+Use zero shift on $R$. Each class gives a vector on all items since its
+lines partition the plane. At least one class has no faulty line. In
+that class $tq>2t$, so each median lies between the extreme values
+given by honest transverse lines. For two points on distinct lines
+$L,H$ of the class, a difference of aligned scores lies between the
+minimum and maximum obtained by varying the two honest transverse
+witnesses independently. Indeed each median is a convex combination of
+honest shifts. Taking products of the two sets of weights gives a convex
+combination of paths. Each such difference sums at most five honest
+differences along $L,P,R,P',H$, and has error at most $5\epsilon$.
+The middle segment compares $P\cap R$ to $P'\cap R$ on $R$ and
+therefore contributes only $\epsilon$ under the oscillation convention.
+The path shortens when a point is on $R$. Two points on the same line
+have error at most $\epsilon$. Thus the vector from this class differs
+from $x$ by oscillation at most $5\epsilon$, and fits every honest
+report to $6\epsilon$ by the triangle inequality. Check all classes
+and retain any vector passing the stated test. There are $t+1$ classes,
+each requiring $q-1$ linear-time selections on $tq$ entries and a scan
+of $mq$ entries.
+\end{proof}
+
+\begin{theorem}[Two rounds with bounded noise]\label{thm:district-noise}
+Suppose $x^0$ fits at least $m-t$ initial packets at tolerance
+$\delta\ge\epsilon$. Put $B=3(\delta+\epsilon)$. With at most $t$
+fresh packets in one additional round there is an estimator satisfying
+\[
+  \operatorname{osc}(\widehat x-x)\le
+  \begin{cases}
+    B+2\epsilon, & q\ge\max\{4,2t\},\\
+    2B+4\epsilon, & \text{otherwise}.
+  \end{cases}
+\]
+The first bound is $23\epsilon$ using Lemma~\ref{lem:district-seed}
+and $8\epsilon$ if an $\epsilon$-feasible preliminary fit is available.
+These are sufficient bounds. A true winning gap strictly larger than the
+corresponding bound certifies the winner. The noisy checks can be larger
+than a pair, so this result preserves the packet budget alone.
+\end{theorem}
+\begin{proof}
+Write $D=x-x^0$ and $r_L=y_L-x^0|_L$ using any representatives.
+Call a line failed when $\operatorname{osc}(r_L)>\delta$. At most $t$
+lines fail. Retain for the analysis the honest lines that did not fail.
+At most $2t$ lines were removed. The remaining lines span at least two
+classes since deleting $t$ whole classes would cost $tq>2t$ deletions.
+Distinct parallel lines are connected by a remaining transverse line.
+Any two covered points can therefore be joined by at most three
+within-line differences. On each retained line
+$\operatorname{osc}(D|_L)\le\delta+\epsilon$.
+Consequently $D$ on the covered points lies in an interval
+$[\alpha,\beta]$ of width at most $B$. There is at most one uncovered
+point $u$, since two points together meet at least $2t+1$ lines.
+
+\paragraph{When $q\ge\max\{4,2t\}$.}
+For each failed line mark a minimizer and a maximizer of $r_L$,
+breaking ties deterministically. The union $U$ has size at most $2t$.
+If $U$ is nonempty, take $t$ fresh reports on the same set containing
+$U$, padding to at least four points as needed. For every $i\in U$
+and every one of its $t+1$ initial and $t$ fresh reports, calculate
+\[
+  v_{L,i}=\operatorname{median}_{j\in L\setminus\{i\}}
+                     \bigl(r_L(i)-r_L(j)\bigr).
+\]
+Add the median of these $2t+1$ votes to $x^0_i$. Keep all unmarked
+scores. For each honest packet a strict majority of the comparison
+points $j$ are covered, since there are at least three such points
+and at most one exception. Therefore
+\[
+    D_i-\beta-\epsilon\ \le\ v_{L,i}\ \le\ D_i-\alpha+\epsilon.
+\]
+The same inequalities hold for the outer median, since at most $t$
+packets are faulty. Thus all corrected errors and all uncorrected
+covered errors lie in $[-\beta-\epsilon,-\alpha+\epsilon]$.
+
+If $\operatorname{osc}(D)>B+\epsilon$, the exceptional point must
+lie more than $\epsilon$ outside $[\alpha,\beta]$. At least one
+of its $t+1$ initial incident lines is honest. Every such honest
+line failed since $u$ is uncovered. On it $u$ is a strict residual
+extreme and hence marked. Otherwise, if the exceptional point exists
+and is unmarked, $-D_u$ is at distance at most
+$\operatorname{osc}(D)+\epsilon\le B+2\epsilon$ from every error in
+the displayed interval. This proves the first bound.
+
+\paragraph{All remaining sizes.}
+On each failed line mark a point only if deleting it leaves residual
+oscillation at most $B+\epsilon$ and its residual is separated from
+every other residual by strictly more than $B+\epsilon$. At most one
+point qualifies, since the line contains at least three points. Thus
+$|U|\le t\le q$. If $U$ is nonempty, take $t$ fresh reports containing
+$U$, padding to at least three points. For each marked $i$ use the
+same outer median, replacing the inner median by a comparison to a
+point $j\ne i$ minimizing $|r_L(i)-r_L(j)|$ in that packet.
+
+If $\operatorname{osc}(D)>2B+2\epsilon$, then $u$ is more than
+$B+2\epsilon$ outside $[\alpha,\beta]$. It is marked by any honest
+initial line through it. In each honest packet containing $u$ its
+residual is more than $B+\epsilon$ away from every other residual,
+whereas covered points differ by at most $B+\epsilon$. The chosen
+comparison point is therefore always covered. The preceding
+outer-median argument gives error oscillation at most $B+2\epsilon$.
+In the other case use $[\min D,\max D]$ in the vote argument. This
+gives error oscillation at most
+$\operatorname{osc}(D)+2\epsilon\le 2B+4\epsilon$.
+\end{proof}
+
+\paragraph{An unavoidable error floor.}
+For any adaptive method with at most $m+t$ packets of size at most
+$q$, some allowable input forces oscillation error at least
+$2\epsilon$. Follow the all-zero transcript. Since
+\[
+     (m+t)\binom q2 < (t+1)\binom{q^2}2,
+\]
+some pair $i,j$ occurs together at most $t$ times. Let $z$ take values
+$\epsilon,-\epsilon$ at $i,j$ respectively and zero elsewhere. Both
+$z$ and $-z$ explain that transcript, taking packets containing the
+pair as faulty. Their oscillation distance is $4\epsilon$.
+The triangle inequality proves the claim. This is a worst-case bound
+on recovery of relative scores, not an estimate of prediction error on
+a data distribution.

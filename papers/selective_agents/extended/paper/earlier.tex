@@ -1,0 +1,90 @@
+\section{Earlier experiments beyond the repository ledger}\label{app:earlier}
+
+Two preceding studies used the snapshots in Appendix~\ref{app:history}
+and additional data. We rechecked their numerical archives. The same
+episodes, houses and questions recur across reports. We describe these
+comparisons separately from the new tests above to avoid treating them
+as independent replications.
+
+\paragraph{Tied and untied comparisons.}
+Consider $K_{6,6}$ with edge color $j-i\bmod6$. In each coordinate
+the matched endpoints share Gaussian correlation $.8$ and all other
+pairs are independent. Latent and observation noise variances are one.
+Each edge compares the same coordinate at its two ends, but the six
+edges at a vertex require different coordinates.
+The matched conditional mean has mean squared error $.40476$ and one
+calibrated sign per link gives $.44329$ by linear regression.
+The best linear operator tied over coordinates gives $.48413$ by
+diagonalizing the color-averaged covariance.
+A single common three-bit packet replicated on all outgoing links
+gives risk at least $.45238$, even with joint side information, by
+the conditional Gaussian rate--distortion bound. Numerical checks
+included 81,920 draws, a 327,680-draw replication, misrouting and
+coarse quantization. The separation against tied linear operators
+survives small changes to the precision by continuity. Stronger
+cross-coordinate coupling changes both the required rounds and bit
+allocation. Separate comparisons with additional exchange, nonlinear
+symmetric rules and incremental quantization show why the one-step
+example cannot justify arbitrary fixed-rate scaling.
+
+\paragraph{Cross-view prediction.}
+On 2,000 UCI Multiple Features digits \citep{priorMfeat}, each of six descriptor sets
+predicted the other five, giving 30 directed tasks. With a rank-two
+linear statistic per delivery, independent receiver projections
+improved 29 tasks and reduced average test error from $.8049$ to
+$.7430$. A rank-four-per-link rule gave $.6667$ over five deliveries.
+If broadcast counts once, the same 20 real coordinates allow a shared
+rank-20 rule with error $.5828$. Holding out digit pairs even reversed
+the rank-one advantage. These are dimension budgets without quantization.
+
+\paragraph{Actuation.}
+One force at a planar contact cannot independently specify the moment
+about that contact. Sending the remaining scalar to a second handle
+illustrates~\eqref{eq:oldrank}. On 4,608 paired simulated transport
+trials a one-helper protocol succeeded in 3,482, or $75.6\%$,
+against $68.3\%$ for raw identity exchange and $76.0\%$ for a full
+tree. With twelve handles it spent 96 bits per tick in one round
+against 2,112 in eight tree rounds. Matched ordinary factors produced
+identical episode outcomes. On 2,048 fresh episodes the same
+eight-bit-per-source budget gave 1,545 successes against 1,539 at
+480 bits for a rank-reduced eight-bit-per-coordinate tree. A further
+comparison found lower force effort on the full tree. Gain tuning
+repaired a particularly unstable diagonal control on sixteen handles.
+These trials trade communication against effort and control quality.
+
+\paragraph{Sensing.}
+On six synthetic sensing trees, requesting only re-estimation of
+locally observed cells removed $52.9\%$ of active scalar transmissions.
+Five-bit pruned messages achieved squared error $.24996$ at
+3.615 MB, compared with $.25770$ at 5.222 MB for the unpruned
+three-bit sparse rule. Both required 863,564 bytes of initialization.
+The deletion rule changes when everyone needs every cell.
+In a separate 384-case comparison on synthetic layouts with noise,
+local projection with a refitted decoder reduced bytes in all cases
+and improved occupied-cell F1 in 376. Earlier controls isolated the
+effect of the serializer, showed a 31--51\% processing overhead for
+one projected implementation, and exposed failures when physical
+occupancy was confused with line-of-sight targets.
+
+\paragraph{Frozen-model evidence transfer.}
+A preceding protocol gave one of three senders a supporting passage
+when available, withheld the answer options, and selected a sender by
+a learned lexical bid. On SciQ \citep{generalSciQ} a 116-byte sign residual improved
+a lexical readout from $71.9\%$ with the multiple-choice prompt to
+$86.3\%$ on 1,000 questions. A revised two-gain decoder reached
+$90.2\%$ after inspection of the first results. A generated phrase
+gave $91.0\%$ at 16.9 mean bytes. On 500 OpenBookQA questions \citep{agentOpenBook} the
+two-gain rule gave $40.4\%$ versus $43.8\%$ with only the choices
+and $58.6\%$ by reading the selected text. A further validation panel
+did not establish an advantage of the learned accept/reject rule.
+In a direct answer-letter intervention, aligned and deliberately
+misaligned messages answered 752 and 751 SciQ questions correctly.
+This motivated our use of directly observed scores, explicit order
+controls and local model diagnostics in the present work.
+
+\paragraph{Reproducibility of the historical comparison.}
+The supplement includes the traceable ledger, the paired E7 analysis,
+selected prior result files and references to fixed source revisions.
+Full simulator and earlier model-replay packages are separate.
+No additional claim about statistical uncertainty uses a pooled count
+across these incompatible tasks.

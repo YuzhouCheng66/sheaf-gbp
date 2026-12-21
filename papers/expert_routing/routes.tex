@@ -1,0 +1,224 @@
+\section{What does a verified answer cost?}
+\label{sec:routing}
+\paragraph{Service contract and comparison.}
+We take $\alpha=.05$ and $B=\lfloor .005N\rfloor$ per panel.
+We compare to running Beam on every row. The primary local ordering
+uses the best minus second-best pair score, or second minus third
+document score for an endpoint model. Equal scores follow panel order.
+For the initial rule each pre-switch request uses a fresh skip coin with
+probability $.05^{1/q}$ and the first observed discrepancy triggers
+full review. All policies pay for every initial audit and fallback.
+
+For a fixed list we integrate over the entire audit distribution using
+Theorem~\ref{thm:acStages}. Replays multiply per-item query probabilities
+by measured Beam service times and add local processing. They estimate
+serial work with no queueing, batching or parallel overlap. We use
+\emph{net} for the fraction of full expert time saved after local
+work. We report the number of expensive calls separately from the
+amount of work per call. Neither measure gives a dollar cost without
+a tariff. We compare actual deployments separately from replays.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Same first-discovery rule for every local method. $D$ is
+the total number of pair disagreements with frozen Beam. Calls,
+call reductions and EM are expectations over routing. Seconds and
+net savings use serial replay, including the local scorer.}
+\label{tab:audit}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrrrrrr}
+\toprule Panel & Local method & $D$ & Calls & Saved (\%) & EM (\%) & Seconds & Net (\%)\\\midrule
+\tablerows{tables/audit}
+\bottomrule\end{tabular}
+\end{table}
+On HotpotQA the joint selector saves 38.19\% of calls and 35.68\%
+of estimated serial time. Providing the audit to ordinary max-sum
+gives identical decisions. For temperature one, the Gaussian proposal
+has \emph{fewer} total disagreements than joint choice yet saves
+only 27.61\% with its own raw margin. The binomial guarantee only
+controls failures. The locations of the disagreements control the
+work.
+
+\paragraph{A reversal under transfer.}
+On 2Wiki the local model gets 2,342 correct pairs while transferred
+Beam gets 1,979. There are 777 disagreements. The verified joint
+selector then saves only .96\% of calls and costs 1.45\% more than
+the transferred expert in serial replay. If the objective is support EM
+alone, serving the local model directly is faster and more accurate
+here. Fidelity to transferred Beam is a poor goal on this domain.
+With the much stronger in-domain archive the same local predictions
+disagree only 259 times and the same first-discovery rule saves
+50.13\% of calls. The archive lacks a clock. Training data, model
+configuration and input preprocessing differ. These observations alone
+do not identify a cause.
+
+\begin{table}[ht]
+\centering\small
+\caption{Same joint proposal, four audit rules. Original uses a fixed
+35\% sample and the largest admissible discovery count. The coin
+rules use one or three discoveries. Grid optimizes the bound in
+Theorem~\ref{thm:value}. Credit is the percentage of calls saved
+counting only successful batches. Random uses a common independent
+skip probability matching the expected expert service work.}
+\label{tab:constant}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule Panel & Rule & Save (\%) & Credit (\%) & EM (\%) & Net (\%) & $\mathbb E Y$ & Random $\mathbb E Y$\\\midrule
+\tablerows{tables/constant}
+\bottomrule\end{tabular}
+\end{table}
+At equal expected expert milliseconds on HotpotQA the random routing
+control changes 72.3 decisions in expectation, compared with 4.2 for
+first discovery. It lacks the tail guarantee.
+Running the same audit in uniformly random order is a stronger
+safety-matched control. It saves 2.21\% of calls on HotpotQA,
+compared with .31\% in reversed order, 38.19\% in margin order and
+75.03\% in retrospective agreement-first order. The latter ranking
+would require knowing the answers. The rule maximizing the universal
+coefficient underperforms the first-discovery policy on this panel.
+There is no estimate of the true conditional envelope in this replay.
+
+\subsection{How much of the difference is numerical?}
+\label{sec:numeric}
+We observed that at $T=.1$ on HotpotQA, the same 2,600 proposed
+pairs produced call savings of 21.21\% under the raw Gaussian gap
+and 38.19\% under the joint gap. We then froze a follow-up that holds
+predictions and all audit parameters fixed. Let $s_i$ denote incident
+weight at endpoint $i$, after subtracting the maximum logit before
+exponentiation. Let $W$ denote total edge weight. Normalizing
+the gap $s_{(2)}-s_{(3)}$ by $W$ changes the score across questions.
+For this normalized statistic, the following loss gives the opposite
+order in exact arithmetic:
+\[
+ 1-\frac{s_{(2)}-s_{(3)}}{W}
+ =\frac{\sum_{e:(2)\notin e}w_e+s_{(3)}}{W}.
+\]
+The right-hand side can be evaluated in log space without cancellation.
+Freeze the second and third endpoint identities from the original
+calculation to isolate arithmetic. Separately, use the missed mass
+$U^+$ from Section~\ref{sec:marginal}, computed by summing the endpoint
+masses \emph{outside} the chosen pair. This changes the statistic and
+also avoids cancellation.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Cold Gaussian proposals with fixed answers. Unique counts
+distinct floating-point confidence scores. Tie gives the largest tie
+group. Last column is extra score time per question in milliseconds.
+Log gap frozen evaluates the normalized complement with fixed endpoint
+identities. Mass comp sums outside mass. Log U also clips at one.
+Archive rows give call counts and no device claim.}
+\label{tab:stable}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Panel & Score & Unique & Tie & Save (\%) & Credit (\%) & EM (\%) & ms\\\midrule
+\tablerows{tables/stability}
+\bottomrule\end{tabular}
+\end{table}
+On HotpotQA 1,737 normalized gaps round to exactly one. No edge weight
+underflows to zero. The stable complement has 2,600 distinct scores and
+recovers 38.43\% savings, with the same mathematical ordering criterion.
+Using outside mass gives 38.36\% and costs about .008 additional
+milliseconds per question. This removes most of the apparent efficiency
+advantage over the original cold readout. On 2Wiki the stable calculation
+still saves less than 1\% with the transferred expert. Arithmetic
+correction cannot fix a poor match to the expert.
+
+\subsection{Mean versus tail control}
+\label{sec:mean}
+We also compare with uniform calibration, fixed-sequence testing,
+conformal risk control (CRC), and empirical threshold rules.
+Appendix~\ref{sec:selective-audit} gives the finite-population
+adaptations and assumptions. We reuse the same 35\% random sample
+across rules in each of 5,000 trials. The calibration sample already
+receives expert answers. No extra free sample is available.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Same paid sample, same proposal, different objectives.
+Figures in percent are Monte Carlo averages. Over is the frequency
+of exceeding $B$. Tail and mean indicate the type of guarantee.
+Hindsight sees all labels without charge.}
+\label{tab:controllers}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrrrrr}\toprule
+Panel & Rule & Guard & Saved & Credit & EM & Over & Net\\\midrule
+\tablerows{tables/controllers}
+\bottomrule\end{tabular}
+\end{table}
+On HotpotQA, CRC allows the fourth sampled discrepancy, while the
+largest admissible count for the tail target is three. The exact
+conditional breach probabilities are 10.20\% and 4.46\%, respectively.
+CRC can meet its marginal goal even though the tail target is missed.
+The empirical isotonic rule saves 51.43\% but exceeds the count
+budget in 58.48\% of trials. A smoothed variant is competitive on
+this fixed panel without a uniform certificate. Zero observed violations
+in a simulation would not certify zero risk.
+
+\subsection{Do trained gates and varying audit rates help?}
+\label{sec:learn}
+In a follow-up we fit gates on 3,072 archived expert responses from
+HotpotQA A and B, charging that offline supervision separately.
+The predictors use summary statistics of pair logits and their
+normalized weights or statistics of endpoint masses at temperatures
+$.1,.5,1,2$. We standardize features and fit logistic regression for
+any disagreement and for a harmful disagreement, and ridge regression
+for the difference in exact-match reward. Harm and reward require gold
+labels in addition to expert decisions. No target times enter training.
+Appendix~\ref{sec:rate-selection} gives the finite optimization of
+a sequence of audit rates before revealing target answers.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Source-trained schedules, percentages. Full selects the joint
+pair. Tilt uses $T=1$. Edge and multi indicate the features used to
+predict disagreement. The equal column selects a constant rate by
+forecast. The selected policy uses $K$ stages with skip ratio
+$\gamma$ between stages. Net includes online gate and selection costs,
+with archive timing unavailable.}
+\label{tab:scheduled}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llllrrrrrr}\toprule
+Panel & Expert & Head & Gate & $K$ & $\gamma$ & Equal & Selected & Credit & Net\\\midrule
+\tablerows{tables/schedules}
+\bottomrule\end{tabular}
+\end{table}
+
+On HotpotQA, changing the schedule while keeping the joint proposal and
+multi-temperature gate fixed takes expected savings from 44.78 to
+46.26\%. Substituting the temperature-one Gaussian decision and its
+trained gate gives 46.69\% with 44.10\% net serial savings. This is
+below the 50\% call target. On 2Wiki the joint multi-temperature gate
+with a selected schedule saves only 1.12\% against the transferred
+expert, compared with 48.32\% against the in-domain archive.
+The same probabilities rank both batches.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=5.6cm,
+xlabel={Predicted risk decile (lowest first)},ylabel={Disagreement (\%)},
+xmin=.8,xmax=10.2,ymin=0,ymax=100,xtick={1,...,10},grid=major,
+grid style={gray!18},legend style={draw=none,font=\footnotesize,at={(.02,.97)},anchor=north west},tick label style={font=\small}]
+\addplot[navy,thick,dashed] table[x=decile,y=wikiP,col sep=comma]{tables/reliability.csv};
+\addlegendentry{Forecast on 2Wiki}
+\addplot[rust,thick,mark=triangle*] table[x=decile,y=wikiY,col sep=comma]{tables/reliability.csv};
+\addlegendentry{Transferred expert}
+\addplot[teal,thick,mark=*] table[x=decile,y=reference,col sep=comma]{tables/reliability.csv};
+\addlegendentry{In-domain archive}
+\end{axis}
+\end{tikzpicture}
+\caption{One local ranking, two experts on the same 2,600 2Wiki questions.
+The cheapest-looking decile by predicted disagreement still contains
+24.23\% mismatches to the transferred expert.}
+\label{fig:shift}
+\end{figure}
+Averaged over the first 260 questions in predicted risk order, the
+forecast is .19\%, and no errors occur against the archive
+(Figure~\ref{fig:shift}). Against the transferred expert it is off by
+24 points. Overall, the mean absolute difference between predicted
+and measured rates in ten equal-frequency bins is 17.12 points for the
+live reference, versus 2.81 for the archive and 1.44 for live HotpotQA.
+A reliability diagram cannot verify a conditional envelope.
+The poor transfer directly affects savings even though the tail
+guarantee needs no calibration.

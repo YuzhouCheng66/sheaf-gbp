@@ -1,5 +1,17 @@
 # YulinExperiments
 
+**[Papers, LaTeX and experiment links](papers/README.md)** · **[论文与实验对照表](papers/README.zh-CN.md)** · [Catalogue](papers/catalog.csv)
+
+The collection includes 24 research manuscripts and three Chinese technical reports. Each entry links the reading PDF and its editable LaTeX source to the corresponding code, result tables or historical register.
+
+| Start reading | PDF | Source | Evidence |
+|---|---|---|---|
+| What Gaussian Messages Miss on Binary Trees | [Main](papers/gbp_trees/main.pdf) · [Extended](papers/gbp_trees/extended.pdf) | [Main](papers/gbp_trees/src/main.tex) · [Extended](papers/gbp_trees/extended/main.tex) | [Trees](experiments/gbp_trees/) · [Spectrum](experiments/spectrum/) |
+| When Do Restrictions Help Gaussian Belief Propagation? | [PDF](papers/restrictions/main.pdf) | [TeX](papers/restrictions/main.tex) | [Restrictions and sensing](papers/restrictions/README.md) |
+| When Can Every Objective Improve? Exact Safety in Learning to Pair | [Preprint](papers/safe_pairing/preprint.pdf) | [TeX](papers/safe_pairing/src/preprint.tex) | [Protected pairing](experiments/safe_pairing/) |
+
+## Experiment guide
+
 **[GBP and Sheaf GBP experiments](experiments/MAINLINE.md)** · **[中文实验导览](experiments/MAINLINE.zh-CN.md)** · [Offline checks](experiments/check_mainline.py)
 
 Which observations should we buy, how should we route them and what must each receiver see? The eight tracks compare predictive error, runtime and communication or query cost. Start with the [results and limitations](experiments/MAINLINE.md#results-at-a-glance).

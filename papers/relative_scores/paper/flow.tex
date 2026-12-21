@@ -1,0 +1,94 @@
+\subsection{Convex decoding at the corruption limit}\label{sec:flow}
+
+For the two explicit families in Theorem~\ref{thm:budget} an unknown
+position effect does not force a combinatorial search over faulty
+comparisons. On observed edges $I$ use least absolute deviations (LAD),
+the linear program
+\begin{equation}\label{eq:lad}
+ \min_{x\in X,\,b\in\mathbb R}
+ \sum_{e\in I} |y_e-(Bx)_e-b|.
+\end{equation}
+
+\begin{theorem}[A flow certificate for an unknown offset]\label{thm:flow}
+Take either constructed orientation, with $K\ge4$. Define
+\[
+ \rho=\frac{2\lfloor K/2\rfloor}{K+1},\qquad c=(K-1)\rho .
+\]
+For every centered $h$ and scalar $a$, the full prediction change
+$z=Bh+a\mathbf1$ satisfies
+\begin{equation}\label{eq:flow}
+ \|z\|_1\ge c\max\{\|z\|_\infty,\ \operatorname{osc}(h)\}.
+\end{equation}
+With all positions observed and no honest noise, every minimizer
+of~\eqref{eq:lad} recovers both parameters for every
+$t<d_{\rm pos}/2$. With up to $s$ erasures, $t$ arbitrary errors and
+total absolute honest noise at most $\epsilon$, the maximum on the
+right of~\eqref{eq:flow} for the estimation error is at most
+$2\epsilon/(c-s-2t)$ if $s+2t<c$.
+\end{theorem}
+\begin{proof}
+Fix a displayed pair $u\to v$. A signed flow puts a negative coefficient
+on a traversal against display order. Send a unit directly from $u$
+to $v$ and one via each other vertex along a path of length two.
+On a doubled pair split a traversal equally between the two displays,
+using opposite signs. Write $f_0$ for the resulting vector. Then
+\[
+ B^\top f_0=(K-1)(e_u-e_v),\qquad
+ \mathbf1^\top f_0 =
+ \begin{cases}
+  -1 & \text{on an undoubled target},\\
+   0 & \text{on a doubled target}.
+ \end{cases}
+\]
+For the second identity, sum all signed traversals leaving $u$ and
+all entering $v$. Each sum is zero by balance of the undoubled edges
+and cancellation on doubled ones. This counts the direct traversal
+twice, so subtract it once.
+
+Start with $\rho f_0$. We can add a constant in $[0,1-\rho]$ on
+all undoubled edges and a constant in $[0,1-\rho/2]$ on all doubled
+edges. Each addition is a circulation because each group is balanced.
+No coefficient exceeds one in absolute value. The available increase
+in the total sum is
+\[
+  m_*(1-\rho)+\mathbf1_{\{K\ {\rm even}\}} K\rho/2=K\rho .
+\]
+The starting sum is either $-\rho$ or zero. Thus we can reach either
+$c$ or zero with unchanged divergence. In the first case
+$f^\top z=c(h_u-h_v+a)$, and in the second
+$f^\top z=c(h_u-h_v)$. Both are bounded in absolute value by
+$\|z\|_1$. Every unordered pair is represented, proving~\eqref{eq:flow}.
+
+Compare a fitted optimum with the truth. The change in its objective is
+at least the sum of $|z_e|$ over honest observed positions minus its sum
+over faulty positions minus $2\epsilon$, by the triangle inequality.
+This is at least $\|z\|_1-(s+2t)\|z\|_\infty-2\epsilon$ and at most
+zero. Substitute~\eqref{eq:flow}. In the absence of erasures,
+$2t<d_{\rm pos}$ implies $2t\le K-3$ for odd $K$ or $2t\le K-2$
+for even $K$. The corresponding values of $c$ exceed these bounds
+by $4/(K+1)$ and $2/(K+1)$, respectively. Vanishing prediction
+error forces $h=0$ and then $a=0$.
+\end{proof}
+
+This proves the optimal integer corruption threshold for these designs,
+without telling the decoder $t$. The constant $c$ is a certificate.
+In the presence of noise a true top-two gap larger than the stated
+oscillation bound suffices to preserve the winner. Near breakdown the
+certificate can be weak. The clean distance and the LAD guarantee can
+also separate in two ways.
+
+\begin{enumerate}[label=(\roman*)]
+\item On the six edges from a source $0$ to $1,2,3$ and around
+$1\to2\to3\to1$, take $h=(1,1,0,-1)$ before centering and $a=-1$.
+The change is $(-1,0,1,0,0,-3)$. If the truth is zero and only the
+last report changes to $-3$, the competitor costs two while the truth
+costs three. Although $d_{\rm pos}=3$, LAD fails for one bad report.
+\item Use the directed square $0\to1\to2\to3\to0$ and both
+directions of its diagonals. Erase $2\to0$ and corrupt $3\to0$ to
+$-3$ when the truth is zero. With $h=(2,1,1,0)$ before centering and
+$a=-1$, the competitor and truth both cost three. This rules out a
+unique correct optimum despite $s+2t=3<4$. The mixed error and erasure
+threshold of Proposition~\ref{prop:pos} remains valid for exhaustive
+decoding.
+\end{enumerate}
+

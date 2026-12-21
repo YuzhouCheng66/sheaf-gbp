@@ -1,0 +1,60 @@
+\subsection{What does another message buy?}\label{sec:agentRelated}
+
+\paragraph{Independent answers and interaction.}
+In multiagent debate, each model can revise its answer after reading
+its peers' reasoning \citep{agentDebate}. This intervention combines
+two potential benefits. Sampling several answers can already put a
+correct answer in the pool. An exchange can then change which answer
+survives. In comparisons across seven benchmarks,
+\citet{agentVote} attributed most of the gains to voting.
+\citet{agentMAD} found that the ordering of protocols was sensitive
+to tuning. In a study including small open models, varying personas,
+temperature and model identity gave no reliable advantage over voting
+at a matched generation budget \citep{agentSmall}. Comparing the same
+vote before and after discussion measures the net change under revision.
+Spending the same budget on fresh samples tests whether revision was
+worth its cost.
+
+\paragraph{Private information and local agreement.}
+Changing a role prompt and giving a participant exclusive access to a
+record change different parts of the problem. In HiddenBench, groups
+often settled on shared evidence before discovering decisive facts
+held by individual agents \citep{agentHidden}. Sheaf-ADMM specifies
+which parts of overlapping local solutions must agree and trains
+neural encoders through the coordination steps \citep{agentSheaf}.
+For multiple-choice questions, \citet{agentBP} run message passing on
+distributions over a common set of answers computed once by each model.
+A subsequent tool call can change the evidence available to an agent.
+Agreement of the current reports alone cannot establish that every
+relevant record has been consulted.
+
+\paragraph{Choosing a recipient or stopping.}
+AgentTailor predicts the utility of communication edges
+\citep{agentTailor}. CARL uses a cost-adjusted comparison with solo
+execution to decide whether to collaborate at all \citep{agentCARL}.
+Within a debate, S$^2$-MAD filters similar responses
+\citep{agentSparse}, while \citet{agentStop} stop a panel of judges
+when the estimated distribution of judgments stabilizes.
+These decisions incur different costs. A shorter message saves input
+tokens at each recipient. Avoiding a call can also save generation and
+tool use. Fault experiments must specify where a change occurs, since an
+early error can affect later decisions by other agents
+\citep{agentFault}.
+
+\paragraph{Scheduling and retrieval.}
+Multi-round proposals and scores have a history in distributed
+negotiation \citep{agentDSM}. CalBench includes decentralized reference
+protocols and private calendars with a stream of meeting requests
+\citep{agentCalBench}. On this benchmark, \citet{agentDisclosure}
+found that disclosing coarse disruption levels could lower the excess
+cost of completed meetings relative to disclosing feasibility alone.
+The set of completed meetings can itself change with the protocol.
+In question answering, QASC already includes a two-stage retrieval
+baseline \citep{agentQASC}, and IRCoT uses intermediate reasoning
+to guide further retrieval \citep{agentIRCoT}. ReAgent adds specialized
+roles and allows agents to revisit earlier decisions when evidence
+conflicts \citep{agentReAgent}. These precedents motivate evaluating
+which records a policy retrieves alongside its final answers. Our
+search pool combines QASC training facts with the OpenBookQA book
+and auxiliary facts \citep{agentOpenBook}. Its coverage can differ
+from that of the original QASC retrieval corpus.
