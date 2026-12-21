@@ -131,8 +131,8 @@ def _sarcos(root, fold):
         return pool[keep], int((~keep).sum())
 
     train, overlap = exclude_inputs(train, test)
-    if fold == 0 and overlap != 4428:
-        raise ValueError("Unexpected overlap with the official SARCOS test set")
+    if fold == 0 and overlap != 4449:
+        raise ValueError(f"Unexpected overlap with the official SARCOS test set: {overlap}")
     cut = int(.9 * len(train))
     valid = train[cut:]
     train, valid_overlap = exclude_inputs(train[:cut], valid)

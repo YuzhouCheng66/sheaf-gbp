@@ -1,0 +1,6056 @@
+{
+  "data": {
+    "dims": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sites": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+    ],
+    "coordinates": [
+      "position",
+      "velocity",
+      "acceleration",
+      "torque"
+    ],
+    "split": "official",
+    "validation": "last 10% after excluding test inputs, rounding up",
+    "removed_test_input_matches": 4449,
+    "removed_validation_input_matches": 0,
+    "file_sha256": {
+      "sarcos_inv": "b8a249733253ba6097372fedee7696833fcf30de42037d5b4a7227f21a6d1d97",
+      "sarcos_inv_test": "161a59b5c3b4f4b404584323f181607b2acbe620eb134dc720760dc3f38f5cec"
+    },
+    "name": "sarcos",
+    "fold": 0,
+    "n_train": 36031,
+    "n_valid": 4004,
+    "n_test": 4449,
+    "standardization": "per coordinate, training mean and population std"
+  },
+  "runs": [
+    {
+      "s": 0,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2834390033967793
+            },
+            "diag": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.21413702052086592
+            },
+            "cavity": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20484600099734962
+            },
+            "full": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2238769957330078
+            },
+            "central": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20563701400533319
+            }
+          },
+          "oracle": {
+            "trees": 16807,
+            "argmin_count": {
+              "mean": 7,
+              "diag": 1,
+              "cavity": 7,
+              "full": 7,
+              "central": 1
+            },
+            "best_diag_at_mean": 72,
+            "worst_diag_at_mean": 78,
+            "median_cost": {
+              "mean": 80.0,
+              "diag": 120.0,
+              "cavity": 140.0,
+              "full": 440.0,
+              "central": 168.0
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.30872999923303723
+            },
+            "diag": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.25218797964043915
+            },
+            "cavity": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.22672698833048344
+            },
+            "full": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.2320369821973145
+            },
+            "central": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.23312799748964608
+            }
+          },
+          "oracle": {
+            "trees": 14070,
+            "argmin_count": {
+              "mean": 3360,
+              "diag": 720,
+              "cavity": 3360,
+              "full": 840,
+              "central": 480
+            },
+            "best_diag_at_mean": 106,
+            "worst_diag_at_mean": 116,
+            "median_cost": {
+              "mean": 80.0,
+              "diag": 124.0,
+              "cavity": 140.0,
+              "full": 440.0,
+              "central": 168.0
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 210,
+      "setup_us": 3998.056,
+      "times_us": {
+        "full": 1162.7559999999999,
+        "feedback": 484.33000000000004,
+        "compressed": 936.1945000000001,
+        "risk": 127.5145,
+        "direct": 27.9005,
+        "cached_direct": 37.051,
+        "original": 48767.4685
+      },
+      "max_error": 1.1546319456101628e-14,
+      "mse": {
+        "posterior": 0.282609579363414,
+        "stale": 0.3449886907113136,
+        "observation": 0.9570830688897265,
+        "stale_vs_oracle": 0.059547750506099145
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 3.4797496717420273e-07
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 4.054271698361589e-07
+        }
+      ]
+    },
+    {
+      "s": 0,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2530379861127585
+            },
+            "diag": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20934699568897486
+            },
+            "cavity": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.1998160150833428
+            },
+            "full": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.1998959924094379
+            },
+            "central": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.19952599541284144
+            }
+          },
+          "oracle": {
+            "trees": 16807,
+            "argmin_count": {
+              "mean": 16807,
+              "diag": 16807,
+              "cavity": 16807,
+              "full": 16807,
+              "central": 1
+            },
+            "best_diag_at_mean": 42,
+            "worst_diag_at_mean": 42,
+            "median_cost": {
+              "mean": 24.0,
+              "diag": 42.0,
+              "cavity": 42.0,
+              "full": 60.0,
+              "central": 168.0
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.33034099033102393
+            },
+            "diag": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.23139698896557093
+            },
+            "cavity": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.24343800032511353
+            },
+            "full": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22919700131751597
+            },
+            "central": {
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.2549279888626188
+            }
+          },
+          "oracle": {
+            "trees": 14070,
+            "argmin_count": {
+              "mean": 14070,
+              "diag": 14070,
+              "cavity": 14070,
+              "full": 14070,
+              "central": 480
+            },
+            "best_diag_at_mean": 42,
+            "worst_diag_at_mean": 42,
+            "median_cost": {
+              "mean": 24.0,
+              "diag": 42.0,
+              "cavity": 42.0,
+              "full": 60.0,
+              "central": 168.0
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 70,
+      "setup_us": 4208.5509999999995,
+      "times_us": {
+        "full": 1053.038,
+        "feedback": 461.4045,
+        "compressed": 853.0070000000001,
+        "risk": 127.684,
+        "direct": 28.261000000000003,
+        "cached_direct": 37.2615,
+        "original": 36545.522
+      },
+      "max_error": 2.6645352591003757e-15,
+      "mse": {
+        "posterior": 0.3652072074521702,
+        "stale": 0.4292064072390464,
+        "observation": 0.9570830688897265,
+        "stale_vs_oracle": 0.05853262936256728
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 17052,
+          "rounds": 29,
+          "mean_error": 7.109407507144283e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 17640,
+          "rounds": 30,
+          "mean_error": 5.574263273189217e-11
+        }
+      ]
+    },
+    {
+      "s": 1,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2648879890330136
+            },
+            "diag": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20881599630229175
+            },
+            "cavity": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.22257701493799686
+            },
+            "full": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2126669860444963
+            },
+            "central": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2087460015900433
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.2432570036035031
+            },
+            "diag": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.2300680207554251
+            },
+            "cavity": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23938700906001031
+            },
+            "full": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.23357701138593256
+            },
+            "central": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.22699698456563056
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 164,
+      "setup_us": 3570.2709999999997,
+      "times_us": {
+        "full": 1180.297,
+        "feedback": 477.6195,
+        "compressed": 945.9090000000001,
+        "risk": 129.514,
+        "direct": 28.241,
+        "cached_direct": 37.541,
+        "original": 48927.984
+      },
+      "max_error": 1.4210854715202004e-14,
+      "mse": {
+        "posterior": 0.3032790512347904,
+        "stale": 0.37112468160512757,
+        "observation": 0.8996233772852947,
+        "stale_vs_oracle": 0.08404257450978468
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 4.211904807482902e-06
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 5.6698996683035574e-05
+        }
+      ]
+    },
+    {
+      "s": 1,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.26213799719698727
+            },
+            "diag": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.21756699425168335
+            },
+            "cavity": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.199346017325297
+            },
+            "full": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.1978769723791629
+            },
+            "central": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.19726701430045068
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2332070143893361
+            },
+            "diag": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.23439701180905104
+            },
+            "cavity": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2156060072593391
+            },
+            "full": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.21575699793174863
+            },
+            "central": {
+              "edges": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.21494698012247682
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 56,
+      "setup_us": 3301.723,
+      "times_us": {
+        "full": 1046.948,
+        "feedback": 456.754,
+        "compressed": 849.052,
+        "risk": 127.324,
+        "direct": 27.906,
+        "cached_direct": 36.786,
+        "original": 34107.3405
+      },
+      "max_error": 3.1086244689504383e-15,
+      "mse": {
+        "posterior": 0.38337451435700565,
+        "stale": 0.4490592114412404,
+        "observation": 0.8996233772852947,
+        "stale_vs_oracle": 0.08208233005678316
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 15288,
+          "rounds": 26,
+          "mean_error": 5.4140587846251975e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 17052,
+          "rounds": 29,
+          "mean_error": 7.870720741820492e-11
+        }
+      ]
+    },
+    {
+      "s": 2,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2779389906208962
+            },
+            "diag": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20547700114548206
+            },
+            "cavity": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20512699848040938
+            },
+            "full": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20698600565083325
+            },
+            "central": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2256270090583712
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23580700508318841
+            },
+            "diag": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.22564700338989496
+            },
+            "cavity": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.22297698887996376
+            },
+            "full": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.24020799901336432
+            },
+            "central": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.22084699594415724
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 142,
+      "setup_us": 3528.36,
+      "times_us": {
+        "full": 1169.761,
+        "feedback": 487.99,
+        "compressed": 942.3199999999999,
+        "risk": 128.664,
+        "direct": 27.9155,
+        "cached_direct": 37.2315,
+        "original": 49710.053499999995
+      },
+      "max_error": 1.0658141036401503e-14,
+      "mse": {
+        "posterior": 0.31462784448927444,
+        "stale": 0.37658997380741227,
+        "observation": 0.9570828659695493,
+        "stale_vs_oracle": 0.0602168743259972
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 3.1798448423714376e-05
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 3.0176594005282276e-06
+        }
+      ]
+    },
+    {
+      "s": 2,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.26408900157548487
+            },
+            "diag": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20721700275316834
+            },
+            "cavity": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.22083698422648013
+            },
+            "full": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2035959914792329
+            },
+            "central": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20476701320149004
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2410869929008186
+            },
+            "diag": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.23638797574676573
+            },
+            "cavity": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22198600345291197
+            },
+            "full": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22426701616495848
+            },
+            "central": {
+              "edges": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.22112700389698148
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 56,
+      "setup_us": 3422.5780000000004,
+      "times_us": {
+        "full": 1051.448,
+        "feedback": 460.73900000000003,
+        "compressed": 856.1514999999999,
+        "risk": 127.83449999999999,
+        "direct": 27.831000000000003,
+        "cached_direct": 36.8865,
+        "original": 36406.032999999996
+      },
+      "max_error": 2.6645352591003757e-15,
+      "mse": {
+        "posterior": 0.4129897522645962,
+        "stale": 0.4767162731216263,
+        "observation": 0.9570828659695493,
+        "stale_vs_oracle": 0.06402932841642948
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 17640,
+          "rounds": 30,
+          "mean_error": 4.9230175491743466e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 17052,
+          "rounds": 29,
+          "mean_error": 4.415132669188804e-11
+        }
+      ]
+    },
+    {
+      "s": 3,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.25785801699385047
+            },
+            "diag": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20091599435545504
+            },
+            "cavity": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.19858599989674985
+            },
+            "full": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.22373802494257689
+            },
+            "central": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20100700203329325
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23371700081042945
+            },
+            "diag": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.22032699780538678
+            },
+            "cavity": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.2250070101581514
+            },
+            "full": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.22648702724836767
+            },
+            "central": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.2160969888791442
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 202,
+      "setup_us": 3475.4390000000003,
+      "times_us": {
+        "full": 1175.0965,
+        "feedback": 476.18449999999996,
+        "compressed": 939.4245,
+        "risk": 130.35899999999998,
+        "direct": 27.930999999999997,
+        "cached_direct": 37.1665,
+        "original": 48810.134999999995
+      },
+      "max_error": 8.43769498715119e-15,
+      "mse": {
+        "posterior": 0.28108531550712973,
+        "stale": 0.3217716484606536,
+        "observation": 0.9127830734091589,
+        "stale_vs_oracle": 0.037707358388964815
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 1.5909774682132394e-06
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 1.1396722031653539e-05
+        }
+      ]
+    },
+    {
+      "s": 3,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.26902800891548395
+            },
+            "diag": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2209270023740828
+            },
+            "cavity": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20678600412793458
+            },
+            "full": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2030869945883751
+            },
+            "central": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20259598386473954
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.24060701252892613
+            },
+            "diag": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2697689924389124
+            },
+            "cavity": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2249469980597496
+            },
+            "full": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22354698739945889
+            },
+            "central": {
+              "edges": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.2232269907835871
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 84,
+      "setup_us": 3381.506,
+      "times_us": {
+        "full": 1052.6280000000002,
+        "feedback": 459.024,
+        "compressed": 853.8815,
+        "risk": 128.0085,
+        "direct": 28.191000000000003,
+        "cached_direct": 37.016999999999996,
+        "original": 34437.051
+      },
+      "max_error": 1.7763568394002505e-15,
+      "mse": {
+        "posterior": 0.36901117078948453,
+        "stale": 0.4083431882808268,
+        "observation": 0.9127830734091589,
+        "stale_vs_oracle": 0.03551740883144469
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 16464,
+          "rounds": 28,
+          "mean_error": 4.234784745094089e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 16464,
+          "rounds": 28,
+          "mean_error": 5.853073581363333e-11
+        }
+      ]
+    },
+    {
+      "s": 4,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2526780008338392
+            },
+            "diag": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.22318700212053955
+            },
+            "cavity": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20056599169038236
+            },
+            "full": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20383700029924512
+            },
+            "central": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.1975160266738385
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23114698706194758
+            },
+            "diag": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.2355670148972422
+            },
+            "cavity": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.21981800091452897
+            },
+            "full": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.22403799812309444
+            },
+            "central": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.21784601267427206
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 248,
+      "setup_us": 3479.299,
+      "times_us": {
+        "full": 1159.7565,
+        "feedback": 474.735,
+        "compressed": 937.4345000000001,
+        "risk": 127.88900000000001,
+        "direct": 27.776,
+        "cached_direct": 37.021,
+        "original": 49807.046
+      },
+      "max_error": 8.659739592076221e-15,
+      "mse": {
+        "posterior": 0.2897935654469954,
+        "stale": 0.3287649752107346,
+        "observation": 0.9720883038680806,
+        "stale_vs_oracle": 0.04237277661687632
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 7.866817673396476e-07
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 4.397805112021924e-06
+        }
+      ]
+    },
+    {
+      "s": 4,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.27578900335356593
+            },
+            "diag": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20925700664520264
+            },
+            "cavity": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20788598340004683
+            },
+            "full": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20452600438147783
+            },
+            "central": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.21884700981900096
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.24285801919177175
+            },
+            "diag": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22610698943026364
+            },
+            "cavity": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22370700025931
+            },
+            "full": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2458580129314214
+            },
+            "central": {
+              "edges": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.2253769780509174
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 98,
+      "setup_us": 3468.188,
+      "times_us": {
+        "full": 1086.569,
+        "feedback": 471.90999999999997,
+        "compressed": 873.8375,
+        "risk": 132.579,
+        "direct": 29.1505,
+        "cached_direct": 38.161500000000004,
+        "original": 36844.202000000005
+      },
+      "max_error": 3.1086244689504383e-15,
+      "mse": {
+        "posterior": 0.37356897033382647,
+        "stale": 0.4166014193632255,
+        "observation": 0.9720883038680806,
+        "stale_vs_oracle": 0.04410666843457058
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 18228,
+          "rounds": 31,
+          "mean_error": 4.3845482800008995e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 15876,
+          "rounds": 27,
+          "mean_error": 7.296480086793622e-11
+        }
+      ]
+    },
+    {
+      "s": 5,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.3810419875662774
+            },
+            "diag": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2287070092279464
+            },
+            "cavity": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.22408700897358358
+            },
+            "full": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2281380002386868
+            },
+            "central": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.22258699755184352
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.264099013293162
+            },
+            "diag": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23460699594579637
+            },
+            "cavity": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.24463798035867512
+            },
+            "full": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.25348798953928053
+            },
+            "central": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.23761700140312314
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 294,
+      "setup_us": 4528.711,
+      "times_us": {
+        "full": 1183.907,
+        "feedback": 477.54449999999997,
+        "compressed": 941.05,
+        "risk": 131.74900000000002,
+        "direct": 28.141,
+        "cached_direct": 37.286,
+        "original": 51396.725999999995
+      },
+      "max_error": 1.0658141036401503e-14,
+      "mse": {
+        "posterior": 0.31505131802440584,
+        "stale": 0.4295006885516537,
+        "observation": 0.9903793577418162,
+        "stale_vs_oracle": 0.090544375459666
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 9.204430545528552e-07
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 3.888938309382084e-06
+        }
+      ]
+    },
+    {
+      "s": 5,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2651080139912665
+            },
+            "diag": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20636699628084898
+            },
+            "cavity": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20156701793894172
+            },
+            "full": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.21262600785121322
+            },
+            "central": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.19698700634762645
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2361670194659382
+            },
+            "diag": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2200770250055939
+            },
+            "cavity": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.2317369799129665
+            },
+            "full": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.21966701024211943
+            },
+            "central": {
+              "edges": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.21885699243284762
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 119,
+      "setup_us": 3504.66,
+      "times_us": {
+        "full": 1063.0185000000001,
+        "feedback": 464.91999999999996,
+        "compressed": 863.702,
+        "risk": 129.6685,
+        "direct": 28.371000000000002,
+        "cached_direct": 37.4715,
+        "original": 37355.9125
+      },
+      "max_error": 2.886579864025407e-15,
+      "mse": {
+        "posterior": 0.41217674103218976,
+        "stale": 0.5184000122115804,
+        "observation": 0.9903793577418162,
+        "stale_vs_oracle": 0.08979735061957299
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 16464,
+          "rounds": 28,
+          "mean_error": 5.761793819836214e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 18816,
+          "rounds": 32,
+          "mean_error": 6.969658183919591e-11
+        }
+      ]
+    },
+    {
+      "s": 6,
+      "prior": "dense",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.26961800176650286
+            },
+            "diag": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.2168069768231362
+            },
+            "cavity": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20532601047307253
+            },
+            "full": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.21025599562563002
+            },
+            "central": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 48,
+                "diag": 72,
+                "cavity": 108,
+                "full": 168,
+                "raw": 108,
+                "central": 72
+              },
+              "search_ms": 0.20163599401712418
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23460699594579637
+            },
+            "diag": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.23095699725672603
+            },
+            "cavity": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 120
+              },
+              "search_ms": 0.2220570167992264
+            },
+            "full": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 110,
+                "cavity": 132,
+                "full": 348,
+                "raw": 132,
+                "central": 144
+              },
+              "search_ms": 0.22519699996337295
+            },
+            "central": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 72,
+                "diag": 106,
+                "cavity": 132,
+                "full": 380,
+                "raw": 132,
+                "central": 108
+              },
+              "search_ms": 0.21929698414169252
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 72,
+        "full": 380,
+        "cavity": 132,
+        "diag": 106
+      },
+      "logical_max": 22,
+      "line_hops": 340,
+      "setup_us": 3559.331,
+      "times_us": {
+        "full": 1173.976,
+        "feedback": 477.054,
+        "compressed": 945.779,
+        "risk": 133.3645,
+        "direct": 28.055999999999997,
+        "cached_direct": 37.5865,
+        "original": 49292.81
+      },
+      "max_error": 1.2878587085651816e-14,
+      "mse": {
+        "posterior": 0.2998056889253974,
+        "stale": 0.3434956253496144,
+        "observation": 0.945504337134719,
+        "stale_vs_oracle": 0.0513832651061417
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 3.7523993721144677e-06
+        },
+        {
+          "status": "limit",
+          "scalars": 23520,
+          "rounds": 40,
+          "mean_error": 1.810644574273823e-07
+        }
+      ]
+    },
+    {
+      "s": 6,
+      "prior": "two_factor",
+      "choices": {
+        "6": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.25417801225557923
+            },
+            "diag": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.2155459951609373
+            },
+            "cavity": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20671699894592166
+            },
+            "full": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20239601144567132
+            },
+            "central": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 72
+              },
+              "search_ms": 0.20192700321786106
+            }
+          }
+        },
+        "3": {
+          "plans": {
+            "mean": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.23128697648644447
+            },
+            "diag": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.23563698050566018
+            },
+            "cavity": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22178699146024883
+            },
+            "full": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 120
+              },
+              "search_ms": 0.22225698921829462
+            },
+            "central": {
+              "edges": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ]
+              ],
+              "cost": {
+                "mean": 24,
+                "diag": 42,
+                "cavity": 42,
+                "full": 60,
+                "raw": 84,
+                "central": 108
+              },
+              "search_ms": 0.22014701971784234
+            }
+          }
+        }
+      },
+      "traffic": {
+        "mean": 24,
+        "full": 60,
+        "cavity": 42,
+        "diag": 42
+      },
+      "logical_max": 5,
+      "line_hops": 133,
+      "setup_us": 3539.4309999999996,
+      "times_us": {
+        "full": 1062.624,
+        "feedback": 459.9695,
+        "compressed": 860.412,
+        "risk": 128.779,
+        "direct": 28.231,
+        "cached_direct": 37.156000000000006,
+        "original": 35150.5035
+      },
+      "max_error": 2.886579864025407e-15,
+      "mse": {
+        "posterior": 0.41106214363672616,
+        "stale": 0.44919291239692627,
+        "observation": 0.945504337134719,
+        "stale_vs_oracle": 0.048906926756334755
+      },
+      "items": 64,
+      "native": [
+        {
+          "status": "stable",
+          "scalars": 15876,
+          "rounds": 27,
+          "mean_error": 4.020719868158551e-11
+        },
+        {
+          "status": "stable",
+          "scalars": 17640,
+          "rounds": 30,
+          "mean_error": 4.659561625430797e-11
+        }
+      ]
+    }
+  ]
+}

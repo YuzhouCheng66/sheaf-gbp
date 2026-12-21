@@ -1,0 +1,227 @@
+[
+  {
+    "k": 1,
+    "center": "c",
+    "cost": {
+      "feedback": 12,
+      "compressed": 19,
+      "full": 36,
+      "first": 15,
+      "trace": 15,
+      "diag": 16,
+      "block": 17,
+      "send_update": 24
+    },
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "k": 1,
+    "center": "s",
+    "cost": {
+      "feedback": 14,
+      "compressed": 18,
+      "full": 46,
+      "first": 16,
+      "trace": 16,
+      "diag": 17,
+      "block": 18,
+      "send_update": 26
+    },
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "k": 1,
+    "center": "l",
+    "cost": {
+      "feedback": 14,
+      "compressed": 23,
+      "full": 46,
+      "first": 17,
+      "trace": 17,
+      "diag": 19,
+      "block": 21,
+      "send_update": 26
+    },
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "k": 2,
+    "center": "c",
+    "cost": {
+      "feedback": 20,
+      "compressed": 38,
+      "full": 80,
+      "first": 23,
+      "trace": 23,
+      "diag": 27,
+      "block": 32,
+      "send_update": 50
+    },
+    "max_error": 2.6645352591003757e-15
+  },
+  {
+    "k": 2,
+    "center": "s",
+    "cost": {
+      "feedback": 22,
+      "compressed": 31,
+      "full": 94,
+      "first": 24,
+      "trace": 24,
+      "diag": 27,
+      "block": 31,
+      "send_update": 52
+    },
+    "max_error": 2.6645352591003757e-15
+  },
+  {
+    "k": 2,
+    "center": "l",
+    "cost": {
+      "feedback": 22,
+      "compressed": 43,
+      "full": 94,
+      "first": 25,
+      "trace": 25,
+      "diag": 30,
+      "block": 37,
+      "send_update": 52
+    },
+    "max_error": 2.6645352591003757e-15
+  },
+  {
+    "k": 3,
+    "center": "c",
+    "cost": {
+      "feedback": 28,
+      "compressed": 62,
+      "full": 140,
+      "first": 31,
+      "trace": 31,
+      "diag": 38,
+      "block": 50,
+      "send_update": 84
+    },
+    "max_error": 3.552713678800501e-15
+  },
+  {
+    "k": 3,
+    "center": "s",
+    "cost": {
+      "feedback": 30,
+      "compressed": 46,
+      "full": 158,
+      "first": 32,
+      "trace": 32,
+      "diag": 37,
+      "block": 46,
+      "send_update": 86
+    },
+    "max_error": 3.552713678800501e-15
+  },
+  {
+    "k": 3,
+    "center": "l",
+    "cost": {
+      "feedback": 30,
+      "compressed": 68,
+      "full": 158,
+      "first": 33,
+      "trace": 33,
+      "diag": 41,
+      "block": 56,
+      "send_update": 86
+    },
+    "max_error": 3.552713678800501e-15
+  },
+  {
+    "k": 5,
+    "center": "c",
+    "cost": {
+      "feedback": 44,
+      "compressed": 125,
+      "full": 308,
+      "first": 47,
+      "trace": 47,
+      "diag": 60,
+      "block": 95,
+      "send_update": 176
+    },
+    "max_error": 1.7763568394002505e-15
+  },
+  {
+    "k": 5,
+    "center": "s",
+    "cost": {
+      "feedback": 46,
+      "compressed": 82,
+      "full": 334,
+      "first": 48,
+      "trace": 48,
+      "diag": 57,
+      "block": 82,
+      "send_update": 178
+    },
+    "max_error": 1.7763568394002505e-15
+  },
+  {
+    "k": 5,
+    "center": "l",
+    "cost": {
+      "feedback": 46,
+      "compressed": 133,
+      "full": 334,
+      "first": 49,
+      "trace": 49,
+      "diag": 63,
+      "block": 103,
+      "send_update": 178
+    },
+    "max_error": 1.7763568394002505e-15
+  },
+  {
+    "k": 8,
+    "center": "c",
+    "cost": {
+      "feedback": 68,
+      "compressed": 257,
+      "full": 680,
+      "first": 71,
+      "trace": 71,
+      "diag": 93,
+      "block": 185,
+      "send_update": 374
+    },
+    "max_error": 7.105427357601002e-15
+  },
+  {
+    "k": 8,
+    "center": "s",
+    "cost": {
+      "feedback": 70,
+      "compressed": 151,
+      "full": 718,
+      "first": 72,
+      "trace": 72,
+      "diag": 87,
+      "block": 151,
+      "send_update": 376
+    },
+    "max_error": 7.105427357601002e-15
+  },
+  {
+    "k": 8,
+    "center": "l",
+    "cost": {
+      "feedback": 70,
+      "compressed": 268,
+      "full": 718,
+      "first": 73,
+      "trace": 73,
+      "diag": 96,
+      "block": 196,
+      "send_update": 376
+    },
+    "max_error": 7.105427357601002e-15
+  }
+]
