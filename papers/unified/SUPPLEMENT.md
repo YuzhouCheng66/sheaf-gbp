@@ -247,3 +247,101 @@ $$
 H=[1+(n-1)(2^b-1)]^3[1+(n-1)(2^p-1)]^6
 $$
 per frame for every nonconstant directed partial sum. This accommodates all complementary subtrees. It is required in one direction at a leaf of every fixed tree for a common full product alphabet. We charge the same padded width on smaller cuts. Different quantizers and cut-specific packing can alter finite costs. If there are $m$ trees, each direction of each tree carries a separate packet costing $16+\lceil (120n/m)\log_2(H)/8\rceil$ bytes, with no packet for $H=1$. The [offline audit](../../experiments/gaussian_routes/check_bandwidth.py) checks spanning trees, equal loads, exact lengths and envelope optimality. The experiment verifies the integer passes on independent random tensors and extrema. Statistical risks use direct sums of the quantized indices. The study accounts for bytes without timing packet serialization. Block slots describe the schedule and need not be filled by distinct benchmark observations.
+
+## G. Digital communication on sparse graphs
+
+### G.1 Causal arithmetic on cycles
+
+**A digital upper bound on any connected graph.** The fractional arc value is achievable to within a bounded additive number of bits even on directed supports containing cycles. Let $a=\log_2(1/\varepsilon)$. Scale the fractional arc optimum by a denominator $d$ to get $d\beta$ integer arc copies. Apply Appendix A's static linear multicast using integer parameters, requiring every local arc-to-arc mixing coefficient to be even. The product of the nonzero polynomials used there is nonzero at some point of this product of infinite grids, by the univariate root bound and induction. Thus $I-F$ has odd determinant, is invertible modulo every power of two and has rational inverse with odd denominators. Let $R_i$ be a rational terminal decoder of the transfer from the root to the incoming arc values. Pick a fixed nonnegative $s$ such that $2^s R_i$ has odd denominators for all terminals.
+
+Quantize a precision coordinate at each source as an unsigned index of at most $a+O(1)$ bits. Split it into $d$ integer digits of width $w=\lceil a/d\rceil+O(1)$. Work modulo $2^m$ with $m=w+s+\lceil\log_2(k+1)\rceil$. Use transposed decoders scaled by $2^s$ to inject each terminal digit vector and transpose the arc mixing and source injection. For $S_i$ selecting the incoming arcs of site $i$, and $Q_i$ the digit vector at that site, compute
+$$
+u=F^\top u+\sum_{i\in S\setminus\{o\}}S_i^\top(2^sR_i)^\top Q_i,\qquad
+P^\top u=2^s\sum_{i\in S\setminus\{o\}}Q_i .
+$$
+The matrix identity over the rationals gives $2^s$ times the digit sums at the root, also modulo $2^m$ since all denominators are odd. This residue determines the ordinary integer sums, including carries. Add the root's own contribution and combine by place value.
+
+Like [network coding with delays](https://web.mit.edu/medard/www/page2/mpapers/networkcoding.pdf), the construction breaks the instantaneous dependence around a cycle. Here place value supplies the delay. For the transposed system each arc's least significant bit depends only on its local injection. Its next bit uses previously received bits only, because every mixing coefficient is even. Iterating determines exactly the solution modulo $2^m$. Each scalar arc transmits one bit at every one of $m$ steps. Thus reduction of a coordinate costs $d\beta m=\beta a+O(1)$ bits. Vector traffic and broadcast use trees. The result is a digital upper bound with coefficient $(2r+t)(n-1)+t\beta$, including on cyclic supports. It does not imply a causal single-frame real-coordinate code, and the additive constant depends on the graph.
+
+For the expected KL target take $\varepsilon$ proportional to $\sqrt D$ on the compact input range as in Appendix B.
+
+### G.2 From a terminal graph to the relay cost
+
+Assume no two inactive vertices are adjacent. Let $A$ index the $g$ connected components of the induced graph on the $k$ active sites. For each relay $j$, let $N_j\subseteq A$ list the components it touches. For a partition $\pi$ of $A$, put $r_\pi(W)=|\{B\in\pi:B\cap W\ne\varnothing\}|-1$ for $W\ne\varnothing$. Define
+$$
+\xi=\min_{x\ge0}\left\{\sum_j x_j:\quad
+\sum_j r_\pi(N_j)x_j\ge r_\pi(A)\quad\text{for every }\pi\right\}.
+$$
+
+**Cost identity.** At unit link prices $\beta=k-1+\xi$. We use [Chakrabarty, Könemann and Pritchard, Section 3](https://arxiv.org/pdf/0910.0281). Their Theorems 2–4 and the equivalences in that section identify the hypergraphic partition and directed component values. Orienting each component away from its selected entry in the rooted multicast convention gives the usual bidirected bound, and Theorem 5 supplies the reverse inequality on quasi-bipartite instances. Thus the partition value is the bidirected optimum here. The choice of active root is immaterial by Appendix A.2 at a common denominator. Before contracting anything, the hyperedges on the $k$ terminals are direct pairs of cost one, relay stars on any subset $C$ of at least two neighbors at cost $|C|$, and zero-cost singletons. Retain the cheaper representation if several exist. The constraints are the displayed rank inequalities on the raw terminals with these hyperedges. Subtract $|C|-1$ from each cost. The surcharge is zero on singletons and direct pairs, one elsewhere. The family is down-closed and the surcharge is nondecreasing under inclusion. Their Theorem 3 gives a surcharge optimum with $\sum_C (|C|-1)x_C=k-1$. Every feasible point has at least this rank by the singleton partition. Thus the original optimum is exactly $k-1$ plus the minimum surcharge.
+
+Assigning $k$ units free to every direct pair satisfies all partitions splitting any such pair. The remaining partitions are precisely those of $A$. Each positive-cost star can be extended to all neighbors of its relay without decreasing its rank on any partition. A zero-surcharge full star has neighbors in just one component. This gives $\xi$. For a terminal tree the analogous surcharge is the smallest number of relays whose neighborhoods connect $A$, by counting vertices in a tree and taking a spanning tree on the chosen connected subgraph.
+
+For the converse use Appendix E, keeping the original $k,n$ in the baseline. Delete direct packets and merge active rows by component. A relay incident to only one row can be assigned to that row and its internal packets dropped. Merge each duplicate or contained neighborhood into a maximal superset column, concatenating packets in each row. These operations cannot increase $D_*$ by deletion and subadditivity. Each group boundary used below lifts to a physical cut by keeping all members of a merged column together, including their private vectors. The cut therefore recovers the appropriate group precision sum up to bounded conditional entropy as in Appendix B. The same dominance preserves both $\xi$ and the minimum relay count. If $g=1$, the baseline is sharp. Below assume $g\ge2$.
+
+### G.3 A finite certificate using one partition and singleton cuts
+
+Fix a partition $\pi$ and use its column order from Appendix E. Compute $d_j$ on the original $g$ component rows. With $L=ta$ as in that appendix,
+$$
+\sum_{j:i\in N_j}d_j\ge L-O(1)\quad(i\in A),
+\qquad \sum_j r_\pi(N_j)d_j\ge r_\pi(A)L-O(1).
+$$
+For each $i$ apply the two-cut proof of Appendix B to its row alone and then to this row together with all adjacent columns. Both cuts recover the same precision sum of conditional entropy $L+O(1)$, and the complement contains an active component. For the second inequality, coarsening rows according to $\pi$ decreases the sum of the $e_{ij}$ in each column by conditional subadditivity and conditioning on more history. Neither $h_j$ nor $b_j$ changes. Use the weighted inequality in Appendix E on those coarser rows. Thus a dual certificate combining all singleton cuts and **one** further partition can be applied to the same nonnegative $d_j$. Different choices of the further partition can require different allocations.
+
+For $2\le g\le5$ this suffices in every case. The [enumeration](../../experiments/gaussian_routes/clutter.py) lists all connected families of incomparable subsets of size at least two. It adds masks in increasing integer order, excluding supersets of previously chosen masks. Proper subsets necessarily have smaller masks. Closing under all permutations identifies isomorphic cases. For each representative we store a feasible $x$ for every partition, a dual of equal value of the restricted form just proved, and the optimal tree surcharge from subset enumeration. The [exact checker](../../experiments/gaussian_routes/check_clutter.py) regenerates the families and verifies all certificates with rational arithmetic. No floating-point tolerance is needed in the proof.
+
+| $g$ | Labeled | Up to permutation | Strictly cheaper than a tree, up to permutation |
+|---:|---:|---:|---:|
+| 2 | 1 | 1 | 0 |
+| 3 | 5 | 3 | 0 |
+| 4 | 84 | 14 | 2 |
+| 5 | 6,348 | 157 | 24 |
+
+In particular 19 classes at $g=5$ have a relay touching more than three components and no component adjacent to every relay. The enumeration is a separate check of a more restrictive certificate. The following proof handles all sizes.
+
+### G.4 Fractional deletion on a chain of partitions
+
+The dual for $\xi$ is
+$$
+\max_{y\ge0} \sum_\pi y_\pi r_\pi(A),\qquad
+\sum_\pi y_\pi r_\pi(N_j)\le1\quad \text{for each relay }j .
+$$
+Strong duality equates its optimum to $\xi$.
+
+**Uncrossing.** We include the partition argument for clarity, following the uncrossing approach of Chakrabarty, Könemann and Pritchard. There is an optimum supported on a chain under refinement. Choose among optima one maximizing lexicographically the total mass on partitions with each possible number of blocks, in decreasing order of block count. Ignore the one-block partition. The feasible region is bounded because the instance is connected. Suppose two incomparable partitions $\pi,\rho$ have positive weight. Form a bipartite graph on their blocks, with one edge per nonempty intersection. Write $\sigma$ for its edge partition of the terminals (common refinement), and $\eta$ for the partition given by connected components. Add the right vertices one at a time with their incident edges, after inserting all left vertices. Each time, group the left neighbors according to the connected components immediately before insertion. List all groups $D$ of size at least two, keeping repetitions. Let $m$ be their count and $\pi/D$ merge the left blocks in $D$. Then
+$$
+r_\sigma(W)+r_\eta(W)+\sum_D r_{\pi/D}(W)\le r_\rho(W)+(m+1)r_\pi(W)
+$$
+for every nonempty $W$, with equality for $W=A$. Indeed the cycle rank of the intersection graph is $\sum_D(|D|-1)$. Restrict the intersections to $W$ and discard empty ones. Every remaining vertex meets an edge, since each retained block contains an element of $W$ also in an opposite block. At insertion, old connected components can only split under restriction. The increase in cycle rank is at most the sum of $(|D\cap\pi(W)|-1)_+$ for that step, where $\pi(W)$ is the set of left blocks meeting $W$. The restricted component partition can refine the restriction of $\eta$, which only lowers the left side. Counting vertices, edges and components now gives the inequality. Replace a sufficiently small multiple of the right side by the left side in the dual. The objective is unchanged and constraints stay valid, but the common refinement strictly increases the lexicographic vector, a contradiction.
+
+**Fractional deletion lemma.** The excess $D_*$ is at least the objective of any feasible chain times $L$, up to $O(1)$. Number the partitions $\pi_\ell$ from coarse to fine, write $y_\ell$ for their weights, and order the rows of $A$ so that each block at every level is an interval. Write $X_\ell$ for the group precision sums of $\pi_\ell$. The array $T$ consists of all row-column cells, including empty placeholders for adjacent pairs with no traffic. All entropies remain conditional on the totals and, where needed, the remainders.
+
+* For each level take a special list $S_\ell$ of weight $y_\ell$. In each column delete every cell of the block containing the first neighboring row. The remaining list recovers $X_\ell$ up to bounded entropy by assigning the relay to that block.
+* Take ordinary lists $O_u$ indexed by $0\le u<1$. In each column $j$, starting at zero, place intervals **from coarse to fine without gaps**. At each level $\ell$, give each neighboring block other than the first one an interval of length $y_\ell$, in any order within the level. During this interval delete the cells belonging to that block in column $j$. The end of this level in column $j$ is
+$$
+p_{j\ell}=\sum_{h\le\ell} y_h r_{\pi_h}(N_j)\le1
+$$
+by dual feasibility. Leave the column intact on any unused suffix. Write $M_\ell(u)$ for the cells deleted at level $\ell$ across all columns.
+
+Each cell is retained for total weight one. At any level it is either absent from the special list or deleted once for that level's weight in the ordinary interval. We prove
+$$
+L\sum_\ell y_\ell r_{\pi_\ell}(A)-O(1)
+\le \int_0^1 H(O_u)\,du +\sum_\ell y_\ell H(S_\ell)-H(T)
+\le D_* .
+$$
+These integrals are finite weighted sums.
+
+**Lower bound by restoring levels.** An ordinary list need not recover all fine sums. Starting at $O_u$, restore deleted cells from coarse to fine. Just before level $\ell$ the available list is $R_\ell(u)=T\setminus\bigcup_{h\ge\ell}M_h(u)$. Any remaining deletion in a column lies inside one block of $\pi_\ell$, since later levels refine it. The boundary argument gives $H(X_\ell\mid R_\ell(u))=O(1)$. Thus
+$$
+H(T\mid O_u)=\sum_\ell H(M_\ell(u)\mid R_\ell(u)).
+$$
+To bound the term at level $\ell$, fix a new order of columns by **decreasing** $p_{j\ell}$, with any fixed tie and within-column order. It depends on the level but never on $u$. A strict chain has at most $g-1$ nontrivial levels, so all bounded errors can be taken uniform. If a cell is being restored in column $j$, then $u<p_{j\ell}$. Every preceding column $k$ satisfies $u<p_{k\ell}$, so has no deletion from a finer level. The same holds in column $j$. Thus every earlier cell of $S_\ell$ is either available in $R_\ell(u)$ or already restored in this chain rule. Moreover $M_\ell(u)\subseteq S_\ell$. Conditioning once on $X_\ell$ at bounded cost gives
+$$
+H(M_\ell(u)\mid R_\ell(u))
+\le O(1)+\sum_{e\in M_\ell(u)}H(E_e\mid X_\ell,(S_\ell)_{<e}).
+$$
+Each cell of $S_\ell$ belongs to $M_\ell(u)$ for exactly $y_\ell$ units of time. Integration gives $\int H(T\mid O_u)\,du\le\sum_\ell y_\ell H(S_\ell\mid X_\ell)+O(1)$. Subtract from the special entropies. This leaves $\sum_\ell y_\ell I(S_\ell;X_\ell)$ up to bounded terms. Each mutual information is $r_{\pi_\ell}(A)L+O(1)$, proving the lower bound.
+
+**Upper bound by preserving histories.** Now order columns by increasing first neighboring row, for all lists at once. Use $e_{ij},b_j,h_j$ of Appendix E in this order. In a special list, each surviving cell retains its row's entire history. If a previous column had deleted that row, its first row and the current row would lie in the same block. The current column's first row lies between them and so belongs to that block as well, contradicting retention. A special list therefore costs at most the sum of its retained $e_{ij}$. In an ordinary list ignore the past in each column. Its retained subcolumn has entropy at most $b_j$ plus its retained $e_{ij}$ summed over rows, by data processing with respect to the full past. Integrating charges each $b_j$ once and each $e_{ij}$ once. Subtracting $H(T)=\sum_j h_j$ leaves $\sum_j d_j\le D_*$. The order in this argument is independent of the orders used for restoring levels.
+
+Taking an optimal dual chain proves $D_*\ge \xi L-O(1)$. Adding the baseline gives $K_\beta a-O(1)$, matching G.1. No degree bound on a relay or common neighboring component was used. $\square$

@@ -23,6 +23,9 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.8 | [Risk protocol](SCORE.md), [code](score.py), [curves](score/score.json), [check](check_score.py) | The code beats a favorable tree reference at four of six budgets on a constructed 15-site graph. The 24.45% reduction at 16,000 bits is only about 2.64e-12 nats. |
 | 5.9 | [Prospective geometry](GEOMETRY.md), [generator](geometry.py), [certificates](geom/geometry.json), [check](check_geometry.py) | 98/2,700 gateway and 0/300 ordinary geometric layouts improve over the tree optimum. The verifier regenerates the geometry and validates the rational optima. |
 | 5.10 | [Bandwidth design](BANDWIDTH.md), [routing and inference](bandwidth.py), [grids](bw/bandwidth.json), [check](check_bandwidth.py) | Two datasets and two splits each. At equal per-link capacity on SARCOS the packed solution reduces KL from .151706 to .000334 but spends 168 vs 72 total bytes. An equal-total control favors the single tree. |
+| 5.11 | [Cut-size accounting](check_compact.py) on [archived grids](bw/bandwidth.json) | All 1,183 and 384 feasible fixed trees repriced. The KL comparison reverses when aggregate traffic replaces peak traffic. |
+| 5.12 | [Bridge design](BRIDGE.md), [two-region GBP](bridge.py), [measurements](bridge/bridge.json), [slope checks](check_bridge.py) | A rank-one bridge needs two cavity coordinates. Only joint routing and compression increase the KL exponent at ranks one and two. Rank three gives a tie in exponents. |
+| Appendix G | [Design](HYPERGRAPH.md), [enumeration](clutter.py), [rational certificates](clut/clutter.json), [checker](check_clutter.py) | All 175 classes admit a restricted entropy certificate, with 26 strict fractional improvements. The analytic bound in Appendix G.4 removes the size limitation. |
 
 Use the nine offline commands below from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
 
@@ -103,6 +106,9 @@ python3 -B check_digital.py
 python3 -B check_score.py
 python3 -B check_geometry.py
 python3 -B check_bandwidth.py
+python3 -B check_compact.py
+python3 -B check_clutter.py
+python3 -B check_bridge.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -117,6 +123,8 @@ cp owner1/inputs.sha256 "$run/"
 while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
 (cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
 ~~~
+
+The [clutter job](clutter.pbs) uses SciPy for candidate LP solutions and Python fractions for certificate checks. The [Gaussian bridge job](bridge.pbs) uses NumPy and imports the tree schedules from bandwidth.py. The offline checks recompute the prices and slopes from saved data. Repeat the jobs for new simulated data or likelihoods.
 
 The [geometric job](geometry.pbs) needs Python, NumPy and SciPy. The [all-active job](bandwidth.pbs) uses both datasets and the same loader as the earlier studies. Its checker also reconstructs the post hoc total-byte comparison from archived validation and test grids. Long-run budgets refer to the largest directed load or the aggregate bytes, depending on the comparison. These runs do not measure physical delay.
 
