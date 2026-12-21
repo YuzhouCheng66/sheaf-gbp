@@ -6,9 +6,9 @@
 
 ## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
-[Unified research manuscript](papers/unified/MANUSCRIPT.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Offline checks](experiments/gaussian_routes/check_followups.py)
+[When Can Cycles Beat Trees in Gaussian Belief Propagation?](papers/unified/MANUSCRIPT.md) · [Technical supplement](papers/unified/SUPPLEMENT.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Main checks](experiments/gaussian_routes/check_cycles.py) · [Supplement checks](experiments/gaussian_routes/check_followups.py)
 
-The current draft studies how the dimension of a Gaussian precision update limits communication, including interaction on networks with cycles. A two-host MPI experiment separates ordinary parallel speedups from the additional benefit of routing private precision updates. Large sparse batches benefit in the tested settings. Small batches can slow down.
+A communication protocol for private Gaussian likelihoods induces a sheaf whose global sections agree at the active sensors. The current draft uses this constraint to characterize the exact amortized cost on any connected unit-cost network. Of 117 certified graph instances, only three constructed layouts benefit from coding over the best tree. Fewer coordinates lower peak load in nine numerical settings. A lower bit depth on the tree can erase the measured prediction gain.
 
 Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study in progress on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
 

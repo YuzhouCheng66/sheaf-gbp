@@ -4,9 +4,9 @@
 
 ## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
-[Unified research manuscript](unified/MANUSCRIPT.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Offline checks](../experiments/gaussian_routes/check_followups.py)
+[When Can Cycles Beat Trees in Gaussian Belief Propagation?](unified/MANUSCRIPT.md) · [Technical supplement](unified/SUPPLEMENT.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Main checks](../experiments/gaussian_routes/check_cycles.py) · [Supplement checks](../experiments/gaussian_routes/check_followups.py)
 
-Sections 2–5 derive the traffic bounds. Sections 7.1–7.5 test the fixed-posterior predictions, Sections 7.6–7.9 cover observation budgets, grids, finite precision and discrete support, and Section 7.10 reports two-host MPI timings. The unified draft is a research manuscript in progress.
+The main manuscript derives a communication lower bound from the dimension of sheaf restrictions, then compares exact Gaussian inference on trees and coded networks. Section 5 reports rational graph certificates, serialized packets, and a SARCOS budget replay. The technical supplement has independent numbering. Sections 7.1–7.9 cover earlier signal and inference tests, and Section 7.10 gives two-host MPI controls.
 
 These four studies support the [ongoing research branch](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP). They examine what Gaussian messages predict, which directions reach a receiver and which of those directions the receiver needs. Count shared experiments only once.
 

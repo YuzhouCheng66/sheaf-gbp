@@ -1,6 +1,6 @@
 # Gaussian belief propagation under observation and communication budgets
 
-[Unified research manuscript](../papers/unified/MANUSCRIPT.md) · [Experiment guide](gaussian_routes/README.md) · [Offline checks](gaussian_routes/check_followups.py)
+[When Can Cycles Beat Trees in Gaussian Belief Propagation?](../papers/unified/MANUSCRIPT.md) · [Technical supplement](../papers/unified/SUPPLEMENT.md) · [Experiment guide](gaussian_routes/README.md) · [Main checks](gaussian_routes/check_cycles.py) · [Supplement checks](gaussian_routes/check_followups.py)
 
 The new studies below the gaussian_routes directory report exact posterior checks, costs of choosing a tree, and two-host MPI timings. The eight historical groups keep their original scope and checksums.
 

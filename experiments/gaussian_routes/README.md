@@ -6,7 +6,21 @@
 
 The precision graph stays fixed. Each tree connects the same sites and carries the messages needed for Gaussian elimination. A site can request just its mean, its marginal variances, or its entire covariance block. Ordinary Gaussian factors implement the same messages as a sheaf with those restrictions. An edge count alone does not specify the payload.
 
-## What changes when the requested output changes?
+## Main paper · Can cycles beat every tree?
+
+[Graph design](CYCLES.md) · [Budget design](BATCH.md) · [Verifier](check_cycles.py) · [Technical supplement](../../papers/unified/SUPPLEMENT.md)
+
+| Main section | Implementation and data | Finding |
+|---|---|---|
+| 5.1 | [Cut enumeration](cut_audit.py) and [117 primal/dual certificates](cuts/cuts.json) | The three missing-neighbor networks admit a strict reduction. All 72 random graphs, 36 grids and six additional controls tie. The verifier checks the rational inequalities and optimum equality exactly. |
+| 5.2 | [Packet encoder and decoder](relay_moments.py) and [traces](moments/moments.json) | Of nine binary64 settings the busiest link improves in all nine. Including 16-byte headers reduces total bits in only one. At 8, 12 and 16 bits no setting wins on total bytes. |
+| 5.3 | [Budget policy](batch_replay.py), [official test](batch/batch0.json), [file order](batch/batch1.json) | At 32 frames and fixed binary64 precision, coding lowers noisy reconstruction MSE by 1.09% on the official test at the specified breakpoint. A binary32 tree matches its risk to within 1.4e-10 while using less bandwidth. |
+| 5.3 | [Independent implementation](independent.py) and [local posterior checks](independent/independent.json) | Compare directly to inversion of the full 28-coordinate precision on the first 32 test rows under each of 35 eligible sets and both splits. |
+| 5.4 | [MPI controls](SPLIT.md) and [assignment experiment](OWNER.md) | Two physical hosts. These timings concern a separate topology and do not estimate latency of cyclic coding. |
+
+Check the main results with `python3 -B check_cycles.py` from this folder. The checker uses Python 3.10+ standard library, including exact fractions for the cut LP. The measured signals use the public SARCOS files described below. The graph and the extra observation process are simulated. The checker validates saved experimental outputs and does not rerun network jobs.
+
+## Supplement · What changes when the requested output changes?
 
 The [triangle control](results/triangle.json) has 4, 3 and 4 independent channels on edges sc, sl and cl. Site s privately changes its precision. Exactly two links are available. Every entry counts actual real coordinates in packets in both directions.
 
@@ -59,7 +73,7 @@ python3 -B run.py
 
 For PBS use the [job template](run.pbs), copy results/inputs.sha256 to the run directory, and pass DATA_ROOT via qsub -v. The original jobs used one CPU at Imperial. Timing fields vary on reruns. The six-view folds include held-out digit classes. SARCOS fold 1 uses file order. These stress splits are sensitivity checks and do not create independent populations.
 
-## Further studies in the unified manuscript
+## Further studies in the technical supplement
 
 | Section | Question and code | Results and scope |
 |---|---|---|
@@ -76,6 +90,7 @@ For PBS use the [job template](run.pbs), copy results/inputs.sha256 to the run d
 ### Offline verification and reproduction
 
 ~~~sh
+python3 -B check_cycles.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~

@@ -1,6 +1,6 @@
 # 观测和通信预算下的高斯置信传播
 
-[统一研究稿](../papers/unified/MANUSCRIPT.md) · [实验与复现](gaussian_routes/README.md) · [离线核验](gaussian_routes/check_followups.py)
+[统一研究稿 · GBP 什么时候能用环路胜过最优树？](../papers/unified/MANUSCRIPT.md) · [技术附录](../papers/unified/SUPPLEMENT.md) · [实验与复现](gaussian_routes/README.md) · [主文核验](gaussian_routes/check_cycles.py) · [附录核验](gaussian_routes/check_followups.py)
 
 新增实验放在 gaussian_routes 目录，包含后验核对、重连与消息压缩的独立对照、双机 MPI 计时。原八组实验的校验范围不变。
 
