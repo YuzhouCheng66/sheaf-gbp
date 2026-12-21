@@ -1,0 +1,7 @@
+# Physical graphs with private precision updates
+
+Use the common latent Gaussian target and keep likelihoods fixed. This study follows the negative results for arbitrary grids and small MPI payloads. It tests a prediction for a class of graphs, with no claim that this class describes a deployed robot network.
+
+- An active root connects to all m relays. Every other active station connects to all but its own numbered relay. No other physical links. Two relays cover every nonroot station. For width t the best single tree costs (3m+2)t precision coordinates. The coded candidate uses (3m+1)t + ceil(t/(m-1)). Each method also uses 4mr information-vector coordinates.
+- Vary m over 3, 4 and 7, r over 2, 3 and 6, and let t=r(r+1)/2. Test actual Gaussian messages against the same posterior, holding data constant across routes. Report packet size and the impact of quantization. Include the case in which one coded block is wider than a precision vector.
+- Independently compare the bidirected Steiner cut relaxation and exact tree cost on sparse physical graphs, including all-terminal controls and graphs generated without selecting for a gap. The linear program gives an asymptotic prediction under batching, not a measurement of an actual codec. Verify the bound on a small family by explicit cut enumeration. Distinguish theoretical traffic from practical costs of numerical coding, finite resolution, packet headers and solve time.
