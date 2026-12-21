@@ -1,4 +1,6 @@
-# YulinExperiments
+# YulinSheafGBP
+
+**[Paper 2 research plan](experiments/gaussian_routes/PLAN.md)** · [Frozen archive](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinExperiments)
 
 [中文论文与实验索引](papers/README.zh-CN.md) · [Papers and experiment links](papers/README.md) · [Rebuild the PDFs](papers/build.py)
 
