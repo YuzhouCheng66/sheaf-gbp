@@ -1,16 +1,14 @@
 # YulinExperiments
 
-**[Papers, LaTeX and experiment links](papers/README.md)** · **[论文与实验对照表](papers/README.zh-CN.md)** · [Catalogue](papers/catalog.csv)
+## Main paper
 
-The collection includes 24 research manuscripts and three Chinese technical reports. Each entry links the reading PDF and its editable LaTeX source to the corresponding code, result tables or historical register.
+**[When Can Every Objective Improve? Exact Safety in Learning to Pair](papers/safe_pairing/preprint.pdf)**
 
-| Start reading | PDF | Source | Evidence |
-|---|---|---|---|
-| What Gaussian Messages Miss on Binary Trees | [Main](papers/gbp_trees/main.pdf) · [Extended](papers/gbp_trees/extended.pdf) | [Main](papers/gbp_trees/src/main.tex) · [Extended](papers/gbp_trees/extended/main.tex) | [Trees](experiments/gbp_trees/) · [Spectrum](experiments/spectrum/) |
-| When Do Restrictions Help Gaussian Belief Propagation? | [PDF](papers/restrictions/main.pdf) | [TeX](papers/restrictions/main.tex) | [Restrictions and sensing](papers/restrictions/README.md) |
-| When Can Every Objective Improve? Exact Safety in Learning to Pair | [Preprint](papers/safe_pairing/preprint.pdf) | [TeX](papers/safe_pairing/src/preprint.tex) | [Protected pairing](experiments/safe_pairing/) |
+[Preprint (17 pages)](papers/safe_pairing/preprint.pdf) · [Anonymous conference draft (16 pages)](papers/safe_pairing/main.pdf) · [LaTeX source](papers/safe_pairing/src/) · [Tables and experiments](papers/README.md) · [中文论文与实验对照](papers/README.zh-CN.md)
 
-## Experiment guide
+Both PDFs present the same study. With two reports per question and fixed exposure for each model, when can a pairing policy reduce both estimation error and expected waiting time? The [pairing experiments](experiments/safe_pairing/) supply the evidence for Tables 2–7.
+
+## Experiment archive
 
 **[GBP and Sheaf GBP experiments](experiments/MAINLINE.md)** · **[中文实验导览](experiments/MAINLINE.zh-CN.md)** · [Offline checks](experiments/check_mainline.py)
 

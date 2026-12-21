@@ -1,6 +1,6 @@
 # Relative evidence across agents
 
-**[Papers, PDFs, editable LaTeX and matched experiments](../papers/README.md)** · [Catalogue](../papers/catalog.csv)
+**[Main paper and table guide](../papers/README.md)** · [Preprint](../papers/safe_pairing/preprint.pdf) · [LaTeX](../papers/safe_pairing/src/) · [Pairing experiments](safe_pairing/)
 
 **[Eight main experiment tracks](MAINLINE.md)** · [中文导览](MAINLINE.zh-CN.md) · [Offline checks](check_mainline.py)
 

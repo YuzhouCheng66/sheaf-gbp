@@ -1,8 +1,6 @@
 # 观测和通信预算下的高斯置信传播
 
-**[论文、PDF、LaTeX 与实验对照表](../papers/README.zh-CN.md)** · [可筛选目录](../papers/catalog.csv)
-
-[树上推断](../papers/gbp_trees/README.md) · [非线性谱](../papers/spectrum/README.md) · [短问卷](../papers/short_forms/README.md) · [模型与 Agent](../papers/ml_agents/README.md) · [图重连](../papers/graph_rewiring/README.md) · [机器人](../papers/sheaf_robotics/README.md) · [双目标配对](../papers/safe_pairing/README.md)
+**[主线论文与实验对照](../papers/README.zh-CN.md)** · [预印本](../papers/safe_pairing/preprint.pdf) · [LaTeX 源码](../papers/safe_pairing/src/) · [配对实验](safe_pairing/)
 
 [English](MAINLINE.md) · [一键离线核验](check_mainline.py) · [文件清单](mainline.sha256) · [前期双跳检索](relay/README.zh-CN.md) · [相对评分与审计](README.zh-CN.md)
 

@@ -1,4 +1,4 @@
-"""Check the paper catalogue, or compile selected papers in temporary directories."""
+"""Check the paper catalogue or compile the selected editions in temporary directories."""
 
 import argparse
 import csv
@@ -38,8 +38,8 @@ def records():
 def build(row, destination):
     source = ROOT / row["tex"]
     label = row["id"]
-    # Pin the printed date of the archived conference-style previews.
-    epoch = "1797768000" if label in {"gbp_trees", "short_forms"} else "1797854400"
+    # Pin the date printed on the archived preprint.
+    epoch = "1797854400"
     env = dict(os.environ, TZ="UTC", SOURCE_DATE_EPOCH=epoch, FORCE_SOURCE_DATE="1")
     mode = "-xelatex" if row["engine"] == "xelatex" else "-pdf"
     with tempfile.TemporaryDirectory(prefix="gbp-paper-") as tmp:

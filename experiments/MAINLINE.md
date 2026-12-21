@@ -1,8 +1,6 @@
 # Gaussian belief propagation under observation and communication budgets
 
-**[Papers, PDFs, editable LaTeX and matched experiments](../papers/README.md)** · [Catalogue](../papers/catalog.csv)
-
-[Trees](../papers/gbp_trees/README.md) · [Spectrum](../papers/spectrum/README.md) · [Short forms](../papers/short_forms/README.md) · [ML and agents](../papers/ml_agents/README.md) · [Graph rewiring](../papers/graph_rewiring/README.md) · [Robotics](../papers/sheaf_robotics/README.md) · [Pairing](../papers/safe_pairing/README.md)
+**[Main paper and table guide](../papers/README.md)** · [Preprint](../papers/safe_pairing/preprint.pdf) · [LaTeX](../papers/safe_pairing/src/) · [Pairing experiments](safe_pairing/)
 
 [中文导览](MAINLINE.zh-CN.md) · [All eight offline checks](check_mainline.py) · [Checksums](mainline.sha256) · [Earlier two-hop study](relay/README.md) · [Earlier score and audit experiments](README.md)
 

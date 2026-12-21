@@ -1,6 +1,6 @@
 # Sheaf GBP 实验导览
 
-**[论文、PDF、LaTeX 与实验对照表](../papers/README.zh-CN.md)** · [可筛选目录](../papers/catalog.csv)
+**[主线论文与实验对照](../papers/README.zh-CN.md)** · [预印本](../papers/safe_pairing/preprint.pdf) · [LaTeX 源码](../papers/safe_pairing/src/) · [配对实验](safe_pairing/)
 
 **[GBP 与 Sheaf GBP 八组主线实验](MAINLINE.zh-CN.md)** · [English](MAINLINE.md) · [离线核验](check_mainline.py)
 
