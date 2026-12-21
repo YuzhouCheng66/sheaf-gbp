@@ -1,0 +1,17 @@
+# A per-link test with every site active
+
+Goal. Measure posterior fidelity at usable bit rates when a single tree minimizes total traffic. This follow-up comes after the precise relay score experiment. We test the all-active prediction on measured signals with simulated evidence and assigned networks. The experiment isolates load balancing in GBP. The identical routing schedule supplied to ordinary vector GBP is a matched implementation.
+
+## Endpoints
+
+Use SARCOS and Multiple Features with the existing two splits, all sites active, the shared-latent Gaussian model of rank three and one private positive definite precision increment per site. Fit using training data. Choose source ranges and field widths on validation data only. Target the full latent posterior. Report test KL from the uncompressed posterior, local reconstruction MSE and distortion from reference local means. Track clipping and numerical repairs separately. Use independent validation and test observation seeds. Primary endpoint is official SARCOS test KL at 48 bits per directed link per frame on the graph with two neighbors each way. Include 24, 32, 40, 48, 56, 64, 80 and 96 bits. Include all splits even if results reverse.
+
+## Comparators
+
+There are n sites. Test a path, a cycle on n nodes, the cycle with next-nearest links, and the complete graph, all with equal capacities in both directions. The ordering follows the fixed source order. These are controlled communication graphs, not measured physical links. Compare the best fixed tree at each budget with the optimal fractional tree packing from the symmetric partition bound, a uniform rotation of stars where available, and rotation among paths obtained by breaking the cycle. On the path all methods coincide. Include the optimal packing with equal vector and precision bit depth as a simpler numerical baseline. In addition to validation selection give the single tree a test-average oracle over the same quantizers. All field-width choices may be time shared over blocks. A single fixed tree cannot switch trees within a block or pool loads over different trees.
+
+## Packet and model assumptions
+
+Use one 16-byte application header per used direction per block of 120n frames. Count the largest directed packet. Use a static schedule, one packet per direction in each sense of a tree pass. If combining different tree orientations requires multiple phases, serialize collection separately from distribution, charging an additional header for each nonempty phase. Pay rounding to whole bytes. Every tree passes complementary integer partial sums. Use a common exact alphabet for an edge representing at most n−1 summands. This convention is exact for the worst direction of a single tree and conservative for the packing. Validate actual scheduled loads and reconstruction from integer partial sums. Include total application bytes. Separate the long-run bandwidth calculation from any claim about physical delay or measured throughput.
+
+Allow 0 through 16 bits per scalar for each field. Quantize each source separately using known ranges derived from absolute validation maxima. Use a constant midpoint at zero bits. Count any nonpositive approximate aggregate precision and apply an explicit eigenvalue floor before evaluating loss. Do not remove any such cases. The finite comparison is among these quantizers and schedules only. A tree mixture is a standard Allreduce strategy. No novelty claim pertains to that implementation.
