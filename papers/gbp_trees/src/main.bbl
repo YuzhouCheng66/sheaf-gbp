@@ -1,0 +1,233 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alghamdi \& Calmon(2021)Alghamdi and Calmon]{prAC}
+Alghamdi, W. and Calmon, F.~P.
+\newblock Measuring information from moments.
+\newblock arXiv:2109.00649, 2021.
+\newblock URL \url{https://arxiv.org/abs/2109.00649}.
+
+\bibitem[Balanov et~al.(2026)Balanov, Bendory, and Edidin]{spBalanov2026}
+Balanov, A., Bendory, T., and Edidin, D.
+\newblock The generalized method of moments is (almost) statistically efficient
+  in low-{SNR} {Gaussian} latent-variable models.
+\newblock arXiv:2605.30095, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.30095}.
+
+\bibitem[Bickel \& Levina(2004)Bickel and Levina]{prBL}
+Bickel, P.~J. and Levina, E.
+\newblock Some theory for {Fisher}'s linear discriminant function, `naive
+  {Bayes}', and some alternatives when there are many more variables than
+  observations.
+\newblock \emph{Bernoulli}, 10\penalty0 (6):\penalty0 989--1010, 2004.
+\newblock \doi{10.3150/bj/1106314847}.
+
+\bibitem[Calmon et~al.(2017)Calmon, Makhdoumi, M{\'e}dard, Varia, Christiansen,
+  and Duffy]{spCalmon2017}
+Calmon, F. d.~P., Makhdoumi, A., M{\'e}dard, M., Varia, M., Christiansen, M.,
+  and Duffy, K.~R.
+\newblock Principal inertia components and applications.
+\newblock \emph{IEEE Transactions on Information Theory}, 63\penalty0
+  (8):\penalty0 5011--5038, 2017.
+\newblock \doi{10.1109/TIT.2017.2700857}.
+\newblock URL \url{https://arxiv.org/abs/1704.00820}.
+
+\bibitem[Chang(1996)]{spChang1996}
+Chang, J.~T.
+\newblock Full reconstruction of {Markov} models on evolutionary trees:
+  Identifiability and consistency.
+\newblock \emph{Mathematical Biosciences}, 137\penalty0 (1):\penalty0 51--73,
+  1996.
+\newblock \doi{10.1016/S0025-5564(96)00075-2}.
+\newblock URL
+  \url{https://www.stat.yale.edu/~jtc5/papers/FullRecMathBiosci1996.pdf}.
+
+\bibitem[Dress et~al.(2012)Dress, Huber, and Steel]{spDress2011}
+Dress, A. W.~M., Huber, K.~T., and Steel, M.
+\newblock {\lq}lassoing{\rq} a phylogenetic tree {I}: Basic properties,
+  shellings, and covers.
+\newblock \emph{Journal of Mathematical Biology}, 65\penalty0 (1):\penalty0
+  77--105, 2012.
+\newblock \doi{10.1007/s00285-011-0450-4}.
+\newblock URL \url{https://arxiv.org/abs/1102.0309v3}.
+\newblock Numbering follows arXiv:1102.0309v3.
+
+\bibitem[Fan et~al.(2024)Fan, Lederman, Sun, Wang, and Xu]{spFan2024}
+Fan, Z., Lederman, R.~R., Sun, Y., Wang, T., and Xu, S.
+\newblock Maximum likelihood for high-noise group orbit estimation and
+  single-particle {cryo-EM}.
+\newblock \emph{The Annals of Statistics}, 52\penalty0 (1):\penalty0 52--77,
+  2024.
+\newblock \doi{10.1214/23-AOS2292}.
+\newblock URL \url{https://doi.org/10.1214/23-AOS2292}.
+
+\bibitem[Farnia \& Tse(2016)Farnia and Tse]{prFT}
+Farnia, F. and Tse, D.
+\newblock A minimax approach to supervised learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~29, 2016.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2016/file/7b1ce3d73b70f1a7246e7b76a35fb552-Paper.pdf}.
+
+\bibitem[Gao et~al.(2016)Gao, Lu, and Zhou]{prGao}
+Gao, C., Lu, Y., and Zhou, D.
+\newblock Exact exponent in optimal rates for crowdsourcing.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, volume~48, pp.\  603--611, 2016.
+\newblock URL \url{https://proceedings.mlr.press/v48/gaoa16.html}.
+
+\bibitem[Gr{\"u}nwald \& Dawid(2004)Gr{\"u}nwald and Dawid]{prGD}
+Gr{\"u}nwald, P.~D. and Dawid, A.~P.
+\newblock Game theory, maximum entropy, minimum discrepancy and robust
+  {Bayesian} decision theory.
+\newblock arXiv:math/0410076, 2004.
+\newblock URL \url{https://arxiv.org/abs/math/0410076}.
+
+\bibitem[Huang \& Mossel(2025)Huang and Mossel]{spHuang2025}
+Huang, H. and Mossel, E.
+\newblock Optimal low degree hardness for broadcasting on trees.
+\newblock arXiv:2502.04861, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.04861}.
+
+\bibitem[Izenman(1975)]{prIZ}
+Izenman, A.~J.
+\newblock Reduced-rank regression for the multivariate linear model.
+\newblock \emph{Journal of Multivariate Analysis}, 5\penalty0 (2):\penalty0
+  248--264, 1975.
+\newblock \doi{10.1016/0047-259X(75)90042-1}.
+
+\bibitem[Janson \& Mossel(2004)Janson and Mossel]{prJM}
+Janson, S. and Mossel, E.
+\newblock Robust reconstruction on trees is determined by the second
+  eigenvalue.
+\newblock arXiv:math/0406447, 2004.
+\newblock URL \url{https://arxiv.org/abs/math/0406447}.
+
+\bibitem[Jebara et~al.(2004)Jebara, Kondor, and Howard]{prJebara}
+Jebara, T., Kondor, R., and Howard, A.
+\newblock Probability product kernels.
+\newblock \emph{Journal of Machine Learning Research}, 5:\penalty0 819--844,
+  2004.
+\newblock URL \url{https://www.jmlr.org/papers/v5/jebara04a.html}.
+
+\bibitem[Karger et~al.(2011)Karger, Oh, and Shah]{prKOS}
+Karger, D.~R., Oh, S., and Shah, D.
+\newblock Iterative learning for reliable crowdsourcing systems.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~24, 2011.
+\newblock URL
+  \url{https://papers.neurips.cc/paper_files/paper/2011/hash/c667d53acd899a97a85de0c201ba99be-Abstract.html}.
+
+\bibitem[Kaveh \& Makhnatch(2018)Kaveh and Makhnatch]{prKaveh}
+Kaveh, K. and Makhnatch, P.
+\newblock Invariant factors as limit of singular values of a matrix.
+\newblock arXiv:1811.07706, 2018.
+\newblock URL \url{https://arxiv.org/abs/1811.07706}.
+
+\bibitem[Koehler \& Mossel(2021)Koehler and Mossel]{prKM}
+Koehler, F. and Mossel, E.
+\newblock Reconstruction on trees and low-degree polynomials.
+\newblock arXiv:2109.06915, 2021.
+\newblock URL \url{https://arxiv.org/abs/2109.06915}.
+
+\bibitem[Kunisky(2024)]{prKunisky}
+Kunisky, D.
+\newblock Low coordinate degree algorithms {I}: Universality of computational
+  thresholds for hypothesis testing.
+\newblock arXiv:2403.07862, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.07862}.
+
+\bibitem[Loh \& Wainwright(2013)Loh and Wainwright]{spLoh2013}
+Loh, P.-L. and Wainwright, M.~J.
+\newblock Structure estimation for discrete graphical models: Generalized
+  covariance matrices and their inverses.
+\newblock \emph{The Annals of Statistics}, 41\penalty0 (6):\penalty0
+  3022--3049, 2013.
+\newblock \doi{10.1214/13-AOS1162}.
+\newblock URL \url{https://arxiv.org/abs/1212.0478}.
+
+\bibitem[Louis(1982)]{spLouis1982}
+Louis, T.~A.
+\newblock Finding the observed information matrix when using the {EM}
+  algorithm.
+\newblock \emph{Journal of the Royal Statistical Society, Series B
+  (Methodological)}, 44\penalty0 (2):\penalty0 226--233, 1982.
+\newblock \doi{10.1111/j.2517-6161.1982.tb01203.x}.
+\newblock URL \url{https://doi.org/10.1111/j.2517-6161.1982.tb01203.x}.
+
+\bibitem[Mossel et~al.(2010)Mossel, O'Donnell, and Oleszkiewicz]{prMOO}
+Mossel, E., O'Donnell, R., and Oleszkiewicz, K.
+\newblock Noise stability of functions with low influences: Invariance and
+  optimality.
+\newblock \emph{Annals of Mathematics}, 171\penalty0 (1):\penalty0 295--341,
+  2010.
+\newblock URL \url{https://annals.math.princeton.edu/2010/171-1/p05}.
+
+\bibitem[Noferini \& Van~Dooren(2023)Noferini and Van~Dooren]{prSmith}
+Noferini, V. and Van~Dooren, P.
+\newblock Computing a compact local {Smith--McMillan} form.
+\newblock arXiv:2303.10403, 2023.
+\newblock URL \url{https://arxiv.org/abs/2303.10403}.
+
+\bibitem[O'Donnell(2014)]{prOD}
+O'Donnell, R.
+\newblock \emph{Analysis of Boolean Functions}.
+\newblock Cambridge University Press, 2014.
+\newblock URL \url{https://arxiv.org/abs/2105.10386}.
+
+\bibitem[Schramm \& Wein(2020)Schramm and Wein]{prSW}
+Schramm, T. and Wein, A.~S.
+\newblock Computational barriers to estimation from low-degree polynomials.
+\newblock arXiv:2008.02269, 2020.
+\newblock URL \url{https://arxiv.org/abs/2008.02269}.
+
+\bibitem[Socher et~al.(2013)Socher, Perelygin, Wu, Chuang, Manning, Ng, and
+  Potts]{ssSocher2013}
+Socher, R., Perelygin, A., Wu, J.~Y., Chuang, J., Manning, C.~D., Ng, A.~Y.,
+  and Potts, C.
+\newblock Recursive deep models for semantic compositionality over a sentiment
+  treebank.
+\newblock In \emph{Proceedings of the 2013 Conference on Empirical Methods in
+  Natural Language Processing}, pp.\  1631--1642, Seattle, Washington, USA,
+  2013. Association for Computational Linguistics.
+\newblock URL \url{https://aclanthology.org/D13-1170/}.
+
+\bibitem[{Stanford NLP Group}(2013)]{ssArchive}
+{Stanford NLP Group}.
+\newblock Stanford sentiment treebank: Labeled phrase trees.
+\newblock Stanford University, train, development and test splits in {PTB} tree
+  format, 2013.
+\newblock URL \url{https://nlp.stanford.edu/sentiment/index.html}.
+\newblock Parquet mirror at
+  \url{https://huggingface.co/datasets/stanfordnlp/sst}, revision
+  \texttt{8a7d55ee01d7}.
+
+\bibitem[Weiss \& Freeman(2001)Weiss and Freeman]{invweiss2001}
+Weiss, Y. and Freeman, W.~T.
+\newblock Correctness of belief propagation in {Gaussian} graphical models of
+  arbitrary topology.
+\newblock \emph{Neural Computation}, 13\penalty0 (10):\penalty0 2173--2200,
+  2001.
+\newblock \doi{10.1162/089976601750541769}.
+\newblock URL \url{https://doi.org/10.1162/089976601750541769}.
+
+\bibitem[Zhang \& Ko{\v c}ka(2004)Zhang and Ko{\v c}ka]{spKocka2004}
+Zhang, N.~L. and Ko{\v c}ka, T.
+\newblock Effective dimensions of hierarchical latent class models.
+\newblock \emph{Journal of Artificial Intelligence Research}, 21:\penalty0
+  1--17, 2004.
+\newblock \doi{10.1613/jair.1311}.
+\newblock URL \url{https://arxiv.org/abs/1107.0027}.
+
+\bibitem[Zwiernik \& Smith(2012)Zwiernik and Smith]{spZwiernik2012}
+Zwiernik, P. and Smith, J.~Q.
+\newblock Tree cumulants and the geometry of binary tree models.
+\newblock \emph{Bernoulli}, 18\penalty0 (1):\penalty0 290--321, 2012.
+\newblock \doi{10.3150/10-BEJ338}.
+\newblock URL \url{https://arxiv.org/abs/1004.4360}.
+
+\end{thebibliography}

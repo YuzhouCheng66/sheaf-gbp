@@ -1,6 +1,6 @@
 # Gaussian belief propagation under observation and communication budgets
 
-**[Main paper and table guide](../papers/README.md)** · [Preprint](../papers/safe_pairing/preprint.pdf) · [LaTeX](../papers/safe_pairing/src/) · [Pairing experiments](safe_pairing/)
+**[Paper 2 foundations and evidence](../papers/README.md)** · [Trees](gbp_trees/) · [Rewiring](graph_rewiring/) · [Sheaf applications](sheaf_robotics/) · [Frozen Paper 1](../papers/safe_pairing/)
 
 [中文导览](MAINLINE.zh-CN.md) · [All eight offline checks](check_mainline.py) · [Checksums](mainline.sha256) · [Earlier two-hop study](relay/README.md) · [Earlier score and audit experiments](README.md)
 

@@ -1,17 +1,28 @@
-# Main paper and experiments
+# Papers and experiments
 
-[中文对照表](README.zh-CN.md) · [Pairing experiments](../experiments/safe_pairing/) · [Experiment archive](../experiments/MAINLINE.md)
+[中文对照表](README.zh-CN.md) · [Experiment archive](../experiments/MAINLINE.md) · [Seven PDF and source entries](catalog.csv)
 
-## When Can Every Objective Improve? Exact Safety in Learning to Pair
+## Paper 2 · Gaussian belief propagation under observation and communication budgets
 
-This directory contains one paper in two editions. Each question gets two model reports. When each model's marginal selection probability stays fixed, can a change in pairing reduce both the error in estimating mean correctness and the expected wait?
+These four studies support the [ongoing research branch](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP). They examine what Gaussian messages predict, which directions reach a receiver and which of those directions the receiver needs. Count shared experiments only once.
+
+| Starting point | PDF | LaTeX | Experiments |
+|---|---|---|---|
+| What Gaussian Messages Miss on Binary Trees | [Main](gbp_trees/main.pdf) · [Extended](gbp_trees/extended.pdf) | [Main](gbp_trees/src/main.tex) · [Extended](gbp_trees/extended/main.tex) | [Binary trees](../experiments/gbp_trees/) · [Short forms](../experiments/short_forms/) |
+| When Do Restrictions Help Gaussian Belief Propagation? | [Paper](restrictions/main.pdf) | [Source](restrictions/main.tex) | [Restrictions and sensing](restrictions/README.md) |
+| Can tree rewiring relieve over-squashing? | [Chinese report](graph_rewiring/main.pdf) | [Source](graph_rewiring/main.tex) | [Routes and GBP](../experiments/graph_rewiring/) |
+| Designing Predictive Messages When Width and Task Direction Are Unknown | [Paper](design/width/main.pdf) | [Source](design/width/main.tex) | [Width and receivers](../experiments/design/relay/S/) · [Appendix E](design/width/README.md) |
+
+## Paper 1 · When Can Every Objective Improve? Exact Safety in Learning to Pair
+
+Both editions and the supporting experiments are frozen at commit 117e459. Each question gets two model reports. When each model's marginal selection probability stays fixed, can a change in pairing reduce both the error in estimating mean correctness and the expected wait?
 
 | Edition | PDF | LaTeX entry point | Contents |
 |---|---|---|---|
 | Preprint | [17 pages](safe_pairing/preprint.pdf) | [preprint.tex](safe_pairing/src/preprint.tex) | Recommended reading copy. Appendix G connects the problem to GBP, graph rewiring and local robot interfaces. |
 | Anonymous conference draft | [16 pages](safe_pairing/main.pdf) | [main.tex](safe_pairing/src/main.tex) | Same study and experiments, without Appendix G. |
 
-## From tables to experiments
+### Pairing experiments
 
 | Paper location | Question | Evidence |
 |---|---|---|
@@ -23,11 +34,13 @@ Check absolute changes in error alongside the fourth-round coefficient. Gains in
 
 ## Build and verify
 
-For Overleaf, upload the contents of [src/](safe_pairing/src/) and choose either entry point above with pdfLaTeX. For a local build, use Python 3.9+, Poppler's pdfinfo, TeX Live, BibTeX, TikZ and latexmk. Run these commands from the repository root with a new output directory.
+For the pairing paper on Overleaf, upload the contents of [src/](safe_pairing/src/) and choose either entry point above with pdfLaTeX. For a local build, use Python 3.9+, Poppler's pdfinfo, TeX Live, BibTeX, TikZ and latexmk. Run these commands from the repository root with a new output directory.
+
+The rewiring report uses XeLaTeX. See the study guides above for dependencies and individual builds.
 
 ~~~sh
 python3 papers/build.py
-python3 papers/build.py --all --output build/pairing
+python3 papers/build.py --all --output build/papers
 ~~~
 
-The first command checks [catalogue entries](catalog.csv), page counts, source and experiment paths. The second compiles both editions and preserves the archived PDFs. See the [source guide](safe_pairing/README.md) for individual builds.
+The first command checks [catalogue entries](catalog.csv), page counts, source and experiment paths. The second compiles all seven entries and preserves the archived PDFs. See the [source guide](safe_pairing/README.md) for individual builds.

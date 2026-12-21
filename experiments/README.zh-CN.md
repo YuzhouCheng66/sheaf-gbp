@@ -1,6 +1,6 @@
 # Sheaf GBP 实验导览
 
-**[主线论文与实验对照](../papers/README.zh-CN.md)** · [预印本](../papers/safe_pairing/preprint.pdf) · [LaTeX 源码](../papers/safe_pairing/src/) · [配对实验](safe_pairing/)
+**[Paper 2 四份基础稿与实验对照](../papers/README.zh-CN.md)** · [树上推断](gbp_trees/) · [重连](graph_rewiring/) · [Sheaf 应用](sheaf_robotics/) · [独立保留的 Paper 1](../papers/safe_pairing/)
 
 **[GBP 与 Sheaf GBP 八组主线实验](MAINLINE.zh-CN.md)** · [English](MAINLINE.md) · [离线核验](check_mainline.py)
 

@@ -1,0 +1,22 @@
+\section{Computing only requested posterior means}\label{sec:query}
+
+A different question arises when the statistical model is already correct but only a subset of its outputs is needed. Let a fixed linear operator $M$ map distributed data to the required outputs. For posterior queries we may take $M=FK$ for a known readout $F$, assigning its rows to their requesting vertices.
+
+\begin{proposition}[Tree quasi-separable computation for prescribed outputs]\label{prop:treequery}
+Delete a tree edge, with components $U$ and $B$. In a fixed schedule of differentiable protocols the minimum number of dynamic real scalars in the direction $U\to B$ is $\rank M_{B,U}$. All directed minima can be attained together.
+\end{proposition}
+\begin{proof}
+The derivative argument of Theorem~\ref{thm:cutrank} applies verbatim. For sufficiency we give the row-space form of the tree quasi-separable construction \citep{priorTQS}. On each directed edge send a row basis of $M_{B,U}$ applied to $X_U$. To compute these numbers at the endpoint in $U$, split $U$ into that endpoint and the incoming subtrees $U_j$. The restriction of each required row to $U_j$ lies in the row span of $M_{V\setminus U_j,U_j}$, since $B\subseteq V\setminus U_j$. Incoming basis values therefore suffice. An upward and a downward pass supply all messages. The same containment gives the requested output at each node after adding its own contribution.
+\end{proof}
+
+\paragraph{A coordinate model.}
+For each location $a$ use one common scalar latent with independent standard normal prior. At vertices in $S_a$ observe $x_{ia}$ with independent unit Gaussian noise and at vertices in $T_a$ request the posterior mean. The solution at every requesting vertex is
+\begin{equation}\label{eq:map}
+ \widehat\theta_a=\frac{\sum_{i\in S_a}x_{ia}}{1+|S_a|}.
+\end{equation}
+This is also hard-equality Gaussian fusion with the prior counted once. Each coordinate contributes one rank to $M_{B,U}$ exactly when $S_a\cap U\ne\varnothing$ and $T_a\cap B\ne\varnothing$. Indeed its nonzero block has identical rows and different coordinates have disjoint input and output indices. Consequently each active direction needs just a partial sum. Fixed counts need only be supplied once.
+
+For $S_a=T_a$ the active edges form the minimal subtree connecting the observers. Include coordinate $a$ in the stalks along that subtree, allowing unobserving relays, and restrict at an edge to the coordinates crossing it. This is a concrete construction of the sheaf from the requests. It is also exactly query-pruned ordinary Gaussian fusion. Sparse all-target consensus uses $T_a=V$ and sends every available one-sided sum. Changing the demands to $V$ while keeping the old masks loses information whenever the new cut condition adds a coordinate. An identical observation footprint at all vertices leaves no such saving.
+
+\paragraph{What survives quantization.}
+Suppose each source converts $x_{ia}$ to an integer and each relay adds integers without rounding. The pruned and unpruned algorithms then return identical requested sums for every input, by induction on incoming subtrees. The real rank converse does not lower-bound the size of a discrete code. We instead count actual payloads for a specified code and distinguish fixed public parameters from setup traffic.

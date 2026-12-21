@@ -1,0 +1,33 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{panel/.style={width=.477\linewidth,height=5.2cm,
+axis lines=left,axis line style={stone},tick label style={font=\scriptsize},
+label style={font=\footnotesize},title style={font=\small\bfseries,text=navy},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+ymajorgrids=true,grid style={stone!15},tick align=outside,clip=false}}
+\begin{axis}[panel,name=first,xmin=0,xmax=6,ymin=.40,ymax=.505,
+xtick={0,1,2,3,4,5,6},ytick={.405,.43,.455,.48,.5},
+xlabel={Allocated bits per directed link},ylabel={Mean squared error},
+title={Coding limits},domain=0:6,samples=100]
+\addplot[teal,very thick]{17/42+2/21*2^(-2*x)};
+\addplot[rust,very thick]{17/42+2/21*2^(-x/3)};
+\addplot[navy,only marks,mark=*,mark size=1.7pt] coordinates {(1,.443294)};
+\node[anchor=west,font=\scriptsize,text=navy] at (axis cs:1.17,.4433){Calibrated sign};
+\node[font=\scriptsize,text=rust,anchor=west] at (axis cs:2.1,.475){Replicated};
+\node[font=\scriptsize,text=teal,anchor=west] at (axis cs:2.2,.414){Directed};
+\end{axis}
+\begin{axis}[panel,at={(first.east)},anchor=west,xshift=9mm,xmin=0,xmax=1,ymin=.435,ymax=.505,
+xtick={0,.25,.5,.75,1},ytick={.44,.46,.48,.5},xlabel={Probability of sign replacement},
+title={Routing errors},domain=0:1,samples=80]
+\addplot[rust,very thick,dashed]{.484126984};
+\addplot[teal,very thick]{.5-2/21*(2/pi)*(1-x)^2*.84/(1-2/pi*(1-x)^2*.16)};
+\addplot[navy,only marks,mark=*,mark size=1.4pt] coordinates {(0,.44325)(.1,.45495)(.25,.46955)(.5,.4868)(1,.49988)};
+\draw[stone,dotted] (axis cs:.45039,.435)--(axis cs:.45039,.484127);
+\node[anchor=west,font=\scriptsize,text=rust] at (axis cs:.01,.490){Tied oracle};
+\node[anchor=west,font=\scriptsize,text=teal] at (axis cs:.47,.46){Recalibrated};
+\end{axis}
+\end{tikzpicture}
+\caption{Two limits on $K_{6,6}$. Left, asymptotic Gaussian rate frontiers from Theorem~\ref{thm:commonbits} and the one-shot operating point. Right, equation~\eqref{eq:reliable} with independent-graph sample means. The horizontal line is the best linear response tied across coordinates.}
+\label{fig:limits}
+\end{figure}

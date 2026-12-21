@@ -1,6 +1,6 @@
 # 观测和通信预算下的高斯置信传播
 
-**[主线论文与实验对照](../papers/README.zh-CN.md)** · [预印本](../papers/safe_pairing/preprint.pdf) · [LaTeX 源码](../papers/safe_pairing/src/) · [配对实验](safe_pairing/)
+**[Paper 2 四份基础稿与实验对照](../papers/README.zh-CN.md)** · [树上推断](gbp_trees/) · [重连](graph_rewiring/) · [Sheaf 应用](sheaf_robotics/) · [独立保留的 Paper 1](../papers/safe_pairing/)
 
 [English](MAINLINE.md) · [一键离线核验](check_mainline.py) · [文件清单](mainline.sha256) · [前期双跳检索](relay/README.zh-CN.md) · [相对评分与审计](README.zh-CN.md)
 

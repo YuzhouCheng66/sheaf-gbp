@@ -1,0 +1,162 @@
+\section{When fewer fitted coefficients strictly improve prediction}
+\label{cx:section}
+
+A sparse list tests the reference posterior and may have high variance
+as a dictionary for supervised fitting. We now compare two estimators
+given the same observations and the same reference model. Their
+coefficient estimation rules coincide. Only the choice of features
+differs. This gives a finite-sample answer even at high reliability
+and explains a reversal under misspecification.
+
+A reference law supplies the affine predictor $g_0$, a report law
+$\nu$ and the vector of nonlinear residuals $R_0$. On new data the
+target $T$ can have a different number of coordinates. A known
+baseline $b_0$ can, for example, be a linear readout of $g_0$.
+Take $W=T-b_0(Z)$, $h(z)=\mathbb E[W\mid Z=z]$. Assume the
+deployment report law is still $\nu$, or reorthogonalize all features
+on the known deployment report law. For a subspace $\mathcal F$
+with orthonormal column of features $F$ under this law, set
+\begin{equation}
+ \widehat h_F(z)=
+ \left(n^{-1}\sum_{i=1}^n W_i F(Z_i)^\top\right)F(z).
+ \label{cx:fit}
+\end{equation}
+The $n$ training records and test case are independent and identically
+distributed, conditional on any prior data used for dictionary design.
+Write $\mathcal R_F=\mathbb E\|\widehat h_F-h\|^2$ for unclipped
+excess loss over the true conditional mean. Assume finite second moments
+of all feature products with $W$.
+
+\begin{theorem}[A finite-sample comparison with the full cubic estimator]
+\label{cx:law}
+Let $\mathcal F\subseteq\mathcal G$ have dimensions $k,D$.
+For an orthonormal column $J$ spanning
+$\mathcal J=\mathcal G\ominus\mathcal F$, put
+\[
+ s=\|\Pi_{\mathcal J}h\|_{L^2}^2,\qquad
+ v=\mathbb E[\|W\|^2\|J(Z)\|^2]-s .
+\]
+Then $\mathcal R_G-\mathcal R_F=v/n-s$.
+Take $\mathcal G$ to be all pair and triple monomials residualized
+against the affine functions and $\mathcal F$ the shared features
+in Proposition~\ref{prop:pr-compress}. Under the original report law,
+if $h=AR_0$ for \emph{any} matrix $A$, then $s=0$. If in addition
+$\operatorname{tr}\operatorname{Cov}(T\mid Z)\geq v_0>0$,
+\begin{equation}
+ \mathcal R_G-\mathcal R_F\ \geq\
+ v_0\{\tbinom m2+\tbinom m3-k\}/n .
+ \label{cx:gap}
+\end{equation}
+If $s>0$, the larger estimator is strictly better exactly when $n>v/s$.
+\end{theorem}
+\begin{proof}
+In an orthonormal basis squared loss is additive over coordinates.
+Training coefficients are unbiased with variance equal to the
+one-record variance divided by $n$. The extra coordinates remove
+squared bias $s$ and introduce summed variance $v/n$.
+The projection of $AR_0$ onto $\mathcal G$ is $A\Pi_3R_0$, whose
+rows already lie in $\mathcal F$. Conditional variance in the
+additional coordinates contributes at least $v_0(D-k)$ before
+division by $n$.
+\end{proof}
+
+\paragraph{An absolute bound and a decision against the baseline.}
+Suppose $\mathbb E[\|W\|^2\mid Z]\leq B^2$. Under $h=AR_0$
+and the original report law,
+\begin{equation}
+ \mathcal R_F\leq\delta\|h\|_{L^2}^2+B^2k/n,
+ \qquad
+ n>\frac{B^2 k}{(1-\bar\delta)\|h\|_{L^2}^2}
+ \ \Longrightarrow\
+ \mathcal R_F<\|h\|_{L^2}^2 ,
+ \label{cx:absolute}
+\end{equation}
+where $\bar\delta<1$ is any upper certificate from
+Theorem~\ref{pr:finite} and $\|h\|_{L^2}>0$. Orthogonality gives the
+first inequality by adding approximation error and the variance of the
+$k$ fitted columns. The baseline has risk $\|h\|_{L^2}^2$.
+The signal strength in this statement concerns the new population.
+A reference model alone cannot certify that it is nonzero.
+
+\paragraph{An approximate reference.}
+For a deployment report law $\nu'$ of density at most $L_0$ relative
+to the reference law, use the actual $\nu'$ inner product in
+\eqref{cx:fit}, discarding null columns. If $h=AR_0+\Delta$ and the
+reference dictionary is kept, the error is at most
+\[
+ \big(\sqrt{L_0\bar\delta}\,\|AR_0\|_{L^2(\nu)}
+           +\|\Delta\|_{L^2(\nu')}\big)^2+B^2 k/n .
+\]
+Indeed $A\Pi_3R_0$ is still an available approximation. Change measure
+in its error, then use the triangle inequality. This separates an
+assumed reference from truth. Extra error from estimating the
+orthogonalization on the same records is outside this statement.
+
+These are series estimators with a known Gram matrix. Dense ridge
+has data-dependent shrinkage and clipping is nonlinear. We compare
+both empirically without applying \eqref{cx:gap} to either. For $q$
+outputs, the online accumulator in \eqref{cx:fit} requires $qk$ numbers
+instead of $qD$. Computing the features and storing the fixed basis
+can dominate that saving. In particular, direct exact binary posterior
+features are a strong alternative whenever the reference tree is
+available at the point of prediction.
+
+
+\subsection{When discarding the higher terms is minimax}
+\label{cx:robust}
+
+If $R_0$ itself can be computed, it supplies a $k$-dimensional
+alternative without truncation. This alternative deserves preference
+under a correctly specified reference and changes to the readout
+alone. There is a different problem when the trusted information ends
+at cubic moments. Let $f_3=g+H$ and $T_0=R-H$, so the exact reference
+posterior is $f_3+T_0$.
+
+This is an elementary application of robust decision theory
+\citep{prGD}. In particular, \citet{prFT} derive linear prediction
+from minimax regression with moment constraints. Here we use excess
+risk, explicitly construct feasible binary laws with a fixed input
+distribution, and ask how much reliance on the reference tail costs.
+The signs of the omitted moments are unconstrained by the retained
+moments alone. Symmetry of the uncertainty set is an extra choice.
+
+\begin{proposition}[Uncertain higher moments]
+\label{cx:minimax}
+Fix the report distribution. Let the admissible conditional means
+be $f_3+t$, with $t\perp\mathcal L_3$ and $t$ in a bounded centrally
+symmetric set containing $T_0$. Without further observations the
+unique minimax predictor for excess squared loss is $f_3$. Its
+worst excess risk is $\sup_t\|t\|_{L^2}^2$. For the line segment
+$t=\alpha T_0$, $|\alpha|\le1$, using the exact reference posterior
+instead incurs four times this worst-case risk when $T_0\ne0$.
+The segment can preserve both marginals and all target cross moments
+through degree three on any of the positive reference trees at
+sufficiently small reliability, if changes to the channel are allowed.
+\end{proposition}
+\begin{proof}
+Average the losses of $f_3+w$ against $f_3+t$ and $f_3-t$.
+The result is $\|w\|_{L^2}^2+\|t\|_{L^2}^2$. Take the supremum over
+$t$ and use $w=0$ for the matching upper bound. At $w=T_0$, the
+opposite endpoint has squared distance $4\|T_0\|_{L^2}^2$.
+
+For feasibility use the clean vector of original spins as target,
+$\mu=\mathbb E Y$ and $V=\operatorname{Cov}(Y)\succ0$.
+Change the reference conditional mass by adding
+\[
+ (\alpha-1)p_Y(y)(y-\mu)^\top V^{-1}T_0(z).
+\]
+This sums to zero in $y$ and changes the mean by $(\alpha-1)T_0(z)$.
+Orthogonality to all cubic polynomials, including constants, gives
+the moment and marginal constraints. The perturbation vanishes
+uniformly on the finite support as $\epsilon\to0$, while the reference
+mass stays bounded below. This proves feasibility for small channels.
+\end{proof}
+
+The symmetry and size restriction are substantive. Matching low
+moments alone need not guarantee that the reflection is feasible.
+In particular the reference tree need not survive arbitrary
+perturbations, and probability forecasts should be checked against
+their allowed range. This proposition is an oracle decision with no
+post-shift labels. The next experiments also learn the shared scale
+from samples and allow the higher component to be fitted separately.
+

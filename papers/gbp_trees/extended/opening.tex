@@ -1,0 +1,100 @@
+\section{Three decisions about a message}
+\label{intro}
+
+A classifier receives six noisy binary measurements. The device can send
+six bits, two counts, or two real scores computed from all the bits.
+A receiver with a small labeled sample must learn how these measurements
+relate to two targets. The exact predictor under a reference model may
+be available, yet unreliable on the population of interest. What should
+the device send, and how much can the receiver learn from it?
+
+We distinguish three decisions. The first is whether to go beyond
+an affine prediction. The second is how to represent its nonlinear
+correction for new tasks. The third is whether to retain the
+identities of individual reports within a group. The first two admit
+sharp answers on a binary tree. The third can be studied under an
+arbitrary joint law. The distinction matters in questionnaires,
+language-model evaluation and label propagation on syntax and search
+trees.
+
+\paragraph{The reference problem.}
+Every leaf of a known finite positive binary Markov tree passes
+through a noisy channel. Reliability $\epsilon$ means that each
+spin is flipped independently with probability $(1-\epsilon)/2$.
+Exact discrete belief propagation (BP) computes every posterior mean.
+Moment-matched Gaussian belief propagation (GBP) computes the best
+affine approximation under squared loss. If the tree is exactly
+correct and unrestricted inference is available, discrete BP already
+solves the prediction problem. The questions that remain concern
+constrained representations, model error and the number of labels
+required to adapt an existing predictor.
+
+\input{treefig}
+\paragraph{A guide to the results.}
+Section~\ref{sec:sp-spectrum} counts the independent corrections
+and obtains both leading scales of their strengths by inspecting
+chains and a forest of branch points. Section~\ref{sec:projection}
+shows why a score can exhibit much deeper cancellation. It also
+derives a finite-channel test for replacing a posterior correction
+with a polynomial. On a star a single nonlinear function can aggregate
+a cubic number of individually weak interactions. Weighted
+aggregation and symmetric Boolean spectra are familiar
+\citep{prKOS,prOD}. We give the limiting gain, a rate for the
+gap to the optimal cubic under the actual mixture, and the
+relative precision of empirical residual moments.
+Sections~\ref{cp:compression}--\ref{sc:section} distinguish compression
+from calibration. Restricting the reports before fitting can cost a
+lower power of the reliability than using an affine predictor.
+Section~\ref{cx:section} compares estimators with a known basis.
+When only the readout changes, the small and full cubic dictionaries
+have identical approximation error and different estimation costs.
+When the basis is wrong, a signal-to-variance ratio determines
+which estimator wins at a given training size.
+
+Sections~\ref{num:section} and~\ref{lab:section} test these claims in
+controlled models, including failures under rotations and new
+interactions. Section~\ref{inv:section} studies the distinct engineering
+problem of learning a grouped covariance with known scoring directions.
+Sections~\ref{ss:study}--\ref{ag:section} ask what survives on natural
+trees. A syntax or action tree need not be a conditional independence
+graph.
+
+\paragraph{Position relative to prior work.}
+Robust reconstruction asks whether the root retains information under
+corruption as the depth of a tree grows \citep{prJM}. Low-degree
+estimation can reveal obstructions to efficient reconstruction
+\citep{prSW,prKM,spHuang2025}. The constants here may deteriorate with
+every additional vertex. We hold the tree fixed for the general
+high-noise theorem, subtract the best affine rule and study all output
+contrasts. A positive rank can coexist with negligible information.
+Perturbative inference uses cumulants to correct approximations
+\citep{prOP}. High-noise moment hierarchies for information and moment
+estimation already occur in Gaussian latent models
+\citep{spFan2024,spBalanov2026}. Our specific questions are why the
+binary tree hierarchy terminates at two bands for the full vector,
+which fields activate each direction, and what remains after a linear
+readout. We use rank factorization in the spirit of reduced-rank
+regression \citep{prIZ}. The substantive restriction is the exact
+rank retained by a particular degree and support of moments.
+
+\paragraph{The general differential principle.}
+Let $p_{\theta,\eta}(y,z)$ be a positive finite exponential family with
+statistics $T(y,z)$ and $Z$ and corresponding parameters $\theta,\eta$.
+Let $V=\mathbb E[T\mid Z]-\Pi T$ remove all affine functions of $Z$.
+For any finite feature list $\Phi$, differentiation of the finite
+normalizer and elimination of the nuisance block give
+\[
+ \operatorname{rank}D_{(\theta,\eta)}\mathbb E[Z,\Phi]
+  =\dim Z+\operatorname{rank}\mathbb E[V\Phi^\top]
+\]
+when the covariance of $Z$ is nonsingular. Taking all point indicators
+for $\Phi$ gives the differential rank of the entire observed law,
+with second term $\operatorname{rank}\mathbb E[VV^\top]$. Thus a
+list of moments preserves all residual directions precisely when it
+preserves that differential rank. This is a first-order identity.
+Local injectivity alone would be insufficient at a singular point.
+The role of the tree proof is to construct a smooth local inverse
+through degree three and then to count the rows retained when the
+output is restricted to the original spins.
+
+

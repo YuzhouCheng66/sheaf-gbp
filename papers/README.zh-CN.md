@@ -1,17 +1,28 @@
-# 主线论文与实验对照
+# 论文与实验对照
 
-[English](README.md) · [配对实验](../experiments/safe_pairing/) · [全部实验档案](../experiments/MAINLINE.zh-CN.md)
+[English](README.md) · [全部实验档案](../experiments/MAINLINE.zh-CN.md) · [七份 PDF 与源码清单](catalog.csv)
 
-## When Can Every Objective Improve? Exact Safety in Learning to Pair
+## Paper 2 · 观测和通信预算下的 GBP 与 Sheaf GBP
 
-本分支只收录这一篇主线论文。每道题只取两份模型报告，且每个模型被选中的边际概率固定。论文研究在什么条件下，调整模型配对方式可以同时降低平均正确率的估计误差和预期等待时间。
+矩匹配的高斯消息能预测什么？给定时间和带宽，哪些信息可以送达？接收方究竟需要哪些坐标？[研究分支](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP)继续发展统一论文。这里保留四份基础稿，重叠实验只计一次。
+
+| 研究 | PDF 与 LaTeX | 证据与边界 |
+|---|---|---|
+| 二元树上的高斯近似 | [正文](gbp_trees/main.pdf) · [源码](gbp_trees/src/main.tex) · [长稿](gbp_trees/extended.pdf) · [长稿源码](gbp_trees/extended/main.tex) | [树上预测](gbp_trees/README.md) · [问卷](../experiments/short_forms/) · [模型与 Agent](../experiments/ml_agents/)。对照最佳仿射预测和离散 BP。 |
+| Sheaf 限制映射 | [论文](restrictions/main.pdf) · [源码](restrictions/main.tex) | [割秩与六视图](restrictions/README.md) · [机器人](../experiments/sheaf_robotics/)。同因子的普通向量 GBP 可给出相同消息。 |
+| 服务于 GBP 的图重连 | [中文技术报告](graph_rewiring/main.pdf) · [源码](graph_rewiring/main.tex) | [十张表与实验](graph_rewiring/README.md)。比较原图、删边、任务捷径和 MPNN，分开训练监督和路由成本。 |
+| 带宽与任务方向 | [论文](design/width/main.pdf) · [源码](design/width/main.tex) | [附录 E 和预测实验](design/width/README.md)连接三条路线。逐边容量、总载荷和广播计价可能给出不同结论。 |
+
+## Paper 1 · When Can Every Objective Improve? Exact Safety in Learning to Pair
+
+本篇独立保留，正文和数据冻结在 117e459 版本。每道题只取两份模型报告，且每个模型被选中的边际概率固定。论文研究在什么条件下，调整模型配对方式可以同时降低平均正确率的估计误差和预期等待时间。
 
 | 版本 | PDF | LaTeX 入口 | 阅读建议 |
 |---|---|---|---|
 | 预印本 | [17 页](safe_pairing/preprint.pdf) | [preprint.tex](safe_pairing/src/preprint.tex) | 建议先读。附录 G 补充了与 GBP、图重连和机器人局部信息传递的联系。 |
 | 匿名会议格式稿 | [16 页](safe_pairing/main.pdf) | [main.tex](safe_pairing/src/main.tex) | 与预印本共用正文和实验，省略附录 G。 |
 
-## 从论文查实验
+### 配对实验
 
 | 论文位置 | 回答的问题 | 数据与复核入口 |
 |---|---|---|
@@ -23,11 +34,13 @@
 
 ## 编译与核验
 
-将[完整源码目录](safe_pairing/src/)中的文件上传到 Overleaf，选择上表对应的入口文件并使用 pdfLaTeX。也可以在仓库根目录运行以下命令。需要 Python 3.9+、Poppler 的 pdfinfo、TeX Live、BibTeX、TikZ 和 latexmk。输出目录应为新目录。
+复现配对稿时，将[完整源码目录](safe_pairing/src/)中的文件上传到 Overleaf，选择上表对应的入口文件并使用 pdfLaTeX。也可以在仓库根目录运行以下命令。需要 Python 3.9+、Poppler 的 pdfinfo、TeX Live、BibTeX、TikZ 和 latexmk。输出目录应为新目录。
+
+图重连报告使用 XeLaTeX，单篇编译方法见上表链接的实验说明。
 
 ~~~sh
 python3 papers/build.py
-python3 papers/build.py --all --output build/pairing
+python3 papers/build.py --all --output build/papers
 ~~~
 
-第一条命令核对[版本清单](catalog.csv)、PDF 页数、源码和实验路径。第二条命令编译两个版本，保留仓库中的原始 PDF。
+第一条命令核对[版本清单](catalog.csv)、PDF 页数、源码和实验路径。第二条命令编译目录中的七个版本，保留仓库中的原始 PDF。

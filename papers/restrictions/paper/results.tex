@@ -1,0 +1,63 @@
+\section{Experiments}\label{sec:results}
+
+\subsection{Matching, compression and an ordinary GBP baseline}
+We use per-coordinate squared loss averaged \emph{within} each independent graph draw. The primary graph is $K_{6,6}$, with color $j-i\bmod 6$ on the edge from left index $i$ to right index $j$, and $r=1$, $\rho=0.8$, $s=1$. A local run used 32,768 draws and an independent CPU replication used 131,072. Five nontrivial stress conditions and a zero-correlation control used 8,192 and 32,768 draws each. The same observations feed all methods within a draw. For comparison, Appendix~\ref{sec:comptree} gives an additional bound for homogeneous GBP on graphs without edge transitivity. The data-generating distribution, population optima and geometry were known in advance. We added the calibrated decoder and its reliability correction after the initial sign experiment.
+
+\paragraph{Ordinary baselines.}
+First, a matched scalar factor per active coordinate computes the direct canonical update. It agrees with \eqref{eq:pairmean} to within $10^{-14}$ in the primary experiment. Second, identity-map GBP uses unary precision 1, information $gX_i$ and edge precision $\eta I_k$. We unroll zero-initialized undamped extrinsic messages for 1 through 12 rounds at 71 logarithmically spaced values of $\eta$ from $10^{-4}$ to $10^3$. If $L$ is the response at $g=1$, choose the exact population optimum
+\[
+ g=\frac{\tr(L\overline C)}
+          {\tr(L(\overline C+sI)L^\top)}.
+\]
+We minimize population risk over this grid, avoiding any fit to the test draws. The primary optimum uses one round, $\eta=0.07943$ and $g=0.69930$. The unrestricted tied linear oracle of Theorem~\ref{thm:isotropic} is stronger still. A rank-three protocol transmits three selected coordinates per vertex to their respective partners, so its cost is distinct from that of a three-bit replicated stream.
+
+\begin{table}[tb]
+\centering
+\caption{Primary comparison. Sample columns give mean squared error. The last column gives pointwise 95\% Monte Carlo half-widths for the replication, computed across independent graphs. A bound is never entered as a measured method.}
+\label{tab:main}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Estimator & Population & Local & Replication & Half-width\\
+\midrule
+Local only & .500000 & .500435 & .499882 & .000484\\
+Tuned identity GBP & .486327 & .486767 & .486201 & .000479\\
+Best tied linear response & .484127 & .484616 & .483996 & .000474\\
+Optimal shared rank 3 & .452381 & .452907 & .452312 & .000454\\
+Sign, plug-in & .445961 & .446462 & .445897 & .000459\\
+Sign, calibrated & .443294 & .443823 & .443251 & .000451\\
+Exact restricted and matched GBP & .404762 & .405391 & .404702 & .000422\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:main} the paired replication difference between the best tied response and the calibrated sign is $0.040744\pm0.000187$ (normal 95\% Monte Carlo interval). Calibration itself accounts for $0.002646\pm0.000044$. These intervals describe sampling of the benchmark with fixed parameters. With $10\%,25\%,50\%$ replacement, the reliability-aware errors were $.45495,.46955,.48680$. Figure~\ref{fig:limits} shows the predicted reversal. Our implementation substitutes a sign from the preceding coordinate cyclically, which is marginally independent of the intended pair.
+
+\input{paper/frontier}
+
+\begin{table}[tb]
+\centering
+\caption{Independent replication across graph and noise conditions. $Q_3$ is the three-dimensional cube and $K_6$ the six-vertex clique. Both admit the required edge coloring. Zero correlation is a limiting control.}
+\label{tab:stress}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Graph & $\rho$ & $s$ & Exact & Tuned & Tied & Plug-in & Calibrated\\
+\midrule
+$K_{2,2}$ & .8&1&.40591&.45811&.45386&.44657&.44398\\
+$Q_3$ & .8&1&.40541&.47289&.47021&.44725&.44439\\
+$K_6$ & .8&1&.40452&.48701&.48697&.44562&.44290\\
+$K_{6,6}$ & .98&.1&.05595&.08959&.08515&.11767&.08168\\
+$K_{6,6}$ & .4&2&.64225&.66261&.66251&.65118&.65112\\
+$K_{6,6}$ & 0&1&.50005&.50005&.50005&.50005&.50005\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $(\rho,s)=(0.98,0.1)$ the uncalibrated sign even loses to the local-only population risk $0.09091$. Calibration restores the comparison with the tied response, but the optimal shared rank-three method scores $0.07344$ and beats it. Positive transfer depends on both the noise and the competitor. The computational graph is genuinely coupled in Appendix~\ref{sec:coupledcontrol}. At $\lambda=16$ on $K_{6,6}$, the first unquantized projected iteration loses to the stronger channel-permutation oracle and the second wins. The population proof in Appendix~\ref{sec:coupledbits} also certifies the one-bit advantage over rank-three and three-bit common protocols for $0\le\lambda\le0.1$ in the specified coupled family.
+
+\paragraph{What one bit buys on a link.}
+With cached precisions the primary graph has 72 directed links. Per draw the calibrated sign uses 72 payload bits, a three-bit replicated stream uses 216, and conventional explicit one-round full-state GBP sends $72\cdot6=432$ real scalars. A matched ordinary implementation uses 72 real scalars and can use the very same sign compression. Assuming 32-bit reals, explicit full-state traffic is 1,728 bytes and matched exact-format traffic is 288 bytes. A byte-aligned sign packet on each link uses 72 bytes, the same as a byte-aligned three-bit packet. With 16 header bytes per link the respective totals are 2,880, 1,440 and 1,224 bytes. Bundling 32 draws per link gives $72(16+4)=1{,}440$ bytes for signs and $72(16+12)=2{,}016$ bytes for three-bit streams. This accounting assumes static routing, a shared code and no retransmissions. These are encoding sizes, not a claim about the minimum bits required to implement a real-valued linear response exactly.
+
+\paragraph{Execution time.}
+In a single-process NumPy microbenchmark on an arm64 Mac we randomized kernel order, discarded one warm-up block and measured 35 blocks. Median microseconds per frame of 1, 32 and 2,048 draws were respectively $(5.16,11.16,217.64)$ for materialized full-state link messages, $(4.01,7.05,176.99)$ for the same one-round calculation by direct neighbor indexing, $(2.36,3.58,53.14)$ for the matched scalar calculation and $(4.97,7.91,152.11)$ including sign packing, routing and unpacking. All kernels used float32 inputs. The exact matched kernel was fastest here. Bit packing can cost more than direct full-state indexing on small batches. These timings exclude network and setup time.

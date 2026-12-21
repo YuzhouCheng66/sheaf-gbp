@@ -1,3 +1,8 @@
 id,title,pdf,tex,engine,pages,experiment,evidence,edition
 safe_pairing_preprint,When Can Every Objective Improve? Exact Safety in Learning to Pair,safe_pairing/preprint.pdf,safe_pairing/src/preprint.tex,pdflatex,17,experiments/safe_pairing,experiments/safe_pairing/panels.csv,original
 safe_pairing,When Can Every Objective Improve? Exact Safety in Learning to Pair,safe_pairing/main.pdf,safe_pairing/src/main.tex,pdflatex,16,experiments/safe_pairing,experiments/safe_pairing/panels.csv,original
+gbp_trees,What Gaussian Messages Miss on Binary Trees,gbp_trees/main.pdf,gbp_trees/src/main.tex,pdflatex,40,experiments/gbp_trees,experiments/gbp_trees/results/shift/crown-forest.csv,original
+gbp_trees_extended,What Gaussian Messages Miss on Binary Trees,gbp_trees/extended.pdf,gbp_trees/extended/main.tex,pdflatex,78,experiments/gbp_trees,experiments/gbp_trees/results/shift/crown-forest.csv,original
+graph_rewiring,把图重连成树能缓解 over-squashing 吗？,graph_rewiring/main.pdf,graph_rewiring/main.tex,xelatex,9,experiments/graph_rewiring,experiments/graph_rewiring/results/shift/twig-summary.csv,Chinese report
+restrictions,When Do Restrictions Help Gaussian Belief Propagation?,restrictions/main.pdf,restrictions/main.tex,pdflatex,37,experiments/audits/archive,experiments/audits/archive/data/families.csv,original
+design_width,Designing Predictive Messages When Width and Task Direction Are Unknown,design/width/main.pdf,design/width/main.tex,pdflatex,48,experiments/design/relay/S,experiments/design/relay/S/results/shift/loom2-imgstat0.csv,typeset manuscript

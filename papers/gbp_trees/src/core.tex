@@ -1,0 +1,527 @@
+\section{Introduction}
+
+Consider $m$ imperfect binary reports about a common event.
+To check whether an affine forecast leaves any information unused,
+we might correlate its errors with a few products of reports. If
+those tests detect every possible error direction, should we also
+use the products as features? Even on a single star, the answer
+can be no. One triple detects the nonlinear part of a symmetric
+hub predictor. A linear number of carefully chosen products can
+still discard almost all of its energy. A single \emph{function}
+of the count of positive reports recovers nearly all of it.
+
+This distinction matters when reusing a probabilistic model.
+Suppose a device computes features from many measurements and
+several receivers estimate different scores from the same features.
+If the reference law is correct and there is no restriction on the
+predictor, exact discrete belief propagation (BP) solves the problem
+in linear time on a tree. If a new label depends differently on the
+same evidence, a receiver must learn a new readout. The cost of
+estimating this readout depends on which functions were transmitted.
+Whether the reference posterior itself is a good feature depends on
+which of its interactions transfer.
+
+We study the part of the posterior mean omitted by moment-matched
+Gaussian belief propagation (GBP). It is precisely the residual
+after the best affine prediction. We count its independent
+directions, find sparse tests for them, and bound the error of
+approximating them with polynomials. Our results distinguish
+the number of moments needed
+to detect a direction, the number of individual monomials needed
+to predict it, and the dimension of a shared representation used
+with a linear decoder.
+
+\input{treefig}
+
+Our main results concern finite positive binary trees with informative
+edges. A list of at most $3m-5$ pair and triple moments detects every
+nonlinear direction for every interior channel reliability.
+The rank is determined by branch vertices and fields on chains.
+We give a finite-noise bound for the worst fraction of missed
+nonlinear improvement over \emph{all} linear tasks. A two-copy
+calculation avoids enumeration of the $2^m$ reports. We then use
+the representation to predict when calibration with fewer features
+has smaller squared loss, including a reversal when an interaction
+leaves the learned space.
+
+\paragraph{Prior work.}
+Tree reconstruction under noisy observations has a long history
+\citep{prJM}. Low-degree predictors can fail even when BP succeeds
+on growing trees \citep{prKM,spHuang2025}. Our general asymptotics
+fix the tree and decrease report reliability. We compare to the
+best affine rule and measure the fraction of \emph{remaining}
+improvement. A high fraction can represent a tiny absolute gain.
+
+Local identification from leaf triples, tree moment coordinates and
+effective dimension are well developed
+\citep{spChang1996,spZwiernik2012,spKocka2004}. Our rank proof uses
+a smooth local inverse on the compressed tree, including at zero
+means. Orthogonal projection by moments, low-degree correlation
+bounds and high-noise information hierarchies also have precedents
+\citep{prAC,prSW,spFan2024,spBalanov2026}. The tree-specific results
+are the exact exhaustion of directions through triples, their
+multiplicities and the sharp effect of a downstream projection.
+Rank factorization itself is classical \citep{prIZ}.
+We use the moment restrictions to identify a population subspace
+before fitting new coefficients.
+
+\section{What Gaussian inference omits}
+\label{main:model}
+
+Let the vector $Y$ collect all $d$ spins of a tree, including its
+$m\ge3$ original leaves $X_i$. The probability of $y$ is proportional
+to
+\[
+ \exp\left(\sum_v h_v y_v+\sum_{uv}J_{uv}y_uy_v\right)
+\]
+with finite fields, finite nonzero edge couplings and every leaf
+measured. Given $Y$, the reports $Z_i$ are independent signs with
+$\E[Z_i\mid Y]=\epsilon X_i$, $0<\epsilon<1$. Append them to the
+tree as leaves. For the affine projection $\Pi$ onto $1,Z$, write
+\begin{align*}
+ g&=\Pi Y,\qquad R=\E[Y\mid Z]-g,\\
+ K&=\E[RR^\top].
+\end{align*}
+Every binary child's conditional mean is affine in its parent.
+Innovations on a rooted tree are pairwise uncorrelated. Replacing
+them by independent Gaussians of the same variances preserves
+the first two moments. Ordinary GBP on that tree computes $g$
+\citep{invweiss2001}. This uses signed, unclipped predictions.
+For every fixed matrix $P$, the excess squared loss of $Pg$ over
+the conditional mean of $PY$ is $\tr(PKP^\top)$. Singular values of
+$R$ mean those of the matrix with columns $R(z)\sqrt{\Pr(Z=z)}$.
+
+\subsection{Testing every nonlinear direction}
+
+Suppress degree-two vertices of the augmented tree to form a
+skeleton with $b$ branch vertices and $e=m+b-1$ edges. Each edge
+represents a chain. Call a chain \emph{active} if some strictly
+interior vertex has nonzero field. This includes the old leaf
+on a terminal chain. Let $q$ count active chains. Root the skeleton
+at one report $o$. Choose one leaf $i_u$ and one $j_u$ from two
+different child subtrees of each branch $u$. The list $\Phi$ comprises the products
+\[
+ Z_oZ_i\ (i\ne o),\qquad
+ Z_{i_u}Z_{j_u},\quad Z_oZ_{i_u}Z_{j_u}\ (u\text{ a branch}).
+\]
+The pair selection is related to pointed triplet covers in tree
+metrics \citep{spDress2011}.
+
+\begin{theorem}[Sparse detection]\label{main:rank}
+For every $0<\epsilon<1$ and every $P$,
+\[
+ \rank(PKP^\top)=\rank\E[PR\Phi^\top].
+\]
+For the full vector of original spins,
+$\rank K=k=b+q\le 3m-5$.
+\end{theorem}
+
+\paragraph{Proof idea.}
+Let $T$ consist of the branch spins and the product of the endpoint
+spins on each skeleton edge. A chain-interior spin has conditional mean
+given its two endpoints in the span of $1,x,y,xy$. Hence
+\[
+ R=F(\E[T\mid Z]-\Pi T)
+\]
+for a fixed coefficient matrix $F$. Branches contribute unit rows.
+After eliminating those rows a chain contributes one dimension
+exactly when one of its conditional means has a nonzero mixed term.
+
+Why does a bare field test suffice despite possible cancellations?
+Eliminating other vertices gives the conditional mean at an interior
+spin as $\tanh(H+Lx+Ry)$ with nonzero effective couplings.
+Its mixed coefficient vanishes exactly when $H=0$. Keep two
+adjacent interior spins instead. If both effective fields vanish
+after eliminating the other, the two pre-elimination fields $a,c$
+satisfy $|a|\le|\tanh J|\,|c|$ and
+$|c|\le|\tanh J|\,|a|$. This follows from the derivative bound on
+$t\mapsto\operatorname{atanh}(\tanh J\tanh t)$. Thus both are zero.
+Proceeding down the chain recovers every bare interior field.
+Conversely, simultaneous sign reversal gives zero mixed terms
+on a field-free chain.
+
+It remains to show that the list detects every row of the skeleton
+residual. In the full skeleton exponential family the Jacobian of
+the means of $(Z,\Phi)$ with respect to the natural parameters of
+$(Z,T)$ is their cross covariance. It is invertible. Indeed the
+absolute pair covariances give additive path lengths after negative
+logarithms. Root distances to the branch points follow from
+$(d_{oi}+d_{oj}-d_{ij})/2$. Signs are locally fixed. Each selected
+centered triple, divided by the three recovered path loadings,
+gives the branch skewness $-2\mu/\sqrt{1-\mu^2}$. This recovers
+every branch mean smoothly, including at zero. The edge tables
+and natural parameters follow. Taking the Schur complement of
+$\cov(Z)$ now gives an invertible residual cross moment. Left
+multiplication by $PF$ gives the theorem. Appendix~\ref{sec:sp-spectrum}
+gives the details.
+
+\paragraph{Why a differential test?}
+In any positive finite exponential family with joint statistics
+$(Z,T)$ and corresponding natural parameters, consider the map to
+observed means $(\E Z,\E\Phi(Z))$. The differential is a cross
+covariance. With $\cov(Z)$ invertible its rank is
+\[
+ m+\rank\E[(\E[T\mid Z]-\Pi T)\Phi^\top].
+\]
+Using all point indicators in place of $\Phi$ yields the rank of
+the entire observed law's derivative. Thus a moment list retains
+all residual directions precisely when it preserves this
+differential rank. This is a score identity. A local inverse
+without differentiability would be insufficient. On the skeleton,
+the path and skewness formulas prove smooth recovery at every
+admissible parameter.
+
+\subsection{Two scales for spins, many for scores}
+
+Let $A$ contain the vector cumulants $\kappa(Y,X_i,X_j)$ and $B$
+the $\kappa(Y,X_i,X_j,X_l)$ for distinct leaf indices. Exponential
+tilting and removal of the affine part give
+\begin{equation}
+ R=\epsilon^2 A\Psi_2+\epsilon^3 B\Psi_3+O(\epsilon^4),
+ \label{main:taylor}
+\end{equation}
+where $\Psi_j$ contains all degree-$j$ report products projected
+off $1,Z$. They become orthonormal in the limit. Terms with repeated
+indices through degree three are affine since $Z_i^2=1$.
+
+\begin{theorem}[Scales of corrections]\label{main:bands}
+For the full vector $\rank[A\ B]=k$. With $p=\rank A$, the
+first $p$ nonzero singular values are $\Theta(\epsilon^2)$ and the
+remaining $k-p$ are $\Theta(\epsilon^3)$. For a single vertex
+the exponent is two if its mean or any branch mean is nonzero
+and three otherwise. For a fixed linear readout, every nonzero
+singular exponent near zero is an integer between $2$ and $2m+3$.
+Every integer in this range is attainable by a scalar score.
+\end{theorem}
+
+The first claim follows by differentiating the selected centered
+pair and triple moments with respect to the original fields at fixed
+couplings. Their derivative has rank $k$ by a second application
+of the local inverse, now with terminal intercepts removed.
+One can obtain both multiplicities without forming the cumulants.
+At each branch set $t_u=\mu_u/\sqrt{1-\mu_u^2}$, and start a forest
+of isolated branches. Ignore active chains. Each inactive terminal
+chain marks its incident branch if its mean is nonzero. For an
+inactive branch pair $u,v$ of correlation $\rho$, compute
+\[
+ d_u=2\rho t_v-(1+\rho^2)t_u
+\]
+and the symmetric expression for $d_v$. If both are nonzero, join
+the vertices. If just one is nonzero, mark that vertex. Leave the
+forest unchanged when both vanish. The number of components without
+marks equals $k-p$.
+
+To see the count, an active chain supplies one independent derivative
+in its effective coupling or terminal slope. After eliminating
+these, keeping pair moments fixed gives a homogeneous system on
+branch mean changes. The coefficients of each inactive internal
+constraint are nonzero precisely where the corresponding $d_u$ or $d_v$ is nonzero. A two-sided
+constraint fixes a ratio, and a one-sided one forces a zero. A
+forest has one free value per unmarked component. The full proof
+and exact-arithmetic convention are in Appendix~\ref{subsec:sp-forest}.
+A median-of-three formula
+gives the single-vertex claim. Projecting onto signed contrasts
+can cancel both leading orders. In a star with hub $U$ and child
+means $\beta_i U$, set $t=\epsilon^2$. The residual of child $i$ is
+\[
+ R_{X_i}=\frac{(1-t)\beta_i}{1-t\beta_i^2}R_U .
+\]
+For distinct positive slopes, fixed contrasts including the hub
+give every numerator polynomial through degree $m$ over the common
+denominator. A fair hub and numerator $t^m$ attain $2m+3$.
+For the converse, every minor of the sparse cross moment, after
+removing its column powers, has a numerator of degree at most $m$
+in $t$ over one common determinant. Appendix~\ref{sec:projection}
+proves the bound and its tradeoff with rank losses at positive
+reliability. It also gives sharp examples with targets disjoint
+from the clean leaves.
+
+\section{Which features retain the signal?}
+
+\subsection{A sparse test can be a poor predictor}
+
+Consider a fair hub $U$ with conditionally independent reports
+of means $\rho_i U$. Here $\rho_i$ includes the final channel.
+On this star, one triple already witnesses the hub residual.
+We ask what can be retained by \emph{selecting} interactions.
+Write $r_i=\rho_i^2>0$, $r_*=\max_i r_i\le1/2$,
+$u=\sum_i r_i$, and define
+\begin{align*}
+ v&=1+\sum_i r_i/(1-r_i),\qquad a=\prod_i\sqrt{1-r_i},\\
+ F_3&=\sum_{|I|=3}w_I Z_I,\quad
+ w_I=\prod_{i\in I}\rho_i,\quad Z_I=\prod_{i\in I} Z_i.
+\end{align*}
+Gain means the reduction in hub squared loss beyond the best
+affine prediction, refitting affine terms jointly with new features.
+
+\begin{theorem}[A sharp separation]\label{main:star}
+Any fixed selection of $s$ distinct nonlinear monomials of any
+degrees gains at most $4s r_*^3/(av^2)$. If $r_*\to0$ and
+$u\to\lambda\in(0,\infty)$, the gain from $F_3$ alone differs
+from the optimal cubic gain by $O(r_*^2)$, and both tend to
+\[
+ \frac{2\lambda^3}
+ {3(1+\lambda)(1+4\lambda+3\lambda^2+2\lambda^3/3)} .
+\]
+Thus for $u\to1$ and $r_*=O(1/m)$, every $s=o(m^3)$
+monomials gain $o(1)$ while one aggregate gains $1/26+o(1)$.
+\end{theorem}
+
+\begin{proof}
+Take positive slopes by flipping signs. The affine rule is
+$g=v^{-1}\sum_i\rho_i Z_i/(1-r_i)$. For a word of odd degree
+$j$, direct expansion gives
+\[
+ \E[(U-g)Z_I]=-(j-1)\prod_{i\in I}\rho_i/v.
+\]
+Even correlations vanish. Increasing the degree by two
+multiplies the magnitude bound by at most $2r_*$ for $j\ge3$.
+The density relative to uniform signs equals
+$a\cosh(\sum_i Z_i\operatorname{atanh}\rho_i)\ge a$.
+Under uniform signs, subtracting affine terms cannot decrease
+the energy of a nonlinear combination of distinct words.
+Hence their Gram matrix after affine projection dominates
+$aI$. The sum of squared cross moments divided by $a$ gives
+the first bound.
+
+For the sharp limit let $Q$ list the triples. Let $C,L,M$
+be the raw second moments of $(Q,Q),(Q,Z),(Z,Z)$ respectively.
+The residualized Gram matrix is $G=C-LM^{-1}L^\top$.
+Writing $B=1+3u+3u^2/2+u^3/6$ and $b=u^2/2+u^3/6$ gives
+\begin{align*}
+ (Cw)_I/w_I &=\sum_{|J|=3}\prod_{j\in J\setminus I}r_j
+                =B+O(r_*),\\
+ (L^\top w)_i/\rho_i&=b+O(r_*).
+\end{align*}
+Indeed the first sum groups by the number of replacements,
+and the second sums products on pairs and triples avoiding
+$i$. In powers of $u$, repeated or excluded indices cost
+$O(r_*)$. Using $M=\diag(1-r_i)+\rho\rho^\top$ gives
+$(M^{-1}L^\top w)_i/\rho_i=b/(1+u)+O(r_*)$.
+Now $L_{Ii}/w_I$ equals $1/\rho_i$ inside $I$ and $\rho_i$
+outside. Thus $Gw=Dw+O(r_*)$ in Euclidean norm with
+\[
+ D=B-(3+u)b/(1+u)>0.
+\]
+Here $\|w\|^2\to\lambda^3/6$. The coefficient vector
+$-2w/(vD)$ solves the normal equations with residual of norm
+$O(r_*)$. Since $G\succeq aI$ and $a\to e^{-\lambda/2}$,
+its excess risk is $O(r_*^2)$. Substitution in the single-feature
+gain $4\|w\|^4/(v^2 w^\top Gw)$ gives the limit.
+\end{proof}
+
+\paragraph{Population rank versus precision.}
+For $n$ independent labeled examples, estimate the cross moment
+of $U-g$ with a fixed feature $h$ by its sample mean, given
+the slopes and $g$. When
+$r_*=O(1/m)$ and $u\to\lambda>0$, the best squared signal-to-noise
+ratio over linear combinations of affine terms and $s=o(m^3)$
+individual monomials is $\Theta(ns/m^3)$, versus $\Theta(n)$
+for $F_3$. Indeed the conditional second moment of the residual
+is uniformly positive. The upper bound follows from
+Theorem~\ref{main:star}. For the lower bound use the $s$
+triples with largest $w_I^2$, weighted by $w_I$. A fourth
+moment bound controls their variance (Corollary~\ref{pr:snr}).
+The same subset achieves gain $\Theta(s/m^3)$, matching the
+sparse upper bound in order. This comparison of precision concerns
+a specified empirical statistic.
+It does not restrict other tests of the original observations.
+
+\paragraph{What is special about the dictionary?}
+Modulo affine terms, $6F_3=(\sum_i\rho_i Z_i)^3$. This
+is a single-index function, computable in one pass. In fact
+the exact mean is $\tanh(\sum_i Z_i\operatorname{atanh}\rho_i)$.
+Weighted evidence aggregation and Fourier spreading of symmetric
+functions are familiar \citep{prKOS,prOD}. The separation here
+quantifies the cost of selecting individual interactions under
+the actual dependent mixture, after removing its optimal affine
+fit, with unequal slopes. In the weaker equal-slope regime
+$m\rho^2\to0$ the optimal fraction of nonlinear gain is
+$(s/\binom m3)(1+O(m\rho^2))$ uniformly for $1\le s\le\binom m3$
+(Corollary~\ref{pr:growing}). There the gain itself vanishes.
+
+\subsection{Unknown reliabilities and higher degrees}
+
+At unit signal the limiting weighted vote behaves like $S=U+N$
+with independent standard normal $N$. Here $S^3-5S$ has variance
+26 and correlation numerator $\E[U(S^3-5S)]=-1$. This explains
+the constant but convergence of one vote alone would not
+exclude a better polynomial among all interactions
+\citep[cf.\ the invariance principle of][]{prMOO}.
+
+\begin{theorem}[Learning the aggregate]\label{main:learnstar}
+Fix degree $d\ge1$ and known bounds $0<c\le u\le C$. With $n$ labeled
+rows and unknown slopes, the rule below has expected squared
+risk at most
+\[
+ \mathcal R_{d,\mathrm{oracle}}+O_{c,C,d}(r_*^2+m/n)
+\]
+as $r_*\to0$, where the oracle is the best polynomial of degree
+at most $d$ under the true distribution. Evaluation costs $O(md)$.
+When $|\rho_i|=\sqrt{\lambda/m}$ and signs are arbitrary, order
+$m$ labels are sufficient for $d\ge3$ to beat even the oracle
+affine rule by a constant. With only $n=o(m)$ labeled rows and no unlabeled data,
+no method guarantees
+a positive constant gain over zero uniformly over signs.
+\end{theorem}
+
+For odd $p,q\le d$ define $F_p$ as for triples using size-$p$
+sets. Use coefficients $\theta$ given by
+\[
+ \sum_q\left(\sum_{j=0}^{\min(p,q)}
+       \binom pj\frac{u^{q-j}}{(q-j)!}\right)\theta_q=1 .
+\]
+Predict $\sum_p\theta_p F_p$. Replace $\rho$ by the sample
+mean of $UZ$ projected onto the ball of radius $\sqrt C$ and
+clip its squared norm to $[c,C]$ for the coefficient system.
+Compute the features by multiplying $\prod_i(1+t\rho_i Z_i)$
+through degree $d$.
+
+\paragraph{Proof idea.}
+Group products by intersection with a size-$p$ set $I$.
+Then $\E[Z_I F_q]$ equals $\prod_{i\in I}\rho_i$ times the
+displayed matrix entry up to $O(r_*)$ inside the multiplier.
+The matrix is the Gram matrix of scaled Hermite polynomials
+under the scalar Gaussian mixture, up to row scaling. The
+normal-equation residual thus has norm $O(r_*)$ across
+\emph{all} words. The population excess is quadratic in this
+norm. The coefficient map is Lipschitz on the ball, and the
+estimated slopes have expected squared error at most $m/n$.
+A fourth moment bound transfers this to prediction.
+Conversely, under independent fair slope signs, after training
+the posterior mean slopes have expected total squared magnitude
+$O_\lambda(n/m+n^2/m^2)$. Conditional on training, these slopes
+specify the predictive star. Their squared norm bounds the mutual
+information of a fresh hub with its reports, forcing vanishing
+Bayes gain if $n=o(m)$ (Appendix~\ref{pr:adapt}).
+
+Thus the learned aggregate beats oracle affine prediction with
+order $m$ labels for unknown signs of equal magnitude. Any linear
+decoder using $o(m^3)$ selected monomials gains $o(1)$ over oracle
+affine, even with unlimited training data. This last bound holds
+also for support selected on independent training data, by
+conditioning on the training set. These are prediction risks,
+distinct from the precision of a sample moment. For related
+high-dimensional classification and label aggregation results
+see \citet{prBL,prGao}. The statistical conclusion changes when
+signs are known.
+The earlier constant sample cost of testing $F_3$ assumes a
+known reference. Learning the signed weights may cost as much
+as the number of reports. Once trained, a dense aggregate on
+this star still uses a single pass. On general trees many
+independent directions can be needed, as we show next.
+
+\subsection{Minimum shared width at any reliability}
+
+Collect the full residualized pair and triple dictionary in
+$\Psi=(\Psi_2^\top,\Psi_3^\top)^\top$, and put
+\[
+ M=\E[R\Psi^\top],\qquad G=\E[\Psi\Psi^\top].
+\]
+Since the report law has full support, $G$ is positive definite.
+The optimal cubic correction is $H=MG^{-1}\Psi$.
+
+\begin{theorem}[Cubic representation]\label{main:repr}
+For all interior reliabilities, $H$ has exactly $k$ independent
+components. A common width-$k$ representation with linear
+decoders gives the optimal cubic correction for every readout.
+At smaller width, some scalar score loses all nonlinear improvement.
+Moreover, for a fixed tree,
+\[
+ \sup_{a:\,a^\top K a>0}
+ \frac{\E[(a^\top(R-H))^2]}{a^\top K a}
+       =O(\epsilon^2)
+\]
+where the numerator denotes mean squared error.
+\end{theorem}
+
+The rank follows from Theorem~\ref{main:rank} since the sparse
+columns are present in $M$. Factor $H=TF$ with $F$ a column of
+$k$ orthonormal features. The readout is recoverable from
+$\E[R\Phi^\top]=T\E[F\Phi^\top]$ since the second factor has full
+row rank. The dictionary itself requires the reference law.
+For relative accuracy, take $p$ independent leading rows in
+\eqref{main:taylor}, then $k-p$ combinations killing $A$ and
+retaining independent projected triple coefficients. Divide by
+$\epsilon^2,\epsilon^3$, respectively. Their limiting Gram matrix
+is nonsingular while all terms above degree three have norm
+$O(\epsilon)$. These rows span the exact residual at small positive
+reliability. The bound therefore holds even for contrasts that nearly
+cancel the entire signal (Theorem~\ref{thm:pr-frame}).
+
+\subsection{A finite test without enumerating the reports}
+
+The asymptotic constant can be large. Define the density $D(z)$
+relative to uniform measure $U_0$, the moment matrix $S$ and a
+weighted residual
+\[
+ D=2^m P_Z,\quad S=\E[HH^\top],\quad N=D(R-H).
+\]
+Let $h=\operatorname{atanh}\epsilon$, and define
+\begin{align*}
+ \ell(z)&=(1-\epsilon^2)^{m/2}\exp(h z^\top\E X),\\
+ U&=\E_{U_0}[NN^\top/\ell],\qquad L=\exp(m^2h^2/2).
+\end{align*}
+
+\begin{theorem}[Finite relative error]\label{main:bound}
+Let $b_*$ be the largest generalized eigenvalue of $(U,S)$
+on the range of $S$. The supremum $\delta$ in
+Theorem~\ref{main:repr} satisfies
+\[
+ \frac{b_*}{b_*+L}\ \le\ \delta\ \le\
+       \frac{b_*}{1+b_*}.
+\]
+For any clean law with the same independent channels, the bounds
+hold if $\ker S\subseteq\ker U$. If the inclusion fails,
+$\delta=1$. Take $\delta=0$ when $K=0$.
+\end{theorem}
+
+\begin{proof}
+The ratio $D/\ell$ equals
+$\E\exp\{h z^\top(X-\E X)\}$. Jensen's inequality and the
+bounded-variable exponential moment bound put it in $[1,L]$.
+Orthogonality implies
+\[
+ U/L\preceq K-S=\E_{U_0}[NN^\top/D]\preceq U.
+\]
+The two matrices $K,S$ have the same kernel on the tree by
+Theorem~\ref{main:repr}. In general the inclusion in the theorem
+is equivalent to this equality. Optimize the ratio with denominator
+$S$ first and apply $x\mapsto x/(1+x)$. A vector in $\ker S$
+with positive remaining energy gives the failure case.
+\end{proof}
+
+We can evaluate $U$ without an inverse observation probability
+inside the sum. Write
+\[
+ N(z)=\E\left[(Y-g(z)-H(z))\prod_i(1+\epsilon z_iX_i)\right].
+\]
+Expand the outer product using independent copies of the clean
+tree. Each monomial now has degree at most six outside the channel
+factors. The reciprocal of $\ell$ factors by leaf. Sum each $z_i$
+locally, then run sum-product on a tree of paired spins with
+four states per vertex. Related product contractions occur in
+probability kernels and low-degree likelihood analysis
+\citep{prJebara,prKunisky}. The offline computation is polynomial
+but can need order $m^6$ monomials. A dense cubic feature may
+require order $m^3$ terms. None of these procedures is a speedup
+over unrestricted BP on a known tree.
+
+The lower bound can be loose because $L$ grows rapidly. Root the
+clean tree and let $b_v$ sum the absolute regression slopes of its
+descendant leaves on vertex $v$. Revealing spins in parent-first
+order gives martingale increments for $z^\top X$ of conditional
+range at most $2b_v$. The same exponential bound then replaces
+$m^2$ by $\min(m^2,\sum_v b_v^2)$. This is linear in $m$ if the
+$b_v$ are uniformly bounded and the tree has $O(m)$ vertices.
+On a star with fixed clean slopes the root alone can give
+order $m^2$. The lower certificate can therefore remain
+uninformative even at fixed total signal. The upper certificate
+needs neither assumption.
+
+
+
+
+
+
+

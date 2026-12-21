@@ -38,8 +38,8 @@ def records():
 def build(row, destination):
     source = ROOT / row["tex"]
     label = row["id"]
-    # Pin the date printed on the archived preprint.
-    epoch = "1797854400"
+    # Pin the dates printed in the archived manuscripts.
+    epoch = "1797768000" if label == "gbp_trees" else "1797854400"
     env = dict(os.environ, TZ="UTC", SOURCE_DATE_EPOCH=epoch, FORCE_SOURCE_DATE="1")
     mode = "-xelatex" if row["engine"] == "xelatex" else "-pdf"
     with tempfile.TemporaryDirectory(prefix="gbp-paper-") as tmp:

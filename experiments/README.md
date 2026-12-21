@@ -1,6 +1,6 @@
 # Relative evidence across agents
 
-**[Main paper and table guide](../papers/README.md)** · [Preprint](../papers/safe_pairing/preprint.pdf) · [LaTeX](../papers/safe_pairing/src/) · [Pairing experiments](safe_pairing/)
+**[Paper 2 foundations and evidence](../papers/README.md)** · [Trees](gbp_trees/) · [Rewiring](graph_rewiring/) · [Sheaf applications](sheaf_robotics/) · [Frozen Paper 1](../papers/safe_pairing/)
 
 **[Eight main experiment tracks](MAINLINE.md)** · [中文导览](MAINLINE.zh-CN.md) · [Offline checks](check_mainline.py)
 

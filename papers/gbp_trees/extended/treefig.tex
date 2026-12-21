@@ -1,0 +1,25 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+ spin/.style={circle,draw=ink,fill=white,inner sep=1.8pt,minimum size=5.6mm},
+ jun/.style={spin,fill=ink,text=white},sensor/.style={draw=sea,rounded corners=1pt,
+ fill=sea!7,inner sep=2.1pt,minimum width=5mm}]
+\node[jun](u) at (-1.55,1.75) {$u$};
+\node[jun](v) at (1.55,1.75) {$v$};
+\node[spin,draw=rust,text=rust,fill=rust!7](w) at (0,1.75) {$w$};
+\draw[very thick,rust] (u)--(w)--(v);
+\foreach \idx/\x/\parent in {1/-2.8/u,2/-1.52/u,3/-.5/u,4/.5/v,5/1.52/v,6/2.8/v}{
+\node[spin](x\idx) at (\x,.53) {$X_{\idx}$};
+\draw[ink] (\parent)--(x\idx);
+\node[sensor](z\idx) at (\x,-.51) {$Z_{\idx}$};
+\draw[->,sea,thick] (x\idx)--(z\idx);}
+\node[anchor=south,text=rust] at (0,2.12) {one active chain};
+\node[anchor=north,text=sea] at (0,-.9) {six independently corrupted reports};
+\end{tikzpicture}
+\caption{Suppose only $w$ has nonzero field. Branches $u,v$ each
+contribute a correction and their connecting chain contributes one.
+There are three nonlinear directions for all original spins at any
+interior reliability. Setting that field to zero leaves two.}
+\label{fig:sketch}
+\end{figure}
+

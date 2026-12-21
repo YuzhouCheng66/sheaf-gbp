@@ -1,0 +1,52 @@
+\subsection{Six sensing trees with a fixed task}\label{sec:maps}
+
+We take all six $128\times128\times32$ synthetic houses from the pinned
+\href{https://github.com/YuzhouCheng66/sheaf-gbp/tree/e10baec6e5327a803651a3ade089793dd6f2c1a8/demo_web3d/data}{3D demo archive}. Each provides eight agents, seven tree edges, local visibility masks and occupancy labels. We verified that observed labels equal the corresponding ground-truth bits. We add independent $\mathcal N(0,1)$ noise to signs $+1$ (occupied) and $-1$ (free), separately for each observation. All methods score exactly the same local, previously observed coordinates, including singletons. No decoder receives clean labels. This re-estimation task differs from reconstructing a global map and from the learned classifier in the archive.
+
+\paragraph{Implementation.}
+Both systems first compute directional counts with two tree sweeps. They encode each count array as uint8 with zlib level 6. Total setup, including 16 bytes per directed message, is 863,564 bytes. For the dynamic pass each source uses a uniform $q$-bit midrise quantizer over $[-4,4]$ with saturation. It encodes the bin index. We aggregate exactly in integer space. Given $h$ contributing observations the support of a transmitted sum is $0,\ldots,h(2^q-1)$. Both endpoints know the count groups and their index order. We pack
+$\lceil\log_2(1+h(2^q-1))\rceil$ bits per sum, padding each group to a byte boundary and charging a 16-byte header per direction even for an empty packet. No new indices are required. Dynamic measurements cover the first noise draw per house, including a pack/unpack round trip. Raw lengths are fixed over draws. For a compression sensitivity check we also deflate each packed payload at level 6.
+
+On each tree, full and pruned two-sweep implementations agree with direct sufficient sums, with maximum unquantized discrepancy $5.33\,10^{-15}$ and identical quantized integers for all eight resolutions on the first draw. The remaining draws use equivalent direct sums. Pruning reduces the directed scalar count from $10{,}408{,}448$ to $4{,}906{,}190$. The removed $5{,}502{,}258$ directional entries would be required again for all-target outputs. Ordinary GBP with the same query pruning ties.
+
+\paragraph{An independent risk calculation.}
+Every node keeps its own raw observation and substitutes reconstructed midpoints for remote observations in \eqref{eq:map}. With $h$ now denoting the total number of observations at a voxel, let $\mu_q$ and $\nu_q$ be the conditional mean and variance of one reconstructed observation given positive truth. By symmetry and conditional independence the expected Gaussian-rule error at this location is
+\begin{equation}\label{eq:maprisk}
+ \frac{1+(h-1)\nu_q+\big((h-1)(\mu_q-1)-1\big)^2}{(h+1)^2}.
+\end{equation}
+The numerator sums the raw variance, quantized variances and squared bias. We obtain each bin probability from normal CDF differences using infinite endpoints for the outer bins. For $q=3$ the moments are $(.998618,1.074973)$, and for $q=5$ they are $(.999426,1.001575)$. Thus for every $h=2,\ldots,8$ the five-bit rule has strictly smaller risk, with equality for $h=1$. This prediction conditions on the masks.
+
+\begin{table}[tb]
+\centering
+\caption{Re-estimating observed locations. Dynamic bytes in decimal MB summed across the six houses, including headers. Unpruned and pruned scores coincide at a fixed resolution. $G$ is Gaussian shrinkage and $D$ is the binary-prior decoder. The theory column averages \eqref{eq:maprisk} over the same multiplicities as the experiment.}
+\label{tab:maps}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source bits & Sparse MB & Pruned MB & $G$ theory & $G$ MSE & $D$ MSE & $G$ sign error\\
+\midrule
+1&2.293&1.041&.33074&.33074&.18402&.07374\\
+2&3.852&1.749&.27966&.27966&.16582&.05801\\
+3&5.222&2.388&.25770&.25770&.14369&.04919\\
+4&6.523&3.002&.25149&.25149&.13734&.04694\\
+5&7.824&3.615&.24997&.24996&.13573&.04640\\
+6&9.125&4.228&.24961&.24960&.13530&.04627\\
+7&10.426&4.841&.24953&.24952&.13521&.04623\\
+8&11.727&5.455&.24951&.24950&.13518&.04622\\
+Raw&\multicolumn{2}{c}{Continuous reference}&.24969&.24968&.13518&.04621\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Checking the prior.}
+The true labels are binary. For a stronger control give each voxel an independent balanced sign prior and let $p_\pm$ denote the single bin-index probability law under each sign. If $u$ is the received sum of the $h-1$ remote indices and $x$ is the local observation, use
+\[
+ \tanh\!\left(x+\tfrac12\log
+ \frac{p_+^{*(h-1)}(u)}{p_-^{*(h-1)}(u)}\right)
+\]
+where $*$ denotes convolution, with a point mass at zero for no neighbors. This is the posterior mean under the specified binary prior for these messages, by the likelihood ratio. It ignores spatial dependencies and needs no extra bits. We included this decoder after observing the Gaussian-rule scores.
+
+\paragraph{Results.}
+Each house contributes its mean over 16 independent noise draws and all observed locations, followed by equal weighting of houses. Local Gaussian shrinkage alone scores $.49993$. At identical resolution, pruning changes only cost. Raising the pruned resolution to five bits while comparing with three-bit sparse transmission saves $30.8\%$ of dynamic bytes and $26.4\%$ with setup charged once. Deflating the payloads gives 3.453 versus 4.581 MB before setup. Both reductions and both decoder improvements hold on every house. The paired MSE reductions are $.007740\pm.000046$ for Gaussian shrinkage and $.007968\pm.000060$ for binary decoding. Half-widths use 1.96 times the standard error of the mean over fixed houses with independent noise repetitions within each. They exclude generalization uncertainty across layouts. The comparison was selected from the displayed resolution sweep.
+
+High-resolution clipping can slightly help the misspecified Gaussian rule on binary labels. The continuous reference is optimal only for its Gaussian model. The much larger improvement from using the binary decoder illustrates why the probabilistic model must be controlled separately from routing.

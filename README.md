@@ -1,12 +1,25 @@
 # YulinExperiments
 
-## Main paper
+[中文论文与实验索引](papers/README.zh-CN.md) · [Papers and experiment links](papers/README.md) · [Rebuild the PDFs](papers/build.py)
+
+## Paper 2 · Gaussian belief propagation under observation and communication budgets
+
+Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study in progress on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
+
+| Starting point | PDF | LaTeX | Experiments |
+|---|---|---|---|
+| What Gaussian Messages Miss on Binary Trees | [Main](papers/gbp_trees/main.pdf) · [Extended](papers/gbp_trees/extended.pdf) | [Main](papers/gbp_trees/src/main.tex) · [Extended](papers/gbp_trees/extended/main.tex) | [Binary trees](experiments/gbp_trees/) · [Short forms](experiments/short_forms/) |
+| When Do Restrictions Help Gaussian Belief Propagation? | [Paper](papers/restrictions/main.pdf) | [Source](papers/restrictions/main.tex) | [Restrictions and sensing](papers/restrictions/README.md) |
+| Can tree rewiring relieve over-squashing? | [Chinese report](papers/graph_rewiring/main.pdf) | [Source](papers/graph_rewiring/main.tex) | [Routes and GBP](experiments/graph_rewiring/) |
+| Designing Predictive Messages When Width and Task Direction Are Unknown | [Paper](papers/design/width/main.pdf) | [Source](papers/design/width/main.tex) | [Width and receivers](experiments/design/relay/S/) · [Appendix E](papers/design/width/README.md) |
+
+## Paper 1 · Independent study, frozen at revision 117e459
 
 **[When Can Every Objective Improve? Exact Safety in Learning to Pair](papers/safe_pairing/preprint.pdf)**
 
-[Preprint (17 pages)](papers/safe_pairing/preprint.pdf) · [Anonymous conference draft (16 pages)](papers/safe_pairing/main.pdf) · [LaTeX source](papers/safe_pairing/src/) · [Tables and experiments](papers/README.md) · [中文论文与实验对照](papers/README.zh-CN.md)
+[Preprint (17 pages)](papers/safe_pairing/preprint.pdf) · [Anonymous draft (16 pages)](papers/safe_pairing/main.pdf) · [LaTeX](papers/safe_pairing/src/) · [Tables 2–7](papers/safe_pairing/README.md)
 
-Both PDFs present the same study. With two reports per question and fixed exposure for each model, when can a pairing policy reduce both estimation error and expected waiting time? The [pairing experiments](experiments/safe_pairing/) supply the evidence for Tables 2–7.
+The two editions study adaptive sampling with fixed model exposure. Their evidence concerns estimation error and waiting time. We keep those results separate from GBP solver comparisons.
 
 ## Experiment archive
 

@@ -1,0 +1,184 @@
+\section{Calibrating a fixed readout with sparse cross moments}
+\label{sc:section}
+
+We return to the notation of Theorem~\ref{thm:pr-frame}, with $P$
+a fixed linear readout, $\Phi(Z)$ the prescribed vector of pair and
+triple monomials, and $M_\epsilon=\mathbb E^\circ[R_\epsilon\Phi^\top]$.
+The superscript $\circ$ indicates the known reference law. We ask
+what training information suffices to learn a correction for the
+score $S=PY$ when this law may be misspecified. We give the learner
+the reference singular functions and keep the sensing reliability
+fixed throughout each experiment.
+
+\subsection{A family tailored to the score}
+
+Write the nonzero singular expansion of the projected residual as
+\[
+ PR_\epsilon(z)=\sum_{j=1}^r \sigma_j u_j\phi_j(z),\qquad
+ \sigma_j\asymp\epsilon^{\nu_j},
+\]
+where Theorem~\ref{thm:pr-powers} supplies the exponents. The $u_j$
+are orthonormal in the score space and the $\phi_j$ are orthonormal
+under the reference report law and orthogonal to every affine
+function of $Z$. Fix a choice within tied subspaces. Put
+$\mu=\mathbb E^\circ S$, $V=\operatorname{Cov}^\circ(S)$ and
+$q(y)=p_Y^\circ(y)V^\dagger(Py-\mu)$, with $V^\dagger$ the
+Moore--Penrose inverse. Keep the report distribution fixed and set
+\begin{equation}
+ p_w(y\mid z)=p^\circ(y\mid z)+q(y)^\top
+ \sum_{j=1}^r (w_j-\sigma_j)u_j\phi_j(z),
+ \qquad |w_j|\le\sigma_j .
+ \label{sc:family}
+\end{equation}
+The target alphabet can contain dependent coordinates. Indeed,
+$\sum_y q(y)=0$ and $\sum_y (Py)q(y)^\top=VV^\dagger$.
+All residual directions lie in $\operatorname{im}V$, since any
+zero-variance linear combination of $S$ is constant. Consequently
+the conditional score mean is
+\[
+ m_w(z)=Pg_\epsilon(z)+\sum_j w_j u_j\phi_j(z).
+\]
+As in Lemma~\ref{cp:rectangle}, the perturbation preserves the
+complete $Y$ and $Z$ marginals and their individual cross moments
+$\mathbb E[Y_aZ_i]$. It is uniformly small on the fixed finite
+alphabet as $\epsilon\to0$ because the report law tends to uniform
+and every $\sigma_j$ vanishes. Reference conditional probabilities
+are bounded away from zero on the product support for small
+$\epsilon$. This proves positivity there. Constructing the
+rectangle after applying $P$ matters. Varying the full-output
+coefficients separately could destroy cancellations defining the
+small projected scales.
+
+\subsection{Training from one matrix of aggregate statistics}
+
+\begin{theorem}[Sparse calibration]
+\label{sc:rate}
+Uniformly in $n$ for $0<\epsilon<\epsilon_0$ with $\epsilon_0$ sufficiently
+small for the fixed tree and $P$, use $1/0=+\infty$.
+Given $n$ independent labeled pairs $(S_i,Z_i)$ and a fresh raw
+report $Z_*$, the minimax excess squared risk under
+\eqref{sc:family} satisfies
+\[
+ \inf_{\widehat m}\sup_w
+ \mathbb E_w\|\widehat m(Z_*)-m_w(Z_*)\|^2
+ \asymp \sum_{j=1}^r\min\{\epsilon^{2\nu_j},1/n\}.
+\]
+For $n>0$ the upper bound uses the data only through
+\begin{equation}
+ \widehat B=\frac1n\sum_{i=1}^n
+ (S_i-Pg_\epsilon(Z_i))\Phi(Z_i)^\top .
+ \label{sc:aggregate}
+\end{equation}
+With no labels the exact risk is $\sum_j\sigma_j^2$ and the
+affine rule $Pg_\epsilon$ attains it. Constants may depend on the
+fixed reference tree and readout.
+\end{theorem}
+
+\begin{proof}
+Set $c_j=\mathbb E^\circ[\Phi\phi_j]
+=M_\epsilon^\top P^\top u_j/\sigma_j$.
+Each $\phi_j$ is a normalized linear combination of full residual
+rows, possibly with coefficients diverging as $\epsilon\to0$.
+The uniform comparison in Theorem~\ref{thm:pr-frame} gives
+$0<c\le\|c_j\|\le C$ even for these combinations. For
+$n\sigma_j^2\ge1$ use
+\[
+ \widehat w_j=\frac{u_j^\top\widehat B c_j}{\|c_j\|^2}.
+\]
+Otherwise set $\widehat w_j=0$. Since
+$\mathbb E_w\widehat B=\sum_j w_j u_j c_j^\top$, orthogonality
+of the output directions gives unbiasedness whenever the estimate
+is used. The score, reference affine rule and monomials are
+uniformly bounded. Independence and the lower bound on $\|c_j\|$
+therefore give variance at most $C'/n$. Substitution into $m_w$
+gives the upper bound by orthogonality.
+
+For the lower bound one can even reveal the full labels $Y_i$.
+Changing coordinate $j$ by $h$ changes the conditional probabilities
+by $h q(y)^\top u_j\phi_j(z)$. Uniform positivity and
+$\mathbb E^\circ\phi_j^2=1$ bound the relative entropy of the
+training laws by $C n h^2$. Applying the neighboring-sign test
+from Theorem~\ref{cp:logtheorem} with radii
+$c'\min(\sigma_j,n^{-1/2})$ for sufficiently small $c'$ gives
+the matching lower bound. With no labels average over the fair
+corner signs as in Proposition~\ref{cp:zero}.
+\end{proof}
+
+The statistic in \eqref{sc:aggregate} uses only $O(m)$ prescribed
+monomials per score coordinate. Its statistical guarantee does
+not include estimating the reference basis or evaluating the exact
+$\phi_j$ at deployment. In particular, retaining aggregate cross
+moments for training and transmitting a compressed test report
+are separate decisions, as in \eqref{cp:mixedlogs}.
+
+\begin{remark}[A cubic deployment rule]
+The frame proof also yields an approximation guarantee. Let
+$H_\epsilon$ collect its normalized residual rows, with limit
+$H_0$ consisting of degree-two and degree-three polynomials.
+Write $B_0=\mathbb E_{\rm u}[H_0\Phi^\top]$, which has full row
+rank. For any scalar residual combination $h=a^\top H_\epsilon$,
+the polynomial
+\[
+ \widetilde h(z)=\mathbb E^\circ[h\Phi^\top] B_0^\dagger H_0(z)
+\]
+satisfies $\|h-\widetilde h\|_{L^2(P_Z)}\le C\epsilon
+\|h\|_{L^2(P_Z)}$. Indeed $H_\epsilon=H_0+O(\epsilon)$ uniformly,
+the cross moment matrix is $B_0+O(\epsilon)$, and the limiting
+rows are linearly independent, so $\|a\|\le C'\|h\|_{L^2(P_Z)}$.
+This applies to each normalized $\phi_j$ even when its singular
+value is exceptionally small. Clipping each fitted coefficient to
+its interval and replacing each $\phi_j$ by this polynomial gives
+an upper bound of twice the original estimation risk plus
+$C''\epsilon^2\sum_j\sigma_j^2$ by output orthogonality. The
+extra term can dominate with many labels. The polynomial can use
+monomials outside the sparse training list.
+\end{remark}
+
+\subsection{A sharp example with a fixed physical channel}
+
+Suppose the score depends only on target spins $Y'$ disjoint from
+$X$, so $S=P'Y'$, with strictly positive reference law on their
+product cube. Apply \eqref{sc:family} to $Y'$ with $q$ defined
+using $P'$ and $p_{Y'}^\circ$. If every nonzero $\nu_j>m$,
+the whole rectangle, including its affine center and reference
+corner, can be realized by varying the clean law while retaining
+the exact product BSC.
+
+Indeed, for $\mathcal K_\epsilon h=\mathbb E^\circ[h(X)\mid Z]$,
+Walsh inversion in \eqref{cp:walsh} gives
+$\|\mathcal K_\epsilon^{-1}\|_{\infty\to\infty}
+\le\epsilon^{-m}/\min_x p_X^\circ(x)$.
+Thus $h_j=\mathcal K_\epsilon^{-1}(\sigma_j\phi_j)$ satisfies
+$\|h_j\|_\infty=O(\epsilon^{\nu_j-m})=o(1)$ and is orthogonal
+to $1,X_1,\ldots,X_m$. Keep $p_X^\circ$ and define
+\[
+ \widetilde p_w(y'\mid x)=p^\circ(y'\mid x)+
+ q(y')^\top\sum_j(w_j/\sigma_j-1)u_j h_j(x).
+\]
+The coefficients in parentheses have magnitude at most two.
+Strict positivity follows for sufficiently small $\epsilon$.
+The orthogonality preserves both clean marginals and all pairwise
+moments. Applying the original channel gives precisely
+\eqref{sc:family} on $Y'$.
+
+For clarity, take a fair center $U$ and independent arms
+$U\to H_i\to X_i$ with conditional means $a_i U,b_i H_i$,
+$0<a_i,b_i<1$ and distinct $\beta_i^2=(a_i b_i)^2$.
+Here $Y'=(U,H_1,\ldots,H_m)$. Conditioning first on $U,Z_i$
+and removing affine terms gives
+$R_{H_i}=a_i(1-t b_i^2)R_U/(1-t\beta_i^2)$ with $t=\epsilon^2$.
+As in Theorem~\ref{thm:pr-sharp}, multiplying these coefficients
+and the center coefficient one by $Q(t)=\prod_i(1-t\beta_i^2)$
+gives a polynomial basis through degree $m$, by evaluation at
+$1/\beta_i^2$. A fixed score therefore has residual $t^m R_U/Q(t)$.
+The fair center has nonzero triple coefficient
+$-2\beta_i\beta_j\beta_k$ and vanishing pair coefficients.
+This gives $\nu=2m+3$ and a label crossover
+$n\asymp\epsilon^{-(4m+6)}$ under the unchanged channel.
+
+The alternatives can depend on reliability and depart from tree
+factorization. The crossover concerns improving an already small
+error given downstream labels, with no clean sensor values in
+the logs. An exactly known tree requires no calibration.
+
+
