@@ -1,0 +1,49 @@
+\pdfbookmark[1]{Which message should cross a bottleneck?}{nav-model0}
+\section{Which message should cross a bottleneck?}
+
+Two groups of sensors estimate different three-dimensional states. One link connects the groups. If they interact through a single direction, a mean and a variance can replace nine Gaussian fields on the bridge. Does that improve the forecast at a fixed bit budget? An internal link may still need to carry nine fields. Opening an extra route there could also fail in isolation. Together the two changes can more than double the rate at which log loss decreases with the budget.
+
+\input{overview}
+
+We hold the probabilistic model fixed and choose a communication protocol. Gaussian belief propagation (GBP) eliminates local factors. Rewiring chooses paths on the physical network. A restriction map specifies which part of a statistic the other endpoint can observe. We call GBP with these maps \emph{Sheaf GBP}. Ordinary vector GBP with identical encodings and schedules ties it. The distinctive role of the sheaf is in the converse. A regular interactive protocol induces an agreement problem whose minimum restriction dimension bounds communication, even when no restrictions are prescribed.
+
+\paragraph{Which fields must travel?}
+The information vector and precision of a Gaussian likelihood can have different sources. Theorems~A and B price their joint transmission. Theorems~C and D price the busiest link, including the bridge in Figure~\ref{fig:overview}. A receiver may need both Gaussian moments even for a single binary action.
+
+\paragraph{How many bits do they need?}
+Theorem~E asks how uncertainty about the label law changes the answer. Unrestricted hidden randomization separates the graph cost from the required precision. With a limited number of possible executions, the two interact. Closing a path into a ring can then reduce total traffic even when every site contributes both fields. A few more shared random bits remove this advantage.
+
+\paragraph{A seven-site example.}
+Four sites have private precision updates. A root talks to all three relays. Each other active site talks to a different pair. For two coordinates write the nonroot contributions as $a,b,c$. Give the three relays the following pairs of scalars.
+\[
+ (a_1,b_1-b_2),\quad(a_2,c_2-c_1),\quad(b_2,c_1).
+\]
+Each sends its sum to the root. Adding the third result to each of the first two recovers $a+b+c$. The root adds its contribution and broadcasts the answer. This costs nine scalars up and twelve down. A single tree needs at least ten up because two relays are necessary. With a three-dimensional state the precision has three such pairs. Including information vectors gives 99 scalars versus 102. Can any nonlinear protocol do better? Theorem~A rules this out under the regularity assumptions below. The three nonroot terminal cuts in the reverse multicast each need one unit, and their traffic must first cross out of the root. The three pairwise coverage constraints require at least $3/2$ units there. Thus the minimum fractional reduction uses $9/2$ units per precision coordinate.
+
+\pdfbookmark[1]{Gaussian model and communication}{nav-model21}
+\section{Gaussian model and communication}
+
+Let $G=(V,E)$ be a connected undirected graph on $n\ge2$ sites. Given $z\sim N(0,I_r)$, the local states $x_i\sim N(U_i z,H_i)$ are independent. The public matrices $H_i$ are positive definite, and $U_i$ have full column rank $r$. Up to a constant the local log likelihood is
+\[
+ h_i^\top x_i-\tfrac12 x_i^\top(P_i+\Delta_i)x_i.
+\]
+The information vectors $h_i$ are arbitrary private inputs. The baseline precisions $P_i\succ0$ are public. A public set $S$ of $k\ge1$ sites has independently varying private increments $\Delta_i$ in open subsets of the positive definite cone. All others have $\Delta_i=0$. Each site needs the mean and full covariance of its local posterior. We also consider asking every site for the latent moments directly.
+
+Real messages are point-to-point vectors under a deterministic finite public schedule. Every transmitted scalar costs one, including repeated uses of a link. Sites can interact and preprocess public data. The local maps are locally Lipschitz on neighborhoods of reachable states. Write $C_B$ for the minimum total cost over $B$ frames of independently variable inputs, allowing coding across frames. A tree protocol uses a single spanning tree in both directions.
+
+\pdfbookmark[2]{What elimination reveals}{nav-model31}
+\subsection{What elimination reveals}
+
+Set $D_i=(H_i^{-1}+P_i+\Delta_i)^{-1}$ and $A_i=D_iH_i^{-1}U_i$. The message from the likelihood to the latent state has information vector $b_i=A_i^\top h_i$ and precision
+\[
+ J_i=U_i^\top(H_i^{-1}-H_i^{-1}D_iH_i^{-1})U_i.
+\]
+Write $J_i^0$ for its public zero-update value. Let $X_i=\mathrm{svec}(J_i-J_i^0)$ have $t=r(r+1)/2$ symmetric coordinates. For latent posterior covariance $M$ and mean $\mu$,
+\[
+ M^{-1}=I_r+\sum_i J_i,\qquad M^{-1}\mu=\sum_i b_i.
+\]
+Local posterior moments are $D_i h_i+A_i\mu$ and $D_i+A_i M A_i^\top$. Because $A_i$ has full column rank, either output specification recovers, via a smooth local inverse,
+\[
+ Y=\Big(\sum_{i\in V}b_i,\ \sum_{i\in S}X_i\Big).
+\]
+The contributions contain independent open coordinate boxes. Indeed the differential of $J_i$ in precision direction $L$ is $A_i^\top L A_i$, onto the symmetric matrices. Choose a smooth local section using an invertible minor, then vary $b_i$ independently using a right inverse of $A_i^\top$. Thus summation lower bounds apply to Gaussian inference. Conversely, sums suffice. Signed intermediate packets are allowed. Only the reassembled likelihood must define a Gaussian.

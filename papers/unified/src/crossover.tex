@@ -1,0 +1,31 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=\linewidth,height=.63\linewidth,
+ xmin=2,xmax=74,ymin=-87,ymax=125,
+ xtick={4,12,20,32,40,48,56,64,72},ytick={-80,-40,0,40,80,120},
+ tick label style={font=\footnotesize}, tick align=outside,
+ ymajorgrids,grid style={black!10},axis lines=left,axis line style={black!55,-},
+ label style={font=\footnotesize},xlabel={Target exponent $k$ for excess $\le 2^{-k}$ nats},
+ ylabel={Ring minus tree (bits per frame)},
+ legend columns=2,legend cell align=left,legend style={
+ at={(.50,1.03)},anchor=south,draw=none,inner sep=0pt,font=\footnotesize,
+ /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[gray,thin,forget plot] coordinates {(2,0)(74,0)};
+% Study 5.27. Width mixtures, official split, after repricing both methods.
+\addplot[clay,mark=triangle*,mark size=1.8pt,line width=.9pt,dashed]
+ coordinates {(4,114.286)(8,104.899)(12,95.098)(16,85.139)(20,75.229)(24,64.857)
+ (32,45.078)(40,25.058)(48,5.068)(56,-14.988)(64,-34.849)(72,-54.951)};
+\addlegendentry{120 frames}
+\addplot[lake,mark=*,mark size=1.5pt,line width=1pt]
+ coordinates {(4,96.915)(8,87.528)(12,77.727)(16,67.768)(20,57.857)(24,47.486)
+ (32,27.706)(40,7.686)(48,-12.304)(56,-32.360)(64,-52.220)(72,-72.322)};
+\addlegendentry{840 frames}
+\node[anchor=east,font=\scriptsize,ink] at (axis cs:72,73) {Tree costs less};
+\node[anchor=west,font=\scriptsize,ink] at (axis cs:4,-52) {Ring costs less};
+\end{axis}
+\end{tikzpicture}
+\caption{One shared bit, seven torque tasks. We compare minimum bits at a common risk on the official split, allowing both families to mix widths. Headers delay the crossover. Points are tested thresholds. Lines guide the eye.}
+\label{fig:cross}
+\end{figure}

@@ -1,4 +1,5 @@
 id,title,pdf,tex,engine,pages,experiment,evidence,edition
+unified,Gaussian Belief Propagation under Communication Budgets,unified/main.pdf,unified/src/main.tex,pdflatex,68,experiments/gaussian_routes,papers/unified/EXPERIMENTS.md,preprint
 safe_pairing_preprint,When Can Every Objective Improve? Exact Safety in Learning to Pair,safe_pairing/preprint.pdf,safe_pairing/src/preprint.tex,pdflatex,17,experiments/safe_pairing,experiments/safe_pairing/panels.csv,original
 safe_pairing,When Can Every Objective Improve? Exact Safety in Learning to Pair,safe_pairing/main.pdf,safe_pairing/src/main.tex,pdflatex,16,experiments/safe_pairing,experiments/safe_pairing/panels.csv,original
 gbp_trees,What Gaussian Messages Miss on Binary Trees,gbp_trees/main.pdf,gbp_trees/src/main.tex,pdflatex,40,experiments/gbp_trees,experiments/gbp_trees/results/shift/crown-forest.csv,original

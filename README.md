@@ -1,6 +1,6 @@
 # YulinSheafGBP
 
-**[Paper 2 · Gaussian Belief Propagation under Communication Budgets](papers/unified/MANUSCRIPT.md)** · [Frozen archive](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinExperiments)
+**[Paper 2 · Gaussian Belief Propagation under Communication Budgets](papers/unified/main.pdf)** · [LaTeX](papers/unified/src/main.tex) · [Reading guide](papers/unified/README.md) · [Frozen archive](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinExperiments)
 
 [中文论文与实验索引](papers/README.zh-CN.md) · [Papers and experiment links](papers/README.md) · [Rebuild the PDFs](papers/build.py)
 
@@ -8,7 +8,7 @@
 
 [Gaussian Belief Propagation under Communication Budgets](papers/unified/MANUSCRIPT.md) · [Proofs](papers/unified/SUPPLEMENT.md) · [Experimental record](papers/unified/EXPERIMENTS.md) · [Experiment guide](experiments/gaussian_routes/README.md) · [Main checks](experiments/gaussian_routes/check_cycles.py) · [Supplement checks](experiments/gaussian_routes/check_followups.py)
 
-The manuscript asks when changing the route of a Gaussian message can improve a posterior. The answer depends on which cost is limited. Under 48 bits per directed link per frame, distributing traffic among trees reduces latent posterior KL from .1517 to .000334 on a SARCOS replay, raising aggregate traffic from 72 to 168 bytes. A single tree wins when total bytes are held fixed. A matched vector GBP implementation shares these gains. Coding across precision coordinates has a smaller incremental effect. It improves the leading total-cost coefficient in 98 of 2,700 random gateway layouts.
+The [preprint](papers/unified/main.pdf) has eight pages of main text, references through page 9, an appendix map on page 10 and proofs and detailed experimental records on pages 11–68. It asks when changing the route of a Gaussian message can improve a posterior. The answer depends on which cost is limited. Under 48 bits per directed link per frame, distributing traffic among trees reduces latent posterior KL from .1517 to .000334 on a SARCOS replay, raising aggregate traffic from 72 to 168 bytes. A single tree wins when total bytes are held fixed. A matched vector GBP implementation shares these gains. Coding across precision coordinates has a smaller incremental effect. It improves the leading total-cost coefficient in 98 of 2,700 random gateway layouts.
 
 | Question | Main result | Check |
 |---|---|---|
@@ -34,7 +34,7 @@ The manuscript asks when changing the route of a Gaussian message can improve a 
 
 [Geometric networks](experiments/gaussian_routes/GEOMETRY.md) · [Measured signals](experiments/gaussian_routes/BANDWIDTH.md) · [Peak certificates](experiments/gaussian_routes/peak/peak.json) · [Seven-rank MPI](experiments/gaussian_routes/check_relay.py) · [Fixed-point inference](experiments/gaussian_routes/digital/digital.json) · [Log-score curves](experiments/gaussian_routes/score/score.json) · [Earlier controls](papers/unified/EXTENSIONS.md)
 
-Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study in progress on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
+Which observations are worth collecting, what can cross a bottleneck and which coordinates does each receiver need? We study rewiring as a way to deliver Gaussian messages. Holding the Gaussian factors fixed isolates routing and interface costs. MPNNs are comparators. The four works below are the foundations of the unified study on [YulinSheafGBP](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP).
 
 | Starting point | PDF | LaTeX | Experiments |
 |---|---|---|---|

@@ -1,0 +1,165 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abelson(1978)]{abelson1978}
+Abelson, H.
+\newblock Lower bounds on information transfer in distributed computations.
+\newblock Technical Report MIT-LCS-TM-102, MIT Laboratory for Computer Science,
+  1978.
+
+\bibitem[{Ben Basat} et~al.(2021){Ben Basat}, Mitzenmacher, and
+  Vargaftik]{benbasat2021}
+{Ben Basat}, R., Mitzenmacher, M., and Vargaftik, S.
+\newblock How to send a real number using a single bit (and some shared
+  randomness).
+\newblock In \emph{48th International Colloquium on Automata, Languages, and
+  Programming}, volume 198 of \emph{Leibniz International Proceedings in
+  Informatics}, pp.\  25:1--25:20, 2021.
+\newblock \doi{10.4230/LIPIcs.ICALP.2021.25}.
+
+\bibitem[Chen et~al.(2026)Chen, Tu, and Yang]{chen2026}
+Chen, Y., Tu, Z., and Yang, S.
+\newblock Linear network coding for sum {All-Reduce} over ring networks.
+\newblock arXiv preprint arXiv:2611.21190, 2026.
+
+\bibitem[Ghrist \& Hiraoka(2011)Ghrist and Hiraoka]{ghrist2011}
+Ghrist, R. and Hiraoka, Y.
+\newblock Network codings and sheaf cohomology.
+\newblock In \emph{International Symposium on Nonlinear Theory and its
+  Applications}, pp.\  266--269, 2011.
+\newblock \doi{10.34385/proc.45.A4L-C3}.
+
+\bibitem[Hansen \& Ghrist(2019)Hansen and Ghrist]{hansen2019}
+Hansen, J. and Ghrist, R.
+\newblock Toward a spectral theory of cellular sheaves.
+\newblock \emph{Journal of Applied and Computational Topology}, 3:\penalty0
+  315--358, 2019.
+\newblock \doi{10.1007/s41468-019-00038-7}.
+
+\bibitem[Lam(2016)]{lam2016}
+Lam, H.
+\newblock Robust sensitivity analysis for stochastic systems.
+\newblock \emph{Mathematics of Operations Research}, 41\penalty0 (4):\penalty0
+  1248--1275, 2016.
+\newblock \doi{10.1287/moor.2015.0776}.
+
+\bibitem[Li et~al.(2009)Li, Li, and Lau]{li2009}
+Li, Z., Li, B., and Lau, L.~C.
+\newblock A constant bound on throughput improvement of multicast network
+  coding in undirected networks.
+\newblock \emph{IEEE Transactions on Information Theory}, 55\penalty0
+  (3):\penalty0 1016--1026, 2009.
+\newblock \doi{10.1109/TIT.2008.2011516}.
+
+\bibitem[Lun et~al.(2004)Lun, M{\'e}dard, Ho, and Koetter]{lun2004}
+Lun, D.~S., M{\'e}dard, M., Ho, T., and Koetter, R.
+\newblock Network coding with a cost criterion.
+\newblock In \emph{International Symposium on Information Theory and its
+  Applications}, 2004.
+
+\bibitem[Luo \& Tsitsiklis(1994)Luo and Tsitsiklis]{luo1994}
+Luo, Z.-Q. and Tsitsiklis, J.~N.
+\newblock Data fusion with minimal communication.
+\newblock \emph{IEEE Transactions on Information Theory}, 40\penalty0
+  (5):\penalty0 1551--1563, 1994.
+\newblock \doi{10.1109/18.333867}.
+
+\bibitem[Paskin et~al.(2005)Paskin, Guestrin, and McFadden]{paskin2005}
+Paskin, M.~A., Guestrin, C., and McFadden, J.
+\newblock A robust architecture for distributed inference in sensor networks.
+\newblock In \emph{International Symposium on Information Processing in Sensor
+  Networks}, pp.\  55--62, 2005.
+\newblock \doi{10.1109/IPSN.2005.1440895}.
+
+\bibitem[Rai \& Dey(2012)Rai and Dey]{rai2012}
+Rai, B.~K. and Dey, B.~K.
+\newblock On network coding for sum-networks.
+\newblock \emph{IEEE Transactions on Information Theory}, 58\penalty0
+  (1):\penalty0 50--63, 2012.
+\newblock \doi{10.1109/TIT.2011.2169532}.
+
+\bibitem[Rasmussen \& Williams(2006)Rasmussen and Williams]{gpml2006}
+Rasmussen, C.~E. and Williams, C. K.~I.
+\newblock \emph{Gaussian Processes for Machine Learning}.
+\newblock MIT Press, 2006.
+\newblock URL \url{https://gaussianprocess.org/gpml/data/}.
+\newblock Companion data, {SARCOS} inverse dynamics.
+
+\bibitem[Su \& {El Gamal}(2010)Su and {El Gamal}]{su2010}
+Su, H.-I. and {El Gamal}, A.
+\newblock Distributed lossy averaging.
+\newblock \emph{IEEE Transactions on Information Theory}, 56\penalty0
+  (7):\penalty0 3422--3437, 2010.
+\newblock \doi{10.1109/TIT.2010.2048474}.
+
+\bibitem[Suresh et~al.(2017)Suresh, Yu, Kumar, and McMahan]{suresh2017}
+Suresh, A.~T., Yu, F.~X., Kumar, S., and McMahan, H.~B.
+\newblock Distributed mean estimation with limited communication.
+\newblock In \emph{International Conference on Machine Learning}, volume~70 of
+  \emph{Proceedings of Machine Learning Research}, pp.\  3329--3337, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/suresh17a.html}.
+
+\bibitem[Suresh et~al.(2022)Suresh, Sun, Ro, and Yu]{suresh2022}
+Suresh, A.~T., Sun, Z., Ro, J., and Yu, F.
+\newblock Correlated quantization for distributed mean estimation and
+  optimization.
+\newblock In \emph{International Conference on Machine Learning}, volume 162 of
+  \emph{Proceedings of Machine Learning Research}, pp.\  20856--20876, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/suresh22a.html}.
+
+\bibitem[T{\"u}fekci \& Kaya(2014)T{\"u}fekci and Kaya]{tufekci2014}
+T{\"u}fekci, P. and Kaya, H.
+\newblock Combined cycle power plant.
+\newblock UCI Machine Learning Repository, 2014.
+\newblock URL \url{https://doi.org/10.24432/C5002N}.
+
+\bibitem[Wang et~al.(2020)Wang, Venkataraman, Phanishayee, Devanur, Thelin, and
+  Stoica]{blink2020}
+Wang, G., Venkataraman, S., Phanishayee, A., Devanur, N., Thelin, J., and
+  Stoica, I.
+\newblock {Blink}: Fast and generic collectives for distributed {ML}.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~2, pp.\
+   172--186, 2020.
+
+\bibitem[Weiss \& Freeman(2001)Weiss and Freeman]{weiss2001}
+Weiss, Y. and Freeman, W.~T.
+\newblock Correctness of belief propagation in {Gaussian} graphical models of
+  arbitrary topology.
+\newblock \emph{Neural Computation}, 13\penalty0 (10):\penalty0 2173--2200,
+  2001.
+\newblock \doi{10.1162/089976601750541769}.
+
+\bibitem[Wood et~al.(2023)Wood, Mu, Webb, Reeve, Luj{\'a}n, and
+  Brown]{wood2023}
+Wood, D., Mu, T., Webb, A.~M., Reeve, H. W.~J., Luj{\'a}n, M., and Brown, G.
+\newblock A unified theory of diversity in ensemble learning.
+\newblock \emph{Journal of Machine Learning Research}, 24\penalty0
+  (359):\penalty0 1--49, 2023.
+
+\bibitem[Yang et~al.(2017)Yang, Grover, and Kar]{yang2017}
+Yang, Y., Grover, P., and Kar, S.
+\newblock Rate distortion for lossy in-network linear function computation and
+  consensus: Distortion accumulation and sequential reverse water-filling.
+\newblock \emph{IEEE Transactions on Information Theory}, 63\penalty0
+  (8):\penalty0 5179--5206, 2017.
+\newblock \doi{10.1109/TIT.2017.2710059}.
+
+\bibitem[Zhao et~al.(2026)Zhao, Maleki, Wang, Wang, Yang, Pourreza, and
+  Krishnamurthy]{forestcoll2026}
+Zhao, L., Maleki, S., Wang, Y., Wang, Z., Yang, Z., Pourreza, H., and
+  Krishnamurthy, A.
+\newblock {ForestColl}: Throughput-optimal collective communications on
+  heterogeneous network fabrics.
+\newblock In \emph{23rd USENIX Symposium on Networked Systems Design and
+  Implementation}, pp.\  2067--2093, 2026.
+
+\bibitem[Zhou \& Sun(2026)Zhou and Sun]{zhou2026}
+Zhou, Y. and Sun, H.
+\newblock On the computation rate of {All-Reduce}.
+\newblock arXiv preprint arXiv:2602.22482, 2026.
+
+\end{thebibliography}

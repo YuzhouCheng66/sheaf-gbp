@@ -1,10 +1,10 @@
 # 论文与实验对照
 
-[English](README.md) · [全部实验档案](../experiments/MAINLINE.zh-CN.md) · [七份 PDF 与源码清单](catalog.csv)
+[English](README.md) · [全部实验档案](../experiments/MAINLINE.zh-CN.md) · [八份 PDF 与源码清单](catalog.csv)
 
 ## Paper 2 · 通信预算下的 GBP 与 Sheaf GBP
 
-[统一研究稿 · 通信预算下的高斯信念传播](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [27 组实验记录](unified/EXPERIMENTS.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
+[预印本 PDF](unified/main.pdf) · [LaTeX 源文件](unified/src/main.tex) · [编译和阅读指南](unified/README.md) · [统一研究稿 · 通信预算下的高斯信念传播](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [27 组实验记录](unified/EXPERIMENTS.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
 
 主文的五个定理分别回答链路负载、总比特、峰值带宽、区域后验和标签分布偏移下的预测保护问题。主文、技术附录与实验记录构成一篇研究稿。附录 H 的[相邻中继实验](../experiments/gaussian_routes/check_entropy.py)通过 76 组有理数核验。[真实关节力矩实验](../experiments/gaussian_routes/FIELD_BRIDGE.md)中，重连与投影改善了后验精度。若只需预测力矩，[分布式岭回归](../experiments/gaussian_routes/RIDGE.md)在官方测试集上用更少的比特实现了更低的均方误差。
 
@@ -54,6 +54,8 @@
 
 ## 编译与核验
 
+统一论文共 68 页，正文与讨论在前 8 页，第 9 页结束参考文献。第 10 页的目录可以跳转到证明和对应实验。将 [src](unified/src/) 中的全部文件上传至 Overleaf，选择 `main.tex` 和 pdfLaTeX 即可编译。也可在仓库根目录运行 `python3 papers/build.py unified --output build/unified`，输出到新目录。
+
 复现配对稿时，将[完整源码目录](safe_pairing/src/)中的文件上传到 Overleaf，选择上表对应的入口文件并使用 pdfLaTeX。也可以在仓库根目录运行以下命令。需要 Python 3.9+、Poppler 的 pdfinfo、TeX Live、BibTeX、TikZ 和 latexmk。输出目录应为新目录。
 
 图重连报告使用 XeLaTeX，单篇编译方法见上表链接的实验说明。
@@ -63,4 +65,4 @@ python3 papers/build.py
 python3 papers/build.py --all --output build/papers
 ~~~
 
-第一条命令核对[版本清单](catalog.csv)、PDF 页数、源码和实验路径。第二条命令编译目录中的七个版本，保留仓库中的原始 PDF。
+第一条命令核对[版本清单](catalog.csv)、PDF 页数、源码和实验路径。第二条命令编译目录中的八个版本，保留仓库中的原始 PDF。

@@ -1,0 +1,30 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.91cm, every node/.style={font=\footnotesize},
+ local/.style={line width=.8pt,ink},
+ extra/.style={line width=.65pt,lake,densely dashed},
+ site/.style={circle,fill=white,draw=ink,line width=.8pt,inner sep=1.65pt},
+ gateway/.style={site,fill=clay,draw=clay}]
+ \foreach \i in {0,...,6}{
+  \coordinate (a\i) at ({1.15+1.08*cos(360*\i/7)},{1.45+.85*sin(360*\i/7)});}
+ \foreach \i in {0,...,5}{
+  \coordinate (b\i) at ({7.35+1.08*cos(180+60*\i)},{1.45+.88*sin(180+60*\i)});}
+ \draw[extra] (a0)--(a6) (a0)--(a2)--(a4)--(a6)--(a1)--(a3)--(a5)--(a0);
+ \draw[extra] (b0)--(b5) (b0)--(b2)--(b4)--cycle (b1)--(b3)--(b5)--cycle;
+ \draw[local] (a0)--(a1)--(a2)--(a3)--(a4)--(a5)--(a6);
+ \draw[local] (b0)--(b1)--(b2)--(b3)--(b4)--(b5);
+ \draw[clay,line width=1.3pt] (a0)--node[above=4pt,text=clay]{Rank-two bridge}
+   node[below=4pt,text=clay]{$9\ \longrightarrow\ 5$ fields}(b0);
+ \foreach \i in {1,...,6}{\node[site] at (a\i) {};}
+ \foreach \i in {1,...,5}{\node[site] at (b\i) {};}
+ \node[gateway] at (a0) {};
+ \node[gateway] at (b0) {};
+ \node[ink] at (1.15,2.69) {\textbf{Region 1}};
+ \node[ink] at (7.35,2.69) {\textbf{Region 2}};
+ \node[lake] at (1.15,.24) {$9\ \to\ 27/7$};
+ \node[lake] at (7.35,.24) {$9\ \to\ 15/4$};
+ \node[ink] at (4.25,-.36) {Joint cost \(\max\{27/7,\,5,\,15/4\}=\mathbf{5}\)};
+\end{tikzpicture}
+\caption{Two bottlenecks in a Gaussian prediction. Dashed links illustrate extra internal routes. Packing trees reduces the regional costs. Restricting the message reduces the bridge cost. Either change alone leaves the peak coefficient at nine. The values use the networks in Study~5.12.}
+\label{fig:overview}
+\end{figure}

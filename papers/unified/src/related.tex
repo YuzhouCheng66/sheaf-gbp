@@ -1,0 +1,30 @@
+\pdfbookmark[1]{Related work}{nav-related0}
+\section{Related work}
+
+\paragraph{Inference and communication.}
+Classical Gaussian belief propagation studies which posterior moments a converged iteration recovers on a loopy graph \citep{weiss2001}.
+Distributed junction trees implement exact inference on sensor networks \citep{paskin2005}.
+Here the probability model stays fixed while the communication routes vary.
+We build on derivative bounds for distributed computation \citep{abelson1978} and communication bounds for sensor fusion \citep{luo1994}.
+Sheaves have been used to represent network codes \citep{ghrist2011} and to describe agreement through local restrictions \citep{hansen2019}.
+We derive restrictions from an interactive transcript.
+The vertex potentials test perturbations of private precision matrices.
+Their agreement on the active sites forces a minimum communication cost even when the protocol specifies no such maps.
+
+\paragraph{Multicast and collective operations.}
+The relation between Steiner trees and coded multicast \citep{li2009}, cost minimization for network codes \citep{lun2004} and reversal of linear sum networks \citep{rai2012} inform our constructions.
+The converse has to account for protocols that mix aggregation with distribution.
+Every site needs the result, and the vector and precision fields may have different sources.
+Blink and ForestColl already exploit tree packing for high throughput \citep{blink2020,forestcoll2026}.
+For exact finite-field sums, \citet{zhou2026} give a scheme that shares capacity among reduction and broadcast trees.
+Our partition bound matches their achievable rate on symmetric networks.
+\citet{chen2026} characterize completion time for linear codes on a directed ring.
+Our symmetric bandwidth converse permits nonlinear interactive encoders and transfers to expected posterior loss.
+
+\paragraph{Lossy computation and robustness.}
+Network rate--distortion analyses cover distributed averaging \citep{su2010} and lossy linear computation on trees \citep{yang2017}.
+We fix the network and study the high-accuracy limit for a single forecast.
+Our tools include stochastic and correlated quantization \citep{suresh2017,suresh2022}, scalar estimation with limited shared randomness \citep{benbasat2021}, ensemble loss decompositions \citep{wood2023} and relative entropy sensitivity \citep{lam2016}.
+We ask how much information each execution must carry when the label law can shift.
+The possible executions jointly determine a finer estimate than any one needs to deliver.
+Tests on SARCOS torque data \citep{gpml2006} and power plant measurements \citep{tufekci2014} distinguish this protection from prediction accuracy on observed responses.

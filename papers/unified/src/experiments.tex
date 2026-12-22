@@ -1,0 +1,98 @@
+\pdfbookmark[1]{Experiments}{nav-experiments0}
+\section{Experiments}
+\label{sec:experiments}
+
+We test which bottleneck determines the quality of a forecast. We charge repeated transmissions, distinguish peak directed bits from total traffic, and time selected implementations. We assign the communication networks in the data replays. The 27 studies in the experimental record include follow-up controls on the same panels. They are not independent trials. We report KL and log loss in nats.
+
+\paragraph{How much can coding save?}
+On 117 small graphs with exact rational certificates, only three admit a strict reduction in total coordinates over a tree (Theorem~A). Among 2,700 geometric gateway layouts the mean saving is $0.047\%$. In the seven-site example, coding reduces 102 scalars to 99 but sends more packets. With 16-byte headers the cost for $B$ binary64 frames is $792B+240$ bytes versus $816B+192$ for the best tree. Savings start at three frames. In the 15-site test of Theorem~B, the total-bit coefficients are 833 and 868. At 16,000 bits the coded posterior reaches KL $8.17\times10^{-12}$ against $1.08\times10^{-11}$ for a tree given free headers and favorable cut sizes. At 10,000 bits that tree wins (Study~5.8).
+
+\paragraph{A different choice under a peak constraint.}
+Of the 117 graphs, 90 admit a lower peak load than a fixed tree. Only six retain a gain when the comparator can mix spanning and Steiner trees separately. To test Theorem~C we replayed SARCOS with simulated observation noise, seven active sites and a ring with next-nearest links. At 48 bits per direction per frame, tree packing reduces latent KL from $.151706$ to $.000334$. The reconstruction MSE falls only from $.272111$ to $.270062$. Traffic rises from 72 to 168 bytes. At 72 total bytes the fixed tree wins, $.151706$ against $.190971$. A subsequent control repriced partial sums on all 1,183 available SARCOS trees and 384 Multiple Features trees. With width mixing, packing wins all 32 peak comparisons on KL and loses all eight total-byte comparisons (Studies~5.10--5.11).
+
+\begin{figure}[t]
+\centering
+% Study 5.12, bridge/bridge.json, s=2. Each point is -log2(row['avg']).
+\definecolor{gbpnavy}{HTML}{315574}
+\definecolor{gbpteal}{HTML}{007B71}
+\definecolor{gbprust}{HTML}{BB551B}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=.63\linewidth,
+  xmin=51,xmax=129,ymin=5,ymax=55,
+  xtick={54,72,90,108,126},ytick={10,20,30,40,50},
+  axis lines=left,axis line style={black!55,-},
+  tick align=outside,tick style={black!55},
+  tick label style={font=\footnotesize},
+  ymajorgrids=true,grid style={black!12},
+  label style={font=\footnotesize},
+  xlabel={Peak bits per direction per frame},
+  ylabel={$-\log_2(\mathrm{posterior\ KL})$},
+  legend columns=2,
+  legend style={at={(.5,1.035)},anchor=south,draw=none,
+    inner sep=0pt,font=\footnotesize,/tikz/every even column/.append style={column sep=5pt}},
+  legend cell align=left
+]
+\addplot[black!65,line width=.75pt,mark=square,mark size=2.25pt]
+  coordinates {(54,8.9783)(63,11.0273)(72,13.0199)(81,15.0049)
+  (90,17.0013)(99,19.0183)(108,21.0266)(117,22.9962)(126,25.0221)};
+\addlegendentry{Path, full}
+\addplot[gbpnavy,densely dashed,line width=.75pt,mark=*,mark size=1.1pt]
+  coordinates {(54,9.0306)(63,11.0794)(72,13.0683)(81,15.0603)
+  (90,17.0536)(99,19.0693)(108,21.0775)(117,23.0509)(126,25.0757)};
+\addlegendentry{Path, restricted}
+\addplot[gbprust,dashed,line width=.95pt,mark=triangle*,mark size=1.85pt]
+  coordinates {(54,13.6995)(63,15.6915)(72,17.6937)(81,19.7067)
+  (90,21.7146)(99,23.7052)(108,25.6988)(117,27.6934)(126,29.7022)};
+\addlegendentry{Packed, full}
+\addplot[gbpteal,line width=1.2pt,mark=diamond*,mark size=2.35pt]
+  coordinates {(54,21.5821)(63,25.5612)(72,29.6148)(81,33.6636)
+  (90,37.6712)(99,39.6898)(108,43.7082)(117,47.7016)(126,51.7040)};
+\addlegendentry{Packed, restricted}
+\end{axis}
+\end{tikzpicture}
+\caption{A rank-two bridge between two regions (Study~5.12). Higher is better. The two path curves nearly coincide. Packing alone shifts the curve upward. Restricting the bridge as well increases the fitted slope from $.2223$ to $.4095$.}
+\label{fig:bridge-ablation}
+\end{figure}
+
+\paragraph{When does routing need a restriction?}
+We specified a test of Theorem~D before generating 5,376 synthetic frames in two regions of seven and six sites. Each latent state has dimension three. We vary bridge rank, comparing four protocols within each rank. Packing trees lowers the larger regional cost from nine to $27/7$. Restricting the bridge lowers its cost from nine to two, five or nine at ranks one, two or three. Either intervention alone leaves a cost of nine somewhere on the route.
+
+We fit the slope of $-\log_2$ mean posterior KL against nine directed payload budgets from 54 to 126 bits, excluding headers. Dividing two by the largest remaining cost predicts joint slopes $.5185$, $.4000$ and $.2222$. We observe $.5181$, $.4095$ and $.2222$. The rank-two slope on the final five budgets is $.4009$ (Figure~\ref{fig:bridge-ablation}). Ordinary vector GBP with the same restrictions and schedule reproduces Sheaf GBP exactly.
+
+On SARCOS kinematics with simulated varying noise, clipping initially reduced the joint rank-two slope to $.0012$. A wider range or companding restored the transition. With companding on the official split, restricting a rotating route lowers the first tested peak reaching KL $10^{-6}$ from 126 to 90 bits and total bits from 2,454 to 1,742. A fixed restricted route costs 1,533 bits at a higher peak of 135. Against a wide uniform grid at the same 90-bit peak and identical packet sizes, companding cuts KL by factors of 5.10 and 15.86 on the two splits. Measured torque MSE worsens slightly on both (Studies~5.19--5.22).
+
+\paragraph{Which output justifies the cost?}
+For torque prediction alone, distributed ridge attains MSE $.32081$ at 188 total bits versus $.45684$ at 380 for the rotating restricted model. When the query arrives after communication, we fit a joint Gaussian and compare forecasts with that model fixed. At 24 peak bits, rotating the hub improves the official energy score from $.770$ to $.594$ with full corrections. A learned projection reaches $.547$, while ordinary coordinates with tuned widths reach $.546$. Rotation raises median time from 1.13 to 1.36\,ms per 120 frames on two hosts. Unrestricted MPI Allgather reaches $.527$ in $.18$\,ms. Native Allreduce also wins all 24 latency comparisons in the separate seven-rank coding test (Studies~5.6 and 5.13--5.18).
+
+\paragraph{How much protection does randomization buy?}
+Studies~5.23--5.24 fit scalar Gaussian factors to measured kinematics for each of seven torque targets. We convolve rounding probabilities to evaluate expected excess over the uncompressed forecast. At 12 bits per field, nearest rounding beats unbiased rounding on official labels, $.000057$ versus $.000070$. At conditional KL radius $.01$ the nearest excess rises to $.000972$. Unbiased rounding stays at $.000070$. Table~\ref{tab:forecast-slopes} tests Theorem~E. Using rotating stars, the first tested peak meeting $.001$ worst-label excess falls from 11.73 to 8.30 bits on the official split compared with a deterministic normalized maximum likelihood decoder. Total bits fall from 493 to 349.
+
+\begin{table}[t]
+\caption{Slope of $-\log_2$ mean excess per field bit over widths 13--18. NML normalizes the likelihood envelope over a rectangle enclosing the forecasts. Worst labels are fixed before rounding.}
+\label{tab:forecast-slopes}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Rule and label law & Official & File order \\
+\midrule
+Nearest, nominal & 2.001 & 2.001 \\
+Nearest, radius $2^{-b}$ at width $b$ & 1.537 & 1.538 \\
+Nearest, radius $.01$ & 1.005 & 1.006 \\
+NML, worst label & .998 & .998 \\
+Unbiased, worst label & 2.000 & 2.000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Finite randomness.}
+On UCI Combined Cycle Power Plant, a nonlinear two-site forecast with 12 bits per field and 12 random bits per rounding probability has unbounded worst-label excess in 4,741 of 9,568 cases on one split and 4,751 of 9,568 on the other. A small precision decrease removes every failure but can increase measured loss. Sharing one fair bit on the tree yields slopes 1.350 and 1.349, near $4/3$. Ridge on the expanded features beats the full Gaussian on both splits (Study~5.26).
+
+\input{crossover}
+
+Study~5.25 verifies the integer traversals for 6,784 inputs. A separate check of the protocol for growing $M$ verifies the cancellation and carry bounds in 9,840 seed executions. Study~5.27 compares seven-site torque forecasts at matched risk, including a prespecified control that centers each branch using public digit ranges. For 840-frame blocks and worst-label excess at most $2^{-12}$, independent rounding costs 362 bits per forecast. With one shared bit, the best tested tree and ring need 500 and 558. Allowing both families to mix widths across blocks post hoc, the first tested ring saving occurs at $2^{-48}$ nats, just 12--13 bits. With 120-frame blocks the first saving moves to $2^{-56}$ (Figure~\ref{fig:cross}). The ring loses every single-frame comparison. At these operating points the absolute risks are negligible. We compute them from parameter errors to avoid subtracting nearly equal observed losses.
+
+\paragraph{Why match the risk?}
+At the same 12 coarse bits, the centered ring's official worst-label excess is $.000200$, versus $.0000458$ on the best tested tree. The tree can sometimes afford a coarser width. At $2^{-40}$ nats with 840-frame blocks, choosing one width per family favors the ring by 12.1 bits. Mixing whole blocks independently of the data now favors the tree by 7.7 bits. The reversal explains why the leading cost alone is a poor guide for small packets.

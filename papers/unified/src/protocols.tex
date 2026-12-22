@@ -1,0 +1,106 @@
+\pdfbookmark[2]{Extracting restrictions from an interactive protocol}{nav-protocols0}
+\subsection{Extracting restrictions from an interactive protocol}
+
+Call the sites in $S$ terminals. The other sites, called relays, still contribute private information vectors. A tree collects all vectors, collects precision only on the subtree joining the terminals, and distributes both sums everywhere. Can a protocol that mixes the fields and interleaves collection and distribution use less?
+
+Replace each edge by two opposite arcs. Fix $o\in S$. Give arc $e$ capacity $x_e$, and let $\delta^-(U)$ be the arcs entering $U$. For integer demand $t$, define
+\begin{equation*}
+  \beta_t=\min\Big\{\sum_e x_e:
+  x_e\in\mathbb Z_{\ge0},\
+  \sum_{e\in\delta^-(U)}x_e\ge t\ \forall U\Big\},
+\end{equation*}
+where $U$ ranges over subsets omitting $o$ and meeting $S$. Write $\beta$ for the fractional optimum with nonnegative real capacities and demand one. Equivalently, each other terminal must admit a unit flow from $o$ under the same capacities, tested separately. The flows need not coexist.
+
+There is a second way to price the precision field. Give each vertex a test potential $u_v\in\mathbb R^t$. On any edge $ij$ choose zero or more scalar rows
+$c^\top(u_i-u_j)$.
+These are the coboundary rows of a graph sheaf with restriction $c^\top$ at both ends of each row. A global section is an assignment annihilated by all the rows. Let $\rho_t$ be the fewest rows that force every section to be constant on $S$. The relays need not agree. These potentials test sensitivity to the private inputs. They are distinct from the estimated physical states.
+
+Measure link load by adding both directions. Let $P_{\rm ST}$ be the convex hull of spanning tree incidence vectors and $P_{\rm MC}$ the projection of the unit fractional system onto links by adding opposite capacities. Write $\mathcal L$ for the closure of feasible per-frame load budgets for arbitrarily long batches, allowing unused capacity.
+
+\paragraph{Theorem A (link loads and sheaf dimension).}
+We have $\rho_t=\beta_t$ and
+\begin{equation*}
+  \mathcal L=(2r+t)P_{\rm ST}+tP_{\rm MC}+\mathbb R_{\ge0}^{E}.
+\end{equation*}
+Thus for nonnegative prices $w$, the least amortized cost is
+$(2r+t)\mathrm{MST}(w)+t\beta(w)$,
+using the minimum spanning tree cost and the fractional optimum with arc prices inherited from their links. For one frame a lower bound replaces $t\beta(w)$ by the integer optimum $\beta_t(w)$. It is attained if an optimal integer arc system is acyclic. Attainment on general cyclic supports in one frame remains open.
+
+At unit prices put $K_\beta=(2r+t)(n-1)+t\beta$. Write $K_s$ for the same expression with $\beta$ replaced by $s=s(G,S)$, the fewest edges connecting all terminals, allowing relays. Then
+\begin{equation*}
+  C_{1,\mathrm{tree}}=K_s,\qquad
+  \lim_{B\to\infty} C_B/B=K_\beta .
+\end{equation*}
+A tree is optimal even against amortized coding precisely when $s=\beta$. If $S$ induces a connected subgraph, both equal $k-1$.
+
+\paragraph{Why a sheaf appears.}
+Appendix~A linearizes all composite messages at one common differentiability point. If a direction kills the local input and all earlier received differentials, local Lipschitz continuity makes it kill the next sent differential too. The linearization therefore preserves causality even where an intermediate map lacks a derivative.
+
+Restrict these linear functionals to input changes with zero total. Take the difference of each transmitted row's copies at the two endpoints. Matroid union extracts $r+t$ spanning trees of transmission copies and, disjointly, a basis of these differences. Expanding the target sum in this basis produces edge restrictions. Testing opposite perturbations at two sites forces agreement of vector potentials everywhere and of precision potentials on $S$. A determinant expansion separates another $r$ spanning trees from the precision rows. Orienting the latter by a nonzero minor meets all terminal cuts simultaneously. Conversely a static linear multicast gives admissible restrictions, proving $\rho_t=\beta_t$.
+
+To implement the bound, transpose a linear multicast to collect precision sums. Use trees for the vector passes and precision broadcast. On cyclic supports, layering the network in time gives a causal multicast with bounded extra cost per batch.
+
+\pdfbookmark[2]{How many bits preserve the posterior?}{nav-protocols41}
+\subsection{How many bits preserve the posterior?}
+
+Now allow arbitrary deterministic digital encoders. Fix the schedule and all packet lengths publicly at each accuracy and count each bit once per recipient. Take compact valid input ranges with uniformly positive definite conditional and posterior covariances. The free contributions $(b_i,X_i)$ must contain a full-dimensional product box. For average loss assume a density bounded below there by a positive constant. Use the contributions themselves for latent inference, or local Gaussian inputs that are fixed smooth functions of them on the box as in Section~2. Exclude extra private information about other sites.
+
+For exact and reported Gaussian posteriors $\mathsf P_i,\widehat{\mathsf P}_i$ define the average excess log loss under the model by
+\begin{equation*}
+  D=\frac1n\sum_i\mathbb E\,\mathrm{KL}(\mathsf P_i\Vert\widehat{\mathsf P}_i).
+\end{equation*}
+Use $a=\tfrac12\log_2(1/D)$, or $a=\log_2(1/\varepsilon)$ for uniform moment error $\varepsilon$. All asymptotics fix the graph and model.
+
+\paragraph{Theorem B (sparse digital costs).}
+The minimum total cost $R_*$ is at most $K_\beta a+O(1)$ on every connected graph, with equality up to $O(1)$ if no two relays are adjacent. The best fixed tree costs $K_s a+O(1)$ on any graph.
+
+The coefficient $K_\beta$ is also sharp on the following networks. Start with a connected bipartite graph of $k\ge2$ terminals and inactive relays. Replace each incidence by a connected two-port network with disjoint inactive interiors. Each original relay must have degree at most three or touch a connection of globally minimum port distance. Compute $\beta$ on the resulting physical network. For general graphs put $K_0=2(n-1)r+(n+k-2)t$. Then
+\begin{equation*}
+ R_*\ge \big[K_0+
+       (K_\beta-K_0)/4\big]a-O(1).
+\end{equation*}
+The bound recovers a quarter of the predicted excess cost over connected terminals. We conjecture the full coefficient $K_\beta$.
+
+\paragraph{Proof idea.}
+Even on a cycle, choosing even integer mixing coefficients lets each outgoing bit depend only on lower-order incoming bits. Sending the least significant bit first gives a causal code. For the converse, condition on remainders of a fine lattice in the input box. Small expected KL allows recovery of the sum indices up to bounded conditional entropy. A dual chain of partitions specifies which transcript entries to remove to reveal different group sums. Restoring them level by level avoids charging for the same information twice. For adjacent relays one cuts each two-port network and accounts for overlapping recoveries across cuts (Appendices~B, G and H). Wherever the coefficient is sharp, a budget of $F$ bits gives minimum expected KL of order $2^{-2F/K_\beta}$.
+
+\pdfbookmark[2]{When the busiest link determines accuracy}{nav-protocols64}
+\subsection{When the busiest link determines accuracy}
+
+If $S=V$, a tree minimizes total traffic. Now give each direction of link $e$ a separate capacity $b_e>0$. For a partition $\mathcal P$ let $E(\mathcal P)$ be its crossing links. The fractional spanning tree packing value is
+\begin{equation*}
+  \lambda=\min_{|\mathcal P|\ge2}
+       \frac{\sum_{e\in E(\mathcal P)}b_e}{|\mathcal P|-1}.
+\end{equation*}
+
+\paragraph{Theorem C (all sites active).}
+Under Theorem~B's distributional assumptions, the least peak ratio of directed bits to capacity at loss at most $D$ is
+\begin{equation*}
+ F_*(D)=\frac{(r+t)a}{\lambda}+O(1).
+\end{equation*}
+On a fixed tree replace $\lambda$ by its smallest edge capacity. On a complete unit-capacity graph the error exponent thus improves by a factor of $n/2$ over any fixed tree. The budget imposes no deadline or local storage limit.
+
+Contracting a partition into $q$ blocks and applying the entropy bound to their incident transcripts forces at least $2(q-1)(r+t)a-O(1)$ crossing bits. Conversely, split quantized digits in the proportions of a maximum tree packing, sum each group on its assigned tree, then recombine by place value. Carries cost bounded overhead. Appendix~D also gives the exact symmetric finite-field All-Reduce rate $\lambda$ and a separate matching bound for one-way rings.
+
+\pdfbookmark[2]{What must cross a bridge between regions?}{nav-protocols81}
+\subsection{What must cross a bridge between regions?}
+
+Consider a tree of regions. Region $c$ has its own latent $z_c$ of dimension $r_c$, a connected physical graph $G_c$ with at least two sites, a nonempty active set and likelihoods as in Section~2. The public positive definite prior precision has off-diagonal blocks only along region edges $e=cd$, where $J^0_{cd}=B_{ce}B_{de}^\top$ and both factors have full column rank $s_e$. A single physical bridge joins active gateways for each such edge. Each site requests only its regional marginal or its own local moments. Put $d(u)=u+u(u+1)/2$.
+
+\paragraph{Theorem D (regional inference).}
+The amortized real load region is the Cartesian product of the regional sets in Theorem~A and bridge intervals $[2d(s_e),\infty)$. When every site is active, under the joint assumptions of Theorem~B with symmetric directional capacities,
+\begin{equation*}
+ F_*(D)=a\max\left\{\max_c\frac{d(r_c)}{\lambda_c},\
+                  \max_e\frac{d(s_e)}{b_e}\right\}+O(1),
+\end{equation*}
+where $\lambda_c$ uses only internal links. If the two maxima tie, improving either one alone leaves the exponent unchanged.
+
+Let $(g,K)$ be the sending region's information and precision after incorporating every branch except the recipient. Restrict its moments to the visible subspace by sending
+\begin{equation*}
+  m=B_{ce}^\top K^{-1}g,\qquad
+  W=B_{ce}^\top K^{-1}B_{ce}.
+\end{equation*}
+Schur elimination adds $(-B_{de}m,-B_{de}WB_{de}^\top)$ at the receiver. One internal collection and broadcast per region suffice. On the return pass each gateway subtracts its child's saved contribution before replying. For necessity, fix the exterior inputs so each gateway can simulate its entire exterior branch. Across a bridge, varying just one sending likelihood exposes $d(s_e)$ identifiable parameters in each direction (Appendix~I).
+
+\paragraph{When a decision needs both moments.}
+After communication reveal a private query. Accepting earns $\mathbf 1\{v^\top Z>b\}-c$ under the stipulated Gaussian posterior, declining earns zero, and $c$ is independently uniform on $[0,1]$. For event probability $p$, accepting on a fraction $u$ of prices incurs regret at least $(u-p)^2/2$ against the full-information Bayes rule, attained by a cutoff at $u$. Sample directions and thresholds independently of the state and evidence, giving fixed positive mass to each combination of coordinate axes or normalized pairwise sums and thresholds $\pm b_0$, $b_0>0$. The two probabilities recover each projected mean and variance. Polarization recovers the covariance. The maps are Lipschitz both ways on the compact ranges. Thus even randomized final decisions require the same leading coefficients as in Theorems~B--D. Appendix~J extends the argument to private quantile requests.

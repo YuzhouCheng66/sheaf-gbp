@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,adjustbox}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage[hyperfootnotes=false,bookmarksopen=false]{hyperref}
+\usepackage{xurl}
+\usepackage[preprint]{icml2027}
+\definecolor{ink}{HTML}{1B3859}
+\definecolor{lake}{HTML}{006C6B}
+\definecolor{clay}{HTML}{A04128}
+\definecolor{linegray}{HTML}{AABBC8}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=lake,
+  pdftitle={Gaussian Belief Propagation under Communication Budgets},
+  pdfauthor={Anonymous Authors},pdfsubject={Research preprint on distributed Gaussian inference}}
+\setlength{\emergencystretch}{1.6em}
+\pdfstringdefDisableCommands{\def\\{ }\def\quad{ }}
+\icmltitlerunning{Gaussian Belief Propagation under Communication Budgets}
+\makeatletter
+\newcommand{\WithheldCorrespondence}{\gdef\icmlcorrespondingauthor@text{details withheld in this draft}}
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{Gaussian Belief Propagation under Communication Budgets}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Affiliation withheld}
+\WithheldCorrespondence
+\icmlkeywords{Gaussian belief propagation, distributed inference, sheaves, network coding, communication complexity}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+How many bits must a sensor network transmit to preserve a Gaussian forecast? We study which statistics should cross each link and when changing the routes helps. We derive a graph sheaf from the transcript of any regular exact protocol. Its restrictions determine the minimum amortized cost of transmitting private precision updates. For digital messages we obtain sharp costs on several classes of relay graphs. With heterogeneous receivers we show when low-rank Gaussian messages and changes of route are jointly necessary to improve the error exponent. The required precision depends on how far the label law may depart from the model. With a fixed positive allowance, hidden randomization halves the leading communication cost for expected excess log loss. For an all-active common state we give exact leading costs on trees and Hamiltonian graphs for any number of shared random choices, with uniform additive error. Experiments isolate gains from bandwidth, projection and rounding. Improving posterior fidelity can cost more time and need not improve accuracy on observed labels.
+\end{abstract}
+\input{model}
+\pdfbookmark[1]{Communication laws}{nav-main39}
+\section{Communication laws}
+\input{protocols}
+\input{protection}
+\input{related}
+\input{experiments}
+\pdfbookmark[1]{Discussion}{nav-main44}
+\section{Discussion}
+Choose the output before optimizing the graph. A scalar prediction alone may favor direct regression. If the posterior matters, measure pressure on internal links and on the subspace visible at each interface. Only a binding constraint can change the error exponent. The resulting protocol may trade a lower peak for higher total traffic or latency.
+
+Our converses require public schedules and either regular real computation or fixed-length digital packets. Means alone, side information, singular input laws and adaptive schedules can change the answer. Exact digital costs for arbitrary adjacent relays, general directional capacities and networks with loops between regions remain open.
+
+\paragraph{How to use the bounds.}
+For an all-active common-state forecast with private random coins, a tree minimizes the leading cost when total bits dominate. If one direction is congested, estimate the fractional packing value before coding the fields. For regional posteriors compare the internal and bridge terms of Theorem~D. For example, if the regional coefficient is nine and the bridge coefficient is five, further compressing the bridge alone cannot improve the high-accuracy slope. When the two tie, test both interventions together. For any proposed code, include the carry bits, packet headers, observation masks and timing of the actual deployment.
+
+\pdfbookmark[1]{Impact Statement}{nav-main52}
+\section*{Impact Statement}
+Forecast preservation concerns the additional error introduced by communication. It gives no assurance that the underlying model is calibrated or equitable. A small expected loss can conceal a large error in one execution. A deployed system needs separate checks of tail risk, privacy, sensor failure and timing. The experiments use existing data and assigned communication graphs.
+\pdfbookmark[1]{AI Disclosure Statement}{nav-main54}
+\section*{AI Disclosure Statement}
+OpenAI Codex contributed to the research design, derivations, literature review, experiments, code, analysis and writing. Claude Code and Gemini contributed mathematical arguments and critical review. Earlier exploratory work also used DeepSeek. These systems participated in developing the research. Their assessments do not constitute independent human validation. The work includes symbolic packet replays, exact rational checks and recomputation of experimental summaries. The authors remain responsible for verifying claims, attribution and reported results.
+\pdfbookmark[1]{References}{refstart}
+\bibliography{references}
+\bibliographystyle{icml2027}
+\ifdefined\ReadingCopy\else
+\clearpage
+\appendix
+\onecolumn
+\input{guide}
+\input{proofs}
+\input{record}
+\fi
+\end{document}

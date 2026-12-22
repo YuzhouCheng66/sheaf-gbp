@@ -1,0 +1,40 @@
+\pdfbookmark[1]{Guide to the appendices}{guidetop}
+\section*{Guide to the appendices}
+The model, information set and cost must be held fixed in each comparison. The map below groups the proofs by the decision they support. The experimental record preserves the original study numbers 5.1--5.27 for traceability. These numbers refer to studies, not subsections of the main text.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.49\linewidth}p{.36\linewidth}r@{}}
+\toprule
+\textbf{Question} & \textbf{Proof or study} & \textbf{Page}\\
+\midrule
+What does interaction force across a link? & \hyperref[app:A]{A. The induced sheaf} & \pageref{app:A}\\
+How does lattice recovery price digital packets? & \hyperref[app:B]{B. Digital prediction} & \pageref{app:B}\\
+How is risk integrated on the finite grid? & \hyperref[app:C]{C. Fixed budgets} & \pageref{app:C}\\
+When does the busiest direction determine cost? & \hyperref[app:D]{D. Bandwidth} & \pageref{app:D}\\
+When is information counted twice? & \hyperref[app:E]{E. Further converses} & \pageref{app:E}\\
+How are the measured signals assigned to sites? & \hyperref[app:F]{F. Data and bandwidth} & \pageref{app:F}\\
+How does coding use sparse precision updates? & \hyperref[app:G]{G. Sparse digital costs} & \pageref{app:G}\\
+Which relay networks have a sharp law? & \hyperref[app:H]{H. Adjacent relays} & \pageref{app:H}\\
+When should a receiver project its messages? & \hyperref[app:I]{I. Regional inference} & \pageref{app:I}\\
+Which actions force both Gaussian moments? & \hyperref[app:J]{J. Decisions and quantiles} & \pageref{app:J}\\
+Which accuracy is needed when labels shift? & \hyperref[app:K]{K. Robust log loss} & \pageref{app:K}\\
+How does limited randomization change routing? & \hyperref[app:L]{L. Cycles and trees} & \pageref{app:L}\\
+\midrule
+Network certificates, traffic and timing & \hyperref[study:5.1]{Studies 5.1--5.7} & \pageref{study:5.1}\\
+Rate curves, geometric graphs and peak budgets & \hyperref[study:5.8]{Studies 5.8--5.11} & \pageref{study:5.8}\\
+Regional comparisons and direct regression & \hyperref[study:5.12]{Studies 5.12--5.14} & \pageref{study:5.12}\\
+Private decision and forecasting tasks & \hyperref[study:5.15]{Studies 5.15--5.18} & \pageref{study:5.15}\\
+Sensor noise, clipping and matched ranges & \hyperref[study:5.19]{Studies 5.19--5.22} & \pageref{study:5.19}\\
+Learned Gaussian predictors and label shift & \hyperref[study:5.23]{Studies 5.23--5.24} & \pageref{study:5.23}\\
+Finite random bits, power and torque data & \hyperref[study:5.25]{Studies 5.25--5.27} & \pageref{study:5.25}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+We count bits in base two. Log scores are in nats. The high-accuracy limits keep the graph, model dimensions and input law fixed. In the sparse model $r$ is the dimension of the information vector, $t=r(r+1)/2$ counts precision entries and $k=|S|$ counts their active sources. The all-active width is $d=r+t$. In Appendix~L, $M$ denotes the number of deterministic executions available, with only one executed per prediction. The full experimental record states which controls share observations.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/YuzhouCheng66/sheaf-gbp/tree/a8514ed6a6f2637688c4d500acf6314341e2666f/experiments/gaussian_routes}{archived code and experiment guide} give the data sources, input checksums, study plans, pricing conventions, model summaries and offline verification commands. Local source links in the technical appendices are pinned to this same revision. Reproducing a fit from raw data and checking the arithmetic of archived results are separate operations. Timing measurements depend on the hardware and scheduler.
+\clearpage

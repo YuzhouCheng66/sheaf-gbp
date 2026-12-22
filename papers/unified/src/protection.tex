@@ -1,0 +1,63 @@
+\pdfbookmark[2]{Protecting a forecast against label shift}{nav-protection0}
+\subsection{Protecting a forecast against label shift}
+
+A small posterior KL need not mean a better prediction on measured labels. We ask how expensive it is to bound the damage that communication can do to an existing forecast.
+
+Let $p_i$ denote the full-information Gaussian density and $q_i$ the reported density. At input $x$, allow the outcome to be arbitrary but chosen before the independent random seed $\omega$. Consider
+\[
+ R_\infty=\mathbb E_x\frac1n\sum_i
+ \sup_y\mathbb E_\omega\log\frac{p_i(y\mid x)}{q_i(y\mid x,\omega)}.
+\]
+For a finite radius $\rho$, replace each supremum by the worst expectation over conditional laws $Q$ with $\mathrm{KL}(Q\Vert p_i)\le\rho$, again chosen without seeing $\omega$. Write $R_\rho$ for this risk. At zero radius we recover posterior KL. Packet lengths and schedule remain public and fixed.
+
+\paragraph{Theorem E (robust log loss).}
+In the compact models of B--D let $C$ be the graph coefficient for uniform moment accuracy. For example, $C=K_\beta$ in the sharp classes of B, $C=(r+t)/\lambda$ in C, and $C$ is the maximum in D. Define
+\[
+ a=\tfrac12\log_2(1/D),\quad
+ b=\log_2\max\{1,\sqrt{\min(1,\rho)/D}\}.
+\]
+The minimum cost for $R_\rho\le D$, even allowing arbitrary positive report densities, is
+\[
+ \begin{aligned}
+ \text{deterministic}\quad & C(a+b)+O(1),\\
+ \text{hidden randomness}\quad & Ca+O(1).
+ \end{aligned}
+\]
+Use separate graph bounds if only bounds on $C$ are known. At $\rho\le D$ the leading costs coincide. For any fixed positive radius randomization halves the leading cost. If the label law can react to the realized report, the deterministic cost applies to both.
+
+\paragraph{Where a factor of two comes from.}
+With deterministic packets, a pointwise guarantee against all labels forces total variation error of order $D$ on average. Indeed, if the worst log ratio is $u$, then $q\ge e^{-u}p$, so $\mathrm{TV}(p,q)\le1-e^{-u}\le u$. The compressed output must reveal both moments at this resolution via bounded tests on the compact Gaussian family. For finite radii an adversary can tilt the target toward the event witnessing total variation. The resulting resolution is $2^{-(a+b)}$.
+
+For hidden randomization, testing with $Q=p$ forces the coarser resolution $\sqrt D$. Unbiased rounding meets it. Rounding errors have zero conditional mean, and the bias after a smooth Gaussian elimination is quadratic in their scale. To control unbounded outcomes, decrease the final precision by $gD I$ while keeping the information vector fixed. For a suitable constant $g$ the expected log ratio is then a concave quadratic in the label with maximum $O(D)$. A constant increase of width absorbs the multiplier. Appendix~K derives the bounds, including for nonlinear readouts. An individual packet draw can still incur a large loss.
+
+\pdfbookmark[2]{When random choices change the best route}{nav-protection31}
+\subsection{When random choices change the best route}
+
+A system might allow only a small number of replayable deterministic executions. To isolate this constraint, take one pre-shared hidden uniform choice among $M\ge2$ protocols and no other coins. Here $M$ counts choices, unrelated to the covariance in Section~2. What changes if every site observes both fields?
+
+\paragraph{Finite-randomness form of Theorem E.}
+In the compact all-active common-state model put $d=r+t$. On $n\ge3$ sites, the minimum total number of bits on a graph with a Hamiltonian cycle and on a tree is respectively
+\[
+\begin{aligned}
+ R_{\rm cycle}&=d[2(n-1)a+nb/M]+O(1),\\
+ R_{\rm tree}&=2d(n-1)(a+b/M)+O(1).
+\end{aligned}
+\]
+The remainders are uniform in $M,\rho$ and $0<D\le1$. Closing a path therefore saves a number of bits tending to infinity precisely when $b/M$ tends to infinity.
+
+For any graph with $m$ biconnected blocks, counting bridges, replace $n$ in the refinement term $nb/M$ by $n-1+m$ to get a lower bound. To see this, apply the partition argument below to each block after contracting the attached components. Every link is counted once. It is sharp for cycles and single edges meeting at one common vertex. The general case is open.
+
+\paragraph{Two resolutions of the same data.}
+Imagine all $M$ possible executions on one input. Individual executions must recover the common sums to error of order $\sqrt D$ on average. Yet the arithmetic average of the densities dominates their geometric mean. Writing $\bar q=M^{-1}\sum_s q_s$ at any fixed input and site gives
+\[
+ \log(p/\bar q)\le M^{-1}\sum_s\log(p/q_s).
+\] Thus the deterministic argument forces a finer estimate from the full ensemble. Counting common coarse information once in the joint transcript, and accounting for the two endpoints of each packet, forces
+\[
+ d[2(q-1)a+qb/M]-O(1)
+\]
+bits across every partition into $q$ blocks. Take singletons for the cycle and two components at each tree edge for the tree.
+
+\paragraph{Opposite traversals.}
+Each traversal supplies coarse digits and a signed correction. The unwanted prefix of coarse digits in one correction cancels in the other across choices. Only one execution runs on the network. Splitting the digits into $M$ separate packets would incur a growing carry cost. Instead use the seed to round the coarse value and encode only the residual bias. Color the cyclic list of $M$ choices with two or three colors. A color selects the same coarse digits in the two executions needed for cancellation, yet distinct digits for the two traversals within an execution. This keeps the number of fields bounded as $M$ grows. Appendix~L gives the individual packets and entropy proof.
+
+At seven sites with unrestricted labels, the leading totals per field in units of $a$ are 24 on both graphs for deterministic protocols. With one shared bit, they are 18 on the path and 15.5 on the ring. With unlimited randomness both cost 12. In fact $\log_2\log_2(1/D)+O(1)$ shared fair bits are necessary and sufficient to attain the unlimited-randomness cost within bounded overhead on every fixed connected graph. Access to unrestricted private coins removes the motivation for this constraint.
