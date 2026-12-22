@@ -319,6 +319,79 @@ $$
 $$
 to each squared norm. For covariance $V$ and mean offset $d$, the Laplace transform is $\det(I+2tV)^{-1/2}\exp[-t d^\top(I+2tV)^{-1}d]$. We use $t=(x/(1-x))^2$ and Gauss–Legendre quadrature. [Checks](../../experiments/gaussian_routes/energy.py) cover noncentral isotropic closed forms, an independent Gaussian simulation and randomly drawn quantile requests. With 32 versus 64 nodes the maximum absolute difference across the measured scores is below $2.3\times10^{-12}$.
 
+### 5.19 Continuous instrument reliability on measured inputs
+
+**Design and estimand.** In 5.13–5.18 the covariance update is determined by a finite mask. To vary all six local precision coordinates, we [specified](../../experiments/gaussian_routes/CONTINUOUS.md) a separate noise experiment using the PPCA fits, splits and canonical axes of 5.13. We reuse the measured kinematics and the corresponding held-out torques. All three input channels are present at every joint. Each joint draws its own private $3\times3$ noise covariance $R=.01I+.025GG^\top$ and adds a draw from $N(0,R)$ to its three standardized inputs. The entries of the $3\times3$ matrix $G$ are independent standard normals. The innovation used with $R$ and the matrix $G$ are drawn independently across joints and frames. No torque enters inference. The central posterior is that of the fitted Gaussian model with the extra noise variance included. Each comparison holds the model fixed within one of the three bridge ranks. The smallest singular values across the seven local loading matrices are .0340 and .0808 on the two fits. Thus Appendix I.1 applies to the latent task under repeated draws, conditional on the fitted model and the panel of input rows. This is a simulated sensor process, not a measurement of actual instrument uncertainty.
+
+**Rates.** One gateway per region retains its local measurement. Send the three-vector and six distinct precision entries for each other site. Across the bridge send the cavity mean and covariance in either three dimensions or the $s$ visible dimensions. Return one regional posterior mean and covariance to all sites. Use separate 120-frame blocks and charge a 16-byte header per directed packet. With region size $n$, $m=1$ fixed tree or $m=n$ rotating stars and field width $b$, a regional packet costs $16+\lceil9b(120/m)/8\rceil$ bytes. A directed link is used once under a fixed tree or twice under rotation. Each bridge direction costs $16+\lceil120d(s)w/8\rceil$ bytes, replacing $s$ by three for full messages. For each leg take the largest feasible common field width up to 42 bits under each peak cap from 54 to 135 in increments of nine. We report calculated application bits per scheduled frame, as for 5.18. We do not time these subsequent numerical replays.
+
+The high-rate reference slope of $-\log_2\mathrm{KL}$ against peak budget is $2/9$ on a fixed tree. Complete regional graphs of sizes three and four have packing strengths $3/2$ and $2$. Rotation reduces the regional coefficient from 9 to 6. If all nine fields remain on the bridge, the prescribed full-width protocol still has a nine-field bottleneck. At ranks one and two, reducing that message to two or five fields moves the bottleneck back to the region. The predicted joint slope is $1/3$. We fit the last six grid points without discarding failures. The theorem concerns optimal leading rates without a fixed width ceiling. The tested implementations need not attain them at these finite budgets.
+
+**Original result and range ablation.** The [original code](../../experiments/gaussian_routes/continuous.py) uses twice the largest absolute validation value per field as the range. It reserves two guard bits for integer summation on the way to the gateway. A direct six-dimensional Gaussian solve and exact Schur updates agree to within $2\times10^{-15}$. The [first results](../../experiments/gaussian_routes/continuous/continuous.json) fail to reproduce the joint high-rate prediction. At rank two on the official split, the rotating restriction attains KL $.00001132$ at 90 bits but still incurs $.00001076$ at 135. The fitted slope is .00123. Eight transmitted values clipped at 90 bits. No eigenvalue repairs were needed on this original grid.
+
+The [range ablation](../../experiments/gaussian_routes/TAILS.md) leaves the observations, model and bit widths fixed. The first diagnostic removes endpoint clipping at the original step size. This can exceed the codebook. Its rates are nominal only. At 135 bits the nominal index range is exceeded by one source vector entry and seven bridge vector entries on the rank-two rotating restriction. The fitted slope recovers to .34232. The second replay uses a feasible uniform code at eight times the validation maximum. No fields clip, and the slope is .34289. The corresponding file-order slopes are .02869 originally, .34247 without clipping and .34239 with the wider range. This supports clipping as the cause of the observed error floor. Increasing the range raises the step size. At 90 bits fixed full KL worsens from .00282 to .04664 on the official split. The initial widened-range run used different scales for encoding and integer accumulation, tripped a parity check and was discarded. The [corrected program](../../experiments/gaussian_routes/tails.py) uses a single calibration for both operations. See [all results](../../experiments/gaussian_routes/tails/tails.json) and [independent price and slope checks](../../experiments/gaussian_routes/check_continuous.py).
+
+**Prediction baseline.** We trained a centralized ridge predictor on a separate perturbation of the training inputs, with unit penalty on the unnormalized sum of squares and constant regional residual covariance. It receives the noisy kinematic inputs without a communication cap. On the official split its torque MSE is .19442 and its energy score .52956. Even exact rank-two PPCA gives .41885 and .79847. In file order ridge gives .23375 and .58863 compared with .28228 and .69816 for the model. Better transmission can only recover the selected posterior. These comparisons do not identify true conditional torque laws.
+
+### 5.20 Does posterior fidelity predict the sign on labels?
+
+This [retrospective comparison](../../experiments/gaussian_routes/TRANSFER.md) uses the original operating point of 5.19, with the same fitted model on each side. In Appendix J.4 take $Q$ to be the uncompressed regional torque forecast. For every row and two predictions $P_1,P_2$ compute their squared embedding distance as
+$$
+\mathbb E\|X_1-X_2\|-\tfrac12\mathbb E\|X_1-X_1'\|-\tfrac12\mathbb E\|X_2-X_2'\|,
+$$
+using independent Gaussian draws in the formula. The [implementation](../../experiments/gaussian_routes/transfer.py) evaluates these expectations by quadrature with summed covariance. Compute observed paired differences separately. Every empirical score difference agrees with the original full-panel means. The correction contains sampling noise as well as any model error.
+
+| Rank two, 90 peak bits | Predicted reduction | Observed reduction | Residual |
+|---|---:|---:|---:|
+| Official, rotate with full message | 244.09 | 142.40 | −101.69 |
+| Official, then restrict | 1.64 | 1.91 | .27 |
+| File order, rotate with full message | 168.01 | 226.59 | 58.58 |
+| File order, then restrict | .78 | −.41 | −1.19 |
+
+Units are $10^{-6}$ in energy score. Rotation improves the realized score in all six comparisons of full messages across the two overlapping splits and three ranks. Adding the restriction has four nontrivial comparisons, with three sign reversals. There is no sign claim for new observations.
+
+The [stored summaries](../../experiments/gaussian_routes/transfer/transfer.json) include joint changes and the two full-rank identity controls. For 256 draws with replacement on the fixed panel, calculate the exact sampling standard deviations by summing over all possible single draws and dividing by 16. Among 16 nonidentical comparisons, sampling the residual proportional to the shared-noise upper bound reduces this standard deviation relative to both uniform residual and uniform raw sampling in all 16. Its median is .000370 versus .000409 for the raw difference. The median ratio of uniform to weighted 95% range radii is 3.20. The intervals remain too wide to certify these small effects. These are design comparisons conditional on known labels, without label collection or a claim of verified interval coverage under numerical quadrature. The [checker](../../experiments/gaussian_routes/check_transfer.py) verifies the rate match, paired identities and range formulas.
+
+### 5.21 A finite code for unbounded readings
+
+After the range failure we [fixed a matched comparison](../../experiments/gaussian_routes/COMPAND.md) of the compander in Appendix I.1 and uniform midpoint rounding. Both [use the full width](../../experiments/gaussian_routes/compand.py) for each non-gateway transmission. A rotating hub retains its own unquantized input, adds the other decoded non-gateway fields, and sends a newly quantized partial sum with the scale multiplied by the number of terms. The gateway adds its own private contribution. Return messages are forwarded unchanged. This differs from the guarded integer sums of 5.19. The uniform control here uses the same new aggregation scheme. The two codes have identical traffic in every comparison at fixed routing, bridge mode and budget. All results reuse the same panels. The change in code was motivated by test behavior, so its performance is exploratory.
+
+For companding each field uses a scale of one quarter the largest absolute validation value, with a positive floor. The uniform control uses twice that maximum as its range, also floored. We made no attempt to optimize either. The implementation checks the magnitude and pointwise error inequalities on every companded value. There are no eigenvalue repairs in these grids. At full bridge rank both implementations of the Schur message coincide for each protocol. The [complete curves](../../experiments/gaussian_routes/compand/compand.json) retain all caps and both folds. [Offline verification](../../experiments/gaussian_routes/check_transfer.py) recomputes widths, charges, slopes and the full-rank control.
+
+| Code and split | Rank | Fixed full | Fixed restricted | Rotating full | Rotating restricted |
+|---|---:|---:|---:|---:|---:|
+| Companding, official | 1 | .2216 | .2223 | .2221 | .3443 |
+| Companding, official | 2 | .2218 | .2219 | .2226 | .3443 |
+| Companding, official | 3 | .2215 | .2215 | .2228 | .2228 |
+| Companding, file order | 1 | .2219 | .2217 | .2226 | .3433 |
+| Companding, file order | 2 | .2215 | .2223 | .2229 | .3448 |
+| Companding, file order | 3 | .2218 | .2218 | .2229 | .2229 |
+| Uniform, official | 2 | .1125 | .1113 | .0231 | .0003 |
+| Uniform, file order | 2 | .1897 | .1888 | .0940 | .0085 |
+
+The slopes compare the same rank across a row. Ranks change the probabilistic model. Finite grid rounding affects the estimates. The rank-two operating point under companding is:
+
+| Official at 90 bits | Bits per frame | Latent KL | Torque energy | Torque MSE |
+|---|---:|---:|---:|---:|
+| Fixed full | 984.80 | .00116126 | .799371 | .420422 |
+| Fixed restricted | 992.80 | .00079346 | .799008 | .419858 |
+| Rotating full | 1733.73 | .00010380 | .798842 | .419429 |
+| Rotating restricted | 1741.73 | .000000376 | .798487 | .418880 |
+| Uniform rotating restricted | 1741.73 | .000010884 | .798478 | .418859 |
+
+Under rotation plus restriction, companding reduces the rank-two posterior KL relative to its matched uniform control by factors of 28.94 and 3.35 on the two splits. The corresponding torque energy scores are slightly worse on both splits. It can also lose on posterior fidelity at this budget. The official fixed full uniform protocol reaches .00036844, better than fixed full companding. The wider finite ranges of 5.19 also recover the predicted transition on these samples. The advantage of the compander in I.1 is its error bound without a finite support assumption.
+
+**What does a higher slope buy?** As a retrospective price comparison use the first tested cap attaining each listed rank-two target. Entries are the directed cap and the aggregate bits per frame for the companding protocols on the official split. A dash means no tested cap sufficed.
+
+| Latent KL target | Fixed full | Fixed restricted | Rotating full | Rotating restricted |
+|---|---:|---:|---:|---:|
+| $10^{-3}$ | 99 / 1093 | 90 / 993 | 81 / 1571 | 63 / 1223 |
+| $10^{-4}$ | 108 / 1201 | 108 / 1213 | 99 / 1931 | 72 / 1388 |
+| $10^{-5}$ | 126 / 1417 | 126 / 1423 | 108 / 2094 | 81 / 1577 |
+| $10^{-6}$ | — | 135 / 1533 | 126 / 2454 | 90 / 1742 |
+
+At the last target restricting the rotating protocol reduces both cap and total traffic by about 29%. In file order the corresponding change is from 126 / 2454 to 81 / 1577. A fixed route with the restriction still costs fewer total bits at the expense of a higher required cap. This describes our tested grid and the target posterior. It gives neither a minimum over arbitrary finite codes nor an improvement over vector GBP with the identical Schur interface.
+
 ## Certificate checks for Appendix H
 
 These computational checks concern the cost law itself and have no prediction labels. The [unequal-distance protocol](../../experiments/gaussian_routes/STRETCH.md) fixes the families, seed and expected equalities. The [solver](../../experiments/gaussian_routes/stretch.py) saves a feasible hyperstar mixture and matching partition dual, an ordered chain with the stronger anchor constraints, and the minimum tree cost. The [rational verifier](../../experiments/gaussian_routes/check_stretch.py) regenerates the labeled cases, verifies both sides of the relaxation and computes the tree cost independently by merging components. In the third row every member has an advantage of exactly one over the cheapest terminal tree. Counts treat permutations as distinct and may overlap across rows.

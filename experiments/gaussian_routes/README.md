@@ -31,6 +31,9 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.16 | [Direction weighting](MENU.md), [updates](menu.py), [curves](menu/menu.json), [checks](check_views.py) | Model regret drops with tangent updates. Official quantized Brier increases slightly. |
 | 5.17 | [Per-link matching](MATCHED.md), [allocations](matched.py), [selections](matched/matched.json), [checks](check_views.py) | At 374.33 bits, tuned native coordinates score .078736 against .078282 for decision-weighted views. The order reverses on the second split. |
 | 5.18 | [Design](FORECAST.md), [messages](forecast_wire.py), [timing](forecast.py), [one-host](wiretest/wiretest.json) and [two-host results](forecast/forecast.json), [checks](check_forecast.py) | At a 24-bit peak, rotation permits six instead of two bits per broadcast coordinate. With full corrections energy falls from .770 to .594. Median time rises from 1.13 to 1.36 ms per 120 frames on separated hosts. |
+| 5.19 | [Continuous covariance](CONTINUOUS.md), [code](continuous.py), [outputs](continuous/continuous.json), [audit](check_continuous.py), [range changes](TAILS.md), [curves](tails/tails.json) | The joint rank-two slope on the official split is .00123 with clipping and .34289 with a wider finite grid. |
+| 5.20 | [Transfer](TRANSFER.md), [decomposition](transfer.py), [scores](transfer/transfer.json), [checks](check_transfer.py) | Of four nontrivial incremental restriction comparisons, predicted and observed scores have opposite signs in three. |
+| 5.21 | [Finite unbounded-input code](COMPAND.md), [compander](compand.py), [curves](compand/compand.json), [checks](check_transfer.py) | At equal prices with rotation and restriction the rank-two posterior KL at cap 90 drops by factors of 28.94 and 3.35 on the two splits. Measured torque energy worsens slightly. |
 | Appendix H.1 | [Unequal distances](STRETCH.md), [solver](stretch.py), [795 assignments](stretch/stretch.json), [audit](check_stretch.py) | Ordered chains certify all 155 shortest-root controls and 375 of 512 binary assignments. |
 | Appendix H.1 | [Constructive test](check_schedule.py), [HPC grid](schedule/counts.txt), [proof](../../papers/unified/SUPPLEMENT.md#h1-different-distances-and-cyclic-two-port-networks) | All 105,938 admissible grid cases pass. The analytic result covers every distance when each relay has degree at most three. Two pairs of neighbors can obstruct the schedule at degree four. |
 | Appendix H.2 | [All lengths](CONE.md), [cone enumeration](cone.py), [witnesses](cone/cone.json), [rational verification](check_cone.py) | For three relays on neighborhoods 012, 013, 023, all 104 inequality classes pass. This includes the 137 binary cases missed by anchoring. |
@@ -131,6 +134,8 @@ python3 -B check_decisions.py
 python3 -B check_views.py
 python3 -B check_forecast.py wiretest
 python3 -B check_forecast.py
+python3 -B check_continuous.py
+python3 -B check_transfer.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -159,5 +164,7 @@ To reproduce the peak certificates, also copy `cuts/cuts.json` into the new work
 For study 5.16 also copy `decisions/decisions.json` into the job directory as `decisions.json`. The menu PBS script checks its exact hash. Studies 5.15 and 5.17 only need the scripts and design listed in their manifests plus the same SARCOS files. All three use one CPU thread. The two test splits reuse data and serve as a sensitivity check.
 
 For study 5.18 copy `decisions/decisions.json` and `matched/matched.json` to each run directory as `decisions.json` and `matched.json`. Use the same DATA_ROOT. [One-host validation](wiretest.pbs) and the [two-host replay](forecast.pbs) use seven processes. The latter requires two distinct hosts with four slots each. Its allocation was shortened from 20 to 10 minutes in the scheduler. [Quadrature checks](energy.py) run before both studies. Offline verification recomputes the directed prices and timing quantiles. The empty collective traffic dictionary and zero placeholders mean unmetered bytes.
+
+For 5.19–5.21 each of [continuous](continuous.pbs), [tails](tails.pbs), [transfer](transfer.pbs) and [compand](compand.pbs) expects its own clean manifest directory and the same SARCOS files. They use one CPU thread each. The unbounded integer diagnostic in tails is deliberately infeasible under the bit cap. Offline verification uses all four archives and retains the label reversals. Rates are computed, without new MPI timing.
 
 The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the earlier eight-worker MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.

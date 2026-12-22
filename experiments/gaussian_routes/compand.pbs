@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N gbp_compand
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec >job.log 2>&1
+trap 'echo STATUS=$?; date -u' EXIT
+date -u
+module purge
+module load tools/prod
+module load SciPy-bundle/2023.07-gfbf-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export DATA_ROOT="${DATA_ROOT:-$HOME/sgx-171226/relay/private}"
+sha256sum -c inputs.sha256
+python3 -Bu compand.py
+sha256sum compand.json >result.sha256
