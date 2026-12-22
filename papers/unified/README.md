@@ -1,6 +1,6 @@
 # Gaussian Belief Propagation under Communication Budgets
 
-[Read the preprint](main.pdf) · [LaTeX sources](src/) · [Experiment archive](../../experiments/gaussian_routes/README.md) · [中文索引](../README.zh-CN.md)
+[9-page reading copy](reading.pdf) · [68-page preprint](main.pdf) · [LaTeX ZIP](source.zip) · [LaTeX sources](src/) · [Experiment archive](../../experiments/gaussian_routes/README.md) · [中文索引](../README.zh-CN.md)
 
 This is the unified GBP paper. It studies how to route and encode Gaussian statistics while keeping the probability model fixed. Rewiring changes the paths available for inference. Sheaf restrictions identify which changes the receiver needs to distinguish. An ordinary vector GBP implementation with the same linear maps and schedule reproduces the messages. The [pairing preprint](../safe_pairing/preprint.pdf) is a separate study.
 
@@ -24,13 +24,13 @@ The full source is self-contained for typesetting. The paper links to [research 
 
 ## Compile
 
-Use pdfLaTeX with BibTeX and the included ICML 2027 preprint style. On Overleaf import the contents of [src](src/) and choose [main.tex](src/main.tex). From the repository root, choose a fresh destination.
+Use pdfLaTeX with BibTeX and the included ICML 2027 preprint style. On Overleaf upload [source.zip](source.zip) and choose [main.tex](src/main.tex). The repository also provides [reading.tex](src/reading.tex), a one-line wrapper for the short PDF. From the repository root, choose a fresh destination.
 
 ~~~sh
-python3 papers/build.py unified --output build/unified
+python3 papers/build.py unified unified_reading --output build/unified
 ~~~
 
-For a reading copy through the references, run the following from a separate copy of the source directory. Both editions use the same main text.
+To build the reading copy from the ZIP alone, run the following in the extracted directory. Both editions use the same main text.
 
 ~~~sh
 printf '%s\n' '\def\ReadingCopy{1}\input{main}' > reading.tex

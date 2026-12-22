@@ -1,10 +1,10 @@
 # Papers and experiments
 
-[中文对照表](README.zh-CN.md) · [Experiment archive](../experiments/MAINLINE.md) · [Eight PDF and source entries](catalog.csv)
+[中文对照表](README.zh-CN.md) · [Experiment archive](../experiments/MAINLINE.md) · [Nine PDF and source entries](catalog.csv)
 
 ## Paper 2 · Gaussian belief propagation under communication budgets
 
-[Preprint PDF](unified/main.pdf) · [LaTeX source](unified/src/main.tex) · [Guide to the 8-page main text and supplements](unified/README.md) · [Research manuscript](unified/MANUSCRIPT.md) · [Technical supplement](unified/SUPPLEMENT.md) · [Experimental record](unified/EXPERIMENTS.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Main checks](../experiments/gaussian_routes/check_cycles.py) · [Supplement checks](../experiments/gaussian_routes/check_followups.py)
+[9-page reading copy](unified/reading.pdf) · [68-page preprint](unified/main.pdf) · [LaTeX ZIP](unified/source.zip) · [LaTeX source](unified/src/main.tex) · [Guide to the 8-page main text and supplements](unified/README.md) · [Research manuscript](unified/MANUSCRIPT.md) · [Technical supplement](unified/SUPPLEMENT.md) · [Experimental record](unified/EXPERIMENTS.md) · [Experiment guide](../experiments/gaussian_routes/README.md) · [Main checks](../experiments/gaussian_routes/check_cycles.py) · [Supplement checks](../experiments/gaussian_routes/check_followups.py)
 
 [Studies 5.25 and 5.26](unified/EXPERIMENTS.md#525-messages-on-a-cycle-with-one-shared-bit) test the finite-randomness form of Theorem E. [Appendix L](unified/SUPPLEMENT.md#l-when-a-cycle-beats-every-tree-in-total-traffic) prices a path and a ring with a fixed number of choices. The [packet replay](../experiments/gaussian_routes/check_coin_cycle.py) includes headers. A [nonlinear power forecast](../experiments/gaussian_routes/check_power.py) illustrates the difference between a guarantee for arbitrary labels and loss on a measured label. [Study 5.27](unified/EXPERIMENTS.md#527-when-do-cycle-packets-save-bits-at-matched-risk) compares the same torque models at matched risk. [Uniform seed bounds](unified/SUPPLEMENT.md#l4-a-uniform-bound-with-a-fixed-number-of-packet-fields) apply even as the seed grows with prediction accuracy. The archive contains 27 studies, several of which reuse observations or graphs.
 
@@ -46,7 +46,7 @@ Check absolute changes in error alongside the fourth-round coefficient. Gains in
 
 ## Build and verify
 
-Build Paper 2 with `python3 papers/build.py unified --output build/unified` in a new output directory. For the pairing paper on Overleaf, upload the contents of [src/](safe_pairing/src/) and choose either entry point above with pdfLaTeX. For a local build, use Python 3.9+, Poppler's pdfinfo, TeX Live, BibTeX, TikZ and latexmk. Run these commands from the repository root with a new output directory.
+Build Paper 2 with `python3 papers/build.py unified unified_reading --output build/unified` in a new output directory. For the pairing paper on Overleaf, upload the contents of [src/](safe_pairing/src/) and choose either entry point above with pdfLaTeX. For a local build, use Python 3.9+, Poppler's pdfinfo, TeX Live, BibTeX, TikZ and latexmk. Run these commands from the repository root with a new output directory.
 
 The rewiring report uses XeLaTeX. See the study guides above for dependencies and individual builds.
 
@@ -55,4 +55,4 @@ python3 papers/build.py
 python3 papers/build.py --all --output build/papers
 ~~~
 
-The first command checks [catalogue entries](catalog.csv), page counts, source and experiment paths. The second compiles all eight entries and preserves the archived PDFs. See the [source guide](safe_pairing/README.md) for individual builds.
+The first command checks [catalogue entries](catalog.csv), page counts, source and experiment paths. The second compiles all nine entries and preserves the archived PDFs. See the [source guide](safe_pairing/README.md) for individual builds.

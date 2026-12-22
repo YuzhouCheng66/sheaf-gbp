@@ -39,7 +39,11 @@ def build(row, destination):
     source = ROOT / row["tex"]
     label = row["id"]
     # Pin the dates printed in the archived manuscripts.
-    epoch = {"gbp_trees": "1797768000", "unified": "1797897600"}.get(label, "1797854400")
+    epoch = {
+        "gbp_trees": "1797768000",
+        "unified": "1797897600",
+        "unified_reading": "1797897600",
+    }.get(label, "1797854400")
     env = dict(os.environ, TZ="UTC", SOURCE_DATE_EPOCH=epoch, FORCE_SOURCE_DATE="1")
     mode = "-xelatex" if row["engine"] == "xelatex" else "-pdf"
     with tempfile.TemporaryDirectory(prefix="gbp-paper-") as tmp:

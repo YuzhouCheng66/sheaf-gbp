@@ -1,6 +1,6 @@
 # YulinSheafGBP
 
-**[Paper 2 · Gaussian Belief Propagation under Communication Budgets](papers/unified/main.pdf)** · [LaTeX](papers/unified/src/main.tex) · [Reading guide](papers/unified/README.md) · [Frozen archive](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinExperiments)
+**[Paper 2 · Gaussian Belief Propagation under Communication Budgets](papers/unified/main.pdf)** · [9-page reading copy](papers/unified/reading.pdf) · [LaTeX ZIP](papers/unified/source.zip) · [LaTeX](papers/unified/src/main.tex) · [Reading guide](papers/unified/README.md) · [Frozen archive](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinExperiments)
 
 [中文论文与实验索引](papers/README.zh-CN.md) · [Papers and experiment links](papers/README.md) · [Rebuild the PDFs](papers/build.py)
 
