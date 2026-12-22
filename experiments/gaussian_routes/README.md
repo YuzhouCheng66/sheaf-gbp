@@ -39,6 +39,7 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.24 | [Shift test](SHIFT.md), [conditional laws](shift.py), [results](shift/shift.json), [audit](check_shift.py) | For nearest rounding the slope drops from two to one as the shift allowance grows. The normalized maximum likelihood decoder also yields slope one for unrestricted labels. |
 | 5.25 | [Cycle and tree constructions](../../papers/unified/SUPPLEMENT.md#l2-a-pair-of-opposite-traversals), [packet and cost checks](check_coin_cycle.py) | All seed choices on 6,784 integer inputs. The cycle beats the best tree in the stated format on 5 of 24 payload and 4 of 24 block comparisons. |
 | 5.26 | [Original plan](POWER.md), [fit](power.py), [direct evaluation](power/power.json), [numerical audit plan](POWER_AUDIT.md), [stable evaluation](stable.py), [results](stable/stable.json), [checks](check_power.py) | Two halves of a power plant dataset. Exact enumeration of responses to randomized packets, numerical cancellation checks, extended width curves and a smaller correction. |
+| 5.27 | [Plan](EQUAL_RISK.md), [simulation](equal.py), [prices and scores](equal/equal.json), [matched risk](check_equal.py), [uniform seed bound](check_uniform.py) | Seven-site matched risk comparison including centered corrections, cheapest mixed-radix tree, path, header and block length. A follow-up allows public mixtures of widths. |
 | Appendix H.1 | [Unequal distances](STRETCH.md), [solver](stretch.py), [795 assignments](stretch/stretch.json), [audit](check_stretch.py) | Ordered chains certify all 155 shortest-root controls and 375 of 512 binary assignments. |
 | Appendix H.1 | [Constructive test](check_schedule.py), [HPC grid](schedule/counts.txt), [proof](../../papers/unified/SUPPLEMENT.md#h1-different-distances-and-cyclic-two-port-networks) | All 105,938 admissible grid cases pass. The analytic result covers every distance when each relay has degree at most three. Two pairs of neighbors can obstruct the schedule at degree four. |
 | Appendix H.2 | [All lengths](CONE.md), [cone enumeration](cone.py), [witnesses](cone/cone.json), [rational verification](check_cone.py) | For three relays on neighborhoods 012, 013, 023, all 104 inequality classes pass. This includes the 137 binary cases missed by anchoring. |
@@ -146,6 +147,8 @@ python3 -B check_logscore.py
 python3 -B check_shift.py
 python3 -B check_coin_cycle.py
 python3 -B check_power.py
+python3 -B check_uniform.py
+python3 -B check_equal.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -185,3 +188,7 @@ The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies us
 ### Power plant rerun
 
 For 5.26 download the [UCI Combined Cycle Power Plant archive](https://archive.ics.uci.edu/static/public/294/combined+cycle+power+plant.zip), Tüfekci and Kaya, 2014, [DOI 10.24432/C5002N](https://doi.org/10.24432/C5002N), CC BY 4.0. Set POWER_ZIP to its absolute path. SHA-256 must be `cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a`. The data are held outside the repository. Use files in [the first manifest](power/inputs.sha256) or [the second manifest](stable/inputs.sha256) and run the corresponding driver with the same SciPy environment as for 5.23. The [first PBS script](power.pbs) and [second PBS script](stable.pbs) take POWER_ZIP from the job environment. The first attempt assumed seven sites and stopped during fitting. Jobs 280186 and 280190 use the two-site fit. Use the second record for the signs of near-zero precision gaps. The offline checks compare both records and their hashes without needing input data. Study 5.25 has no external data or dependencies.
+
+### Equal risk on seven sites
+
+[The PBS job](equal.pbs) uses the same DATA_ROOT as 5.23. Run it with the [matching files](equal/inputs.sha256) in a separate directory. Job 280216 completed the 14 fits and evaluated both deterministic executions per input on each of the 22 widths. The offline checker validates the optimizer summaries against 5.23, branch identities on integer inputs, the costs and the lower envelope over widths. At very small risk the simulation computes loss from parameter errors. A direct comparison of floating point predictions would lose these differences. Each split reuses the data from the earlier torque work.

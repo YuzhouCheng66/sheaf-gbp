@@ -841,18 +841,18 @@ In Theorem C, when every site is active a tree already minimizes total traffic. 
 
 **Finite choice of protocols.** Fix the compact all-active common latent model and the unrestricted-label risk of K. Price all transmitted bits, including repeated use of the same edge. Only one common uniform seed in $\{1,\ldots,M\}$ is available, with no other randomness. It chooses a deterministic protocol. For instance, a system can require that all packet choices be exactly replayable from the inputs and one logged bit per prediction. Such a design has two deterministic branches. The external packet schedule is fixed across choices. The site observes the seed and returns its own density, and the label cannot react to the choice. This is a restriction on the size of the random ensemble, not an assumption that generating local random numbers is expensive. In particular a protocol using an independent coin per field at every site does not belong to the two-choice class.
 
-**Finite-seed theorem.** Let $a=\frac12\log_2(1/D)$ and $d=r+r(r+1)/2$. For each fixed $M\ge2$, the minimum total numbers of bits on a Hamiltonian network with $n\ge3$ sites and on any tree, respectively, are
+**Finite-seed theorem.** Let $a=\frac12\log_2(1/D)$ and $d=r+r(r+1)/2$. For $M\ge2$, the minimum total numbers of bits on a Hamiltonian network with $n\ge3$ sites and on any tree, respectively, are
 $$
 \begin{aligned}
 R_{\rm cycle}&=\left(2(n-1)+\frac nM\right)da+O(1),\\
 R_{\rm tree}&=2(n-1)(1+1/M)da+O(1).
 \end{aligned} \tag{L1}
 $$
-Both formulas hold for arbitrary positive output densities and the full-column-rank heads of K. On any graph, every partition into $q\ge2$ blocks requires at least $[2(q-1)+q/M]da-O(1)$ crossing bits. On a bidirectional cycle or a complete graph with unit capacity per direction, the minimum peak equals the leading total in the first line divided by $2|E|$, up to a bounded error. For $0<D\le1$ the lower bound has a bounded remainder uniform in $M$. The constructions in L.2 are for fixed $M$ only. The bounded remainders on the upper bounds follow first for sufficiently small $D$ and extend to $D\le1$ by using a fixed sufficiently accurate protocol above this threshold. The first line does not apply at $M=1$. There the deterministic cost is $4(n-1)da+O(1)$. When $M$ is a fixed power of two, one station may draw just those bits, use no other coins and distribute them along a tree at bounded extra cost, provided the label law does not observe the packets.
+Both formulas hold for arbitrary positive output densities and the full-column-rank heads of K. On any graph, every partition into $q\ge2$ blocks requires at least $[2(q-1)+q/M]da-O(1)$ crossing bits. On a bidirectional cycle or a complete graph with unit capacity per direction, the minimum peak equals the leading total in the first line divided by $2|E|$, up to a bounded error. For $0<D\le1$ both remainders are bounded uniformly in $M$, including for $M=M(D)$. The elementary construction of L.2 treats fixed $M$. Section L.4 strengthens it by reusing a constant number of fields, and L.5 gives an exact interpolation between the two costs on graphs with a common articulation. The bounded remainders on the upper bounds follow first for sufficiently small $D$ and extend to $D\le1$ by using a fixed sufficiently accurate protocol above this threshold. The first line does not apply at $M=1$. There the deterministic cost is $4(n-1)da+O(1)$. When $M$ is a fixed power of two, one station may draw just those bits, use no other coins and distribute them along a tree at bounded extra cost, provided the label law does not observe the packets.
 
 ### L.1 Two resolutions required of the same inputs
 
-Use $l=\lfloor a\rfloor$ and $\delta=2^{-l}$. Condition as in Appendix B on the remainders of the independent box inputs at spacing $\delta^2$, after rescaling every coordinate by a common affine calibration across sites to fit inside $[0,1)$. Each site has integer input $W_i=(X_i,Y_i)$, where $X_i,Y_i$ are $l$-bit vectors of $d$ fields apiece, representing $\delta X_i+\delta^2Y_i$ up to the remainder. Write $X=(X_i)_i$, $W=(W_i)_i$ and $C=\sum_i X_i$. Count entropies in bits conditional on all remainders. Input independence and grid sizes give
+For $a<1$ all claimed lower bounds follow by enlarging their bounded remainder since $0\le b\le a$. Otherwise use $l=\lfloor a\rfloor$ and $\delta=2^{-l}$. Condition as in Appendix B on the remainders of the independent box inputs at spacing $\delta^2$, after rescaling every coordinate by a common affine calibration across sites to fit inside $[0,1)$. Each site has integer input $W_i=(X_i,Y_i)$, where $X_i,Y_i$ are $l$-bit vectors of $d$ fields apiece, representing $\delta X_i+\delta^2Y_i$ up to the remainder. Write $X=(X_i)_i$, $W=(W_i)_i$ and $C=\sum_i X_i$. Count entropies in bits conditional on all remainders. Input independence and grid sizes give
 $$
 H(W)=2nda+O(1),\qquad H(X)=nda+O(1),\qquad H(C)=da+O(1).
 $$
@@ -887,7 +887,7 @@ Divide the sum of the previous bit bounds by $M$. This proves the first lower bo
 
 ### L.2 A pair of opposite traversals
 
-We first describe one pair of words $X_j,Y_j$ per site for one scalar. Use integer sums without modular wrap. All sites will know $C=\sum_jX_j$ in each role. They will compute different corrections whose sum over the two roles is $\sum_jY_j$.
+This simpler fixed-$M$ code is the one tested at finite widths. Section L.4 replaces it for uniform bounds. We first describe one pair of words $X_j,Y_j$ per site for one scalar. Use integer sums without modular wrap. All sites will know $C=\sum_jX_j$ in each role. They will compute different corrections whose sum over the two roles is $\sum_jY_j$.
 
 * **Role A.** Run around $1,n,n-1,\ldots,2,1$. Site 1 starts with $X_1+Y_1$. Every other site adds only its $X_j$. Site 1 subtracts $Y_1$ and broadcasts $C$ over a spanning path. This uses $2n-1$ words.
 * **Role B.** Run around $2,3,\ldots,n,1,2$. Site 2 starts with $X_2+Y_2$. Sites 3 through $n$ add both their words. Site 1 adds only $X_1$. Site 2 then holds $C+\sum_{k=2}^nY_k$. Along the path from 2 to $n$ each site removes its own $Y_j$ and passes the remainder to its successor. Site $n$ subtracts $Y_n$ and broadcasts $C$ over a spanning path. This uses $3n-3$ words.
@@ -916,18 +916,106 @@ For directed balance, further subdivide every pair of aligned chunks into equal 
 $$
  d[2(n-1)a+n b/M],\qquad 2d(n-1)(a+b/M).
 $$
-For the partition lower bound substitute $q$ for $n$ in the first expression. The previously stated peak results extend with the same substitution of $b$ for the refinement depth.
+For the partition lower bound substitute $q$ for $n$ in the first expression. Both remainders are uniform in $D$, $M$ and $\rho$ by the argument below and L.4. The previously stated peak results extend with the same substitution of $b$ for the refinement depth.
 
-Indeed Jensen's inequality gives $\log(p/\bar q)\le \mathbb E_m\log(p/q_m)$ pointwise. The inequality also holds after integration against each admissible $Q$, since the negative part of a log ratio has expectation at most $\rho+\log 2$ by the entropy inequality and $\int p\max(1,q/p)\le2$. The deterministic bound of K.1 now forces mean TV $O(u)$ for $\bar q$ even at finite radius. Use $l$ coarse bits and $\lceil b\rceil$ fine bits, conditioning on the remainders at this new resolution. Coarse recovery is unchanged. Now $H(W)=nd(a+b)+O(1)$, so the lower bound on $\sum_m H(T_m)$ becomes $Mnda+ndb-O(M)$. For the upper bound pair the fine bits with the same number of least significant coarse bits and run the preceding construction on these shorter words. Sum the remaining coarse bits over a tree. Use ordinary place values on the coarse and fine fields separately. With $\lceil a\rceil$ coarse bits plus a fixed margin, the per-seed error is $O_M(\delta)$ and the mean bias $O_M(u)$. For $\rho\le1$ average (K1) over seeds. Its mean under $p$ is $O_M(\delta^2)$ by the KL expansion, and the coefficients of its centered quadratic form are $O_M(u)$. The entropy argument in K.2 bounds the shift by $O_M(u\sqrt\rho)$. Both terms meet the required order. A fixed increase in coarse width makes the constants small enough. For $\rho\ge1$ use the original guard. Keep the fine width $\lceil b\rceil$ fixed when increasing the coarse width to absorb constants. On a tree send all coarse bits with one selected chunk of the fine field on each directed link. When $b=0$ there is no refinement traffic. The deterministic case $M=1$ instead costs $2(n-1)d(a+b)+O(1)$ by K. For any fixed graph the constructions use sufficiently small $D$ to preserve positive definiteness under every seed.
-
-**How much common randomness suffices?** Return to unrestricted labels. The lower bound of L.1 is uniform in $M$. Reaching the unlimited-randomness cost $2(n-1)da+O(1)$ therefore needs $M=\Omega(a)$. The following different construction matches this order on every connected graph. Let $l=\lceil a\rceil+O(1)$, $\delta=2^{-l}$ and take the smallest power of two $M\ge l$. Use a single shared uniform draw $s\in\{1,\dots,M\}$ for all sources and fields. Write a normalized source value as $x=\delta(X+r)$ with $0\le r<1$ and $Mr=k+t$ with $k$ integer and $0\le t<1$. Send
-$$
-X+\mathbf 1\{s\le k\}\quad\text{and}\quad d_s(t),
-$$
-where $d_s$ is the $s$-th binary digit, using the terminating convention for dyadic rationals. Decode by multiplying the first integer by $\delta$ and the bit by $\delta 2^{-s}$ and adding. The individual error is at most $2\delta$. The average differs from $x$ by at most $\delta 2^{-M}/M\le\delta^2$ because the digits reproduce the first $M$ places of $t$. Both fields can be summed as integers over a tree, using $l+O(1)$ bits per direction per coordinate. The smooth readout and guard of K.2 complete the construction. Consequently, as $D\downarrow0$, the necessary and sufficient number of shared fair bits for a bounded additive communication penalty is
-$$
-\log_2\log_2(1/D)+O(1).
-$$
-Here common randomness is pre-shared. The lower-bound constant may depend on the allowed additive communication penalty. Sending a growing seed over the tree would itself count against a bounded remainder. This calculation does not limit the availability of independent private randomness in Theorem E. Nor does it claim optimality for multi-stage nonlinear regional inference.
+Indeed Jensen's inequality gives $\log(p/\bar q)\le \mathbb E_m\log(p/q_m)$ pointwise. The inequality also holds after integration against each admissible $Q$, since the negative part of a log ratio has expectation at most $\rho+\log 2$ by the entropy inequality and $\int p\max(1,q/p)\le2$. The deterministic bound of K.1 now forces mean TV $O(u)$ for $\bar q$ even at finite radius. Use $l$ coarse bits and $\lceil b\rceil$ fine bits, conditioning on the remainders at this new resolution. Coarse recovery is unchanged. Now $H(W)=nd(a+b)+O(1)$, so the lower bound on $\sum_m H(T_m)$ becomes $Mnda+ndb-O(M)$. The deterministic case $M=1$ instead costs $2(n-1)d(a+b)+O(1)$ by K. Section L.4 proves the matching upper bounds for all $M\ge2$.
 
 The distinction between [common and private randomness](https://www.sciencedirect.com/science/article/pii/002001909190157D) is classical. [Ben Basat, Mitzenmacher and Vargaftik](https://arxiv.org/abs/2010.02331) study a single transmitted bit with limited common randomness under variance or mean squared error. We use randomized scalar quantization as a tool. [Correlated quantization](https://proceedings.mlr.press/v162/suresh22a.html) also exploits a shared draw. The question here is the joint high-accuracy communication cost across all cuts when each execution must transmit coarse information and the ensemble collectively determines finer information. The cancellation across opposite traversals accounts for the gap between the two coefficients of (L1).
+
+### L.4 A uniform bound with a fixed number of packet fields
+
+Two obstacles arise if the number of seed values grows. Sending $M$ separate fields can charge $M$ carry bits per link. Multiplying an arbitrary signed correction by $M$ can also make the error in a single execution too large. We first use the seed to round a coarse value. Only the residual error of this rounding rule needs the two traversals of L.2.
+
+**Local decomposition.** The scalar step uses a shared threshold and selected binary digits in the spirit of the limited-randomness quantizers of Ben Basat, Mitzenmacher and Vargaftik. The network construction couples these choices across fields and sites. Let $\lambda$ be a fixed positive integer to be chosen later. Set
+$$
+l=\lceil a\rceil+\lambda,\qquad \delta=2^{-l},\qquad
+h=\begin{cases}
+\lceil b\rceil,&0\le\rho<1,\\
+l,&1\le\rho\le\infty.
+\end{cases}
+$$
+Then $0\le h\le l$. Treat one scalar at a time, using the same seed for every scalar and site. With the public affine normalization of L.1 write each $x_j\in[0,1)$ as
+$$
+x_j=\delta(X_j+r_j),\quad X_j=\lfloor x_j/\delta\rfloor,\qquad
+Mr_j=k_j+t_j,\quad k_j=\lfloor Mr_j\rfloor,\quad 0\le t_j<1.
+$$
+The coarse word $X_j$ has $l$ bits. At seed $s$, site $j$ forms the single bit $I_j(s)=\mathbf 1\{s\le k_j\}$, whose mean is $k_j/M$.
+
+Suppose $h>0$ and put $w=\lceil h/M\rceil$. Keep the first $Mw$ binary digits of $t_j$, with the terminating expansion for dyadic rationals. Call the resulting $M$ successive unsigned $w$-bit words $Y_{j,c}$, $1\le c\le M$. Thus
+$$
+\sum_{c=1}^M 2^{-cw}Y_{j,c} = 2^{-Mw}\lfloor 2^{Mw} t_j\rfloor =: \widetilde t_j.
+$$
+Only the selected words need to be evaluated. Trailing zeros may replace all digits after position $h$ without affecting the stated error bound.
+
+**Using the same coarse word twice.** Denote by $s^+$ the successor of $s$ modulo $M$, with $M^+=1$. In execution $s$ run role A of L.2 on fine word $s$ and role B on fine word $s^+$. Each fine word $c$ occurs once in each role across the ensemble. For its two signed corrections to cancel the unwanted coarse prefix, both appearances of $c$ must use the same coarse word. Within one execution the two roles must use disjoint coarse words to avoid charging for the same bits twice.
+
+Choose a public coloring $\chi$ of the cyclic list $1,\ldots,M$ with adjacent indices of different colors, using $p=2$ colors for even $M$ and $p=3$ for odd $M$. For even $M$ alternate two colors. For odd $M$ alternate them up to $M-1$ and give the final index the third color. Pad $X_j$ on the left to length $L=\max(l,pw)$. Since $p\le M$ and $h\le l$, we have $L\le l+2$. Take the $p$ lowest disjoint $w$-bit fields as coarse words $U_{j,1},\ldots,U_{j,p}$, leaving a high field of length $L-pw$. In either role for index $c$, use the pair $(U_{j,\chi(c)},Y_{j,c})$. In particular the rounding bit $I_j(s)$ is kept separate from these coarse words.
+
+The integer identities in L.2 give site $i$ the sum of the relevant coarse word in each role. For each fixed $c$ the two corrections, evaluated on the same inputs in their respective executions, obey
+$$
+F^A_{i,c}+F^B_{i,c}=\sum_jY_{j,c},\qquad
+|F^A_{i,c}|+|F^B_{i,c}|\le C_n 2^w.
+$$
+The signs are allowed because only the final assembled parameters define the forecast.
+
+**Schedule and lengths.** Run the same two traversals in the same order for every seed. The data in their slots change with $s$, and each transmitted word is a nonnegative sum of at most $2n$ unsigned $w$-bit words. A public width $w+\lceil\log_2(2n)\rceil$ suffices. Separately sum and broadcast over a fixed tree the high field, the unique unused $w$-bit coarse field if $p=3$, and the bit $I_j(s)$. The unused field has a fixed slot whenever $p=3$. Its color is determined by the shared seed. The high field length, presence of the extra field and order of all these slots are identical across executions. Omit a zero-length high field. A field of length $v$ needs at most $v+\lceil\log_2 n\rceil$ bits for any partial sum. The ordinary fields can be concatenated with these public widths. This uses $L-2w+O_n(1)$ bits per directed tree transmission, including all carries and the rounding bit. The index $s$, the color and the index of the fine word need no packet headers.
+
+Recombining the coarse sums at their original place values gives $C=\sum_j X_j$ exactly. The cost per scalar, including the two traversals, is
+$$
+\begin{aligned}
+(5n-4)w+2(n-1)(L-2w)+O_n(1)
+&=2(n-1)l+nw+O_n(1).
+\end{aligned}
+$$
+The number of fields per execution is bounded independently of $M$.
+
+**Accuracy at one seed and on average.** Site $i$ returns the following estimate of the normalized sum in execution $s$,
+$$
+\widehat S_i(s)=\delta\left[C+\sum_j I_j(s)
+              +2^{-sw}F^A_{i,s}+2^{-s^+w}F^B_{i,s^+}\right].
+$$
+Each weighted correction is bounded by $C_n$ since the selected word index is at least one. Hence $|\widehat S_i(s)-\sum_jx_j|\le C'_n\delta$ for every input and seed. Averaging the two corrections over seeds pairs the two roles for each index $c$. Consequently
+$$
+\mathbb E_s\widehat S_i(s)=\delta\left[C+\frac1M\sum_j(k_j+\widetilde t_j)\right],\qquad
+0\le \sum_j x_j-\mathbb E_s\widehat S_i(s)\le \frac{n\delta 2^{-h}}{M}.
+$$
+Both bounds have constants independent of $M$.
+
+**Tree construction.** In both passes on a tree send integer sums of $X_j$, $I_j(s)$ and $Y_{j,s}$. Replace the two signed corrections in the last estimator by $2^{-sw}\sum_jY_{j,s}$. The same bounds hold, at cost $2(n-1)(l+w)+O_n(1)$ per scalar. If $h=0$ use the same tree for either graph, omit the fine field and set $\widetilde t_j=0$. Both estimates still hold. As $l=a+O(1)$ and $w=b/M+O(1)$, with $w=0$ when $h=0$, summing over the $d$ fields proves the claimed costs.
+
+**Prediction risk.** Undo the public scaling and apply the smooth Gaussian readout. The per-seed error of the recovered aggregate is $O(\delta)$ and its bias is $O(\delta 2^{-h}/M)$. Taylor expansion on the fixed compact neighborhood bounds the natural-parameter bias by $O(\delta^2+\delta 2^{-h}/M)$. These statements require no independence between fields. When $\rho\ge1$, $h=l$ and this bias is $O(\delta^2)$. The final precision decrease $g\delta^2 I$ of K.2 with a sufficiently large fixed $g$ then bounds even the unrestricted-label excess by $O(\delta^2)$.
+
+For $0\le\rho<1$, average (K1) over the seed. At $\rho=0$ the only law is $Q=p$. Its expectation under the target is $O(\delta^2)$ by the KL expansion. The centered quadratic and linear coefficients in whitened coordinates are $O(\delta^2+\delta 2^{-h}/M)$. The exponential-tilt bound of K.2 gives
+$$
+r_\rho\le C\left[\delta^2+\sqrt\rho\,(\delta^2+\delta 2^{-h}/M)\right].
+$$
+Here $\delta\le2^{-\lambda}\sqrt D$, $\delta 2^{-h}\le2^{-\lambda}u(D,\rho)$ and $\sqrt\rho\,u(D,\rho)\le D$. In both regimes one fixed $\lambda$ makes all reported precisions positive definite and the risk at most $D$, uniformly in $M$ and $\rho$.
+
+**Directed peak.** On a cycle, fix all rotations and reversals of one routing template. On a complete graph use the following $P=2n(n-1)$ templates. Keep one vertex $\infty$ aside, and let $N=n-1$. List the other labels in the order $0,N-1,1,N-2,\ldots$, alternating the least and greatest unused integers. Close the path through $\infty$. Take all translations of the finite labels modulo $N$, both orientations and all cyclic shifts of each ordering. The absolute differences of consecutive finite labels before translation are $N-1,N-2,\ldots,1$. With reversal, each nonzero directed residue occurs twice. Translations therefore put each finite directed edge on two cycles before the cyclic shifts, including the residue $N/2$ for even $N$. Each directed edge at $\infty$ occurs twice as well. After cyclic shifts every specified traversal of neighboring positions in the template uses every directed link equally often. Choose all ordinary tree sums on a path in the same ordering. Divide every coarse field, fine field and ordinary sum field into $P$ equal slices, padding each field on the left by at most $P-1$ zero bits. Use template $j$ on slice $j$, with exactly the same slicing and ordering in both roles for each index $c$. Recombine by integer place values. Cancellation holds slice by slice. The reassembled signed correction is still bounded by a graph-dependent constant times $2^w$ because $P$ is fixed. Every directed link sees the same sum of template counts for each field. All extra carries and padding cost $O_G(1)$ independently of $M$. The margin $\lambda$ may depend on $P$, which is fixed by the graph. The singleton partition lower bound divided by the number of directed links proves optimality.
+
+**Shared fair bits.** The partition lower bound and tree upper bound now imply that $M=\Omega(a)$ is necessary and sufficient to attain $2(n-1)da+O(1)$ for unrestricted labels on every fixed connected graph. For a uniform seed generated by pre-shared fair bits this gives $\log_2\log_2(1/D)+O(1)$ bits. Transmitting a growing seed would itself have to be priced.
+
+### L.5 Blocks with one common articulation
+
+**A bound for any connected graph.** Include bridges among the blocks, treating each as a block of two vertices. Let $m$ count blocks. For $M\ge2$, $0<D\le1$, the total cost is at least
+$$
+d[2(n-1)a+(n-1+m)b/M]-O(1).
+$$
+Indeed for each block $B$ partition the vertices by contracting the components left after deleting its edges. Each component meets $B$ in exactly one vertex, since an exterior path between distinct block vertices would be part of the same block. The partition has $|V(B)|$ parts and its crossing edges are exactly $E(B)$. These edge sets are disjoint. The block-cut tree gives $\sum_B(|V(B)|-1)=n-1$. Sum the partition converses of L.3. All remainders are uniform in $D,M,\rho$ for the fixed graph.
+
+**An exact case.** Suppose the graph is the union of $m$ subgraphs meeting only at a common vertex $o$, with no other links between them. Each subgraph consists of a Hamiltonian graph on $k_j+1$ vertices or a single edge with $k_j=1$. Then $\sum_j k_j=n-1$ and the optimal total is
+$$
+d\left[2(n-1)a+(n-1+m)b/M\right]+O(1).
+$$
+For the lower bound, isolate the $k_j$ noncentral vertices of one subgraph as singletons and put all other vertices in the block containing $o$. The crossing links are exactly those of that subgraph. Sum the resulting $m$ disjoint partition bounds.
+
+For the upper bound it suffices to implement the two roles for one pair of words $X_i,Y_i$ with $5k_j+1$ transmissions in subgraph $j$. Put $C=\sum_i X_i$ and $Z=C+\sum_iY_i$. Within each subgraph, order its $k_j$ noncentral vertices along the chosen cycle from $o$ back to $o$. For a single edge the second traversal in role B is a round trip on that edge. When $h=0$ the ordinary tree suffices without any of these corrections.
+
+* In role A, add the $X_i$ along each ordered path ending at $o$, starting at its first noncentral vertex. Add $X_o$ once at $o$ and broadcast $C$ along the paths. This uses $2k_j$ words per subgraph.
+* In role B, first use the same collection paths for $X_i+Y_i$. The center adds $X_o+Y_o$ once, obtaining $Z$. Starting from the intact $Z$ separately in each subgraph, send a word from $o$ around the cycle back to $o$, subtracting $Y_i$ at each noncentral vertex. Each returning value gives $o$ the corresponding subgraph's noncentral $Y$ sum by subtraction from $Z$. Subtract these sums and $Y_o$ from $Z$ to obtain $C$, then broadcast $C$. This uses $k_j+(k_j+1)+k_j=3k_j+1$ words.
+
+For a noncentral vertex let $P$ be its set of predecessors among the noncentral vertices in its own path. Its role-A correction is the negative incoming prefix $-\sum_{i\in P}X_i$. Its role-B correction is the incoming collection prefix plus the incoming value on the second traversal minus $C$, namely
+$$
+\sum_{i\in P}(X_i+Y_i)+Z-\sum_{i\in P}Y_i-C.
+$$
+Empty prefixes are zero. The two corrections sum to $\sum_iY_i$. At $o$ use $0$ and $Z-C$. All word sizes and signed bounds obey the estimates above. Applying the same coloring and ordinary tree sums costs $2(n-1)l+(n-1+m)w+O_n(1)$ per scalar, as claimed. This argument uses a single common articulation, so it does not assert the formula for arbitrary arrangements of blocks.

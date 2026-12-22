@@ -524,6 +524,45 @@ and the exact two-point rounding drift. The [repeat](../../experiments/gaussian_
 
 **Rate check.** Fit negative base-two log mean worst excess against bits per field. Over the original 11–16 bit window the corrected $k=b$ slopes are 2.0003 and 2.0003. For two coins per field the slopes are .516 and .491. Over the additional 19–24 bit window these last slopes increase to .985 and .989, consistent with a first-order precision decrement. For the separate one-shared-bit tree scheme of L.2 send $a$ coarse bits plus one half of the next $a$ bits per field, doubling the reconstructed contribution of that half. Use the quadratic correction $(R_J+R_h^2)2^{-2a}$ for the public spans $R_J,R_h$, with the same cap. The initial even widths $a=4,6,8,10$ give slopes 1.138 and 1.142. Adding $12,14,16$ gives 1.350 and 1.349 over the final six points, near $4/3$ per transmitted field bit. This tests the tree construction with two sites. It does not test necessity of the rate on this finite data distribution, network latency or the cycle advantage. Full grid values, including KL, MSE, single-execution quantiles and caps, are in the two records.
 
+### 5.27 When do cycle packets save bits at matched risk?
+
+**Question and controls.** [Study plan](../../experiments/gaussian_routes/EQUAL_RISK.md) · [Computation](../../experiments/gaussian_routes/equal.py) · [All results](../../experiments/gaussian_routes/equal/equal.json) · [Repricing and algebra](../../experiments/gaussian_routes/check_equal.py). Refit the seven SARCOS models of 5.23. Optimizer summaries and spans match on both splits. Hold the field bounds, site order, model and one shared hidden bit fixed. Use the explicit two-branch tree and ring of L.2, with even coarse widths $a=6,8,\ldots,48$. At each receiver subtract its own contribution to the linear reconstruction and replace it by its exact value. Combine the two field alphabets in each packet, with distinct carry space and one header per traversal. Minimize tree traffic over shapes as in 5.25. A star realizes the cheapest edge division at every width on this grid. We also price a path. For each method report the cheapest tested setting meeting the same limit on mean worst-label expected excess, averaging equally over receivers, records and torque targets within each split. This is a comparison of attainable operating points on a reused panel. It gives neither a validation-selected deployment rule nor a finite-sample converse.
+
+**Errors without subtracting two almost equal predictions.** For a field with public span $R$, divide the exact binary input by $R$ in rational arithmetic before extracting the first $2a$ digits. Let $\eta=R2^{-2a}$. After truncation add half a fine step for every remote information contribution and subtract one fine step in total for precision. If $\xi_i$ are the fractional residues in fine steps, the receiver's mean errors are therefore
+$$
+ e_h=\eta_h\left(3-\sum_{i\ne j}\xi_{h,i}\right),\qquad
+ e_J=-\eta_J\left(1+\sum_{i\ne j}\xi_{J,i}\right).
+$$
+For a given receiver put its own pair of integer fields to zero when calculating the remote error. In one field denote the high and low halves of its $a$-bit fine words by $Y_i^+,Y_i^-$. Write $T=2^{a/2}$. For each half use the role-A correction $A_j^\pm$ in L.2. The two branch errors are exactly the mean error plus or minus
+$$
+\eta\left[T\left(2A_j^+-\sum_iY_i^+\right)
+-\left(2A_j^--\sum_iY_i^-\right)\right].
+$$
+For the tree take $A_j^\pm=\sum_iY_i^\pm$. A separate centered version subtracts from this amplitude its known expectation for independent uniform digit words, leaving the two-branch mean unchanged. This removes a predictable part of the branch difference without sending extra data. We enumerate both branches. In 5.26's scalar formula use $P=J$, $G=-e_J$, $B=(H/J)e_J-e_h$. Compute KL with a series for $x-\log(1+x)$ near zero. High-width loss is computed from the errors in the parameters. It would be misleading to claim that a binary64 subtraction of measured losses resolved these values.
+
+**Communication and randomness.** The integer replay also tests the separate uniform construction L.4 [on 1,720 inputs](../../experiments/gaussian_routes/check_uniform.py), with 9,840 seed executions. It includes odd and even seed counts, coarse widths not divisible by the number of choices, and 1,496 inputs with nonzero truncation bias. The implementation checks the schedule and carries for every seed, the signed cancellations for each pair of choices, and the bounds $5n\delta$ for individual errors and $n\delta^2$ for mean bias at unrestricted radius. These are arithmetic tests. The torque runs below use L.2, which has simpler packets at fixed $M=2$.
+
+**Results.** In both splits the pooled winners at each grid price have the same width. We break cost ties by the program's fixed order. The centered scheme attains the minima shown. The table gives bits per frame including one header of 16 bytes per traversal per block. Each entry is the first achievable price on the tested grid, listed as ring / best tree. The last column changes the protocol class by permitting independent private rounding and uses the fixed star of 5.23. A dash means its shorter grid did not reach the target.
+
+| Target $2^{-k}$, exponent $k$ | 1 frame | 120 frames | 840 frames | Private, 840 |
+|---:|---:|---:|---:|---:|
+| 4 | 4464 / 1920 | 460.1 / 366.8 | 431.7 / 355.8 | 265.8 |
+| 8 | 4520 / 2016 | 524.1 / 438.8 | 495.7 / 427.8 | 313.8 |
+| 12 | 4672 / 2064 | 586.1 / 510.8 | 557.7 / 499.8 | 361.8 |
+| 16 | 4696 / 2160 | 648.1 / 582.8 | 619.7 / 571.8 | 409.8 |
+| 20 | 4712 / 2208 | 710.1 / 654.8 | 681.7 / 643.8 | 457.8 |
+| 24 | 4768 / 2304 | 772.1 / 726.8 | 743.7 / 715.8 | 505.8 |
+| 32 | 4944 / 2448 | 896.1 / 870.8 | 867.7 / 859.8 | — |
+| 40 | 5016 / 2592 | 1020.1 / 1014.8 | 991.7 / 1003.8 | — |
+| 48 | 5192 / 2736 | 1144.1 / 1158.8 | 1115.7 / 1147.8 | — |
+| 56 | 5264 / 2880 | 1268.1 / 1302.8 | 1239.7 / 1291.8 | — |
+| 64 | 5440 / 3024 | 1392.1 / 1446.8 | 1363.7 / 1435.8 | — |
+| 72 | 5512 / 3168 | 1516.1 / 1590.8 | 1487.7 / 1579.8 | — |
+
+With 840 frames the ring first beats the best tree at $k=40$, winning five individual targets in each split there and all seven at $k=64,72$. Against the path alone it already wins at $k=32$ (867.7 versus 873.8). At $k=12$ on the official split, centered ring and tree both use $a=12$ yet have respective mean worst losses .000200 and .0000458 and measured excesses .000184 and .0000299. Thus the tree has room to reduce its width.
+
+**A stronger comparison.** Without centering either algorithm, the ring wins one threshold earlier, at $k=32$ for 840 frames. A further **post hoc** control removes some of the width-grid advantage. Evaluate every pair of width and centering choices in each family and interpolate whole blocks on a fixed public schedule, independent of the inputs. Costs and risks both average over blocks of inputs drawn from the same empirical distribution. Take the lower convex envelope at the prescribed mean risk. At 840 frames and $k=40$ the ring now costs 7.69 and 6.54 bits more on the two splits. At $k=48$ it saves 12.30 and 13.40 bits. At 120 frames the first saving moves to $k=56$. The single-frame ring always loses on this grid. Independent rounding wins every comparison it reaches. The ring's eventual saving is consistent with the rate law but requires extremely small absolute losses here.
+
 ## Certificate checks for Appendix H
 
 These computational checks concern the cost law itself and have no prediction labels. The [unequal-distance protocol](../../experiments/gaussian_routes/STRETCH.md) fixes the families, seed and expected equalities. The [solver](../../experiments/gaussian_routes/stretch.py) saves a feasible hyperstar mixture and matching partition dual, an ordered chain with the stronger anchor constraints, and the minimum tree cost. The [rational verifier](../../experiments/gaussian_routes/check_stretch.py) regenerates the labeled cases, verifies both sides of the relaxation and computes the tree cost independently by merging components. In the third row every member has an advantage of exactly one over the cheapest terminal tree. Counts treat permutations as distinct and may overlap across rows.
