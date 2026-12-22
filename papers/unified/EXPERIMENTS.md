@@ -468,6 +468,62 @@ The normalized decoder's worst-excess slope is .9979 on both splits. At $b=12$ i
 
 The [full curves](../../experiments/gaussian_routes/shift/shift.json) include the measured score differences. The [offline audit](../../experiments/gaussian_routes/check_shift.py) checks fit summaries and nominal KL against 5.23, risk ordering, the declared widths and the slope calculations. It integrates four example envelopes and checks the continuous maxima against direct dense grids. These summaries cannot certify performance on unseen rows.
 
+### 5.25 Messages on a cycle with one shared bit
+
+[Appendix L](SUPPLEMENT.md#l-when-a-cycle-beats-every-tree-in-total-traffic) predicts a total-bit advantage from the cycle when the protocol uses one of $M\ge2$ deterministic branches. The [integer replay](../../experiments/gaussian_routes/check_coin_cycle.py) checks coefficients, packet availability, carry widths and per-direction counts after symmetrization for $n=3,\ldots,30$ and $M=2,3,4,8$. It runs every seed on 6,784 integer input tuples, including all 4,096 assignments of two coarse and two fine bits to each of three sites at $M=2$. In every execution every receiver recovered the coarse sum. At each receiver averaging the reconstructions over the seeds gave the exact finely truncated sum.
+
+Price **one scalar**, with $a$ coarse and $a$ fine bits, using the unsymmetrized schedule of L.2. For each traversal summing $k$ terms of width $w=a/M$ the packet payload is $\lceil\log_2(1+k(2^w-1))\rceil$. The tree comparator sends both the coarse sum and one selected fine sum, packed as one integer from an alphabet of size
+$$
+(1+k(2^a-1))(1+k(2^w-1)).
+$$
+Let $p(k)$ charge that integer on a directed edge with $k$ sources behind it. Minimize over all spanning trees of the complete graph by detaching one rooted subtree at a time. With the original $n$ fixed, $f(1)=0$ and
+$$
+f(s)=\min_{1\le k<s}\{f(k)+f(s-k)+p(k)+p(n-k)\}.
+$$
+Each new edge cuts off exactly $k$ sites. Conversely two such rooted components can be joined at their roots. This optimizes tree shape for this particular format. We charge either payload alone or 16 bytes of header per traversal plus byte rounding of its block of frames. The seed is shared. Packet sizes, counts and directions are independent of its value.
+
+| Seven sites | Coarse bits | Cycle payload | Tree payload | Cycle, 120 frames | Tree, 120 frames |
+|---|---:|---:|---:|---:|---:|
+| $M=2$ | 16 | 341 | 324 | 44,888 | 40,416 |
+| $M=2$ | 32 | 589 | 612 | 74,648 | 74,976 |
+| $M=2$ | 64 | 1,085 | 1,188 | 134,168 | 144,096 |
+| $M=4$ | 64 | 1,031 | 996 | 130,760 | 121,056 |
+
+All entries are bits. Payload counts are per frame and the final two columns price the entire block. For $n=3,7,14$, $M=2,4$ and $a=8,16,32,64$, the cycle saves payload in 5 of 24 settings and saves block traffic in 4. It loses all 24 comparisons with headers charged on each frame. At seven sites, two branches and 32 bits it uses 4,712 bits for one frame versus 2,160 for the best tree. The measured payload slopes between 32 and 64 agree exactly with L.1 for all six graph and seed choices. These are equal-width comparisons. The two estimators have different finite error constants, so this test alone cannot establish a saving at matched risk.
+
+### 5.26 Nonlinear prediction and finite random bits
+
+**New measurements.** Use the [UCI Combined Cycle Power Plant dataset](https://doi.org/10.24432/C5002N) of Tüfekci and Kaya (2014, CC BY 4.0), worksheet 1 only. The [initial protocol](../../experiments/gaussian_routes/POWER.md) and [numerical follow-up](../../experiments/gaussian_routes/POWER_AUDIT.md) precede their respective runs. Each half supplies 4,784 test rows, using the opposite half for training after excluding 24 training rows with a matching four-input tuple in the test half. These are two views of one dataset. Standardize features and net hourly electrical energy output PE with training statistics. Assign ambient temperature and pressure to one site, exhaust vacuum and relative humidity to the other. Each site keeps its own exact fields and receives the other's information and precision. This is a designed vertical split with real labels.
+
+Use the learner of 5.23, with two sites. Each uses the two bounded features $\tanh(x/3)$, both squares and their product for information and the two $1/(1+x^2)$ terms and their complements for precision. Add public output variance $\psi$ equal to a tenth of the training residual mean square with floor $10^{-5}$ after fitting. For aggregate fields $H,J$, the reference predictive mean is $\mu=H/J$ and its precision is $P=J/(1+\psi J)$. The full predictor gives negative log loss .03594 and .02518 nats and MSE .06271 and .06110. Linear ridge gives .10872 and .09496 nats. Ridge on the same expanded mean features improves on both at .03357 and .02108 nats and MSE .06260 and .06106. The point of this test is the nonlinear compression step.
+
+**Evaluation.** For $b=5,\ldots,16$ each field uses its public endpoint grid of $2^b$ levels and step $\Delta_h$ or $\Delta_J$. For each of the two fields independently, round the exact probability of selecting the higher grid value to the nearest multiple of $2^{-k}$. Compare $k=b$, $k=2$, exact probabilities and deterministic nearest rounding. Enumerate all four pairs. With reconstructed sums $\hat H,\hat J$, keep the output information $\hat H/(1+\psi\hat J)$ and set precision $Q=\hat J/(1+\psi\hat J)-g$. The initial correction is $g=\Delta_J 2^{-k}+\Delta_h^2$, using zero for the first term at exact probabilities. Cap it at half the public minimum output precision. With the original correction the cap binds only at the first tested width in each sweep. Write $m$ for the reported mean, $K$ for conditional mean KL, $G=P-\mathbb E Q$ and $B=\mathbb E[Q(\mu-m)]$. At response $\mu+s$ the conditional expected excess is
+$$
+K+G/(2P)+Bs-Gs^2/2.
+$$
+When $G>0$ take $s=B/G$. When $G<0$ or $G=0$ with nonzero $B$ the supremum is infinite. Otherwise the excess is constant. This test distinguishes expected loss at the measured response from expected loss at an adversarial fixed response.
+
+At **12 bits per field**, each direction costs 25.07 bits per frame with a 16-byte header per 120 frames. The two directional reports per row give 9,568 cases per split. An infinite entry means an unbounded quadratic on some cases. There is no divergence on a finite observed label.
+
+| Scheme | Unbounded cases, splits 1 / 2 | Mean worst expected excess, splits 1 / 2 | Mean measured excess, splits 1 / 2 |
+|---|---:|---:|---:|
+| Nearest | 4,791 / 4,832 | infinite | 3.901 / 5.835 |
+| Exact probabilities | 0 / 0 | 3.700 / 3.556 | 3.700 / 3.556 |
+| 12 random bits, no correction | 4,741 / 4,751 | infinite | 3.699 / 3.555 |
+| 12 random bits, corrected | 0 / 0 | 392.17 / 369.07 | 5.850 / 5.194 |
+| Two random bits, corrected | 0 / 0 | 2,265.76 / 2,245.56 | 5.303 / 3.945 |
+| 12 random bits, smaller correction | 0 / 0 | 16.04 / 15.31 | 3.767 / 3.607 |
+
+Excesses in the table are in millionths of a nat. Finer probability rounding can leave the sign of the quadratic wrong despite a tiny change in measured performance. The original correction removes that failure but is conservative. In a **post hoc** comparison with unchanged packets, $g=(\Delta_J+\Delta_h\sqrt{P_{\min}})2^{-b}$, with the same cap and public output lower bound $P_{\min}$, reduces the worst excess by approximately 24-fold at this width. The original corrected 12-random-bit scheme has empirical single-draw 99th percentiles .00724 and .00707 nats and maxima .04161 and .06206. The means do not control one execution.
+
+**Numerical check.** Direct subtraction in the [first run](../../experiments/gaussian_routes/power/power.json) yielded 3 and 5 apparent failures across all widths with exact probabilities, at odds with concavity. With $e_J=\hat J-J$ use the identity
+$$
+G=g+\frac{\psi\mathbb E[e_J^2/(1+\psi\hat J)]-\mathbb E e_J}{(1+\psi J)^2}
+$$
+and the exact two-point rounding drift. The [repeat](../../experiments/gaussian_routes/stable/stable.json) also expands $B$ using independence of the two fields. The direct and expanded coefficients agree within $1.8\cdot10^{-14}$ in absolute value. The sign discrepancy disappears. The two calculations leave every measured-label score unchanged. Offline checks include a rational audit of the identity.
+
+**Rate check.** Fit negative base-two log mean worst excess against bits per field. Over the original 11–16 bit window the corrected $k=b$ slopes are 2.0003 and 2.0003. For two coins per field the slopes are .516 and .491. Over the additional 19–24 bit window these last slopes increase to .985 and .989, consistent with a first-order precision decrement. For the separate one-shared-bit tree scheme of L.2 send $a$ coarse bits plus one half of the next $a$ bits per field, doubling the reconstructed contribution of that half. Use the quadratic correction $(R_J+R_h^2)2^{-2a}$ for the public spans $R_J,R_h$, with the same cap. The initial even widths $a=4,6,8,10$ give slopes 1.138 and 1.142. Adding $12,14,16$ gives 1.350 and 1.349 over the final six points, near $4/3$ per transmitted field bit. This tests the tree construction with two sites. It does not test necessity of the rate on this finite data distribution, network latency or the cycle advantage. Full grid values, including KL, MSE, single-execution quantiles and caps, are in the two records.
+
 ## Certificate checks for Appendix H
 
 These computational checks concern the cost law itself and have no prediction labels. The [unequal-distance protocol](../../experiments/gaussian_routes/STRETCH.md) fixes the families, seed and expected equalities. The [solver](../../experiments/gaussian_routes/stretch.py) saves a feasible hyperstar mixture and matching partition dual, an ordered chain with the stronger anchor constraints, and the minimum tree cost. The [rational verifier](../../experiments/gaussian_routes/check_stretch.py) regenerates the labeled cases, verifies both sides of the relaxation and computes the tree cost independently by merging components. In the third row every member has an advantage of exactly one over the cheapest terminal tree. Counts treat permutations as distinct and may overlap across rows.

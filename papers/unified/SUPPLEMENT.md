@@ -833,4 +833,101 @@ $$
 $$
 The first equality uses unbiasedness, the second integration against $p$. The coarsest grids must still guarantee positive definiteness. The exact identity assumes exact rounding probabilities. In study 5.23 the response itself is the shared scalar state with additive natural parameters. A nonlinear Schur step or readout need not preserve this identity. A particular draw can be much worse than its expectation. This proves Theorem E. $\square$
 
-The argument uses [stochastic quantization for distributed estimation](https://proceedings.mlr.press/v70/suresh17a.html), the loss decomposition underlying [Bregman ensemble averages](https://www.jmlr.org/papers/v24/23-0041.html) and [relative entropy sensitivity](https://arxiv.org/abs/1303.0326). The communication claim combines these tools with the converse for the particular graph and a local correction after nonlinear Gaussian inference. It concerns damage attributable to transmission. It provides no upper bound on the original predictor's error.
+The log moment bound uses the [relative entropy variational inequality](https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=106). The choice of whether a response can depend on the report is related to [different adversaries in online learning](https://icml.cc/2012/papers/749.pdf), here in one conditional prediction step. [Dithered scalar quantizers](https://ieeexplore.ieee.org/document/256489/) are another classical use of quantizer randomness. Our construction sends a randomized index and does not need to subtract a public perturbation at the decoder. The argument uses [stochastic quantization for distributed estimation](https://proceedings.mlr.press/v70/suresh17a.html), the loss decomposition underlying [Bregman ensemble averages](https://www.jmlr.org/papers/v24/23-0041.html) and [relative entropy sensitivity](https://arxiv.org/abs/1303.0326). The communication claim combines these tools with the converse for the particular graph and a local correction after nonlinear Gaussian inference. It concerns damage attributable to transmission. It provides no upper bound on the original predictor's error.
+
+## L. When a cycle beats every tree in total traffic
+
+In Theorem C, when every site is active a tree already minimizes total traffic. The unrestricted-label problem of E has this property at both extremes, deterministic computation and unlimited randomization. Between these extremes the topology matters even at equal total cost.
+
+**Finite choice of protocols.** Fix the compact all-active common latent model and the unrestricted-label risk of K. Price all transmitted bits, including repeated use of the same edge. Only one common uniform seed in $\{1,\ldots,M\}$ is available, with no other randomness. It chooses a deterministic protocol. For instance, a system can require that all packet choices be exactly replayable from the inputs and one logged bit per prediction. Such a design has two deterministic branches. The external packet schedule is fixed across choices. The site observes the seed and returns its own density, and the label cannot react to the choice. This is a restriction on the size of the random ensemble, not an assumption that generating local random numbers is expensive. In particular a protocol using an independent coin per field at every site does not belong to the two-choice class.
+
+**Finite-seed theorem.** Let $a=\frac12\log_2(1/D)$ and $d=r+r(r+1)/2$. For each fixed $M\ge2$, the minimum total numbers of bits on a Hamiltonian network with $n\ge3$ sites and on any tree, respectively, are
+$$
+\begin{aligned}
+R_{\rm cycle}&=\left(2(n-1)+\frac nM\right)da+O(1),\\
+R_{\rm tree}&=2(n-1)(1+1/M)da+O(1).
+\end{aligned} \tag{L1}
+$$
+Both formulas hold for arbitrary positive output densities and the full-column-rank heads of K. On any graph, every partition into $q\ge2$ blocks requires at least $[2(q-1)+q/M]da-O(1)$ crossing bits. On a bidirectional cycle or a complete graph with unit capacity per direction, the minimum peak equals the leading total in the first line divided by $2|E|$, up to a bounded error. For $0<D\le1$ the lower bound has a bounded remainder uniform in $M$. The constructions in L.2 are for fixed $M$ only. The bounded remainders on the upper bounds follow first for sufficiently small $D$ and extend to $D\le1$ by using a fixed sufficiently accurate protocol above this threshold. The first line does not apply at $M=1$. There the deterministic cost is $4(n-1)da+O(1)$. When $M$ is a fixed power of two, one station may draw just those bits, use no other coins and distribute them along a tree at bounded extra cost, provided the label law does not observe the packets.
+
+### L.1 Two resolutions required of the same inputs
+
+Use $l=\lfloor a\rfloor$ and $\delta=2^{-l}$. Condition as in Appendix B on the remainders of the independent box inputs at spacing $\delta^2$, after rescaling every coordinate by a common affine calibration across sites to fit inside $[0,1)$. Each site has integer input $W_i=(X_i,Y_i)$, where $X_i,Y_i$ are $l$-bit vectors of $d$ fields apiece, representing $\delta X_i+\delta^2Y_i$ up to the remainder. Write $X=(X_i)_i$, $W=(W_i)_i$ and $C=\sum_i X_i$. Count entropies in bits conditional on all remainders. Input independence and grid sizes give
+$$
+H(W)=2nda+O(1),\qquad H(X)=nda+O(1),\qquad H(C)=da+O(1).
+$$
+For the last identity condition on all but one vector for the lower bound and count possible sums for the upper bound.
+
+Let $T_m$ be the transcript at seed $m$ and $T_{mi}$ its incident part at $i$. All seed choices are considered on the **same inputs**. When only one seed is used, averaging the excess against the target posterior gives mean squared TV of order $D$ averaged over seeds, inputs and sites. Thus each run can estimate the target to coarse resolution in the following sense. The seed-averaged absolute error of the recovered aggregate in both fields after the inversion in K.1 is $O(\delta)$. At the coarse integer scale the carry from all fine terms is bounded by a graph-dependent constant. An estimate of $C$ therefore has bounded mean absolute error in integer units. For fixed $M$ this holds separately at each seed. For growing $M$ write $v_m$ for mean TV at seed $m$ on the restricted experiment. Each single-seed $O(1)$ entropy error below means at most $c(1+v_m/\delta)$ by the discrete exponential comparison in K.1. These errors have bounded seed average since $M^{-1}\sum_m v_m=O(\delta)$ by the mean squared bound.
+
+By simulating an exterior site and applying its local inverse, $T_{mi}$ and the other sites' inputs recover $X_i$ with bounded entropy loss. The rectangle property makes $W_i$ and $W_{-i}$ independent given $T_{mi}$ and the remainders. It follows that $H(X_i\mid T_{mi})=O(1)$. In the other direction the site can recover $C-X_i$ given $T_{mi}$ and $W_i$. The same conditional independence removes $W_i$ here because $C-X_i$ depends only on exterior inputs. Adding the two bounds gives
+$$
+H(C\mid T_{mi})=O(1),\qquad H(X\mid T_m)=O(1).
+$$
+No single transcript is required to recover the fine input of its own site.
+
+In a hypothetical joint run let $\bar q$ denote the arithmetic average of the $M$ densities available to one site, with exact target $p$ and conditional worst excess $r_\infty$. The geometric average is pointwise at least $e^{-r_\infty}p$, so the same holds for $\bar q$. Consequently $\mathrm{TV}(p,\bar q)\le r_\infty$. Average error after inversion is now $O(\delta^2)$. Apply the rectangle argument to the concatenation of all deterministic runs to obtain $H(W\mid T_1,\ldots,T_M)=O(1)$. The joint runs are a device for the converse. Only one runs on the network.
+
+Each local input and the incoming bits determine the incident transcript. By independence $\sum_i I(W_i;T_{mi})\le\sum_i I(W_i;T_m)\le H(T_m)$. Applying the conditional covering inequality to the two appearances of every packet gives
+$$
+\begin{aligned}
+\mathrm{bits}_m
+&\ge \sum_i H(T_{mi}\mid W_i)\\
+&\ge \sum_i H(T_{mi}\mid C)+nH(C)-H(T_m)-O(1)\\
+&\ge 2H(T_m\mid C)+nH(C)-H(T_m)-O(1)\\
+&\ge H(T_m)+(n-2)da-O(1).
+\end{aligned}
+$$
+The transcripts have common coarse content. Expanding each entropy by $X$, then using conditional subadditivity and joint fine recovery, gives
+$$
+\sum_m H(T_m)\ge(M-1)H(X)+H(T_1,\ldots,T_M)-O(M)
+\ge (M+1)nda-O(M).
+$$
+Divide the sum of the previous bit bounds by $M$. This proves the first lower bound, with a remainder independent of $M$. For a partition, condition on all but one input per block, simulate internal packets and subtract the fixed offsets. Average over this extra conditioning as in D.1. The proof with $q$ blocks is identical. On a tree apply the two-block bound separately to every edge. This gives the second lower bound in (L1).
+
+### L.2 A pair of opposite traversals
+
+We first describe one pair of words $X_j,Y_j$ per site for one scalar. Use integer sums without modular wrap. All sites will know $C=\sum_jX_j$ in each role. They will compute different corrections whose sum over the two roles is $\sum_jY_j$.
+
+* **Role A.** Run around $1,n,n-1,\ldots,2,1$. Site 1 starts with $X_1+Y_1$. Every other site adds only its $X_j$. Site 1 subtracts $Y_1$ and broadcasts $C$ over a spanning path. This uses $2n-1$ words.
+* **Role B.** Run around $2,3,\ldots,n,1,2$. Site 2 starts with $X_2+Y_2$. Sites 3 through $n$ add both their words. Site 1 adds only $X_1$. Site 2 then holds $C+\sum_{k=2}^nY_k$. Along the path from 2 to $n$ each site removes its own $Y_j$ and passes the remainder to its successor. Site $n$ subtracts $Y_n$ and broadcasts $C$ over a spanning path. This uses $3n-3$ words.
+
+At site 1 the corrections are $Y_1$ and the value received from $n$ in role B minus $(C-X_1)$. At $j\ge2$ the relevant receipts are
+$$
+A_j=X_1+\sum_{k>j}X_k+Y_1,\quad
+B_j=\sum_{2\le k<j}(X_k+Y_k),\quad
+B'_j=C+\sum_{k\ge j}Y_k.
+$$
+Use $B_2=0$ and the first returning packet at 2 for $B'_2$. The corrections are $A_j-(C-X_j)$ and $B_j+B'_j-C$. They use only data available in their respective roles. The unwanted prefix of coarse terms cancels on addition. The correction need not be nonnegative.
+
+**One schedule.** Normalize each source coordinate using fixed offsets and scales, truncate to $2l$ fractional bits and take the high and low $l$ bits as $X_j,Y_j$. Divide each word into $M$ aligned equal chunks, padding by a bounded number of leading zeros. There are $M$ fixed slots, one of each role above and $M-2$ ordinary spanning-path sums of the coarse chunks alone. A cyclic permutation determined by the seed assigns chunks to slots. In every execution each chunk appears once. Across seeds each chunk takes each role once. No packet length or direction depends on the seed. Recombine the coarse results and the signed corrections using the chunks' ordinary place values. If the latter sum for a site in this execution is $F$, its estimate in normalized units is
+$$
+\delta C+ M\delta^2 F.
+$$
+The expectation equals the finely truncated sum. At each seed the error is $O_M(\delta)$ since each signed correction is a fixed linear combination of word chunks with bounded coefficients. The number of bits in any slot word is $l/M+O(1)$ including carries. The total word count is $(2n-1)+(3n-3)+(M-2)2(n-1)$. This yields the first coefficient in (L1).
+
+On a tree send all coarse bits and one selected chunk of the fine word, on each directed edge of the two passes. Recombine with its place value and multiply the fine part by $M$ as before. This gives the second coefficient. The fixed-weight sum or a smooth final prediction head incurs only $O_M(\delta^2)$ mean bias by K.2. Apply its final precision decrease of order $\delta^2$ even for the direct sum because truncation can bias the estimate. Increase $l$ over $\lceil a\rceil$ by a fixed constant as needed. No nonlinear operation is required on an intermediate traversal.
+
+For directed balance, further subdivide every pair of aligned chunks into equal slices and use all rotations and reversals of the cycle. Each directed traversal covers all directed cycle edges equally. On a complete graph use all permutations of the Hamiltonian ordering, so the same holds on the entire graph. One need not use all $n!$ permutations. The uniform directed count vector is in the convex hull of the permuted count vectors. By Carathéodory's theorem take at most $2|E|+1$ of them. Split each chunk in those proportions with bounded integer rounding and apply the same split to its matching word. The per-direction leading lengths are unchanged. The number of slices is constant only at fixed graph size. Rounding lengths and carry overheads can be large. The partition lower bound for singleton blocks proves optimality. This argument establishes sufficiency of a Hamiltonian cycle. It gives no converse requiring such a cycle. $\square$
+
+### L.3 Conditional shift radii and seed length
+
+**Other radii.** Let $b=\log_2(\sqrt D/u(D,\rho))$, so $0\le b\le a$. In (L1) the two leading costs for K's conditional shift problem become
+$$
+ d[2(n-1)a+n b/M],\qquad 2d(n-1)(a+b/M).
+$$
+For the partition lower bound substitute $q$ for $n$ in the first expression. The previously stated peak results extend with the same substitution of $b$ for the refinement depth.
+
+Indeed Jensen's inequality gives $\log(p/\bar q)\le \mathbb E_m\log(p/q_m)$ pointwise. The inequality also holds after integration against each admissible $Q$, since the negative part of a log ratio has expectation at most $\rho+\log 2$ by the entropy inequality and $\int p\max(1,q/p)\le2$. The deterministic bound of K.1 now forces mean TV $O(u)$ for $\bar q$ even at finite radius. Use $l$ coarse bits and $\lceil b\rceil$ fine bits, conditioning on the remainders at this new resolution. Coarse recovery is unchanged. Now $H(W)=nd(a+b)+O(1)$, so the lower bound on $\sum_m H(T_m)$ becomes $Mnda+ndb-O(M)$. For the upper bound pair the fine bits with the same number of least significant coarse bits and run the preceding construction on these shorter words. Sum the remaining coarse bits over a tree. Use ordinary place values on the coarse and fine fields separately. With $\lceil a\rceil$ coarse bits plus a fixed margin, the per-seed error is $O_M(\delta)$ and the mean bias $O_M(u)$. For $\rho\le1$ average (K1) over seeds. Its mean under $p$ is $O_M(\delta^2)$ by the KL expansion, and the coefficients of its centered quadratic form are $O_M(u)$. The entropy argument in K.2 bounds the shift by $O_M(u\sqrt\rho)$. Both terms meet the required order. A fixed increase in coarse width makes the constants small enough. For $\rho\ge1$ use the original guard. Keep the fine width $\lceil b\rceil$ fixed when increasing the coarse width to absorb constants. On a tree send all coarse bits with one selected chunk of the fine field on each directed link. When $b=0$ there is no refinement traffic. The deterministic case $M=1$ instead costs $2(n-1)d(a+b)+O(1)$ by K. For any fixed graph the constructions use sufficiently small $D$ to preserve positive definiteness under every seed.
+
+**How much common randomness suffices?** Return to unrestricted labels. The lower bound of L.1 is uniform in $M$. Reaching the unlimited-randomness cost $2(n-1)da+O(1)$ therefore needs $M=\Omega(a)$. The following different construction matches this order on every connected graph. Let $l=\lceil a\rceil+O(1)$, $\delta=2^{-l}$ and take the smallest power of two $M\ge l$. Use a single shared uniform draw $s\in\{1,\dots,M\}$ for all sources and fields. Write a normalized source value as $x=\delta(X+r)$ with $0\le r<1$ and $Mr=k+t$ with $k$ integer and $0\le t<1$. Send
+$$
+X+\mathbf 1\{s\le k\}\quad\text{and}\quad d_s(t),
+$$
+where $d_s$ is the $s$-th binary digit, using the terminating convention for dyadic rationals. Decode by multiplying the first integer by $\delta$ and the bit by $\delta 2^{-s}$ and adding. The individual error is at most $2\delta$. The average differs from $x$ by at most $\delta 2^{-M}/M\le\delta^2$ because the digits reproduce the first $M$ places of $t$. Both fields can be summed as integers over a tree, using $l+O(1)$ bits per direction per coordinate. The smooth readout and guard of K.2 complete the construction. Consequently, as $D\downarrow0$, the necessary and sufficient number of shared fair bits for a bounded additive communication penalty is
+$$
+\log_2\log_2(1/D)+O(1).
+$$
+Here common randomness is pre-shared. The lower-bound constant may depend on the allowed additive communication penalty. Sending a growing seed over the tree would itself count against a bounded remainder. This calculation does not limit the availability of independent private randomness in Theorem E. Nor does it claim optimality for multi-stage nonlinear regional inference.
+
+The distinction between [common and private randomness](https://www.sciencedirect.com/science/article/pii/002001909190157D) is classical. [Ben Basat, Mitzenmacher and Vargaftik](https://arxiv.org/abs/2010.02331) study a single transmitted bit with limited common randomness under variance or mean squared error. We use randomized scalar quantization as a tool. [Correlated quantization](https://proceedings.mlr.press/v162/suresh22a.html) also exploits a shared draw. The question here is the joint high-accuracy communication cost across all cuts when each execution must transmit coarse information and the ensemble collectively determines finer information. The cancellation across opposite traversals accounts for the gap between the two coefficients of (L1).

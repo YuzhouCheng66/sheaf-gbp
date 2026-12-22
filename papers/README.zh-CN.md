@@ -4,7 +4,7 @@
 
 ## Paper 2 · 通信预算下的 GBP 与 Sheaf GBP
 
-[统一研究稿 · 通信预算下的高斯信念传播](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [24 组实验记录](unified/EXPERIMENTS.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
+[统一研究稿 · 通信预算下的高斯信念传播](unified/MANUSCRIPT.md) · [技术附录](unified/SUPPLEMENT.md) · [26 组实验记录](unified/EXPERIMENTS.md) · [实验与复现](../experiments/gaussian_routes/README.md) · [主文核验](../experiments/gaussian_routes/check_cycles.py) · [附录核验](../experiments/gaussian_routes/check_followups.py)
 
 主文的五个定理分别回答链路负载、总比特、峰值带宽、区域后验和标签分布偏移下的预测保护问题。主文、技术附录与实验记录构成一篇研究稿。附录 H 的[相邻中继实验](../experiments/gaussian_routes/check_entropy.py)通过 76 组有理数核验。[真实关节力矩实验](../experiments/gaussian_routes/FIELD_BRIDGE.md)中，重连与投影改善了后验精度。若只需预测力矩，[分布式岭回归](../experiments/gaussian_routes/RIDGE.md)在官方测试集上用更少的比特实现了更低的均方误差。
 
@@ -18,9 +18,11 @@
 
 [实验 5.22](unified/EXPERIMENTS.md#522-matching-the-range-and-the-aggregation-rule) 补齐了相同聚合规则的宽量程对照。在两种方案都无截断时，压扩编码的后验 KL 分别约为宽量程对照的 1/5 和 1/16。真实力矩预测仍略差。
 
+[附录 L](unified/SUPPLEMENT.md#l-when-a-cycle-beats-every-tree-in-total-traffic) 解释为何在所有站点都提供完整信息的模型里，只用一个共享随机位有时会改变最优路由。在七站点例子里，给定最坏标签下的期望超额损失，环把总通信量的首项系数从 18 降至 15.5。在确定性协议和不限随机位的协议中，环与树的首项分别同为 24 和 12。[实验 5.25–5.26](unified/EXPERIMENTS.md#525-messages-on-a-cycle-with-one-shared-bit) 包含[逐包整数核算](../experiments/gaussian_routes/check_coin_cycle.py)与[电厂数据核算](../experiments/gaussian_routes/check_power.py)。计入包头后单帧传输的 24 组对照全部由树胜出。控制最坏标签的方案在实测标签上有时会增加损失。这 26 组研究包含复用数据的对照与消融。
+
 [定理 E](unified/SUPPLEMENT.md#k-protecting-log-loss-without-trusting-the-label-law) 研究在标签分布可能偏离模型时，如何用有限比特保护既有预测。若允许固定的正偏移半径，标签在消息随机舍入前确定，且取舍入的期望损失，则最优通信代价首项减半。若标签可以根据报告选取，这一优势消失。[实验 5.23–5.24](unified/EXPERIMENTS.md#523-preserving-a-learned-forecast-on-measured-labels) 直接使用七个关节的实测输入和力矩。达到平均最坏标签超额损失 0.001 纳特时，轮换路由的随机方案每帧约 349 比特，采用归一化极大似然解码器的确定性对照为 493 或 517 比特。真实标签上最近舍入有时更好。相关的[独立核算](../experiments/gaussian_routes/check_shift.py)包括位宽、分布偏移和非高斯解码器。
 
-主论文第 3 节从高斯推断所需的充分统计量出发，证明双向链路负载的可达范围，并给出一类中继图上后验误差随比特预算衰减的速率。第 5 节区分了路由、消息编码和数值精度的贡献。117 张图里，90 张比单树降低峰值负载，允许多棵树分摊流量后仍有 6 张能靠编码进一步降低峰值。[数字消息核验](../experiments/gaussian_routes/check_digital.py)和[预测曲线核验](../experiments/gaussian_routes/check_score.py)可离线运行。[几何图实验](../experiments/gaussian_routes/check_geometry.py)新增 3,000 张图，2,700 张网关图中有 98 张的总通信量可通过编码进一步降低。全活跃的[每链路预算实验](../experiments/gaussian_routes/check_bandwidth.py)表明，多树调度在链路受限时能提高后验精度，改为总字节受限后排序会反转。在桥连接的两个区域，[事前预测](../experiments/gaussian_routes/BRIDGE.md)和[双区域实验](../experiments/gaussian_routes/check_bridge.py)明确区分图重连、低秩消息和两者的组合。桥的秩为 1、2 时，只有组合改变了合成任务的后验误差衰减指数。秩为 3 时指数优势消失。[按切分大小计费](../experiments/gaussian_routes/check_compact.py)复核了单树对照。附录 A–K 给出证明、积分计算和 All-Reduce 对照，并说明中继彼此不直接相连时，实数和数字消息的最优系数如何统一。[小图核验](../experiments/gaussian_routes/check_clutter.py)检查全部 175 个同构类的有理数证书。[早期实验与模型扩展](unified/EXTENSIONS.md)独立编号。配对论文单独冻结。
+主论文第 3 节从高斯推断所需的充分统计量出发，证明双向链路负载的可达范围，并给出一类中继图上后验误差随比特预算衰减的速率。第 5 节区分了路由、消息编码和数值精度的贡献。117 张图里，90 张比单树降低峰值负载，允许多棵树分摊流量后仍有 6 张能靠编码进一步降低峰值。[数字消息核验](../experiments/gaussian_routes/check_digital.py)和[预测曲线核验](../experiments/gaussian_routes/check_score.py)可离线运行。[几何图实验](../experiments/gaussian_routes/check_geometry.py)新增 3,000 张图，2,700 张网关图中有 98 张的总通信量可通过编码进一步降低。全活跃的[每链路预算实验](../experiments/gaussian_routes/check_bandwidth.py)表明，多树调度在链路受限时能提高后验精度，改为总字节受限后排序会反转。在桥连接的两个区域，[事前预测](../experiments/gaussian_routes/BRIDGE.md)和[双区域实验](../experiments/gaussian_routes/check_bridge.py)明确区分图重连、低秩消息和两者的组合。桥的秩为 1、2 时，只有组合改变了合成任务的后验误差衰减指数。秩为 3 时指数优势消失。[按切分大小计费](../experiments/gaussian_routes/check_compact.py)复核了单树对照。附录 A–L 给出证明、积分计算和 All-Reduce 对照，并说明中继彼此不直接相连时，实数和数字消息的最优系数如何统一。[小图核验](../experiments/gaussian_routes/check_clutter.py)检查全部 175 个同构类的有理数证书。[早期实验与模型扩展](unified/EXTENSIONS.md)独立编号。配对论文单独冻结。
 
 矩匹配的高斯消息能预测什么？给定时间和带宽，哪些信息可以送达？接收方究竟需要哪些坐标？[研究分支](https://github.com/YuzhouCheng66/sheaf-gbp/tree/YulinSheafGBP)继续发展统一论文。这里保留四份基础稿，重叠实验只计一次。
 
