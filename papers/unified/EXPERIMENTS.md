@@ -2,7 +2,7 @@
 
 [Paper](MANUSCRIPT.md) · [Proofs](SUPPLEMENT.md) · [Reproduction](../../experiments/gaussian_routes/README.md)
 
-These study numbers are retained for comparison with the design documents. The main text reports the subset testing the four theoretical predictions and their decision corollary.
+These study numbers are retained for comparison with the design documents. The main text reports the subset testing the five main theorems and the decision corollary.
 
 Sections 5.8 and 5.10 test Corollary B2 and Theorem C, respectively. Section 5.9 estimates conditional frequencies on simulated geometric layouts. Sections 5.1 and 5.5 distinguish the effects of routing and coding on the same physical graphs. Sections 5.2–5.4, 5.6 and 5.7 ask which gains persist after accounting for precision, sampling, time and packet formats. Each follow-up specifies its own comparison. The studies share graphs and data.
 
@@ -391,6 +391,82 @@ Under rotation plus restriction, companding reduces the rank-two posterior KL re
 | $10^{-6}$ | — | 135 / 1533 | 126 / 2454 | 90 / 1742 |
 
 At the last target restricting the rotating protocol reduces both cap and total traffic by about 29%. In file order the corresponding change is from 126 / 2454 to 81 / 1577. A fixed route with the restriction still costs fewer total bits at the expense of a higher required cap. This describes our tested grid and the target posterior. It gives neither a minimum over arbitrary finite codes nor an improvement over vector GBP with the identical Schur interface.
+
+### 5.22 Matching the range and the aggregation rule
+
+After 5.21 we [specified](../../experiments/gaussian_routes/GRID.md) a stronger finite-range control. Hold fixed the 5.21 model, observations, aggregation, widths and headers. Multiply the uniform range including its floor by four. Neither the [wider code](../../experiments/gaussian_routes/grid.py) nor companding clips or requires a spectral repair. Both recover the same change in slope. The comparison uses previously inspected panels. At rank two with rotation and restriction, the 90-bit cap costs 1,741.73 aggregate bits per frame for either code. The earlier headline ratio of 28.94 compares against the narrower code which clips.
+
+| Split and code | Latent KL in millionths | Torque energy | Torque MSE | Fitted slope |
+|---|---:|---:|---:|---:|
+| Official, wide uniform | 1.91925 | .798469 | .418848 | .34376 |
+| Official, companding | .37610 | .798487 | .418880 | .34428 |
+| File order, wide uniform | 3.56145 | .698157 | .282273 | .34336 |
+| File order, companding | .22459 | .698183 | .282310 | .34485 |
+
+The ratios of wide uniform to companding KL are 5.10 and 15.86. The energy and MSE favor the wider uniform control on both splits. With wide uniform coding and a KL target of $10^{-6}$, rotating full reaches the target at 126 / 2,454 peak / aggregate bits and rotating restricted at 99 / 1,941 on both splits. Neither fixed route reaches this tolerance on the tested grid. The comparison with narrower uniform coding shows the tradeoff between endpoint clipping and in-range resolution. No optimality among finite scalar codes follows.
+
+**Why does the fitted slope exceed one third?** Write the response as $-\log_2 \mathrm{KL}=2b_{\min}+e$ where $b_{\min}$ is the smallest field width. On the retained caps $(90,99,108,117,126,135)$, the joint low-rank schedule uses minima $(14,16,17,19,20,22)$ including header and byte rounding. Regressing $2b_{\min}$ on the cap gives $12/35=1/3+1/105$. The residual slopes for the two official rows are .00090 and .00142. Regressing the original response on the minimum width gives 2.0052 and 2.0078. The remaining schedules have minima 9 through 14, giving the grid slope $2/9$. This is a finite-grid identity. No estimated limiting exponent is claimed. The [checker](../../experiments/gaussian_routes/check_grid.py) recomputes the decomposition for all 72 matched curves including the narrow control and the [new records](../../experiments/gaussian_routes/grid/grid.json).
+
+### 5.23 Preserving a learned forecast on measured labels
+
+**Task.** The sign changes in 5.20 motivate a different question. How well can we protect a fixed trained predictor against compression if any response is possible? We [fixed the comparisons](../../experiments/gaussian_routes/LOGSCORE.md) before fitting, reusing both previously examined SARCOS partitions. We now use all measured kinematics without simulated noise. A target joint is specified publicly in advance and every site forecasts its standardized torque. We repeat for all seven targets. Costs are for one target. Compare losses averaged equally across the seven experiments on 4,449 official or 8,897 file-order rows. The task, output distribution and exposures differ from 5.13–5.21.
+
+**Learned likelihood factors.** Fit a scalar Gaussian in natural parameters $(H,J)$ with mean $H/J$ and variance $1/J$. Both fields are sums of private site contributions and public intercepts. For the three standardized inputs $x$ at a joint put $t=\tanh(x/3)$ componentwise. Its information field is linear in the three entries of $t$, their squares and three pairwise products. The precision field is a nonnegative linear combination of $(c,1-c)$ with $c=1/(1+x^2)$ componentwise. A public .05 prior precision plus a nonnegative fitted intercept keeps $J$ positive. The information intercept is unrestricted. Fit by L-BFGS-B on mean negative log likelihood plus $10^{-5}\|w\|^2/2$ with all fitted coefficients penalized. The objective is convex by the Gaussian log partition. The [implementation](../../experiments/gaussian_routes/logscore.py) checks optimizer termination. At a site, the terms involving the scalar torque $y$ are $h_i y-J_i y^2/2$. Thus the inference step is scalar GBP with learned evidence. No torque enters a packet. Compare centralized linear ridge and ridge with the same nine features per site, using unit penalty on summed squared error and a constant training residual variance. These reference fits have no communication limit.
+
+| Predictor | Official NLL | Official MSE | File-order NLL | File-order MSE |
+|---|---:|---:|---:|---:|
+| Linear ridge | .26957 | .11709 | .43593 | .18655 |
+| Expanded ridge | .06691 | .07686 | .59973 | .18458 |
+| Uncompressed Gaussian | −.03931 | .06770 | .70499 | .19687 |
+
+The learned predictor wins both metrics on the official split and loses both on the file-order split. NLL is a negative log density in nats and can be negative. This comparison also changes the training objective and variance model. It cannot attribute the predictive differences to message passing.
+
+**Rate and outcome.** From the bounded features compute public per-site offsets and a common maximum span per field, with no calibration on test inputs. Use $2^b$ levels including endpoints for each field with $4\le b\le18$. Every site uses its own quantized contribution and the sums of the others. A directed tree sum contains up to six indices per field. Pad both fields to $w=\lceil\log_2(1+6(2^b-1))\rceil$ bits. In a block of 840 frames assign equal shares to one fixed star or all seven stars of a complete logical graph. Each tree sends 12 directed packets of $16+\lceil 2w(840/m)/8\rceil$ bytes for $m$ stars. The busiest direction carries one packet for the fixed star or two for all seven. The assigned schedule has no effect on the decoded sum at fixed $b$. Total payload is $24w$ bits per frame before headers on both schedules.
+
+For the randomized scheme round independently to neighbors with the exact mean. All possible aggregate precisions are positive. Formula K2 makes the worst-label expected excess equal to Gaussian KL. For each row the precision index sum is its floor sum plus a sum of seven Bernoulli variables. Convolve their probabilities. Conditional on this index the information field is independent, with mean $H$ and variance $\sum_i f_i(1-f_i)\delta_h^2$ for local fractional parts $f_i$ and step $\delta_h$. Only the first two information moments enter either the NLL or predicted squared error. This evaluates the conditional expectations without Monte Carlo. Independently subtract the uncompressed NLL at the measured label. The maximum discrepancy from expected KL is below $2.2\times10^{-14}$ over all rows, widths and targets. This checks the implementation of the identity. A single stochastic report has no such guarantee.
+
+For a deterministic report with mean $m$ and precision $P<J$ the worst-label excess at true mean $\mu=H/J$ is
+$$
+\tfrac12\log(J/P)+\frac{JP}{2(J-P)}(m-\mu)^2.
+$$
+This follows by maximizing (K1). The supremum is infinite if $P>J$ or if $P=J$ with incorrect mean. At $b=12$ nearest rounding has infinite supremum on 15,404 of 31,143 official target-rows. Its actual mean excess is only .0000571, below randomized rounding at .0000705. On the second split these become .0000780 and .0000738.
+
+The protected deterministic baseline rounds information to nearest and precision downward at every site. If the resulting sums are $h_c,J_f$ and the precision step is $\delta_J$, return mean $h_c/(J_f+7\delta_J/2)$ and precision $J_f-\min(\delta_J,J_{\min}/2)$, using the public lower endpoint of the total precision. This has finite worst excess. A favorable but infeasible comparison allows a free exact mean and the largest precision on the aggregate grid no higher than $J$. It minimizes the formula over that output lattice, without enforcing how to obtain these values. It can beat the randomized code at finite widths. At $b=12$ it gives .0000323 and .0000343. It is not a bound for arbitrary real-valued decoders.
+
+| Last six widths, slope per source bit | Official | File order |
+|---|---:|---:|
+| Nearest, nominal posterior KL | 2.0007 | 2.0011 |
+| Protected deterministic, worst label | 1.0031 | 1.0015 |
+| Oracle mean on precision grid, worst label | 1.0017 | .9993 |
+| Randomized, worst label in expectation | 2.0002 | 2.0001 |
+
+Both splits first reach .001 nats mean worst-label excess at 11 bits under randomization and 18 under the protected deterministic baseline. With rotating stars this changes peak / total bits from 12.30 / 516.8 to 8.30 / 348.8. The fixed randomized star uses 28.15 / 337.8. The .01 threshold needs 9 versus 15 bits. At .0001 the randomized scheme needs 12 and the protected baseline has no successful tested width. These are first grid hits with the specified packet format. The [archive](../../experiments/gaussian_routes/logscore/logscore.json) includes the lower widths and all targets. The [audit](../../experiments/gaussian_routes/check_logscore.py) also enumerates small rounding distributions and verifies integer packet capacities. We did not measure latency. The finite panels do not establish the continuous support assumption of the converse.
+
+### 5.24 How much does a small label shift cost?
+
+The [follow-up](../../experiments/gaussian_routes/SHIFT.md) asks whether the preceding behavior depends on allowing arbitrarily unlikely labels. No new data enter. The [program](../../experiments/gaussian_routes/shift.py) refits the same predictors. For a deterministic nearest-grid report write the log ratio at $Y=\mu+Z/\sqrt J$ as $k+a(Z^2-1)+w Z$ where $k$ is the nominal KL, $a=(P/J-1)/2$, and $w=P(\mu-m)/\sqrt J$. Exponential tilting by $t$ turns a standard normal into $N(twv,v)$ for $v=(1-2ta)^{-1}$. Choose $t>0$ by bisection to give KL $\rho$ relative to the standard normal, rescaling $(a,w)$ by their maximum absolute value for stability. For a nonconstant ratio the tilted KL increases strictly since its derivative is $t$ times the tilted variance. The change of measure inequality in K.2 holds with equality for this law. Thus this evaluates the worst conditional excess over all laws at that radius. A constant ratio needs no tilt. Residual errors in the radius are below $10^{-10}$. This calculation tests sensitivity of each forecast. It does not estimate a true shift radius from labels.
+
+| Radius schedule | Expected high-rate exponent in $b$ | Official | File order |
+|---|---:|---:|---:|
+| $0$ | 2 | 2.0007 | 2.0011 |
+| $2^{-2b}$ | 2 | 2.0007 | 2.0011 |
+| $2^{-b}$ | 1.5 | 1.5365 | 1.5376 |
+| $.01$ | 1 | 1.0051 | 1.0058 |
+| $1$ | 1 | 1.0007 | 1.0014 |
+
+The prediction uses $\delta^2+\delta\sqrt\rho$ with $\delta$ of order $2^{-b}$. These slopes use $b=13,\ldots,18$. A first-order contribution and a quadratic contribution can both matter. At $b=12$, on the official split, nominal KL favors nearest rounding (.0000354 versus .0000705). At $\rho=.01$ the nearest-grid excess rises to .0009722, whereas the expectation under unbiased rounding is unchanged for every label law. These are mean conditional risks. They need not equal a realized test score.
+
+**A deterministic density outside the Gaussian family.** For a stronger unrestricted-label comparison retain exactly the nearest packets. Around each reconstructed sum form the information and precision intervals using seven half-steps on either side. Intersect the precision interval with the known lower bound. Take the extreme ratios to enclose the mean in an interval of width $w_0$ and call the precision interval $[L,U]$. The rectangular enlargement may include unattainable pairs. Over that rectangle use [Shtarkov's normalized maximum likelihood](https://3dvar.com/Grunwald2004A.pdf#page=43). If $f(y)$ is the largest rectangular Gaussian density at $y$, then $q=f/Z$ with $Z=\int f$ minimizes the worst-label log ratio for this family. Indeed any bound $r$ forces the decoder density to dominate $e^{-r}f$, hence $r\ge\log Z$.
+
+At distance $s$ outside the mean interval, the maximizing mean is the nearest endpoint and the precision is $1/s^2$ clipped to $[L,U]$. Inside use the highest precision and mean $y$. Integrate the two Gaussian pieces and the intervening inverse-distance piece on each side to get
+$$
+Z=1+w_0\sqrt{U/(2\pi)}+\log(U/L)/\sqrt{2\pi e}.
+$$
+For the actual uncompressed posterior let $d$ be the distance of its mean to the nearer endpoint. Inside the interval the maximum log ratio to $f$ is $\tfrac12\log(J/U)$. On the nearer tail it suffices to check the middle piece at $s=(\sqrt{d^2+4/J}-d)/2$ clipped to $[1/\sqrt U,1/\sqrt L]$. Before this piece the log ratio is convex and after it nonincreasing. The opposite tail cannot be larger at equal $s$. Add $\log Z$ to obtain the rowwise worst excess. This evaluates the baseline on the actual posterior without charging it for the entire enlarged rectangle.
+
+The normalized decoder's worst-excess slope is .9979 on both splits. At $b=12$ its worst excess, enclosing certificate and signed measured excess are .03068, .03091 and .00436 on the official split and .03165, .03189 and −.01460 in file order. The negative last entry indicates a label benefit from a more diffuse report in that split. The first width meeting .01 is 14 in both splits. The first width meeting .001 is 17 or 18, requiring a rotating peak of 11.73 or 12.30 bits and total 492.8 or 516.8. Neither meets .0001 on this grid. At .001, the randomized scheme spends 8.30 peak and 348.8 total bits. At the same width both schemes have exactly the same charges. The baseline is optimal for the enclosing rectangle, not for all encoders or all uses of a site's private input.
+
+The [full curves](../../experiments/gaussian_routes/shift/shift.json) include the measured score differences. The [offline audit](../../experiments/gaussian_routes/check_shift.py) checks fit summaries and nominal KL against 5.23, risk ordering, the declared widths and the slope calculations. It integrates four example envelopes and checks the continuous maxima against direct dense grids. These summaries cannot certify performance on unseen rows.
 
 ## Certificate checks for Appendix H
 

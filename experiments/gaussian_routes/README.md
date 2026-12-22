@@ -34,6 +34,9 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.19 | [Continuous covariance](CONTINUOUS.md), [code](continuous.py), [outputs](continuous/continuous.json), [audit](check_continuous.py), [range changes](TAILS.md), [curves](tails/tails.json) | The joint rank-two slope on the official split is .00123 with clipping and .34289 with a wider finite grid. |
 | 5.20 | [Transfer](TRANSFER.md), [decomposition](transfer.py), [scores](transfer/transfer.json), [checks](check_transfer.py) | Of four nontrivial incremental restriction comparisons, predicted and observed scores have opposite signs in three. |
 | 5.21 | [Finite unbounded-input code](COMPAND.md), [compander](compand.py), [curves](compand/compand.json), [checks](check_transfer.py) | At equal prices with rotation and restriction the rank-two posterior KL at cap 90 drops by factors of 28.94 and 3.35 on the two splits. Measured torque energy worsens slightly. |
+| 5.22 | [Wide control](GRID.md), [implementation](grid.py), [matched curves](grid/grid.json), [audit](check_grid.py) | With neither code clipping, rank-two KL improves by factors of 5.10 and 15.86 under companding. Integer widths explain most of the gap between .344 and the limiting slope 1/3. |
+| 5.23 | [Forecast design](LOGSCORE.md), [learner and code](logscore.py), [results](logscore/logscore.json), [audit](check_logscore.py) | Outcome-wise log loss relative to an uncompressed predictor decreases with measured slopes near two for independent unbiased rounding and one for a protected deterministic code. |
+| 5.24 | [Shift test](SHIFT.md), [conditional laws](shift.py), [results](shift/shift.json), [audit](check_shift.py) | For nearest rounding the slope drops from two to one as the shift allowance grows. The normalized maximum likelihood decoder also yields slope one for unrestricted labels. |
 | Appendix H.1 | [Unequal distances](STRETCH.md), [solver](stretch.py), [795 assignments](stretch/stretch.json), [audit](check_stretch.py) | Ordered chains certify all 155 shortest-root controls and 375 of 512 binary assignments. |
 | Appendix H.1 | [Constructive test](check_schedule.py), [HPC grid](schedule/counts.txt), [proof](../../papers/unified/SUPPLEMENT.md#h1-different-distances-and-cyclic-two-port-networks) | All 105,938 admissible grid cases pass. The analytic result covers every distance when each relay has degree at most three. Two pairs of neighbors can obstruct the schedule at degree four. |
 | Appendix H.2 | [All lengths](CONE.md), [cone enumeration](cone.py), [witnesses](cone/cone.json), [rational verification](check_cone.py) | For three relays on neighborhoods 012, 013, 023, all 104 inequality classes pass. This includes the 137 binary cases missed by anchoring. |
@@ -136,6 +139,9 @@ python3 -B check_forecast.py wiretest
 python3 -B check_forecast.py
 python3 -B check_continuous.py
 python3 -B check_transfer.py
+python3 -B check_grid.py --all
+python3 -B check_logscore.py
+python3 -B check_shift.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -166,5 +172,7 @@ For study 5.16 also copy `decisions/decisions.json` into the job directory as `d
 For study 5.18 copy `decisions/decisions.json` and `matched/matched.json` to each run directory as `decisions.json` and `matched.json`. Use the same DATA_ROOT. [One-host validation](wiretest.pbs) and the [two-host replay](forecast.pbs) use seven processes. The latter requires two distinct hosts with four slots each. Its allocation was shortened from 20 to 10 minutes in the scheduler. [Quadrature checks](energy.py) run before both studies. Offline verification recomputes the directed prices and timing quantiles. The empty collective traffic dictionary and zero placeholders mean unmetered bytes.
 
 For 5.19–5.21 each of [continuous](continuous.pbs), [tails](tails.pbs), [transfer](transfer.pbs) and [compand](compand.pbs) expects its own clean manifest directory and the same SARCOS files. They use one CPU thread each. The unbounded integer diagnostic in tails is deliberately infeasible under the bit cap. Offline verification uses all four archives and retains the label reversals. Rates are computed, without new MPI timing.
+
+For 5.22–5.24 use [grid](grid.pbs), [logscore](logscore.pbs) and [shift](shift.pbs) in separate manifest directories with the same SARCOS files. All use one CPU thread. The last two refit 14 convex models, one per target and split. The checkers use archived summaries for model outputs. They separately recompute the communication and risk-curve statistics, test a small exact rounding example and compare four normalized envelopes against numerical integration. The finite-grid prices include application headers and do not measure latency.
 
 The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the earlier eight-worker MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.
