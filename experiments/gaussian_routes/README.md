@@ -30,8 +30,11 @@ The precision graph stays fixed. Each tree connects the same sites and carries t
 | 5.15 | [Decisions](DECISIONS.md), [Gaussian model](decisions.py), [grids](decisions/decisions.json), [audit](check_decisions.py) | At the 24-bit peak cap rotating stars score .088395 with the full unrotated correction and .078788 with a rank-three canonical view. The model and task differ from 5.13. |
 | 5.16 | [Direction weighting](MENU.md), [updates](menu.py), [curves](menu/menu.json), [checks](check_views.py) | Model regret drops with tangent updates. Official quantized Brier increases slightly. |
 | 5.17 | [Per-link matching](MATCHED.md), [allocations](matched.py), [selections](matched/matched.json), [checks](check_views.py) | At 374.33 bits, tuned native coordinates score .078736 against .078282 for decision-weighted views. The order reverses on the second split. |
+| 5.18 | [Design](FORECAST.md), [messages](forecast_wire.py), [timing](forecast.py), [one-host](wiretest/wiretest.json) and [two-host results](forecast/forecast.json), [checks](check_forecast.py) | At a 24-bit peak, rotation permits six instead of two bits per broadcast coordinate. With full corrections energy falls from .770 to .594. Median time rises from 1.13 to 1.36 ms per 120 frames on separated hosts. |
 | Appendix H.1 | [Unequal distances](STRETCH.md), [solver](stretch.py), [795 assignments](stretch/stretch.json), [audit](check_stretch.py) | Ordered chains certify all 155 shortest-root controls and 375 of 512 binary assignments. |
+| Appendix H.1 | [Constructive test](check_schedule.py), [HPC grid](schedule/counts.txt), [proof](../../papers/unified/SUPPLEMENT.md#h1-different-distances-and-cyclic-two-port-networks) | All 105,938 admissible grid cases pass. The analytic result covers every distance when each relay has degree at most three. Two pairs of neighbors can obstruct the schedule at degree four. |
 | Appendix H.2 | [All lengths](CONE.md), [cone enumeration](cone.py), [witnesses](cone/cone.json), [rational verification](check_cone.py) | For three relays on neighborhoods 012, 013, 023, all 104 inequality classes pass. This includes the 137 binary cases missed by anchoring. |
+| Appendix H.2 | [Four relays](FOUR.md), [price reduction](price/price.json), [rays and rational multipliers](four/four.json), [independent audit](check_cone.py) | Check the stronger rank relaxation on the cube without the auxiliary group sums used in H.1. |
 | Appendix H.4 | [Entropy design](ENTROPY.md), [solver](entropy.py), [certificates](entropy/entropy.json), [rational verifier](check_entropy.py) | All 76 networks meet the fractional optimum. The last one improves on a tree. |
 | Appendix G | [Design](HYPERGRAPH.md), [enumeration](clutter.py), [rational certificates](clut/clutter.json), [checker](check_clutter.py) | All 175 classes admit a restricted entropy certificate, with 26 strict fractional improvements. The analytic bound in Appendix G.4 removes the size limitation. |
 
@@ -120,10 +123,14 @@ python3 -B check_bridge.py
 python3 -B check_entropy.py
 python3 -B check_stretch.py
 python3 -B check_cone.py
+python3 -B check_cone.py four
+python3 -B check_schedule.py | diff - schedule/counts.txt
 python3 -B check_field_bridge.py
 python3 -B check_task_ridge.py
 python3 -B check_decisions.py
 python3 -B check_views.py
+python3 -B check_forecast.py wiretest
+python3 -B check_forecast.py
 python3 -B verify.py
 python3 -B check_followups.py
 ~~~
@@ -139,6 +146,8 @@ while read -r digest file; do cp "$file" "$run/"; done < owner1/inputs.sha256
 (cd "$run" && shasum -a 256 -c inputs.sha256 && qsub owner.pbs)
 ~~~
 
+The [schedule grid](schedule.pbs) and cube audit are CPU-intensive relative to the other checks. Use a compute node for them. For the cube first run [the price reduction](price.pbs) on the inputs in `price/inputs.sha256`. In a new directory copy the inputs in `four/inputs.sha256`, that manifest, and `price/price.json` as `price.json`. Run the [12-task job](sparse.pbs) in this directory, then [merge](four_merge.pbs) after all tasks succeed. To use the original primal solver as an optional initializer, run [its array](four.pbs) first and retain only verified cache entries. Our run reused 22 cache entries and lowered the sparse job memory request to 2 GB per task. Place the merged output, result digest and inputs manifest alone under `four/`. Keep the input price file under `price/`. The checker rejects additional JSON files there or in `four/`. Different LP bases can give different exact certificates. It is the verified inequality that is reproducible across bases.
+
 For the [task-specific ridge job](task_ridge.pbs), also copy field/field_bridge.json into the job directory as field_bridge.json. Its SHA-256 is checked by the submission script. Reproduce the [measured torque job](field_bridge.pbs) first if needed. The [entropy program](entropy.pbs) uses SciPy. The checker verifies rational certificates independently of LP optimality tolerances.
 
 The [clutter job](clutter.pbs) uses SciPy for candidate LP solutions and Python fractions for certificate checks. The [Gaussian bridge job](bridge.pbs) uses NumPy and imports the tree schedules from bandwidth.py. The offline checks recompute the prices and slopes from saved data. Repeat the jobs for new simulated data or likelihoods.
@@ -148,5 +157,7 @@ The [geometric job](geometry.pbs) needs Python, NumPy and SciPy. The [all-active
 To reproduce the peak certificates, also copy `cuts/cuts.json` into the new working directory as `cuts.json`. This external input is checked by the cuts manifest. Use the [peak template](peak.pbs). Numerical LP solutions can have different supports. The offline check accepts any rational feasibility and matching dual certificate for these graphs. The [seven-rank script](cyclic.pbs) requests two hosts with four slots and launches seven workers, using four slots on one host and three on the other. The [fixed-point study](digital.pbs) uses the same SARCOS directory as the budget replay. The [synthetic score study](score.pbs) uses no external data. Its verifier recomputes every price, checks the integer bases, certifies the supporting lines against all 961 width pairs and reconstructs the test curves from the integrated components. The statistical simulations themselves require the original Python scripts.
 
 For study 5.16 also copy `decisions/decisions.json` into the job directory as `decisions.json`. The menu PBS script checks its exact hash. Studies 5.15 and 5.17 only need the scripts and design listed in their manifests plus the same SARCOS files. All three use one CPU thread. The two test splits reuse data and serve as a sensitivity check.
+
+For study 5.18 copy `decisions/decisions.json` and `matched/matched.json` to each run directory as `decisions.json` and `matched.json`. Use the same DATA_ROOT. [One-host validation](wiretest.pbs) and the [two-host replay](forecast.pbs) use seven processes. The latter requires two distinct hosts with four slots each. Its allocation was shortened from 20 to 10 minutes in the scheduler. [Quadrature checks](energy.py) run before both studies. Offline verification recomputes the directed prices and timing quantiles. The empty collective traffic dictionary and zero placeholders mean unmetered bytes.
 
 The measured-signal jobs need DATA_ROOT as specified above. Synthetic studies use no private data. For the earlier eight-worker MPI runs, use two separate hosts with four ranks each, one BLAS thread, Python, NumPy and mpi4py. Reproduce each timing study in three separate allocations. MPI library choice, hardware, scheduling and timing fields can vary. Application bytes are available for explicit point-to-point operations. No physical switch counters or latency measurements from live robots were collected.

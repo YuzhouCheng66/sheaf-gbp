@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N gbp_sparse
+#PBS -J 0-11
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec > "job.$PBS_ARRAY_INDEX.log" 2>&1
+trap 'echo STATUS=$?; date -u' EXIT
+date -u
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+sha256sum -c inputs.sha256
+echo '71d45910458693f182c4a2f7030b2276f0fc9402d799bc719f1a024bfe3de832  price.json' |sha256sum -c -
+python3 -Bu sparse.py "$PBS_ARRAY_INDEX"

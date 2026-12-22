@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N gbp_schedule
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=00:12:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec > job.log 2>&1
+trap 'echo STATUS=$?; date -u' EXIT
+date -u
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+sha256sum -c inputs.sha256
+python3 -Bu check_schedule.py | tee counts.txt
+sha256sum counts.txt >result.sha256

@@ -1,0 +1,7 @@
+degree 2 horizon 6 feasible 631
+degree 3 horizon 6 feasible 14749
+degree 4 horizon 4 feasible 29454
+degree 5 horizon 3 feasible 42937
+degree 6 horizon 2 feasible 18167
+totals 105938 {'switch': 31188, 'no-trim': 63052, 'trim': 11698}
+two-pair obstruction 20 18

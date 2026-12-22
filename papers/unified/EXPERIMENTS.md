@@ -276,11 +276,54 @@ Within each split take the per-row difference after averaging the complete menu 
 
 The native baseline already recovers the gap to the equal-width CCA policy of study 5.15. The small residual difference for decision weights reverses across the two overlapping splits. Thus this replay supports distributing messages across links under a peak cap, and choosing which coordinates to send. It gives no stable preference for a learned rotation over a tuned subset of ordinary coordinates. These are sensitivity checks on previously used labels.
 
+### 5.18 Post-communication distributional forecasting
+
+**Design.** [Before this replay](../../experiments/gaussian_routes/FORECAST.md) we froze the widths, masks, fitted model and selection rules from 5.15–5.17. We reused those labels, with no new holdout and no tuning to the energy score. The data are measured torque vectors. The request and network are simulated. Under the fitted model the receiving site can answer any quantile of any scalar projection of its regional torque vector. Appendix J.3 relates the integrated pinball loss to the energy score, with dimension factor applied within each region. Lower values are better for both. As an additional diagnostic we also report negative log predictive density, which was suggested after the design. These forecasts still ignore quantization uncertainty. The finite set of masks does not meet the hypothesis of Theorem B.
+
+**Packet implementation.** We ran [seven MPI ranks](../../experiments/gaussian_routes/forecast.py) on two physical hosts. The two regions occupied different hosts in the primary placement. A [one-host run](../../experiments/gaussian_routes/wiretest.py) checked correctness without reporting time. Each rank receives the measurements of one joint and a shared model cache for all $4^7$ possible availability masks. Cache construction and fitting are outside the message loop. The [codec](../../experiments/gaussian_routes/forecast_wire.py) transmits integers using the actual block alphabets, including a 16-byte header for every point-to-point packet. In a rotating star, leaves deliver their observations to the hub first. A nongateway hub forwards the relevant subtree to the gateway, which decodes the block and keeps its own readings at original precision. The gateways exchange masks, then corrections. A returning message carries the quantized regional mean and all complementary masks. A receiving hub forwards to its leaves. The final partial block is padded from the same split and only the original rows are scored.
+
+One initial run failed the comparison to the offline forecast. The raw tuple decoder assigned the last component to the middle coordinate when all three readings were present. We fixed decoding and repeated both splits. On the corrected one-host and separated two-host runs the largest absolute discrepancies in means and covariance entries are below $1.4\times10^{-15}$. The Brier scores agree with 5.15–5.17 to the specified tolerance. [Offline checks](../../experiments/gaussian_routes/check_forecast.py) also reconstruct all packet costs from the width choices for the [one-host](../../experiments/gaussian_routes/wiretest/wiretest.json) and [two-host](../../experiments/gaussian_routes/forecast/forecast.json) results.
+
+| Policy | Official peak | Official total | Official energy | File-order energy | Official pinball | Official negative log density |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed full | 21.07 | 236.27 | .769577 | 1.083605 | .174630 | 4.2161 |
+| Fixed selected | 22.13 | 239.27 | .727034 | 1.075470 | .164620 | 3.7045 |
+| Rotating full | 21.47 | 371.33 | .593634 | .596161 | .134660 | 2.0432 |
+| Rotating selected | 22.13 | 374.33 | .547194 | .575994 | .123686 | 1.5462 |
+| Rotating, tuned native coordinates | 22.13 | 374.33 | .545679 | .573815 | .123325 | 1.5552 |
+| Rotating, decision weighted | 22.13 | 374.33 | .544500 | .574397 | .123040 | 1.5382 |
+| Unrestricted MPI Allgather | — | — | .526687 | .575319 | .119008 | 1.3718 |
+| Unquantized mask-additive ridge | — | — | .659964 | .639050 | .149301 | 2.2344 |
+
+The full MPI collective shares four binary64 words per site per frame, including a mode code. Its internal packet schedule and wire bytes are unknown. Empty traffic dictionaries for that collective denote unmetered transport. Ridge is an offline predictor. Peak is the maximum sum over packets on one directed logical link. Both costs are application bits per scheduled frame. To charge the padding to genuine examples multiply the prices by 4560/4449 on the official split or 9000/8897 in file order. Rotation improved official energy by 22.9% with full messages, at 57.2% higher aggregate traffic. Adding rank selection improved it by another 7.8% relative to rotating full. The finite-rate metric again gives little reason to prefer a learned basis over tuned native coordinates at equal payload. In file order the native forecast even beats the unrestricted model slightly. This is possible under misspecification and finite testing.
+
+**What changed?** Under full corrections the official source, bridge and broadcast widths are (6,3,2) on the fixed route and (6,3,6) on the rotating route. With selection they are (6,4,2) and (6,4,6). Given the same widths, masks and model, changing hubs only forwards the same integers. The gateway computes the same conditional mean and covariance. Increasing broadcast precision to six bits on the fixed route would cost 37.07 peak, above the 24-bit cap. At (6,3,2) the rotating route would cost 20.27 peak and 299.33 total without any improvement in the forecasts. The fitted gain comes from broadcast precision made feasible by rotation. In file order fixed routes choose zero bits for each broadcast mean coordinate.
+
+**Timing.** Here are the median and 95th percentile of the longest rank time per 120-frame call in milliseconds. A second placement mixes regions on each host. Both placements check packet sizes. Only the separated placement checks predictions. Each column uses one allocation, three warm-up blocks and three passes over 37 full blocks with randomized method order per block. The 111 observations reuse inputs. Ranks were unpinned. We include quantization, headers, transport, decoding and posterior construction. We exclude synchronization before the call, initial cache construction and distribution, fitting, reading the data and evaluating losses.
+
+| Policy | Separated median | Separated p95 | Mixed median | Mixed p95 |
+|---|---:|---:|---:|---:|
+| Fixed full | 1.133 | 1.268 | 1.278 | 1.400 |
+| Fixed selected | 1.086 | 1.233 | 1.165 | 1.316 |
+| Rotating full | 1.358 | 1.501 | 1.471 | 1.647 |
+| Rotating selected | 1.328 | 1.455 | 1.436 | 1.528 |
+| Rotating, native | 1.294 | 1.445 | 1.409 | 1.527 |
+| Rotating, weighted | 1.318 | 1.447 | 1.388 | 1.547 |
+| Unrestricted MPI Allgather | .175 | .208 | .260 | .336 |
+
+These are Python and MPI pipeline times. The fabric imposes no logical rate limits. The unrestricted collective is fastest under both placements. Rotation takes more time than a fixed route. A practical reason to rotate here is an enforced limit on peak application traffic.
+
+**Numerics.** Compute the Gaussian energy score by applying
+$$
+\sqrt{z}=(2\sqrt\pi)^{-1}\int_0^\infty (1-e^{-tz}) t^{-3/2}dt
+$$
+to each squared norm. For covariance $V$ and mean offset $d$, the Laplace transform is $\det(I+2tV)^{-1/2}\exp[-t d^\top(I+2tV)^{-1}d]$. We use $t=(x/(1-x))^2$ and Gauss–Legendre quadrature. [Checks](../../experiments/gaussian_routes/energy.py) cover noncentral isotropic closed forms, an independent Gaussian simulation and randomly drawn quantile requests. With 32 versus 64 nodes the maximum absolute difference across the measured scores is below $2.3\times10^{-12}$.
+
 ## Certificate checks for Appendix H
 
 These computational checks concern the cost law itself and have no prediction labels. The [unequal-distance protocol](../../experiments/gaussian_routes/STRETCH.md) fixes the families, seed and expected equalities. The [solver](../../experiments/gaussian_routes/stretch.py) saves a feasible hyperstar mixture and matching partition dual, an ordered chain with the stronger anchor constraints, and the minimum tree cost. The [rational verifier](../../experiments/gaussian_routes/check_stretch.py) regenerates the labeled cases, verifies both sides of the relaxation and computes the tree cost independently by merging components. In the third row every member has an advantage of exactly one over the cheapest terminal tree. Counts treat permutations as distinct and may overlap across rows.
 
-| Family | Assignments | Equal lower and upper bounds from H.1 | Strict improvement over a tree | Both |
+| Family | Assignments | Equal bounds from the original ordered search | Strict improvement over a tree | Both |
 |---|---:|---:|---:|---:|
 | Three relays, each distance 1 or 2 | 512 | 375 | 50 | 18 |
 | Three relays, shortest common root arms | 128 | 128 | 2 | 2 |
@@ -289,4 +332,6 @@ These computational checks concern the cost law itself and have no prediction la
 
 “Strict improvement” compares the fractional attainable reduction price with the integral tree price. The third column counts equality certificates found by searching anchored chains. A failure to certify says nothing about the existence of a better code. [All 795 records](../../experiments/gaussian_routes/stretch/stretch.json) include the unsuccessful anchored bounds.
 
-After seeing incomplete coverage in the first family we specified a [homogeneous test](../../experiments/gaussian_routes/CONE.md) for the three-relay skeleton. The exact calculation in H.2 resolves all 137 missed binary assignments simultaneously and covers unbounded distances. It has no implication for the 113 missing four-relay certificates. A floating-point optimizer proposes dual weights. [Verification](../../experiments/gaussian_routes/check_cone.py) uses only integer and rational arithmetic, including a second enumeration of the entire cone. The 104 checked objectives are symmetry classes of inequalities, not independent samples.
+The first search constrained all anchors to be the first neighbor in a common row order. It predates the more general proof. After its incomplete coverage we specified [a homogeneous test](../../experiments/gaussian_routes/CONE.md) and a [four-relay extension](../../experiments/gaussian_routes/FOUR.md). The stronger calculation in H.2 covers the 137 missed binary assignments and all 113 misses on four relays simultaneously, including arbitrary positive port distances. A floating-point optimizer proposes weights. [Verification](../../experiments/gaussian_routes/check_cone.py) regenerates the entire cone by a second method and uses integer and rational arithmetic. The 104 and 132 objectives count symmetry classes of inequalities. Neither is a sample size for statistical inference. In the larger calculation, 22 certificates came from the original solver. The remaining 70 used a sparse dual search. An early attempt to round large supports independently failed. Solving the equations on those supports exactly resolved this issue.
+
+The subsequent analytic proof in H.1 supersedes both enumerations for actual protocol costs. It uses recovery of group sums. The separate computations prove a stronger routing property on these two skeletons without these additional variables. We [checked the analytic schedule](../../experiments/gaussian_routes/check_schedule.py) on small integer grids. For degrees 2 through 6 we used horizons 6, 6, 4, 3 and 2 respectively, all sorted exit times ending at the horizon, every labeled integer price increment from zero to the horizon and ordinary budgets of one and two grid steps. Filter by every subset constraint in (H2) in grid units. For each remaining case independently test block membership, exclusion of the anchor, total marks and every prefix in (H7). Of [105,938 admissible inputs](../../experiments/gaussian_routes/schedule/counts.txt), 63,052 used no trimming, 11,698 used trimming, and 31,188 used the second construction. All passed. An additional four-neighbor check reproduces the obstruction with two pairs. It requires 20 half-units of coverage with at most 18 available. These tests check the construction on a finite grid. The proof supplies the extension to arbitrary admissible prices.

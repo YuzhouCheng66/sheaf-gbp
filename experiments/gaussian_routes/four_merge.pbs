@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N gbp_four_merge
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:12:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+umask 077
+exec > merge.log 2>&1
+trap 'echo STATUS=$?; date -u' EXIT
+date -u
+module purge
+module load tools/prod
+module load PyTorch/2.1.2-foss-2023a
+export PYTHONDONTWRITEBYTECODE=1
+sha256sum -c inputs.sha256
+python3 -Bu four.py combine
+sha256sum four.json >result.sha256
